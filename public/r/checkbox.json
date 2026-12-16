@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Checkbox with an FFXIV-style beveled gold checked state.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/checkbox.tsx",
+      "content": "import { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype CheckboxProps = CheckboxPrimitive.Root.Props & {\n  label: React.ReactNode\n}\n\nfunction Checkbox({\n  className,\n  label,\n  ...props\n}: CheckboxProps) {\n  return (\n    <label\n      data-slot=\"checkbox-field\"\n      className=\"group flex cursor-pointer items-center gap-2 select-none\"\n    >\n      <CheckboxPrimitive.Root\n        data-slot=\"checkbox\"\n        className={cn(\n          \"relative inline-flex size-3.5 shrink-0 rounded-none border border-[#4c5056] bg-[#0b0c0d] outline-none focus-visible:ring-1 focus-visible:ring-[#f29f1b] focus-visible:ring-offset-1 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n          className\n        )}\n        {...props}\n      >\n        <CheckboxPrimitive.Indicator\n          data-slot=\"checkbox-indicator\"\n          className=\"absolute inset-px bg-[#f29f1b]\"\n        />\n      </CheckboxPrimitive.Root>\n      <span\n        data-slot=\"checkbox-label\"\n        className=\"font-sans text-[13px] tracking-wide text-[#e2e4e6] antialiased [text-shadow:1px_1px_0px_rgba(0,0,0,1)]\"\n      >\n        {label}\n      </span>\n    </label>\n  )\n}\n\nexport { Checkbox, type CheckboxProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

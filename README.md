@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AllaganUI
 
-## Getting Started
+A [shadcn](https://ui.shadcn.com)-based UI component library themed after the **Final Fantasy XIV** interface — parchment tones in light mode, the classic dark steel-blue windows with gold trim in dark mode.
 
-First, run the development server:
+Built with Next.js 16, Tailwind CSS v4, and the shadcn `base-nova` style (Base UI primitives).
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev             # demo/docs site at http://localhost:3000
+pnpm registry:build  # build registry items to public/r/*.json
+pnpm build           # production build
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/                  Demo/docs site (Next.js App Router)
+app/globals.css       Theme tokens (Allagan light + dark palettes)
+registry/allagan/ui/  Component source of truth — registry items live here
+registry.json         Registry manifest (name, items, theme cssVars)
+public/r/             Built registry JSON (output of `pnpm registry:build`)
+components/ui/        Scratch space for `shadcn add` output before theming
+lib/utils.ts          cn() helper
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Workflow for adding a component
 
-## Learn More
+1. `pnpm dlx shadcn@latest add <component>` — installs the stock component into `components/ui/`.
+2. Move it to `registry/allagan/ui/<component>.tsx` and apply the FFXIV theming (variants, gradients, gold trim, etc.).
+3. Add an item entry for it in `registry.json` (type `registry:ui`, list its `dependencies` and `registryDependencies`).
+4. Showcase it on the demo page and run `pnpm registry:build`.
 
-To learn more about Next.js, take a look at the following resources:
+## Consuming the registry
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Once hosted (any static host serves `public/r/`), consumers install items with:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dlx shadcn@latest add https://<your-domain>/r/theme-allagan.json
+pnpm dlx shadcn@latest add https://<your-domain>/r/button.json
+```
 
-## Deploy on Vercel
+The `homepage` field in `registry.json` is a placeholder — update it before publishing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Theme
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All colors are oklch CSS variables defined in `app/globals.css` and mirrored in the `theme-allagan` registry item in `registry.json`. **Keep the two in sync** when adjusting the palette.
+
+| Token | Dark (default) | Light |
+| --- | --- | --- |
+| `background` | Deep steel-blue | Parchment |
+| `primary` | Gold | Bronze-gold |
+| `accent` | Muted crystal blue | Warm sand |
+| `border`/`ring` | Translucent gold | Translucent bronze |
