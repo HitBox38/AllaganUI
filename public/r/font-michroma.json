@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-michroma",
+  "title": "Michroma",
+  "description": "Michroma, the open-source stand-in AllaganUI uses for an in-game typeface.",
+  "type": "registry:font",
+  "font": {
+    "family": "'Michroma', sans-serif",
+    "provider": "google",
+    "import": "Michroma",
+    "variable": "--font-michroma",
+    "weight": [
+      "400"
+    ],
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource/michroma"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "flytext",
+  "title": "Flytext",
+  "description": "The combat text that floats over targets: white old-style serif numbers with an orange, red or green glow and a slanted ! for criticals, MP and EXP in wide capitals, Dodge and Miss in grey small caps, and icon-led lines for items and statuses, the buff and debuff icons cut as shields.",
+  "group": "hud",
+  "order": 228,
+  "ffxiv": "Flying text (damage, healing, EXP, status)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/flytext/neon-flytext-combat-uiguide-02.jpg",
+    "research/ui-reference/flytext/neon-flytext-damage-uiguide-01.jpg",
+    "research/ui-reference/flytext/grok-flytext-damage-01.jpeg"
+  ]
+}

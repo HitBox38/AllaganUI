@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "The etched two-tone rule, a dark line over a lighter one, that runs under every window title and between the panes of a window.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.25",
+    "@ui-sdk/react@0.1.0-beta.25",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/separator.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Separator as SeparatorPrimitive } from \"@ui-sdk/react/separator\"\nimport { cn } from \"cn\"\n\n/* UI SDK parts take className as a string or as a function of their state: keep both forms. */\nfunction withBase<\n  T extends string | ((state: never) => string | undefined) | undefined,\n>(base: string, className: T): T {\n  if (typeof className === \"function\") {\n    const resolve = className as (state: unknown) => string | undefined\n    return ((state: unknown) => cn(base, resolve(state))) as unknown as T\n  }\n  return cn(base, className as string | undefined) as T\n}\n\n/*\n * The etched two-tone rule FFXIV draws under window titles and between panes.\n * In forced colours, where its gradient is dropped, it is a solid CanvasText line.\n */\nfunction Separator({\n  className,\n  orientation = \"horizontal\",\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      orientation={orientation}\n      className={withBase(\n        \"shrink-0 forced-colors:bg-[CanvasText] data-horizontal:xiv-rule data-horizontal:w-full data-vertical:xiv-rule-vertical data-vertical:self-stretch\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Separator }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 57,
+    "ffxiv": "Title bar rule and pane dividers",
+    "shadcn": "separator",
+    "references": [
+      "research/ui-reference/card/neon-card-aethernet-list-patch71-01.png",
+      "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

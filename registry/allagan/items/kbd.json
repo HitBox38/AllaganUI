@@ -1,0 +1,12 @@
+{
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "The pale grey key field from the Keybind window: a softly bevelled bar with the bound key set in dark type at its left.",
+  "group": "controls",
+  "order": 75,
+  "ffxiv": "Key fields in the Keybind window",
+  "shadcn": "kbd",
+  "references": [
+    "research/ui-reference/kbd/neon-kbd-keybind-dialog-uiguide-01.jpg"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "FFXIV has no slide-in drawer. Sheet keeps shadcn's docked, edge-anchored panel so it drops into shadcn code, and draws that panel as an ordinary bronze-framed game window: here Portraits, with its gear-set row, Edit button and preview.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.25",
+    "@ui-sdk/react@0.1.0-beta.25",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan",
+    "@allagan/window"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/sheet.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as SheetPrimitive from \"@ui-sdk/react/dialog\"\nimport { cn } from \"cn\"\n\nimport {\n  WindowCloseIcon,\n  windowCloseClassName,\n} from \"@/registry/allagan/ui/window\"\n\n/* UI SDK parts take className as a string or as a function of their state: keep both forms. */\nfunction withBase<\n  T extends string | ((state: never) => string | undefined) | undefined,\n>(base: string, className: T): T {\n  if (typeof className === \"function\") {\n    const resolve = className as (state: unknown) => string | undefined\n    return ((state: unknown) => cn(base, resolve(state))) as unknown as T\n  }\n  return cn(base, className as string | undefined) as T\n}\n\nfunction Sheet(props: React.ComponentProps<typeof SheetPrimitive.Dialog>) {\n  return <SheetPrimitive.Dialog {...props} />\n}\n\nfunction SheetTrigger(\n  props: React.ComponentProps<typeof SheetPrimitive.DialogTrigger>\n) {\n  return <SheetPrimitive.DialogTrigger {...props} />\n}\n\nfunction SheetClose(\n  props: React.ComponentProps<typeof SheetPrimitive.DialogClose>\n) {\n  return <SheetPrimitive.DialogClose {...props} />\n}\n\nfunction SheetOverlay({\n  className,\n  ...props\n}: React.ComponentProps<typeof SheetPrimitive.DialogBackdrop>) {\n  return (\n    <SheetPrimitive.DialogBackdrop\n      className={withBase(\n        \"fixed inset-0 z-50 bg-black/20 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n/*\n * FFXIV has no slide-in drawer: the nearest thing is a full window parked\n * against an edge of the screen, like Portraits or the Gear Set List. The sheet\n * is that window, sliding in from its side.\n */\nfunction SheetContent({\n  className,\n  children,\n  side = \"right\",\n  showCloseButton = true,\n  ...props\n}: React.ComponentProps<typeof SheetPrimitive.DialogContent> & {\n  side?: \"top\" | \"right\" | \"bottom\" | \"left\"\n  showCloseButton?: boolean\n}) {\n  return (\n    <>\n      <SheetOverlay />\n      <SheetPrimitive.DialogContent\n        data-side={side}\n        className={withBase(\n          cn(\n            \"group/sheet-content xiv-window fixed z-50 flex flex-col gap-3 overflow-y-auto overscroll-contain pb-3.5 text-sm transition-[translate,opacity] duration-200 ease-out outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid data-ending-style:opacity-0 data-starting-style:opacity-0\",\n            \"data-[side=bottom]:inset-x-2 data-[side=bottom]:bottom-2 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[calc(100%-1rem)] data-[side=bottom]:data-ending-style:translate-y-10 data-[side=bottom]:data-starting-style:translate-y-10\",\n            \"data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:w-3/4 data-[side=left]:data-ending-style:-translate-x-10 data-[side=left]:data-starting-style:-translate-x-10\",\n            \"data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:w-3/4 data-[side=right]:data-ending-style:translate-x-10 data-[side=right]:data-starting-style:translate-x-10\",\n            \"data-[side=top]:inset-x-2 data-[side=top]:top-2 data-[side=top]:h-auto data-[side=top]:max-h-[calc(100%-1rem)] data-[side=top]:data-ending-style:-translate-y-10 data-[side=top]:data-starting-style:-translate-y-10\",\n            \"data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm\"\n          ),\n          className\n        )}\n        {...props}\n      >\n        {/* Children may be a function of the content state: resolve it, then add the close cross. */}\n        {(state) => (\n          <>\n            {typeof children === \"function\" ? children(state) : children}\n            {showCloseButton && (\n              <SheetPrimitive.DialogClose\n                aria-label=\"Close\"\n                className={cn(\n                  windowCloseClassName,\n                  \"absolute top-1.5 right-2.5\",\n                  /* A solid ring on keyboard focus, besides the glow. */\n                  \"focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid\"\n                )}\n              >\n                <WindowCloseIcon />\n              </SheetPrimitive.DialogClose>\n            )}\n          </>\n        )}\n      </SheetPrimitive.DialogContent>\n    </>\n  )\n}\n\n/* The title bar: the title over the etched rule, then any description. */\nfunction SheetHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"sheet-header\"\n      className={cn(\n        \"flex flex-col gap-2 [&>:not([data-slot=dialog-title])]:px-3.5\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SheetFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"sheet-footer\"\n      className={cn(\n        \"mt-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-3.5\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SheetTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof SheetPrimitive.DialogTitle>) {\n  return (\n    <SheetPrimitive.DialogTitle\n      className={withBase(\n        cn(\n          \"relative truncate px-2.5 pt-2 pr-9 pb-1.5 xiv-title\",\n          \"after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:bg-[linear-gradient(to_bottom,var(--xiv-rule-dark)_50%,var(--xiv-rule-light)_50%)]\"\n        ),\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SheetDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof SheetPrimitive.DialogDescription>) {\n  return (\n    <SheetPrimitive.DialogDescription\n      className={withBase(\n        \"text-[0.8125rem] text-xiv-label xiv-outline\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Sheet,\n  SheetClose,\n  SheetContent,\n  SheetDescription,\n  SheetFooter,\n  SheetHeader,\n  SheetTitle,\n  SheetTrigger,\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 52,
+    "ffxiv": "Windows docked to a screen edge (Portraits, Gear Set List)",
+    "shadcn": "sheet",
+    "references": [
+      "research/ui-reference/sheet/neon-sheet-portrait-editor-uiguide-01.jpg",
+      "research/ui-reference/character-window/neon-character-window-equip-uiguide-02.jpg"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

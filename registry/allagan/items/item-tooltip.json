@@ -1,0 +1,14 @@
+{
+  "name": "item-tooltip",
+  "title": "Item Tooltip",
+  "description": "The dark rounded card the game opens over an item: icon with dye bars, name, warm-grey stat labels over large values, the dark ITEM LEVEL band (a tan strip on the light themes), green class and level lines, Bonuses, Materia sockets and the sell lines; plus the two-pane Item Comparison window with its glowing white chevron and Ctrl Key hint.",
+  "group": "hud",
+  "order": 240,
+  "ffxiv": "Item tooltip / Item Comparison",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/item-tooltip/neon-item-tooltip-compare-uiguide-01.jpg",
+    "research/ui-reference/inventory/neon-inventory-obtain-uiguide-01.jpg",
+    "research/ui-reference/item-tooltip/grok-item-tooltip-weapon-01.jpg"
+  ]
+}

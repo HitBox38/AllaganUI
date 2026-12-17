@@ -1,0 +1,15 @@
+{
+  "name": "party-list",
+  "title": "Party List",
+  "description": "The PARTY list beside the HUD: a bronze-framed job icon in its role color, a boxed party number, level and glowing cyan name, and thin white HP and MP bars edged in blue with their values beneath.",
+  "group": "hud",
+  "order": 201,
+  "ffxiv": "Party List",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/limit-break/neon-limit-break-gauge-uiguide-01.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/status-effects/neon-status-effects-uiguide-02.jpg",
+    "research/ui-reference/party-list/grok-party-list-full-01.png"
+  ]
+}

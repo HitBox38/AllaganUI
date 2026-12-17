@@ -1,0 +1,16 @@
+{
+  "name": "server-info",
+  "title": "Server Info",
+  "description": "The readout above the minimap: the home world after its dome icon, unread mail, the connection fan, and the clocks, a white ET, LT or ST plate followed by the time. Text and icons are white with an amber glow.",
+  "group": "hud",
+  "order": 223,
+  "ffxiv": "Server Info bar (world, mail, clock)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/server-info/neon-server-info-clock-uiguide-01.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
+    "research/ui-reference/hud-overview/grok-hud-overview-housing-interior-04.png",
+    "research/ui-reference/enemy-list/grok-enemy-list-alliance-01.png"
+  ]
+}

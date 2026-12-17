@@ -1,0 +1,13 @@
+{
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "The item details that appear while you rest on an item: the action tooltip's dark rounded panel holding the icon, name, category, a rule, the description and the sell price.",
+  "group": "controls",
+  "order": 54,
+  "ffxiv": "Item and action details on hover",
+  "shadcn": "hover-card",
+  "references": [
+    "research/ui-reference/inventory/neon-inventory-obtain-uiguide-01.jpg",
+    "research/ui-reference/tooltip/neon-tooltip-limit-break-uiguide-03.jpg"
+  ]
+}

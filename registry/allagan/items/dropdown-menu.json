@@ -1,0 +1,13 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "The main menu's popup list: a plain label over a rule, bracketed shortcuts after each entry, and greyed-out entries you haven't unlocked.",
+  "group": "controls",
+  "order": 41,
+  "ffxiv": "Main menu lists (Character, Duty, Travel…)",
+  "shadcn": "dropdown-menu",
+  "references": [
+    "research/ui-reference/dropdown-menu/neon-dropdown-menu-mainmenu-wiki-01.jpg",
+    "research/ui-reference/dropdown-menu/neon-dropdown-menu-travel-uiguide-02.jpg"
+  ]
+}

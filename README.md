@@ -1,56 +1,76 @@
 # AllaganUI
 
-A [shadcn](https://ui.shadcn.com)-based UI component library themed after the **Final Fantasy XIV** interface — parchment tones in light mode, the classic dark steel-blue windows with gold trim in dark mode.
+A shadcn registry that recreates the Final Fantasy XIV interface in CSS and SVG: window frames, pill buttons, menus, gauges, hotbars, the party list, the minimap, banners and the rest of the HUD. Every component is built on Vercel's UI SDK (`@ui-sdk/react`), keeps shadcn's part names (`DialogContent`, `SelectItem`, …) and works in all eight in-game UI themes.
 
-Built with Next.js 16, Tailwind CSS v4, and the shadcn `base-nova` style (Base UI primitives).
+No game assets ship with it. Shapes are drawn in CSS and inline SVG, icon art is a stand-in (`IconTile`: a gradient tile with a lucide icon), and the fonts are open-source stand-ins.
+
+## Install
+
+Add the registry to your project's `components.json`, pointing at wherever this site is served (`http://localhost:3000` while `pnpm dev` runs):
+
+```json
+{
+  "registries": {
+    "@allagan": "https://<host>/r/{name}.json"
+  }
+}
+```
+
+Then add the theme and any component. Components pull in the theme, fonts and foundation items they need.
+
+```bash
+npx shadcn@latest add @allagan/theme-allagan
+npx shadcn@latest add @allagan/window @allagan/button @allagan/hotbar
+```
+
+Your project needs shadcn's `ui-sdk` base (`npx shadcn@latest init --base ui-sdk`).
+
+## Themes
+
+Light is `:root` and Dark is shadcn's `.dark`, so a bare page is Light. Add `class="dark"` to `<html>` for the game's default Dark theme, as the docs site does. The other six in-game themes switch with `data-xiv-theme`:
+
+```html
+<html class="dark">
+  <body data-xiv-theme="classic-ff">
+    …
+  </body>
+</html>
+```
+
+Values: `classic-ff`, `clear-blue`, `clear-white`, `clear-green`, `clear-grey`, `clear-pink`.
+
+Set `data-xiv-theme` on `<html>` or `<body>`. Menus, selects, popovers and tooltips render in a portal at the end of `<body>`, so a theme set on a container further down doesn't reach them.
+
+The theme also provides gameplay colors that look the same in every theme (`--xiv-hp`, `--xiv-mp`, role colors, chat channels) and the utilities the components are styled with: `xiv-window`, `xiv-panel`, `xiv-inset`, `xiv-rule`, `xiv-menu`, `xiv-gauge`, `xiv-title`, `xiv-heading`, `xiv-wide` and others.
+
+## Fonts
+
+| Use                       | Stand-in           | Utility            |
+| ------------------------- | ------------------ | ------------------ |
+| Labels and body text      | Mulish             | `font-xiv-body`    |
+| Window titles             | Pathway Gothic One | `xiv-title`        |
+| Small-caps serif headings | Cinzel             | `xiv-heading`      |
+| Bold wide caps            | Krona One          | `xiv-wide`         |
+| Numbers                   | Michroma           | `font-xiv-numeric` |
+
+## Components
+
+- **Foundation:** window, icon-tile, gauge, action-slot.
+- **Controls** (shadcn equivalents): button, checkbox, tabs, select, radio-group, context-menu, dropdown-menu, dialog, alert-dialog, sheet, popover, hover-card, tooltip, card, separator, scroll-area, toast, input, number-field, textarea, slider, toggle-group, kbd, spinner, switch, progress, sidebar, table, pagination, accordion, menubar, badge, avatar.
+- **HUD and windows:** hotbar, party-list, target-bar, cast-bar, parameter-bars, status-effects, limit-break, job-gauge, enemy-list, main-menu, chat-log, minimap, server-info, currency, duty-list, exp-bar, banners, flytext, nameplates, item-tooltip, inventory, character-window, duty-finder, market-board, talk-window, crafting, title-screen.
+
+Each item's page at `/components/<name>` shows its demo, which recreates a reference screenshot with that screenshot's real text, and the install command.
 
 ## Development
 
 ```bash
-pnpm install
-pnpm dev             # demo/docs site at http://localhost:3000
-pnpm registry:build  # build registry items to public/r/*.json
-pnpm build           # production build
+pnpm dev              # docs site
+pnpm registry:build   # registry.json, app/_registry/entries.ts, then shadcn build into public/r
+pnpm typecheck
 pnpm lint
+pnpm build
 ```
 
-## Project structure
+Sources live in `registry/allagan/`: `ui/` (one file per item), `items/` (metadata), `examples/` (demos) and `theme/allagan.css`. `registry.json` and `app/_registry/entries.ts` are generated. `research/ui-reference/` holds the reference screenshots and `INDEX.md`, which describes each one; they are reference material and never ship. See `AGENTS.md` for the authoring rules.
 
-```
-app/                  Demo/docs site (Next.js App Router)
-app/globals.css       Theme tokens (Allagan light + dark palettes)
-registry/allagan/ui/  Component source of truth — registry items live here
-registry.json         Registry manifest (name, items, theme cssVars)
-public/r/             Built registry JSON (output of `pnpm registry:build`)
-components/ui/        Scratch space for `shadcn add` output before theming
-lib/utils.ts          cn() helper
-```
-
-## Workflow for adding a component
-
-1. `pnpm dlx shadcn@latest add <component>` — installs the stock component into `components/ui/`.
-2. Move it to `registry/allagan/ui/<component>.tsx` and apply the FFXIV theming (variants, gradients, gold trim, etc.).
-3. Add an item entry for it in `registry.json` (type `registry:ui`, list its `dependencies` and `registryDependencies`).
-4. Showcase it on the demo page and run `pnpm registry:build`.
-
-## Consuming the registry
-
-Once hosted (any static host serves `public/r/`), consumers install items with:
-
-```bash
-pnpm dlx shadcn@latest add https://<your-domain>/r/theme-allagan.json
-pnpm dlx shadcn@latest add https://<your-domain>/r/button.json
-```
-
-The `homepage` field in `registry.json` is a placeholder — update it before publishing.
-
-## Theme
-
-All colors are oklch CSS variables defined in `app/globals.css` and mirrored in the `theme-allagan` registry item in `registry.json`. **Keep the two in sync** when adjusting the palette.
-
-| Token | Dark (default) | Light |
-| --- | --- | --- |
-| `background` | Deep steel-blue | Parchment |
-| `primary` | Gold | Bronze-gold |
-| `accent` | Muted crystal blue | Warm sand |
-| `border`/`ring` | Translucent gold | Translucent bronze |
+Final Fantasy XIV is a trademark of Square Enix. This project is not affiliated with or endorsed by Square Enix.

@@ -1,0 +1,13 @@
+{
+  "name": "number-field",
+  "title": "Number Field",
+  "description": "The market board's level stepper: a small recessed grey box with the number set right, followed by square dark + and − buttons.",
+  "group": "controls",
+  "order": 71,
+  "ffxiv": "Numeric steppers (market board level, Party Finder item level)",
+  "shadcn": "input (number field)",
+  "references": [
+    "research/ui-reference/number-field/neon-number-field-market-stepper-uiguide-01.jpg",
+    "research/ui-reference/textarea/neon-textarea-party-finder-wiki-01.png"
+  ]
+}

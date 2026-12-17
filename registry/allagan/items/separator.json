@@ -1,0 +1,13 @@
+{
+  "name": "separator",
+  "title": "Separator",
+  "description": "The etched two-tone rule, a dark line over a lighter one, that runs under every window title and between the panes of a window.",
+  "group": "controls",
+  "order": 57,
+  "ffxiv": "Title bar rule and pane dividers",
+  "shadcn": "separator",
+  "references": [
+    "research/ui-reference/card/neon-card-aethernet-list-patch71-01.png",
+    "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg"
+  ]
+}

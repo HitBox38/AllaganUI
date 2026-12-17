@@ -1,0 +1,15 @@
+{
+  "name": "main-menu",
+  "title": "Main Menu",
+  "description": "The row of round red-enamel buttons in gold bezels at the bottom right of the HUD, each with a raised gold emblem, that opens the Character, Duty, Logs, Travel, Party, Social and System menus.",
+  "group": "hud",
+  "order": 220,
+  "ffxiv": "Main Menu",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/main-menu/neon-main-menu-uiguide-01.jpg",
+    "research/ui-reference/dropdown-menu/neon-dropdown-menu-mainmenu-wiki-01.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png"
+  ]
+}

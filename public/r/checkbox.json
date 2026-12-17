@@ -2,19 +2,33 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox",
   "title": "Checkbox",
-  "description": "Checkbox with an FFXIV-style beveled gold checked state.",
+  "description": "The small bevelled square from Character and System Configuration that lights up amber when checked.",
   "dependencies": [
-    "@base-ui/react"
+    "@ui-sdk/core@0.1.0-beta.25",
+    "@ui-sdk/react@0.1.0-beta.25",
+    "cn"
   ],
   "registryDependencies": [
-    "utils"
+    "@allagan/theme-allagan"
   ],
   "files": [
     {
       "path": "registry/allagan/ui/checkbox.tsx",
-      "content": "import { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype CheckboxProps = CheckboxPrimitive.Root.Props & {\n  label: React.ReactNode\n}\n\nfunction Checkbox({\n  className,\n  label,\n  ...props\n}: CheckboxProps) {\n  return (\n    <label\n      data-slot=\"checkbox-field\"\n      className=\"group flex cursor-pointer items-center gap-2 select-none\"\n    >\n      <CheckboxPrimitive.Root\n        data-slot=\"checkbox\"\n        className={cn(\n          \"relative inline-flex size-3.5 shrink-0 rounded-none border border-[#4c5056] bg-[#0b0c0d] outline-none focus-visible:ring-1 focus-visible:ring-[#f29f1b] focus-visible:ring-offset-1 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n          className\n        )}\n        {...props}\n      >\n        <CheckboxPrimitive.Indicator\n          data-slot=\"checkbox-indicator\"\n          className=\"absolute inset-px bg-[#f29f1b]\"\n        />\n      </CheckboxPrimitive.Root>\n      <span\n        data-slot=\"checkbox-label\"\n        className=\"font-sans text-[13px] tracking-wide text-[#e2e4e6] antialiased [text-shadow:1px_1px_0px_rgba(0,0,0,1)]\"\n      >\n        {label}\n      </span>\n    </label>\n  )\n}\n\nexport { Checkbox, type CheckboxProps }\n",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  CheckboxIndicator,\n  Checkbox as CheckboxPrimitive,\n} from \"@ui-sdk/react/checkbox\"\nimport { cn } from \"cn\"\n\n/* Content counts when it draws something, decided once: 0 does; null, undefined, booleans, \"\" and\n   arrays or fragments holding only those don't. Empty content, or a render callback that returns\n   it, falls back to the default indicator, so a checked box never loses its mark. */\nfunction hasContent(node: React.ReactNode): boolean {\n  return React.Children.toArray(node).some((child) =>\n    React.isValidElement(child) && child.type === React.Fragment\n      ? hasContent((child.props as { children?: React.ReactNode }).children)\n      : child !== \"\"\n  )\n}\n\nfunction withFallback<State>(\n  children: React.ReactNode | ((state: State) => React.ReactNode),\n  fallback: React.ReactNode\n) {\n  if (typeof children === \"function\") {\n    return (state: State) => {\n      const content = children(state)\n      return hasContent(content) ? content : fallback\n    }\n  }\n  return hasContent(children) ? children : fallback\n}\n\nfunction Checkbox({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof CheckboxPrimitive>) {\n  /* The well, as in neon-crafting-log-patch71-01: a rim whose top and bottom edges are lit\n     brighter than its sides, a shadow inside along the top and left only, and a floor that lightens\n     toward the bottom. The hit area reaches 10px to the sides but only 3px above and below, so a\n     box in a dense column never takes clicks meant for its neighbour; its label covers the rest.\n     In forced colours the rim is solid and keyboard focus is a Highlight outline. */\n  const base =\n    \"peer relative inline-grid size-3 shrink-0 place-items-center rounded-[2px] border border-(--xiv-check-rim,#6a645e) border-y-[color-mix(in_oklab,var(--xiv-check-rim,#6a645e),white_20%)] bg-[linear-gradient(to_bottom,var(--xiv-inset-edge),color-mix(in_oklab,var(--xiv-inset),white_30%))] shadow-[inset_1px_1px_0_rgb(0_0_0/45%),0_1px_0_rgb(0_0_0/55%),0_0_0_1px_rgb(0_0_0/12%)] outline-none after:absolute after:-inset-x-2.5 after:-inset-y-[3px] hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] data-indeterminate:border-[#4a3205] data-indeterminate:bg-[#7a5a22] forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-checked:border-[#4a3205] data-checked:bg-[radial-gradient(circle_at_50%_40%,#ffe46a,#ffcf31_45%,#e39a12)] data-checked:shadow-[inset_0_0_0_1px_rgb(255_240_170/60%),0_0_4px_1px_rgb(255_190_45/50%)] data-disabled:cursor-not-allowed data-disabled:opacity-45\"\n  return (\n    <CheckboxPrimitive\n      // The SDK accepts className as a function of the checkbox state; keep both forms.\n      className={\n        typeof className === \"function\"\n          ? (state) => cn(base, className(state))\n          : cn(base, className)\n      }\n      {...props}\n    >\n      {/* Your own indicator or content, as content or a function of the state, replaces the\n          default. The default: the gold fill carries the checked state, and in forced colours,\n          where fills are dropped, the indicator draws a solid square for checked and a dash for mixed. */}\n      {withFallback(\n        children,\n        <CheckboxIndicator className=\"hidden size-1 rounded-[1px] bg-[#ffcf31] data-indeterminate:block forced-colors:block forced-colors:size-1.5 forced-colors:bg-[CanvasText] forced-colors:data-indeterminate:h-px forced-colors:data-indeterminate:w-2\" />\n      )}\n    </CheckboxPrimitive>\n  )\n}\n\nexport { Checkbox }\n",
       "type": "registry:ui"
     }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 21,
+    "ffxiv": "Configuration checkboxes",
+    "shadcn": "checkbox",
+    "references": [
+      "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png"
+    ]
+  },
+  "categories": [
+    "controls"
   ],
   "type": "registry:ui"
 }

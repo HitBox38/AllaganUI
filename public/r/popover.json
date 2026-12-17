@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "The small gold-rimmed popup a filter button opens, like the Crafting Log's Filter Conditions: no title bar, a plain grey label at the top, the controls under it and pill buttons at the bottom.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.25",
+    "@ui-sdk/react@0.1.0-beta.25",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/popover.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  PopoverClose as PopoverClosePrimitive,\n  PopoverContent as PopoverContentPrimitive,\n  PopoverDescription as PopoverDescriptionPrimitive,\n  Popover as PopoverPrimitive,\n  PopoverTitle as PopoverTitlePrimitive,\n  PopoverTrigger as PopoverTriggerPrimitive,\n} from \"@ui-sdk/react/popover\"\nimport { cn } from \"cn\"\n\n/* UI SDK parts take className as a string or as a function of their state: keep both forms. */\nfunction withBase<\n  T extends string | ((state: never) => string | undefined) | undefined,\n>(base: string, className: T): T {\n  if (typeof className === \"function\") {\n    const resolve = className as (state: unknown) => string | undefined\n    return ((state: unknown) => cn(base, resolve(state))) as unknown as T\n  }\n  return cn(base, className as string | undefined) as T\n}\n\nfunction Popover(props: React.ComponentProps<typeof PopoverPrimitive>) {\n  return <PopoverPrimitive {...props} />\n}\n\nfunction PopoverTrigger(\n  props: React.ComponentProps<typeof PopoverTriggerPrimitive>\n) {\n  return <PopoverTriggerPrimitive {...props} />\n}\n\n/*\n * The small framed popup a filter or settings button opens, like the Crafting\n * Log's Filter Conditions: the window frame with no title bar, a plain grey\n * label at the top and the controls under it.\n */\nfunction PopoverContent({\n  className,\n  align = \"start\",\n  alignOffset = 0,\n  side = \"bottom\",\n  sideOffset = 4,\n  ...props\n}: React.ComponentProps<typeof PopoverContentPrimitive>) {\n  return (\n    <PopoverContentPrimitive\n      align={align}\n      alignOffset={alignOffset}\n      side={side}\n      sideOffset={sideOffset}\n      className={withBase(\n        cn(\n          \"xiv-window flex max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) flex-col gap-3 overflow-y-auto px-[1.375rem] pt-[1.625rem] pb-5 text-sm outline-hidden duration-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid\",\n          \"data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95\"\n        ),\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverClose(\n  props: React.ComponentProps<typeof PopoverClosePrimitive>\n) {\n  return <PopoverClosePrimitive {...props} />\n}\n\nfunction PopoverHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"popover-header\"\n      className={cn(\"flex flex-col gap-0.5\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof PopoverTitlePrimitive>) {\n  return (\n    <PopoverTitlePrimitive\n      className={withBase(\n        \"text-[0.9375rem] font-normal tracking-[0.015em] text-[color-mix(in_oklab,var(--xiv-label)_85%,var(--xiv-message))] xiv-outline\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof PopoverDescriptionPrimitive>) {\n  return (\n    <PopoverDescriptionPrimitive\n      className={withBase(\n        \"text-[0.8125rem] text-xiv-text-dim xiv-outline\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 53,
+    "ffxiv": "Filter and settings popups (Crafting Log Filter Conditions)",
+    "shadcn": "popover",
+    "references": [
+      "research/ui-reference/crafting/neon-crafting-log-patch71-01.png"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

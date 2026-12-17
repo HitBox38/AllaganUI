@@ -1,0 +1,12 @@
+{
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "The small bevelled square from Character and System Configuration that lights up amber when checked.",
+  "group": "controls",
+  "order": 21,
+  "ffxiv": "Configuration checkboxes",
+  "shadcn": "checkbox",
+  "references": [
+    "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png"
+  ]
+}

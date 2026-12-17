@@ -1,0 +1,12 @@
+{
+  "name": "popover",
+  "title": "Popover",
+  "description": "The small gold-rimmed popup a filter button opens, like the Crafting Log's Filter Conditions: no title bar, a plain grey label at the top, the controls under it and pill buttons at the bottom.",
+  "group": "controls",
+  "order": 53,
+  "ffxiv": "Filter and settings popups (Crafting Log Filter Conditions)",
+  "shadcn": "popover",
+  "references": [
+    "research/ui-reference/crafting/neon-crafting-log-patch71-01.png"
+  ]
+}

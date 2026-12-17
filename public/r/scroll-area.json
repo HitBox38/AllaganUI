@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "Native scrolling with the in-game scrollbar: a thin, rounded grey thumb with no track, shown whenever the list overflows.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.25",
+    "@ui-sdk/react@0.1.0-beta.25",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/scroll-area.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  ScrollAreaCorner,\n  ScrollArea as ScrollAreaRoot,\n  ScrollAreaScrollbar,\n  ScrollAreaThumb,\n  ScrollAreaViewport,\n} from \"@ui-sdk/react/scroll-area\"\nimport { cn } from \"cn\"\n\n/* UI SDK parts take className as a string or as a function of their state: keep both forms. */\nfunction withBase<\n  T extends string | ((state: never) => string | undefined) | undefined,\n>(base: string, className: T): T {\n  if (typeof className === \"function\") {\n    const resolve = className as (state: unknown) => string | undefined\n    return ((state: unknown) => cn(base, resolve(state))) as unknown as T\n  }\n  return cn(base, className as string | undefined) as T\n}\n\n/*\n * Native scrolling with the in-game scrollbar: a 6px rounded thumb in the\n * theme scroll color, flat, with no track, shown whenever the content\n * overflows. A viewport with nothing focusable inside is a tab stop of its\n * own, so it draws a solid ring inside its edge on keyboard focus.\n */\nfunction ScrollArea({\n  className,\n  children,\n  type = \"auto\",\n  ...props\n}: React.ComponentProps<typeof ScrollAreaRoot>) {\n  return (\n    <ScrollAreaRoot\n      type={type}\n      className={withBase(\"relative\", className)}\n      {...props}\n    >\n      {/* Children may be a function of the scroll area's state: resolve it with the root's state, inside the viewport. */}\n      {(state) => (\n        <>\n          <ScrollAreaViewport className=\"size-full rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid\">\n            {typeof children === \"function\" ? children(state) : children}\n          </ScrollAreaViewport>\n          <ScrollBar />\n          <ScrollAreaCorner />\n        </>\n      )}\n    </ScrollAreaRoot>\n  )\n}\n\n/*\n * The thumb the game draws; a scrollbar given children renders those instead.\n * It is the flat scroll token, which each theme tunes to 3:1 against the\n * window floor, recessed panels and menu lists: darkened edges dropped the\n * dark themes' edge to 2.6:1. Hover and drag grow it by a 1px ring of the\n * same colour rather than brightening it, which would wash it into the pale\n * themes' floors. In forced colours, where fills are dropped, it is solid\n * CanvasText.\n */\nconst thumbClassName =\n  \"relative flex-1 rounded-full bg-(--xiv-scroll) transition-shadow hover:shadow-[0_0_0_1px_var(--xiv-scroll)] data-dragging:shadow-[0_0_0_1px_var(--xiv-scroll)] forced-colors:bg-[CanvasText]\"\n\n/*\n * Whether children are empty, decided once: null, undefined, a boolean, \"\" and\n * lists of only those are empty; 0 is content.\n */\nfunction isEmpty(node: React.ReactNode): boolean {\n  if (node == null || typeof node === \"boolean\" || node === \"\") return true\n  if (Array.isArray(node)) return node.every(isEmpty)\n  return false\n}\n\ntype ScrollBarChildren = React.ComponentProps<\n  typeof ScrollAreaScrollbar\n>[\"children\"]\n\n/* The caller's children when they have content, the game's thumb otherwise; a render function is called first. */\nfunction withThumb(children: ScrollBarChildren): ScrollBarChildren {\n  const thumb = <ScrollAreaThumb className={thumbClassName} />\n  if (typeof children === \"function\") {\n    return function renderScrollBarChildren(state) {\n      const content = children(state)\n      return isEmpty(content) ? thumb : content\n    }\n  }\n  return isEmpty(children) ? thumb : children\n}\n\nfunction ScrollBar({\n  className,\n  orientation = \"vertical\",\n  children,\n  ...props\n}: React.ComponentProps<typeof ScrollAreaScrollbar>) {\n  return (\n    <ScrollAreaScrollbar\n      orientation={orientation}\n      className={withBase(\n        \"flex touch-none p-0.5 opacity-0 transition-opacity duration-150 select-none data-visible:opacity-100 data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:px-2 data-vertical:h-full data-vertical:w-2.5 data-vertical:py-2\",\n        className\n      )}\n      {...props}\n    >\n      {withThumb(children)}\n    </ScrollAreaScrollbar>\n  )\n}\n\nexport { ScrollArea, ScrollBar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 58,
+    "ffxiv": "Scrollbars in lists and dropdowns (HUD Layout, Actions & Traits)",
+    "shadcn": "scroll-area",
+    "references": [
+      "research/ui-reference/scroll-area/neon-scroll-area-hud-dropdown-uiguide-01.jpg",
+      "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

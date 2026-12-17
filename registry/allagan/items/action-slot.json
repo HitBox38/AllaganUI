@@ -1,0 +1,14 @@
+{
+  "name": "action-slot",
+  "title": "Action Slot",
+  "description": "A hotbar slot: bevelled icon frame with its keybind, MP cost, charges, recast sweep, proc glow and the dimmed out-of-range state.",
+  "group": "foundation",
+  "order": 13,
+  "ffxiv": "Hotbar slot / action icon",
+  "shadcn": "toggle (button semantics)",
+  "references": [
+    "research/ui-reference/hotbar/neon-hotbar-manual-01.jpg",
+    "research/ui-reference/hotbar/neon-hotbar-recast-uiguide-02.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "The small dark pearls of configuration grids that glow gold when chosen, like the hotbar layout columns.",
+  "group": "controls",
+  "order": 32,
+  "ffxiv": "Option dots in configuration windows",
+  "shadcn": "radio-group",
+  "references": [
+    "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg"
+  ]
+}

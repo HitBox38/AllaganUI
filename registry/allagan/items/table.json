@@ -1,0 +1,16 @@
+{
+  "name": "table",
+  "title": "Table",
+  "description": "The game's list grids: dim column headings over an etched rule, outlined cream rows that take the warm selection wash on hover, and the Party Finder's alternating stripes when striped.",
+  "group": "controls",
+  "order": 91,
+  "ffxiv": "List grids (Social party members, Party Finder listings, market board history)",
+  "shadcn": "table",
+  "references": [
+    "research/ui-reference/party-list/neon-party-list-uiguide-02.jpg",
+    "research/ui-reference/table/neon-table-party-finder-wiki-03.png",
+    "research/ui-reference/table/neon-table-market-history-uiguide-01.jpg",
+    "research/ui-reference/table/neon-table-party-finder-manual-02.jpg",
+    "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png"
+  ]
+}

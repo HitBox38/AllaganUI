@@ -1,0 +1,15 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "description": "The game's small markers: the white LT/ST/ET plaque by the HUD clock, the dark home World pill on portraits, the sunken count box at the end of Duty Finder rows and the gold [Loot] tags of Party Finder listings.",
+  "group": "controls",
+  "order": 95,
+  "ffxiv": "Clock type plaque, World pill, count box, listing tags",
+  "shadcn": "badge",
+  "references": [
+    "research/ui-reference/server-info/neon-server-info-clock-uiguide-01.jpg",
+    "research/ui-reference/avatar/neon-avatar-portraits-uiguide-02.jpg",
+    "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png",
+    "research/ui-reference/table/neon-table-party-finder-wiki-03.png"
+  ]
+}

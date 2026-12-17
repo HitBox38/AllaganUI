@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-mulish",
+  "title": "Mulish",
+  "description": "Mulish, the open-source stand-in AllaganUI uses for an in-game typeface.",
+  "type": "registry:font",
+  "font": {
+    "family": "'Mulish Variable', 'Mulish', sans-serif",
+    "provider": "google",
+    "import": "Mulish",
+    "variable": "--font-mulish",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/mulish"
+  }
+}

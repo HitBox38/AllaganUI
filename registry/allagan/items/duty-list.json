@@ -1,0 +1,16 @@
+{
+  "name": "duty-list",
+  "title": "Duty List",
+  "description": "The quest tracker under the minimap: right-aligned quest names, white or gold, with their quest markers, and pale blue objectives with a blue glow and a ▶ marker that dim and take a check once done.",
+  "group": "hud",
+  "order": 225,
+  "ffxiv": "Duty List (quest tracker)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/main-menu/neon-main-menu-gamepad-uiguide-02.jpg",
+    "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
+    "research/ui-reference/hud-overview/grok-hud-overview-housing-interior-04.png",
+    "research/ui-reference/hud-layout/grok-hud-layout-labels-tr-08.png"
+  ]
+}

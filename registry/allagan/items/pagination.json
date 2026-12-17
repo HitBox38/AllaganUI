@@ -1,0 +1,13 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "The flat olive triangle arrows lists page with, outlined in dark bronze on dark windows, beside an orange glowing range or tally like the Party Finder's \"1-10\" or the Glamour Dresser's \"6/200\".",
+  "group": "controls",
+  "order": 92,
+  "ffxiv": "Page arrows (Glamour Dresser, Party Finder)",
+  "shadcn": "pagination",
+  "references": [
+    "research/ui-reference/pagination/neon-pagination-glamour-dresser-wiki-01.png",
+    "research/ui-reference/table/neon-table-party-finder-wiki-03.png"
+  ]
+}

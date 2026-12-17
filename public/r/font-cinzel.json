@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-cinzel",
+  "title": "Cinzel",
+  "description": "Cinzel, the open-source stand-in AllaganUI uses for an in-game typeface.",
+  "type": "registry:font",
+  "font": {
+    "family": "'Cinzel Variable', 'Cinzel', serif",
+    "provider": "google",
+    "import": "Cinzel",
+    "variable": "--font-cinzel",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/cinzel"
+  }
+}

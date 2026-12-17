@@ -1,0 +1,13 @@
+{
+  "name": "input",
+  "title": "Input",
+  "description": "The flat grey text field of configuration windows that rings in gold while you type, plus the chat log's black input line.",
+  "group": "controls",
+  "order": 70,
+  "ffxiv": "Text fields (Term Filter Editor, search boxes, chat input)",
+  "shadcn": "input",
+  "references": [
+    "research/ui-reference/input/neon-input-term-filter-patch70-01.png",
+    "research/ui-reference/input/neon-input-chat-command-uiguide-02.jpg"
+  ]
+}

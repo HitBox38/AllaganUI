@@ -1,0 +1,14 @@
+{
+  "name": "select",
+  "title": "Select",
+  "description": "The pill dropdown from Character Configuration: a white ▼ before the value and a dark list with the amber highlight row.",
+  "group": "controls",
+  "order": 31,
+  "ffxiv": "Dropdown lists in configuration windows",
+  "shadcn": "select",
+  "references": [
+    "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg",
+    "research/ui-reference/select/neon-select-party-finder-filters-wiki-02.png",
+    "research/ui-reference/select/neon-select-shop-filter-patch73-01.png"
+  ]
+}

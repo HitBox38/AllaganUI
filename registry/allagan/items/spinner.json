@@ -1,0 +1,12 @@
+{
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "The \"Preparing data...\" ring: a thick band whose bright head sweeps clockwise with a tail fading out behind it.",
+  "group": "controls",
+  "order": 76,
+  "ffxiv": "Loading ring (Character Settings Backup, lobby)",
+  "shadcn": "spinner",
+  "references": [
+    "research/ui-reference/spinner/neon-spinner-backup-preparing-uiguide-01.jpg"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "A character picture in a thin dark frame: the tall portrait card Doman Mahjong and adventurer plates show, or a square or round thumbnail, with a corner marker such as the new adventurer sprout.",
+  "group": "controls",
+  "order": 96,
+  "ffxiv": "Portraits (Doman Mahjong player cards, adventurer plates)",
+  "shadcn": "avatar",
+  "references": [
+    "research/ui-reference/avatar/neon-avatar-portraits-uiguide-02.jpg"
+  ]
+}

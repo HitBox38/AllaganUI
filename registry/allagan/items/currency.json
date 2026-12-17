@@ -1,0 +1,13 @@
+{
+  "name": "currency",
+  "title": "Currency",
+  "description": "The Currency window's body, with square category icons (the open one in a gold frame), rounded grey ❖ group bars, ruled subgroups with a reset countdown and grey Total labels over cream amounts, plus the HUD's gil count beside its gold coin.",
+  "group": "hud",
+  "order": 224,
+  "ffxiv": "Currency window and gil display",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/currency/neon-currency-window-uiguide-01.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg"
+  ]
+}

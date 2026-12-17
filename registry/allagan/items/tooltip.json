@@ -1,0 +1,13 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Two in-game tooltips: the floating white label over a soft shadow that names a button, and the dark rounded action panel with an icon, a title, a rule and the effect text.",
+  "group": "controls",
+  "order": 55,
+  "ffxiv": "Button labels and action tooltips (Gear Set List, Limit Break)",
+  "shadcn": "tooltip",
+  "references": [
+    "research/ui-reference/tooltip/neon-tooltip-limit-break-uiguide-03.jpg",
+    "research/ui-reference/character-window/neon-character-window-gearset-uiguide-01.jpg"
+  ]
+}

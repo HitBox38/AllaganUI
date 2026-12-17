@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "The \"Preparing data...\" ring: a thick band whose bright head sweeps clockwise with a tail fading out behind it.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/spinner.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/*\n * The \"Preparing data...\" ring: a thick band whose bright head sweeps\n * clockwise, trailing a tail that fades out behind it. It takes the text color.\n * Like the stock spinner it is an SVG and takes SVG props; `strokeWidth`, in\n * the 24-unit box, sets the band's thickness. It is 16px square unless you\n * pass `width`, `height` or a size class. In forced colours it keeps its sweep,\n * drawn in CanvasText.\n */\nfunction Spinner({\n  className,\n  style,\n  strokeWidth,\n  width,\n  height,\n  ...props\n}: React.ComponentProps<\"svg\">) {\n  const thickness = Number(strokeWidth)\n  const band =\n    strokeWidth === undefined || !Number.isFinite(thickness) || thickness <= 0\n      ? \"max(2px, 40%)\"\n      : `${Math.min(100, (thickness / 12) * 100)}%`\n  return (\n    <svg\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      className={cn(\n        \"inline-block shrink-0 animate-spin rounded-full text-xiv-text-strong [animation-duration:0.9s] motion-reduce:[animation-duration:2.4s] forced-colors:text-[CanvasText] forced-colors:[forced-color-adjust:none]\",\n        width === undefined && \"w-4\",\n        height === undefined && \"h-4\",\n        className\n      )}\n      width={width}\n      height={height}\n      style={{\n        background:\n          \"conic-gradient(from 150deg, transparent, color-mix(in oklab, currentColor 18%, transparent) 25%, color-mix(in oklab, currentColor 55%, transparent) 55%, currentColor 91%, transparent 91.5%)\",\n        mask: `radial-gradient(farthest-side, transparent calc(100% - ${band}), #000 calc(100% - ${band} + 0.5px))`,\n        ...style,\n      }}\n      {...props}\n    />\n  )\n}\n\nexport { Spinner }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 76,
+    "ffxiv": "Loading ring (Character Settings Backup, lobby)",
+    "shadcn": "spinner",
+    "references": [
+      "research/ui-reference/spinner/neon-spinner-backup-preparing-uiguide-01.jpg"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

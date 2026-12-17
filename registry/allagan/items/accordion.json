@@ -1,0 +1,14 @@
+{
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "The Duty Finder's expansion category bars: a slim bar in the list-header shade, kept dark under its white chevron, the expansion name and its level range, opening onto the duty list below.",
+  "group": "controls",
+  "order": 93,
+  "ffxiv": "Duty Finder expansion categories",
+  "shadcn": "accordion",
+  "references": [
+    "research/ui-reference/ui-themes/neon-ui-theme-clear-green-wiki-06.png",
+    "research/ui-reference/ui-themes/neon-ui-theme-clear-white-wiki-05.png",
+    "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png"
+  ]
+}

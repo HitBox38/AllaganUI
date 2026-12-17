@@ -1,0 +1,13 @@
+{
+  "name": "status-effects",
+  "title": "Status Effects",
+  "description": "Buff and debuff icons on shield-shaped tiles, buffs peaked at the top and debuffs pointed at the bottom on red, each with its time left beneath, a stack count and a pale blue bar above the ones Esuna can remove.",
+  "group": "hud",
+  "order": 205,
+  "ffxiv": "Status effects (buffs and debuffs)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/status-effects/neon-status-effects-uiguide-02.jpg",
+    "research/ui-reference/party-list/grok-party-list-full-01.png"
+  ]
+}

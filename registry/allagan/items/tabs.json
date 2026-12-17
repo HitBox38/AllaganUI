@@ -1,0 +1,14 @@
+{
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "The angled hexagon tabs from Character Configuration, with the corner mark that turns gold on the open tab.",
+  "group": "controls",
+  "order": 30,
+  "ffxiv": "Window tabs (Character Configuration, Armoire)",
+  "shadcn": "tabs",
+  "references": [
+    "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg",
+    "research/ui-reference/tabs/neon-tabs-armoire-patch71-01.png",
+    "research/ui-reference/sidebar/neon-sidebar-charconfig-hud-uiguide-02.jpg"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "minimap",
+  "title": "Minimap",
+  "description": "The round parchment map in a brass bezel with gold studs, a red N and silver S, E and W, quest pins and the player's arrow, flanked by the weather orb, square zoom buttons and a round settings button, with the X / Y position underneath.",
+  "group": "hud",
+  "order": 222,
+  "ffxiv": "Minimap",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/minimap/neon-minimap-map-patch70-01.png",
+    "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
+    "research/ui-reference/hud-overview/grok-hud-overview-housing-interior-04.png"
+  ]
+}

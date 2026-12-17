@@ -1,0 +1,12 @@
+{
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "The Party Finder's comment box: a flat grey multi-line field with soft corners, its line count tucked into the corner and the characters left set below.",
+  "group": "controls",
+  "order": 72,
+  "ffxiv": "Comment boxes (Party Finder, Adventurer Plate, search comments)",
+  "shadcn": "textarea",
+  "references": [
+    "research/ui-reference/textarea/neon-textarea-party-finder-wiki-01.png"
+  ]
+}

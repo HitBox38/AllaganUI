@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -28,7 +26,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -39,3 +37,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# screenshot rounds for the visual review loop
+/.review/
+
+# reference screenshots (third-party, 150+ MB): the manifests and INDEX.md stay in git
+/research/ui-reference/**/*.png
+/research/ui-reference/**/*.jpg
+/research/ui-reference/**/*.jpeg

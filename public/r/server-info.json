@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "server-info",
+  "title": "Server Info",
+  "description": "The readout above the minimap: the home world after its dome icon, unread mail, the connection fan, and the clocks, a white ET, LT or ST plate followed by the time. Text and icons are white with an amber glow.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/server-info.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/* The world, mail, connection and clock readout above the minimap. */\nfunction ServerInfo({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"server-info\"\n      className={cn(\n        \"inline-flex items-center gap-2 font-xiv-body text-[1.0625rem] leading-none font-medium whitespace-nowrap xiv-gold-glow [&_svg]:shrink-0\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n/* The home world, after its dome-and-door icon. */\nfunction ServerInfoWorld({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"server-info-world\"\n      className={cn(\"inline-flex items-center gap-1.5\", className)}\n      {...props}\n    >\n      <svg\n        viewBox=\"0 0 16 16\"\n        aria-hidden=\"true\"\n        className=\"size-[1.2em] fill-[#f8f4e8]\"\n      >\n        <path\n          fillRule=\"evenodd\"\n          d=\"M1.2 14.8V8.2a6.8 6.8 0 0 1 13.6 0v6.6zM4.9 14.8v-4.3a3.1 3.1 0 0 1 6.2 0v4.3zM6.5 14.8v-2.5L8 11l1.5 1.3v2.5z\"\n        />\n      </svg>\n      {children}\n    </span>\n  )\n}\n\n/* Unread letters from the Moogle Delivery Service. The count is a whole number, 0 or more. */\nfunction ServerInfoMail({\n  className,\n  count: countProp,\n  ...props\n}: Omit<React.ComponentProps<\"span\">, \"children\"> & { count: number }) {\n  const count =\n    typeof countProp === \"number\" && Number.isFinite(countProp)\n      ? Math.max(0, Math.floor(countProp))\n      : 0\n  return (\n    <span\n      data-slot=\"server-info-mail\"\n      className={cn(\"inline-flex items-center gap-2\", className)}\n      {...props}\n    >\n      <svg\n        viewBox=\"0 0 16 12\"\n        aria-hidden=\"true\"\n        className=\"h-[0.85em] w-[1.15em]\"\n      >\n        <rect\n          x=\"0.6\"\n          y=\"0.6\"\n          width=\"14.8\"\n          height=\"10.8\"\n          rx=\"1.2\"\n          fill=\"#f8f4e8\"\n        />\n        <path\n          d=\"M1.2 1.4 8 6.8l6.8-5.4\"\n          fill=\"none\"\n          stroke=\"#8a6a24\"\n          strokeWidth=\"1.3\"\n        />\n      </svg>\n      <span aria-hidden=\"true\" className=\"text-[0.85em]\">\n        {count}\n      </span>\n      <span className=\"sr-only\">{`${count} unread ${count === 1 ? \"letter\" : \"letters\"}`}</span>\n    </span>\n  )\n}\n\ntype ServerInfoConnectionProps = Omit<\n  React.ComponentProps<\"svg\">,\n  \"children\"\n> & {\n  /* Signal bars lit, 0 to 3. */\n  strength?: 0 | 1 | 2 | 3\n}\n\n/*\n * The connection fan: three arcs over a dot. Its name says the strength the\n * fan shows (\"Connection, 2 of 3 bars\") unless aria-label replaces it. The\n * strength is made whole and kept to 0–3 once; drawing and name read it.\n * In forced colours lit bars are CanvasText and dark ones GrayText.\n */\nfunction ServerInfoConnection({\n  className,\n  strength: strengthProp = 3,\n  \"aria-label\": ariaLabel,\n  ...props\n}: ServerInfoConnectionProps) {\n  const strength =\n    typeof strengthProp === \"number\" && Number.isFinite(strengthProp)\n      ? Math.min(3, Math.max(0, Math.floor(strengthProp)))\n      : 3\n  const bar = (lit: boolean) =>\n    lit\n      ? \"[--bar:#f8f4e8] forced-colors:[--bar:CanvasText]\"\n      : \"[--bar:rgb(248_244_232/25%)] forced-colors:[--bar:GrayText]\"\n  return (\n    <svg\n      viewBox=\"0 0 20 14\"\n      role=\"img\"\n      aria-label={ariaLabel ?? `Connection, ${strength} of 3 bars`}\n      data-slot=\"server-info-connection\"\n      data-strength={strength}\n      className={cn(\"h-[0.95em] w-[1.35em]\", className)}\n      {...props}\n    >\n      <g fill=\"none\" strokeWidth=\"2.4\">\n        <path\n          d=\"M1.6 5.2a12 12 0 0 1 16.8 0\"\n          className={cn(\"stroke-(--bar)\", bar(strength >= 3))}\n        />\n        <path\n          d=\"M4.6 8.3a7.6 7.6 0 0 1 10.8 0\"\n          className={cn(\"stroke-(--bar)\", bar(strength >= 2))}\n        />\n      </g>\n      <path\n        d=\"M10 13.4 7.1 10.6a4.2 4.2 0 0 1 5.8 0z\"\n        className={cn(\"fill-(--bar)\", bar(strength >= 1))}\n      />\n    </svg>\n  )\n}\n\nconst CLOCK_NAMES = {\n  LT: \"Local time\",\n  ST: \"Server time\",\n  ET: \"Eorzea time\",\n} as const\n\ntype ServerInfoClockProps = React.ComponentProps<\"span\"> & {\n  kind?: keyof typeof CLOCK_NAMES\n}\n\n/* A clock: the white LT, ST or ET plate, then the time. */\nfunction ServerInfoClock({\n  className,\n  kind = \"LT\",\n  children,\n  ...props\n}: ServerInfoClockProps) {\n  return (\n    <span\n      data-slot=\"server-info-clock\"\n      data-kind={kind}\n      className={cn(\"inline-flex items-center gap-[0.4em]\", className)}\n      {...props}\n    >\n      <abbr\n        title={CLOCK_NAMES[kind] ?? kind}\n        className=\"inline-grid h-[1.075em] min-w-[2.3em] place-items-center rounded-[0.25em] bg-[linear-gradient(to_bottom,#ffffff,#f1ede2)] px-[0.2em] font-xiv-wide text-[0.8em] leading-none tracking-tight text-[#3a2a08] no-underline shadow-[0_0_0_0.07em_rgb(110_80_20/80%),0_0_0.22em_rgb(190_150_70/70%)] [text-shadow:none]\"\n      >\n        {kind}\n      </abbr>\n      <span>{children}</span>\n    </span>\n  )\n}\n\nexport {\n  ServerInfo,\n  ServerInfoClock,\n  ServerInfoConnection,\n  ServerInfoMail,\n  ServerInfoWorld,\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "hud",
+    "order": 223,
+    "ffxiv": "Server Info bar (world, mail, clock)",
+    "shadcn": null,
+    "references": [
+      "research/ui-reference/server-info/neon-server-info-clock-uiguide-01.jpg",
+      "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+      "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
+      "research/ui-reference/hud-overview/grok-hud-overview-housing-interior-04.png",
+      "research/ui-reference/enemy-list/grok-enemy-list-alliance-01.png"
+    ]
+  },
+  "categories": [
+    "hud"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "toast",
+  "title": "Toast",
+  "description": "The screen notice across the upper middle of the view: cream text with a warm glow in a dark pill with soft, rounded ends, such as the unspoiled node announcement.",
+  "group": "controls",
+  "order": 59,
+  "ffxiv": "Screen notices and system banners",
+  "shadcn": "sonner / toast",
+  "references": [
+    "research/ui-reference/toast/neon-toast-unspoiled-node-uiguide-02.jpg"
+  ]
+}

@@ -1,5 +1,57 @@
 <!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
 <!-- END:nextjs-agent-rules -->
+
+# ui-sdk
+
+Every component is built on Vercel's UI SDK (`@ui-sdk/react`, `@ui-sdk/core`), never on Radix or Base UI. Before using it, read `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md` and `node_modules/@ui-sdk/react/docs/llms.txt`, then only the component pages you need, like `docs/components/select.md`. To build a component UI SDK doesn't ship, search `node_modules/@ui-sdk/react/docs/core.md` by heading and read `rendering.md` next to it.
+
+`components/ui/` holds the stock shadcn `ui-sdk-nova` components. They are the baseline each AllaganUI item starts from: copy the parts and composition, then restyle. Don't import them from registry files.
+
+# AllaganUI
+
+A shadcn registry that recreates the Final Fantasy XIV interface one-to-one in CSS and SVG.
+
+## Layout
+
+- `registry/allagan/theme/allagan.css`: the theme. Tokens for all eight in-game themes (`:root` = Light, `.dark` = Dark, the rest behind `data-xiv-theme`), gameplay colors (`--xiv-hp`, `--xiv-mp`, role colors), fonts and the shared utilities. It becomes the `theme-allagan` item; edit it here only.
+- `registry/allagan/ui/<name>.tsx`: one registry item per file.
+- `registry/allagan/items/<name>.json`: the item's metadata: `name`, `title`, `description`, `group` (`foundation`, `controls` or `hud`), `order`, `ffxiv` (what the element is called in game), `shadcn` (the shadcn equivalent, or null) and `references` (paths under `research/`).
+- `registry/allagan/examples/<name>-demo.tsx`: the item's demo, a default export. It recreates one of the referenced screenshots with that screenshot's real on-screen text.
+- `research/ui-reference/`: reference screenshots by category, with `INDEX.md` describing each one. Reference only: never ship them.
+- `scripts/build-registry.mjs`: writes `registry.json` and `app/_registry/entries.ts` from the files above. `registry.json` and `entries.ts` are generated; don't edit them.
+- `app/`: the docs site. `/components/<name>` is an item's page, `/preview/<name>` its bare demo for screenshots.
+
+## Rules for registry files
+
+- Import only packages and `@/registry/allagan/*`. `cn` comes from the `cn` package. Dependencies and registry dependencies are read from the imports, so there is nothing to list by hand.
+- Build interactive parts from `@ui-sdk/react/<component>` entries. Keep shadcn's names and composition where an equivalent exists (`DialogContent`, `SelectItem`, …) so an item drops into shadcn code.
+- Style with the theme's utilities and variables so every theme works: `xiv-window`, `xiv-panel`, `xiv-inset`, `xiv-rule`, `xiv-outline`, `xiv-title`, `xiv-heading`, `xiv-wide`, `xiv-selected`, `xiv-button-face`, `xiv-menu`, `xiv-menu-item`, `xiv-gauge`, `xiv-scrollbar`, and `--xiv-*` / `text-xiv-*` colors. Hard-code a color only when the game draws it the same in every theme.
+- Reuse the foundation items: `Window` for any framed window, `Button` for pill buttons, `Gauge` for bars, `ActionSlot` for icon slots, `IconTile` for stand-in icon art.
+- UI SDK parts set their own `data-slot` (the cross hotbar's root renders `data-slot="toolbar"`), overwriting yours. To mark a part for a selector, give it an attribute of its own, such as `data-window-close`.
+- No game assets: no textures, icons, fonts or screenshots from the game in `registry/` or `app/`. Draw shapes with CSS or inline SVG; use `IconTile` with a lucide icon where the game shows icon art.
+- Fonts are open-source stand-ins: `font-xiv-body` (Mulish, labels), `xiv-title` (Pathway Gothic One, window titles), `xiv-heading` (Cinzel, small-caps serif), `xiv-wide` (Krona One, bold wide caps), `font-xiv-numeric` (Michroma, numbers).
+
+## Commands
+
+```bash
+pnpm dev              # docs site
+pnpm registry:build   # registry.json, entries.ts, then shadcn build into public/r
+pnpm typecheck        # next typegen && tsc --noEmit
+pnpm lint
+pnpm build
+```
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

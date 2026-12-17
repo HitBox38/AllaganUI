@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-pathway-gothic-one",
+  "title": "Pathway Gothic One",
+  "description": "Pathway Gothic One, the open-source stand-in AllaganUI uses for an in-game typeface.",
+  "type": "registry:font",
+  "font": {
+    "family": "'Pathway Gothic One', sans-serif",
+    "provider": "google",
+    "import": "Pathway_Gothic_One",
+    "variable": "--font-pathway-gothic-one",
+    "weight": [
+      "400"
+    ],
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource/pathway-gothic-one"
+  }
+}

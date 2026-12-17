@@ -1,0 +1,16 @@
+{
+  "name": "chat-log",
+  "title": "Chat Log",
+  "description": "The log window: lines of chat in each channel's color over a faint dark backdrop with a thin scrollbar on the left, the input field with its round chat mode button, and the metal General / Battle / Event tab strip with a glowing dot on the open tab.",
+  "group": "hud",
+  "order": 221,
+  "ffxiv": "Log Window (chat log)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/chat-log/neon-chat-log-uiguide-02.jpg",
+    "research/ui-reference/input/neon-input-chat-command-uiguide-02.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/chat-log/grok-chat-log-crafting-results-01.png",
+    "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "switch",
+  "title": "Switch",
+  "description": "FFXIV has no sliding switch. Its one two-state control is the gamepad/mouse mode rocker at the top of Character Configuration's icon rail, so Switch draws that: a gold-rimmed housing split into two halves, the active half pressed in and lit cyan and the other raised as a silver key. Vertical by default, as in the game, or horizontal; pass uncheckedIcon and checkedIcon for the halves' art. Settings themselves are Checkboxes in the game.",
+  "group": "controls",
+  "order": 77,
+  "ffxiv": "Gamepad/mouse mode toggle (Character Configuration icon rail)",
+  "shadcn": "switch",
+  "references": [
+    "research/ui-reference/party-list/neon-party-list-hud-uiguide-01.jpg",
+    "research/ui-reference/sidebar/neon-sidebar-charconfig-hud-uiguide-02.jpg"
+  ]
+}

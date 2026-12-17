@@ -1,10 +1,9 @@
-packages:
-  - "."
+packages: []
 
 allowBuilds:
-  sharp: set this to true or false
-  unrs-resolver: set this to true or false
+  sharp: true
+  unrs-resolver: true
+  msw: false
 
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+minimumReleaseAgeExclude:
+  - lucide-react@1.93.0

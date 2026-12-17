@@ -1,0 +1,16 @@
+{
+  "name": "exp-bar",
+  "title": "EXP Bar",
+  "description": "The long, thin EXP line under the HP and MP bars, gold for the EXP earned and teal for the rest with a gold tip at each end, the job, level and EXP count in white with a warm glow beneath it, and a crescent moon at the end while resting. At the level cap it stays teal and reads EXP -/-.",
+  "group": "hud",
+  "order": 226,
+  "ffxiv": "EXP bar (Parameter Bar)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/parameter-bars/neon-parameter-bars-manual-01.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
+    "research/ui-reference/hud-overview/grok-hud-overview-housing-interior-04.png",
+    "research/ui-reference/hud-overview/grok-hud-overview-limsa-gate-09.png"
+  ]
+}

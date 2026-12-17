@@ -1,34 +1,68 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from "next"
+import {
+  Cinzel,
+  Geist_Mono,
+  Krona_One,
+  Michroma,
+  Mulish,
+  Pathway_Gothic_One,
+} from "next/font/google"
+import { cn } from "cn"
 
-const geistSans = Geist({
-  variable: "--font-sans",
+import "./globals.css"
+import { ThemeProvider } from "@/components/theme-provider"
+
+const mulish = Mulish({ subsets: ["latin"], variable: "--font-mulish" })
+const pathwayGothic = Pathway_Gothic_One({
   subsets: ["latin"],
-});
-
+  weight: "400",
+  variable: "--font-pathway-gothic-one",
+})
+const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel" })
+const kronaOne = Krona_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-krona-one",
+})
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-michroma",
+})
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
-});
+  variable: "--font-geist-mono",
+})
 
 export const metadata: Metadata = {
-  title: "AllaganUI",
+  title: {
+    default: "AllaganUI",
+    template: "%s · AllaganUI",
+  },
   description:
-    "A shadcn-based UI component library themed after Final Fantasy XIV.",
-};
+    "A shadcn registry that recreates the Final Fantasy XIV interface on UI SDK.",
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      suppressHydrationWarning
+      className={cn(
+        "antialiased",
+        mulish.variable,
+        pathwayGothic.variable,
+        cinzel.variable,
+        kronaOne.variable,
+        michroma.variable,
+        geistMono.variable
+      )}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>
+        <ThemeProvider defaultTheme="dark" enableSystem={false}>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
-  );
+  )
 }

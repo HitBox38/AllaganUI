@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-krona-one",
+  "title": "Krona One",
+  "description": "Krona One, the open-source stand-in AllaganUI uses for an in-game typeface.",
+  "type": "registry:font",
+  "font": {
+    "family": "'Krona One', sans-serif",
+    "provider": "google",
+    "import": "Krona_One",
+    "variable": "--font-krona-one",
+    "weight": [
+      "400"
+    ],
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource/krona-one"
+  }
+}

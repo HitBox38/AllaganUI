@@ -1,0 +1,14 @@
+{
+  "name": "target-bar",
+  "title": "Target Bar",
+  "description": "Target info: the enemy's level or remaining HP percentage, boxed battle marker and name in glowing pink over a thin red-edged HP bar, with cyan chevrons leading to the target's own target and a shorter bar for the focus target.",
+  "group": "hud",
+  "order": 202,
+  "ffxiv": "Target Info / Focus Target",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/target-bar/neon-target-bar-manual-01.jpg",
+    "research/ui-reference/target-bar/neon-target-bar-uiguide-02.jpg",
+    "research/ui-reference/target-bar/grok-target-bar-focus-01.png"
+  ]
+}

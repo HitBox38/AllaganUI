@@ -1,0 +1,12 @@
+{
+  "name": "cast-bar",
+  "title": "Cast Bar",
+  "description": "The enemy cast bar: a thin white fill in a dark brown track with a glowing red-orange edge, the action name in white over its right end and a ring that pulses while the cast can be interrupted, plus the INTERRUPTED! flytext and a bronze-framed player cast bar with the seconds left.",
+  "group": "hud",
+  "order": 203,
+  "ffxiv": "Cast Bar / enemy cast bar",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/cast-bar/neon-cast-bar-interrupt-uiguide-02.jpg"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "banners",
+  "title": "Banners",
+  "description": "The large text that flashes up mid-screen: a zone or duty title card in gold metallic small caps over a gold rule, or a quest milestone such as QUEST ACCEPTED in wide striped cyan-and-pink capitals with a blue glow, a globe-and-arrow emblem and a dashed rule.",
+  "group": "hud",
+  "order": 227,
+  "ffxiv": "Location and quest banners (QUEST ACCEPTED, QUEST COMPLETE, duty title cards)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/banners/neon-banners-dungeon-title-wiki-03.jpg",
+    "research/ui-reference/banners/neon-banners-quest-accepted-wiki-01.png",
+    "research/ui-reference/banners/neon-banners-quest-complete-wiki-02.png"
+  ]
+}

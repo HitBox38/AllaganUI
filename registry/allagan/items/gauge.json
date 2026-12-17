@@ -1,0 +1,14 @@
+{
+  "name": "gauge",
+  "title": "Gauge",
+  "description": "The resource bar behind HP, MP, GP, CP, cast, EXP and enemy health: a bronze-framed channel, the thin glowing party-list bar, or a flat line.",
+  "group": "foundation",
+  "order": 12,
+  "ffxiv": "HP/MP/cast/EXP bars",
+  "shadcn": "progress (meter semantics)",
+  "references": [
+    "research/ui-reference/parameter-bars/neon-parameter-bars-manual-01.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/target-bar/neon-target-bar-uiguide-02.jpg"
+  ]
+}

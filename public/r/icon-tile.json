@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-tile",
+  "title": "Icon Tile",
+  "description": "A glossy gradient square that stands in for game icon art, keyed by element or role. Use it with any SVG icon, or pass real icons to Action Slot and Avatar.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/icon-tile.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/* Gradients that stand in for game icon art, by element or role. Centres stay\n   below white so the white glyph on top keeps its contrast. */\nconst ICON_TONES = {\n  fire: \"radial-gradient(circle at 50% 35%, #ffc05a, #f0641e 55%, #6e1405)\",\n  ice: \"radial-gradient(circle at 50% 35%, #b4e8fa, #4fb6e8 55%, #0f3f78)\",\n  wind: \"radial-gradient(circle at 50% 35%, #bdeca4, #58bf50 55%, #10501c)\",\n  earth: \"radial-gradient(circle at 50% 35%, #eecf90, #b88236 55%, #4a2a0c)\",\n  lightning:\n    \"radial-gradient(circle at 50% 35%, #e2ccff, #a870ec 55%, #2c1268)\",\n  water: \"radial-gradient(circle at 50% 35%, #b2e0ff, #3a8fe0 55%, #0a2456)\",\n  light: \"radial-gradient(circle at 50% 35%, #ffeab0, #eec258 50%, #8a5c0c)\",\n  dark: \"radial-gradient(circle at 50% 35%, #c49cf0, #5a2a8a 55%, #12061f)\",\n  steel: \"linear-gradient(to bottom, #a7b3bf, #4a5663 55%, #161c22)\",\n  gold: \"radial-gradient(circle at 50% 35%, #f4d890, #cc9c34 55%, #5a3a0a)\",\n  heal: \"radial-gradient(circle at 50% 35%, #c4f2cc, #5cd27a 55%, #0e5a2a)\",\n  poison: \"radial-gradient(circle at 50% 35%, #e0b8f8, #a04ad0 55%, #2a0a3a)\",\n  tank: \"radial-gradient(circle at 50% 35%, #b4ccff, var(--xiv-tank) 55%, #0c1c4a)\",\n  healer:\n    \"radial-gradient(circle at 50% 35%, #bff0b6, var(--xiv-healer) 55%, #0b2e0c)\",\n  dps: \"radial-gradient(circle at 50% 35%, #ffb8b8, var(--xiv-dps) 55%, #3a0c0c)\",\n  empty: \"linear-gradient(to bottom, #3a3a3a, #1a1a1a)\",\n  lacquer: \"radial-gradient(circle at 50% 30%, #b53a2e, #6e140f 75%)\",\n  // The dark olive-grey plate behind item and material art, as in the Crafting Log.\n  plate: \"linear-gradient(to bottom, #3a3a37, #4a4a42 50%, #3a3b36)\",\n} as const\n\ntype IconTone = keyof typeof ICON_TONES\n\ntype IconTileProps = React.ComponentProps<\"span\"> & {\n  tone?: IconTone\n  /* Stand-in art: a lucide icon element (`<Shield />`) or component (`Shield`). Pass the element from Server Components. */\n  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>> | React.ReactElement\n}\n\n/*\n * A glossy, bevelled square in the style of FFXIV action and item icons. Game\n * art can't ship in a registry, so this draws a stand-in from a gradient and any\n * SVG icon; pass your own <img> to ActionSlot or Avatar for real icons. Children\n * (a glyph, a badge) are drawn over the icon, centred in the same cell.\n */\nfunction IconTile({\n  className,\n  tone = \"steel\",\n  icon,\n  children,\n  style,\n  ...props\n}: IconTileProps) {\n  const Icon = icon && !React.isValidElement(icon) ? icon : null\n  return (\n    <span\n      data-slot=\"icon-tile\"\n      data-tone={tone}\n      className={cn(\n        \"relative inline-grid size-full place-items-center overflow-hidden text-[#fff8e4] *:[grid-area:1/1] [&>svg]:size-[58%] [&>svg]:[stroke-width:2.25] [&>svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/85%)]\",\n        className\n      )}\n      style={{ background: ICON_TONES[tone], ...style }}\n      {...props}\n    >\n      {React.isValidElement(icon) ? (\n        icon\n      ) : Icon ? (\n        <Icon aria-hidden=\"true\" strokeWidth={2.25} />\n      ) : null}\n      {children}\n    </span>\n  )\n}\n\nexport { ICON_TONES, IconTile, type IconTone }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "foundation",
+    "order": 11,
+    "ffxiv": "Action and item icon art (stand-in)",
+    "shadcn": null,
+    "references": []
+  },
+  "categories": [
+    "foundation"
+  ],
+  "type": "registry:ui"
+}

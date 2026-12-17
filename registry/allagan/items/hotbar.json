@@ -1,0 +1,18 @@
+{
+  "name": "hotbar",
+  "title": "Hotbar",
+  "description": "A row of twelve action slots with keybind labels and MP costs, the hotbar number between thin grey cycle chevrons in a warm brown bloom at the left and a padlock at the right, in any of the six HUD layouts from 12x1 to 1x12; and the gamepad cross hotbar, two halves of diamond clusters under L2 and R2 with the lock on the divider and the set number below.",
+  "group": "hud",
+  "order": 200,
+  "ffxiv": "Hotbar",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/hotbar/neon-hotbar-manual-01.jpg",
+    "research/ui-reference/hotbar/grok-hotbar-cross-expanded-01.png",
+    "research/ui-reference/hotbar/neon-hotbar-recast-uiguide-02.jpg",
+    "research/ui-reference/hotbar/grok-hotbar-cross-warrior-03.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/hud-layout/neon-hud-layout-uiguide-01.jpg",
+    "research/ui-reference/job-gauge/grok-job-gauge-samurai-01.png"
+  ]
+}

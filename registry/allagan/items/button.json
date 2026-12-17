@@ -1,0 +1,13 @@
+{
+  "name": "button",
+  "title": "Button",
+  "description": "The pill-shaped command button (Confirm, Cancel, Commence), plus the lobby's glowing variant, list-row ghost buttons and square slot toggles.",
+  "group": "controls",
+  "order": 20,
+  "ffxiv": "Command buttons in dialogs and windows",
+  "shadcn": "button",
+  "references": [
+    "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png",
+    "research/ui-reference/dialog/neon-dialog-backup-uiguide-02.jpg"
+  ]
+}

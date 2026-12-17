@@ -1,0 +1,13 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "A bronze-framed window centered over the screen, with the condensed title over an etched rule, body text and pill buttons; the lobby variant is the translucent navy panel with glowing blue text from the character select screen.",
+  "group": "controls",
+  "order": 50,
+  "ffxiv": "Modal windows (Character Settings Backup, System Configuration prompts)",
+  "shadcn": "dialog",
+  "references": [
+    "research/ui-reference/dialog/neon-dialog-backup-uiguide-02.jpg",
+    "research/ui-reference/dialog/neon-dialog-system-config-patch70-01.png"
+  ]
+}

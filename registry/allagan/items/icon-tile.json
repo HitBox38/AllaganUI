@@ -1,0 +1,10 @@
+{
+  "name": "icon-tile",
+  "title": "Icon Tile",
+  "description": "A glossy gradient square that stands in for game icon art, keyed by element or role. Use it with any SVG icon, or pass real icons to Action Slot and Avatar.",
+  "group": "foundation",
+  "order": 11,
+  "ffxiv": "Action and item icon art (stand-in)",
+  "shadcn": null,
+  "references": []
+}

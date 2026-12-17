@@ -1,0 +1,13 @@
+{
+  "name": "slider",
+  "title": "Slider",
+  "description": "The configuration slider: a black channel with a lime fill set inside it, a brushed-silver ball for a thumb and the value after the track; disabled sliders dim to olive and grey.",
+  "group": "controls",
+  "order": 73,
+  "ffxiv": "Sliders (System Configuration, Group Pose camera settings)",
+  "shadcn": "slider",
+  "references": [
+    "research/ui-reference/slider/neon-slider-gpose-dof-uiguide-01.jpg",
+    "research/ui-reference/slider/neon-slider-sysconfig-lighting-uiguide-02.jpg"
+  ]
+}

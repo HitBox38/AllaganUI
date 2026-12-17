@@ -1,38 +1,65 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import * as React from "react"
+import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 
-import { cn } from "@/lib/utils"
+/* Forced colours drop the faces, washes and focus shadows: keyboard focus becomes a Highlight
+   outline, a pressed toggle fills with Highlight, and a disabled label turns GrayText. The pressed
+   toggle opts out of forced colours, or Chrome would back its HighlightText label with a Canvas
+   plate; its face, filter and shadows are cleared by hand and everything inside takes its ink.
+   Opting out also stops forcing the pressed focus ring, so its Highlight outline is set by hand. */
+const forcedPressed =
+  "forced-colors:aria-pressed:forced-color-adjust-none forced-colors:aria-pressed:bg-none forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:border-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:[&_*]:text-[HighlightText] forced-colors:aria-pressed:shadow-none forced-colors:aria-pressed:[text-shadow:none] forced-colors:aria-pressed:filter-none forced-colors:data-pressed:forced-color-adjust-none forced-colors:data-pressed:bg-none forced-colors:data-pressed:bg-[Highlight] forced-colors:data-pressed:border-[Highlight] forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:[&_*]:text-[HighlightText] forced-colors:data-pressed:shadow-none forced-colors:data-pressed:[text-shadow:none] forced-colors:data-pressed:filter-none forced-colors:aria-pressed:focus-visible:outline-offset-2! forced-colors:aria-pressed:focus-visible:outline-[Highlight]! forced-colors:data-pressed:focus-visible:outline-offset-2! forced-colors:data-pressed:focus-visible:outline-[Highlight]!"
+
+/* Pressing sinks the face with an inner shadow along its top edge, so the label keeps its contrast. */
+const pressedShadow =
+  "aria-pressed:shadow-[inset_0_1px_3px_rgb(0_0_0/55%),inset_0_0_0_1px_rgb(0_0_0/18%)] data-pressed:shadow-[inset_0_1px_3px_rgb(0_0_0/55%),inset_0_0_0_1px_rgb(0_0_0/18%)] active:shadow-[inset_0_1px_3px_rgb(0_0_0/55%),inset_0_0_0_1px_rgb(0_0_0/18%)]"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  [
+    "group/button relative inline-flex shrink-0 items-center justify-center gap-1.5 font-xiv-body whitespace-nowrap transition-[filter,box-shadow,color] duration-100 outline-none select-none focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_1px_color-mix(in_oklab,var(--ring)_70%,transparent)] aria-pressed:focus-visible:outline-2 aria-pressed:focus-visible:outline-offset-1 aria-pressed:focus-visible:outline-(--ring) aria-pressed:focus-visible:outline-solid data-pressed:focus-visible:outline-2 data-pressed:focus-visible:outline-offset-1 data-pressed:focus-visible:outline-(--ring) data-pressed:focus-visible:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-disabled:pointer-events-none data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_50%,var(--xiv-button-bottom))] data-disabled:[filter:var(--xiv-disabled-filter)] data-disabled:[text-shadow:none] forced-colors:data-disabled:text-[GrayText] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+    forcedPressed,
+  ],
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        gilded:
-          "border-primary/70 bg-linear-to-b from-primary via-primary/90 to-primary/70 text-primary-foreground shadow-[inset_0_1px_0_0_--alpha(var(--color-primary-foreground)/20%)] hover:brightness-110",
+        default:
+          "xiv-button-face hover:brightness-[var(--xiv-button-hover-lift,1.15)] active:translate-y-px active:brightness-90 aria-pressed:brightness-90 data-pressed:brightness-90",
+        /* Darker and greyer than default. Pressed keeps the resting filter and sinks instead, so the
+           label stays 4.6:1 or better on every theme's face. */
+        secondary: cn(
+          "xiv-button-face brightness-90 saturate-75 hover:brightness-105 active:translate-y-px",
+          pressedShadow
+        ),
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "rounded-full border border-[color-mix(in_oklab,var(--xiv-frame-hi)_70%,transparent)] bg-[color-mix(in_oklab,var(--xiv-inset-edge)_35%,var(--xiv-window-bottom))] text-xiv-menu-text shadow-[inset_0_1px_2px_rgb(0_0_0/45%)] xiv-outline hover:brightness-125 aria-expanded:brightness-125 aria-pressed:border-[#e8c66e] data-pressed:border-[#e8c66e]",
+        /* No brightness filter in any state: it would dim or wash the red label with the face.
+           Hover lights the rim red; pressing sinks the face. */
+        destructive: cn(
+          "xiv-button-face text-xiv-destructive-text hover:shadow-[inset_0_1px_0_rgb(255_255_255/14%),0_0_0_1px_rgb(255_90_74/55%),0_0_5px_1px_rgb(255_90_74/40%)] focus-visible:shadow-[0_0_0_1px_#ff5a4a,0_0_6px_1px_rgb(255_90_74/60%)] active:translate-y-px",
+          pressedShadow
+        ),
+        /* Hover and keyboard focus light the pill (xiv-lobby-lit): a cyan edge round a field dark
+           enough for the pale label. At rest, as in neon-title-screen-charselect-patch71-02, the
+           white border sits in a saturated blue glow about 3px deep (#0271a6, #045e8c, #053c5b
+           going out) with a 1px #0272a8 line inside it. */
+        lobby:
+          "rounded-full border-2 border-white bg-xiv-lobby-fill/85 text-xiv-lobby-text shadow-[0_0_0_1px_#0271a6,0_0_0_2px_#045e8c,0_0_2px_3px_rgb(5_70_110/60%),inset_0_0_0_1px_#0272a8,inset_0_0_3px_2px_rgb(5_97_146/70%)] [text-shadow:0_0_2px_#51a2d9,0_0_4px_#185685,0_1px_1px_rgb(0_0_0/80%)] hover:xiv-lobby-lit focus-visible:xiv-lobby-lit",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+          "rounded-full text-xiv-text xiv-outline hover:bg-[linear-gradient(to_right,transparent,var(--xiv-select)_20%,var(--xiv-select)_80%,transparent)] hover:text-xiv-selected-text aria-pressed:bg-[linear-gradient(to_right,transparent,var(--xiv-select)_20%,var(--xiv-select)_80%,transparent)] aria-pressed:text-xiv-selected-text data-pressed:bg-[linear-gradient(to_right,transparent,var(--xiv-select)_20%,var(--xiv-select)_80%,transparent)] data-pressed:text-xiv-selected-text",
+        /* A sunken square well: its text uses the field colour, which passes on the pale wells too. */
+        slot: "rounded-[0.3125rem] border border-black/70 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset),white_12%),color-mix(in_oklab,var(--xiv-inset-edge),var(--xiv-inset)_40%))] text-xiv-input-text shadow-[inset_0_1px_0_rgb(255_255_255/16%),0_1px_1px_rgb(0_0_0/50%)] hover:brightness-[var(--xiv-slot-hover-lift,1.2)] aria-pressed:border-[#e8c66e] aria-pressed:shadow-[inset_0_0_0_1px_#a07a32,0_0_4px_#e8c66e] data-pressed:border-[#e8c66e] data-pressed:shadow-[inset_0_0_0_1px_#a07a32,0_0_4px_#e8c66e]",
+        link: "rounded-sm text-xiv-notice underline-offset-2 xiv-outline hover:underline",
       },
       size: {
-        default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-9",
+        default: "h-6 min-w-24 px-5 text-[0.8125rem]",
+        xs: "h-[1.125rem] min-w-12 px-2 text-[0.6875rem] [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-5 min-w-16 px-3 text-xs",
+        lg: "h-8 min-w-32 px-7 text-sm",
+        icon: "size-6 p-0",
+        "icon-xs": "size-[1.125rem] p-0 [&_svg:not([class*='size-'])]:size-2.5",
+        "icon-sm": "size-5 p-0 [&_svg:not([class*='size-'])]:size-3",
+        "icon-lg": "size-8 p-0 [&_svg:not([class*='size-'])]:size-4.5",
       },
     },
     defaultVariants: {
@@ -42,16 +69,25 @@ const buttonVariants = cva(
   }
 )
 
+type ButtonProps = React.ComponentProps<typeof ButtonPrimitive> &
+  VariantProps<typeof buttonVariants>
+
 function Button({
   className,
   variant = "default",
   size = "default",
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonProps) {
+  const base = buttonVariants({ variant, size })
   return (
     <ButtonPrimitive
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      data-variant={variant}
+      // The SDK accepts className as a function of the button's state; keep both forms.
+      className={
+        typeof className === "function"
+          ? (state) => cn(base, className(state))
+          : cn(base, className)
+      }
       {...props}
     />
   )

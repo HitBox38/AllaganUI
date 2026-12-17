@@ -1,0 +1,13 @@
+{
+  "name": "card",
+  "title": "Card",
+  "description": "The recessed grey panel lists sit in, like the action entries of Actions & Traits: a softly rounded inset with an icon, a cream name and a level and cost line.",
+  "group": "controls",
+  "order": 56,
+  "ffxiv": "Inset list panels (Actions & Traits entries, info boxes)",
+  "shadcn": "card",
+  "references": [
+    "research/ui-reference/card/neon-card-actions-traits-uiguide-02.jpg",
+    "research/ui-reference/card/neon-card-aethernet-list-patch71-01.png"
+  ]
+}

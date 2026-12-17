@@ -1,0 +1,12 @@
+{
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "The small confirm window with no title bar: the question in plain white text, the bone-ended cross in the corner and a row of equal pill buttons such as Yes, Hold and No.",
+  "group": "controls",
+  "order": 51,
+  "ffxiv": "Confirmation prompts (Ready Check, Yes/No notices)",
+  "shadcn": "alert-dialog",
+  "references": [
+    "research/ui-reference/alert-dialog/neon-alert-dialog-readycheck-uiguide-01.jpg"
+  ]
+}

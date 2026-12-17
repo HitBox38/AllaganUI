@@ -1,0 +1,12 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "description": "The gathering Integrity bar: a dark pill with a white fill, its label above and the count after it; give it a tone for the bronze-framed Gauge fill instead.",
+  "group": "controls",
+  "order": 78,
+  "ffxiv": "Integrity bar (gathering), crafting progress",
+  "shadcn": "progress",
+  "references": [
+    "research/ui-reference/progress/neon-progress-gathering-integrity-patch70-01.png"
+  ]
+}

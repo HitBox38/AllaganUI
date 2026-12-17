@@ -1,0 +1,14 @@
+{
+  "name": "menubar",
+  "title": "Menubar",
+  "description": "A row of pill menus modeled on the controller Main Menu: category pills that each drop a command list, in the window's button face by default or as the glowing blue pills on a translucent band with variant=\"gamepad\".",
+  "group": "controls",
+  "order": 94,
+  "ffxiv": "Main Menu category bar (controller layout)",
+  "shadcn": "menubar",
+  "references": [
+    "research/ui-reference/main-menu/neon-main-menu-gamepad-uiguide-02.jpg",
+    "research/ui-reference/dropdown-menu/neon-dropdown-menu-mainmenu-wiki-01.jpg",
+    "research/ui-reference/main-menu/neon-main-menu-uiguide-01.jpg"
+  ]
+}

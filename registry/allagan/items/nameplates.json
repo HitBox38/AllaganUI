@@ -1,0 +1,15 @@
+{
+  "name": "nameplates",
+  "title": "Nameplates",
+  "description": "The names that float over characters: an enemy's icon, small wide Lv and name in pale yellow, turning pink with a dark red edge, a boxed target letter and a thin pink HP bar once engaged; players in pale blue, with the green sprout for new adventurers.",
+  "group": "hud",
+  "order": 229,
+  "ffxiv": "Nameplates",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/nameplates/neon-nameplates-config-uiguide-02.jpg",
+    "research/ui-reference/nameplates/neon-nameplates-hpbar-uiguide-01.jpg",
+    "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
+    "research/ui-reference/flytext/grok-flytext-damage-01.jpeg"
+  ]
+}

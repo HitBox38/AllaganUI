@@ -1,0 +1,12 @@
+{
+  "name": "talk-window",
+  "title": "Talk Window",
+  "description": "NPC conversation: the gold-rimmed option list with no title bar, a white prompt and cream options. The spoken dialogue box (dark translucent panel with the speaker's name on a tab over its top edge) is built from memory of the game and stays out of the demo until a reference exists.",
+  "group": "hud",
+  "order": 245,
+  "ffxiv": "Talk window / option list (Select an option.)",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/talk-window/neon-talk-window-retainer-choice-patch71-01.png"
+  ]
+}

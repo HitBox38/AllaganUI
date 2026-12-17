@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "The recessed grey panel lists sit in, like the action entries of Actions & Traits: a softly rounded inset with an icon, a cream name and a level and cost line.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/card.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/*\n * The recessed grey panel FFXIV lists sit in: the action entries of Actions &\n * Traits, item rows and info boxes inside a window.\n */\nfunction Card({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<\"div\"> & { size?: \"default\" | \"sm\" }) {\n  return (\n    <div\n      data-slot=\"card\"\n      data-size={size}\n      className={cn(\n        \"group/card flex flex-col gap-(--card-spacing) overflow-hidden xiv-panel py-(--card-spacing) text-sm text-xiv-panel-text [--card-spacing:--spacing(3)] has-data-[slot=card-footer]:pb-0 data-[size=sm]:[--card-spacing:--spacing(1.5)]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CardHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-header\"\n      className={cn(\n        \"group/card-header grid auto-rows-min items-start gap-0.5 px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CardTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-title\"\n      className={cn(\n        \"text-[0.9375rem] leading-tight text-xiv-panel-text xiv-outline group-data-[size=sm]/card:text-[0.875rem]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CardDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-description\"\n      className={cn(\n        \"text-[0.875rem] leading-tight text-xiv-panel-text xiv-outline group-data-[size=sm]/card:text-[0.8125rem]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CardAction({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-action\"\n      className={cn(\n        \"col-start-2 row-span-2 row-start-1 self-start justify-self-end\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CardContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-content\"\n      className={cn(\"px-(--card-spacing)\", className)}\n      {...props}\n    />\n  )\n}\n\n/*\n * The footer under an etched rule. Its faint fill leans toward the theme's\n * outline colour, the side text contrasts against: darker on the dark themes,\n * paler on the light ones, so footer text never reads weaker than the panel's.\n */\nfunction CardFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn(\n        \"flex items-center bg-[color-mix(in_oklab,var(--xiv-outline)_14%,transparent)] p-(--card-spacing) shadow-[inset_0_1px_0_var(--xiv-rule-dark),inset_0_2px_0_var(--xiv-rule-light)]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Card,\n  CardAction,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 56,
+    "ffxiv": "Inset list panels (Actions & Traits entries, info boxes)",
+    "shadcn": "card",
+    "references": [
+      "research/ui-reference/card/neon-card-actions-traits-uiguide-02.jpg",
+      "research/ui-reference/card/neon-card-aethernet-list-patch71-01.png"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

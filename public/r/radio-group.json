@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "The small dark pearls of configuration grids that glow gold when chosen, like the hotbar layout columns.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.25",
+    "@ui-sdk/react@0.1.0-beta.25",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/radio-group.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  Radio,\n  RadioGroup as RadioGroupPrimitive,\n  RadioIndicator,\n} from \"@ui-sdk/react/radio\"\nimport { cn } from \"cn\"\n\nfunction RadioGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof RadioGroupPrimitive>) {\n  const base = \"grid gap-1.5\"\n  return (\n    <RadioGroupPrimitive\n      // The SDK accepts className as a function of the group's state; keep both forms.\n      className={\n        typeof className === \"function\"\n          ? (state) => cn(base, className(state))\n          : cn(base, className)\n      }\n      {...props}\n    />\n  )\n}\n\n/* A small sunken socket, lit along its lower rim, that fills with a gold orb when chosen.\n   Its outer edge is the theme's --xiv-socket-edge: in Dark only a shade below the floor, as in\n   the game (#2d–#34 round a #303030 floor in neon-select-open-dropdown-uiguide-03).\n   The hit area reaches 8px to the sides but only 3px above and below, so a radio in a dense\n   column (an 18px pitch) never takes clicks meant for its neighbour; its label covers the rest.\n   In forced colours, where fills and shadows are dropped, the socket gets a solid rim, the orb a\n   solid dot, and keyboard focus a Highlight outline. */\nconst radioItemClassName =\n  \"peer relative inline-grid size-3 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_40%,color-mix(in_oklab,var(--xiv-inset),white_10%),var(--xiv-inset)_55%,color-mix(in_oklab,var(--xiv-inset),var(--xiv-inset-edge)_60%))] shadow-[0_0_0_1px_var(--xiv-socket-edge,rgb(0_0_0/55%)),inset_0_1px_1px_rgb(0_0_0/55%),inset_0_-1px_0_color-mix(in_oklab,var(--xiv-check-rim,#6a645e),white_25%)] outline-none after:absolute after:-inset-x-2 after:-inset-y-[3px] hover:brightness-130 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] data-disabled:cursor-not-allowed data-disabled:opacity-40 forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid\"\n\n/* Content counts when it draws something, decided once: 0 does; null, undefined, booleans, \"\" and\n   arrays or fragments holding only those don't. Empty content, or a render callback that returns\n   it, falls back to the gold orb, so a chosen radio never loses its mark. */\nfunction hasContent(node: React.ReactNode): boolean {\n  return React.Children.toArray(node).some((child) =>\n    React.isValidElement(child) && child.type === React.Fragment\n      ? hasContent((child.props as { children?: React.ReactNode }).children)\n      : child !== \"\"\n  )\n}\n\nfunction withFallback<State>(\n  children: React.ReactNode | ((state: State) => React.ReactNode),\n  fallback: React.ReactNode\n) {\n  if (typeof children === \"function\") {\n    return (state: State) => {\n      const content = children(state)\n      return hasContent(content) ? content : fallback\n    }\n  }\n  return hasContent(children) ? children : fallback\n}\n\nfunction RadioGroupItem({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof Radio>) {\n  return (\n    <Radio\n      // The SDK accepts className as a function of the radio's state; keep both forms.\n      className={\n        typeof className === \"function\"\n          ? (state) => cn(radioItemClassName, className(state))\n          : cn(radioItemClassName, className)\n      }\n      {...props}\n    >\n      {/* Your own indicator or content, as content or a function of the state, replaces the gold orb. */}\n      {withFallback(\n        children,\n        <RadioIndicator className=\"size-full rounded-full bg-[radial-gradient(circle_at_40%_35%,#fffbe0,#f0d35b_40%,#c4900f)] shadow-[0_0_5px_1px_rgb(255_206_70/65%)] forced-colors:size-1.5 forced-colors:bg-[CanvasText]\" />\n      )}\n    </Radio>\n  )\n}\n\nexport { RadioGroup, RadioGroupItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 32,
+    "ffxiv": "Option dots in configuration windows",
+    "shadcn": "radio-group",
+    "references": [
+      "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "crafting",
+  "title": "Crafting Log",
+  "description": "The Crafting Log: crafter tabs, the efficiency notes, Recipe Search and History, the recipe list under a grey craft band, and the chosen recipe with its crystals and NQ/HQ material picks, every item drawn on the same dark plate; plus the Recipe Tree, the Raw Materials List and the Filter Conditions popup, with the tree and list on the game's dark see-through surface. The demo recreates the reference: the log with its recipe menu open (right-click the recipe to reopen it), the Recipe Tree below and the Raw Materials List at the right. The search, its history and the All filter find or hide the recipe, Synthesize puts the log away as the game does, clicking a window brings it to the front, and the menu reopens the windows you close. On a narrower stage the scene is shown whole at a reduced scale while it stays readable. The tree's rows below the fold (Abalathian Mistletoe and the Titanium Rivets branch) are what the Raw Materials List totals leave over; the stat labels hidden under the menu are left empty, and the Filter Conditions popup is built from its own reference but kept out of the demo.",
+  "group": "hud",
+  "order": 246,
+  "ffxiv": "Crafting Log / Recipe Tree / Raw Materials List / Filter Conditions",
+  "shadcn": null,
+  "references": [
+    "research/ui-reference/crafting/grok-crafting-log-recipe-menu-01.png",
+    "research/ui-reference/crafting/neon-crafting-log-patch71-01.png"
+  ]
+}

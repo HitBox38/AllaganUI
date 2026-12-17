@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "Two in-game tooltips: the floating white label over a soft shadow that names a button, and the dark rounded action panel with an icon, a title, a rule and the effect text.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.25",
+    "@ui-sdk/react@0.1.0-beta.25",
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@allagan/theme-allagan"
+  ],
+  "files": [
+    {
+      "path": "registry/allagan/ui/tooltip.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as TooltipPrimitive from \"@ui-sdk/react/tooltip\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\n\n/* UI SDK parts take className as a string or as a function of their state: keep both forms. */\nfunction withBase<\n  T extends string | ((state: never) => string | undefined) | undefined,\n>(base: string, className: T): T {\n  if (typeof className === \"function\") {\n    const resolve = className as (state: unknown) => string | undefined\n    return ((state: unknown) => cn(base, resolve(state))) as unknown as T\n  }\n  return cn(base, className as string | undefined) as T\n}\n\nconst tooltipContentVariants = cva(\n  \"w-fit origin-(--transform-origin) duration-100 data-instant:animate-none forced-colors:border forced-colors:border-[CanvasText] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards\",\n  {\n    variants: {\n      variant: {\n        /* The floating white label over a soft shadow, like \"Gear Set List\". Drawn the same in every theme. */\n        label:\n          \"max-w-xs rounded-full bg-black/55 px-2 py-px text-[0.875rem] leading-5 text-white shadow-[0_0_3px_2px_rgb(0_0_0/50%)] [text-shadow:0_1px_1px_#000,0_0_2px_#000]\",\n        /* The action and item tooltip: a dark rounded panel with a hairline edge. Its etched rule is cut\n           deeper than a window rule: a 1px shadow over a 2px highlight, sampled from the Limit Break tooltip.\n           On a short screen it stops at the room the SDK reports beside its trigger and scrolls under the pointer. */\n        panel:\n          \"flex max-h-(--available-height) max-w-[min(26rem,var(--available-width))] flex-col gap-2 overflow-y-auto overscroll-contain rounded-[0.375rem] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-window-top),white_20%),color-mix(in_oklab,var(--xiv-window-top),white_11%)_0.375rem,var(--xiv-window-top)_1.25rem,var(--xiv-window-bottom)_4rem)] px-3 pt-2.5 pb-2 text-[0.84375rem] leading-3.5 text-xiv-message shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-text)_16%,transparent),0_0_0_1px_rgb(0_0_0/85%),0_4px_14px_rgb(0_0_0/55%)] [--xiv-rule-dark:color-mix(in_oklab,var(--xiv-window-bottom),black_32%)] [--xiv-rule-light:color-mix(in_oklab,var(--xiv-window-bottom),white_20%)] [text-shadow:0_1px_1px_var(--xiv-outline)] data-open:zoom-in-95 [&_[data-slot=separator]]:h-[3px] [&_[data-slot=separator]]:bg-[linear-gradient(to_bottom,var(--xiv-rule-dark)_1px,var(--xiv-rule-light)_1px)]\",\n      },\n    },\n    defaultVariants: { variant: \"label\" },\n  }\n)\n\nfunction Tooltip({\n  delay = 0,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Tooltip>) {\n  return <TooltipPrimitive.Tooltip delay={delay} {...props} />\n}\n\nfunction TooltipTrigger(\n  props: React.ComponentProps<typeof TooltipPrimitive.TooltipTrigger>\n) {\n  return <TooltipPrimitive.TooltipTrigger {...props} />\n}\n\n/* FFXIV tooltips have no arrow: they float just above or beside what they name. */\nfunction TooltipContent({\n  className,\n  variant = \"label\",\n  side = \"top\",\n  sideOffset = 6,\n  align = \"center\",\n  alignOffset = 0,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.TooltipContent> &\n  VariantProps<typeof tooltipContentVariants>) {\n  return (\n    <TooltipPrimitive.TooltipContent\n      data-variant={variant}\n      side={side}\n      sideOffset={sideOffset}\n      align={align}\n      alignOffset={alignOffset}\n      className={withBase(tooltipContentVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n\nexport { Tooltip, TooltipContent, TooltipTrigger, tooltipContentVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "group": "controls",
+    "order": 55,
+    "ffxiv": "Button labels and action tooltips (Gear Set List, Limit Break)",
+    "shadcn": "tooltip",
+    "references": [
+      "research/ui-reference/tooltip/neon-tooltip-limit-break-uiguide-03.jpg",
+      "research/ui-reference/character-window/neon-character-window-gearset-uiguide-01.jpg"
+    ]
+  },
+  "categories": [
+    "controls"
+  ],
+  "type": "registry:ui"
+}
