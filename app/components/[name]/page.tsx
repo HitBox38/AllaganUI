@@ -23,7 +23,7 @@ export default async function ComponentPage(
   const { name } = await props.params
   const entry = registryEntries.find((e) => e.name === name)
   if (!entry) notFound()
-  const { Demo } = entry
+  const { Demo, Playground } = entry
 
   return (
     <SiteShell current={entry.name}>
@@ -46,6 +46,7 @@ export default async function ComponentPage(
       <Stage className="min-h-80">
         {Demo ? <Demo /> : <p>Demo coming soon.</p>}
       </Stage>
+      {Playground ? <Playground /> : null}
       <section className="flex flex-col gap-2">
         <h2 className="xiv-heading text-xl">Installation</h2>
         <pre className="overflow-x-auto xiv-panel px-4 py-3 font-mono text-[0.8125rem] text-xiv-text-strong">

@@ -65,6 +65,70 @@ import MarketBoardDemo from "@/registry/allagan/examples/market-board-demo"
 import TalkWindowDemo from "@/registry/allagan/examples/talk-window-demo"
 import CraftingDemo from "@/registry/allagan/examples/crafting-demo"
 import TitleScreenDemo from "@/registry/allagan/examples/title-screen-demo"
+import WindowPlayground from "@/app/_playgrounds/window-playground"
+import IconTilePlayground from "@/app/_playgrounds/icon-tile-playground"
+import GaugePlayground from "@/app/_playgrounds/gauge-playground"
+import ActionSlotPlayground from "@/app/_playgrounds/action-slot-playground"
+import ButtonPlayground from "@/app/_playgrounds/button-playground"
+import CheckboxPlayground from "@/app/_playgrounds/checkbox-playground"
+import TabsPlayground from "@/app/_playgrounds/tabs-playground"
+import SelectPlayground from "@/app/_playgrounds/select-playground"
+import RadioGroupPlayground from "@/app/_playgrounds/radio-group-playground"
+import ContextMenuPlayground from "@/app/_playgrounds/context-menu-playground"
+import DropdownMenuPlayground from "@/app/_playgrounds/dropdown-menu-playground"
+import DialogPlayground from "@/app/_playgrounds/dialog-playground"
+import AlertDialogPlayground from "@/app/_playgrounds/alert-dialog-playground"
+import SheetPlayground from "@/app/_playgrounds/sheet-playground"
+import PopoverPlayground from "@/app/_playgrounds/popover-playground"
+import HoverCardPlayground from "@/app/_playgrounds/hover-card-playground"
+import TooltipPlayground from "@/app/_playgrounds/tooltip-playground"
+import CardPlayground from "@/app/_playgrounds/card-playground"
+import SeparatorPlayground from "@/app/_playgrounds/separator-playground"
+import ScrollAreaPlayground from "@/app/_playgrounds/scroll-area-playground"
+import ToastPlayground from "@/app/_playgrounds/toast-playground"
+import InputPlayground from "@/app/_playgrounds/input-playground"
+import NumberFieldPlayground from "@/app/_playgrounds/number-field-playground"
+import TextareaPlayground from "@/app/_playgrounds/textarea-playground"
+import SliderPlayground from "@/app/_playgrounds/slider-playground"
+import ToggleGroupPlayground from "@/app/_playgrounds/toggle-group-playground"
+import KbdPlayground from "@/app/_playgrounds/kbd-playground"
+import SpinnerPlayground from "@/app/_playgrounds/spinner-playground"
+import SwitchPlayground from "@/app/_playgrounds/switch-playground"
+import ProgressPlayground from "@/app/_playgrounds/progress-playground"
+import SidebarPlayground from "@/app/_playgrounds/sidebar-playground"
+import TablePlayground from "@/app/_playgrounds/table-playground"
+import PaginationPlayground from "@/app/_playgrounds/pagination-playground"
+import AccordionPlayground from "@/app/_playgrounds/accordion-playground"
+import MenubarPlayground from "@/app/_playgrounds/menubar-playground"
+import BadgePlayground from "@/app/_playgrounds/badge-playground"
+import AvatarPlayground from "@/app/_playgrounds/avatar-playground"
+import HotbarPlayground from "@/app/_playgrounds/hotbar-playground"
+import PartyListPlayground from "@/app/_playgrounds/party-list-playground"
+import TargetBarPlayground from "@/app/_playgrounds/target-bar-playground"
+import CastBarPlayground from "@/app/_playgrounds/cast-bar-playground"
+import ParameterBarsPlayground from "@/app/_playgrounds/parameter-bars-playground"
+import StatusEffectsPlayground from "@/app/_playgrounds/status-effects-playground"
+import LimitBreakPlayground from "@/app/_playgrounds/limit-break-playground"
+import JobGaugePlayground from "@/app/_playgrounds/job-gauge-playground"
+import EnemyListPlayground from "@/app/_playgrounds/enemy-list-playground"
+import MainMenuPlayground from "@/app/_playgrounds/main-menu-playground"
+import ChatLogPlayground from "@/app/_playgrounds/chat-log-playground"
+import MinimapPlayground from "@/app/_playgrounds/minimap-playground"
+import ServerInfoPlayground from "@/app/_playgrounds/server-info-playground"
+import CurrencyPlayground from "@/app/_playgrounds/currency-playground"
+import DutyListPlayground from "@/app/_playgrounds/duty-list-playground"
+import ExpBarPlayground from "@/app/_playgrounds/exp-bar-playground"
+import BannersPlayground from "@/app/_playgrounds/banners-playground"
+import FlytextPlayground from "@/app/_playgrounds/flytext-playground"
+import NameplatesPlayground from "@/app/_playgrounds/nameplates-playground"
+import ItemTooltipPlayground from "@/app/_playgrounds/item-tooltip-playground"
+import InventoryPlayground from "@/app/_playgrounds/inventory-playground"
+import CharacterWindowPlayground from "@/app/_playgrounds/character-window-playground"
+import DutyFinderPlayground from "@/app/_playgrounds/duty-finder-playground"
+import MarketBoardPlayground from "@/app/_playgrounds/market-board-playground"
+import TalkWindowPlayground from "@/app/_playgrounds/talk-window-playground"
+import CraftingPlayground from "@/app/_playgrounds/crafting-playground"
+import TitleScreenPlayground from "@/app/_playgrounds/title-screen-playground"
 
 export type RegistryEntry = {
   name: string
@@ -75,6 +139,7 @@ export type RegistryEntry = {
   shadcn: string | null
   references: string[]
   Demo: ComponentType | null
+  Playground: ComponentType | null
 }
 
 export const registryEntries: RegistryEntry[] = [
@@ -91,6 +156,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png",
     ],
     Demo: WindowDemo,
+    Playground: WindowPlayground,
   },
   {
     name: "icon-tile",
@@ -102,6 +168,7 @@ export const registryEntries: RegistryEntry[] = [
     shadcn: null,
     references: [],
     Demo: IconTileDemo,
+    Playground: IconTilePlayground,
   },
   {
     name: "gauge",
@@ -117,6 +184,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/target-bar/neon-target-bar-uiguide-02.jpg",
     ],
     Demo: GaugeDemo,
+    Playground: GaugePlayground,
   },
   {
     name: "action-slot",
@@ -132,6 +200,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
     ],
     Demo: ActionSlotDemo,
+    Playground: ActionSlotPlayground,
   },
   {
     name: "button",
@@ -146,6 +215,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/dialog/neon-dialog-backup-uiguide-02.jpg",
     ],
     Demo: ButtonDemo,
+    Playground: ButtonPlayground,
   },
   {
     name: "checkbox",
@@ -159,6 +229,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png",
     ],
     Demo: CheckboxDemo,
+    Playground: CheckboxPlayground,
   },
   {
     name: "tabs",
@@ -174,6 +245,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/sidebar/neon-sidebar-charconfig-hud-uiguide-02.jpg",
     ],
     Demo: TabsDemo,
+    Playground: TabsPlayground,
   },
   {
     name: "select",
@@ -189,6 +261,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-shop-filter-patch73-01.png",
     ],
     Demo: SelectDemo,
+    Playground: SelectPlayground,
   },
   {
     name: "radio-group",
@@ -202,6 +275,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg",
     ],
     Demo: RadioGroupDemo,
+    Playground: RadioGroupPlayground,
   },
   {
     name: "context-menu",
@@ -217,6 +291,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/context-menu/neon-context-menu-charselect-patch71-02.png",
     ],
     Demo: ContextMenuDemo,
+    Playground: ContextMenuPlayground,
   },
   {
     name: "dropdown-menu",
@@ -231,6 +306,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/dropdown-menu/neon-dropdown-menu-travel-uiguide-02.jpg",
     ],
     Demo: DropdownMenuDemo,
+    Playground: DropdownMenuPlayground,
   },
   {
     name: "dialog",
@@ -246,6 +322,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/dialog/neon-dialog-system-config-patch70-01.png",
     ],
     Demo: DialogDemo,
+    Playground: DialogPlayground,
   },
   {
     name: "alert-dialog",
@@ -259,6 +336,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/alert-dialog/neon-alert-dialog-readycheck-uiguide-01.jpg",
     ],
     Demo: AlertDialogDemo,
+    Playground: AlertDialogPlayground,
   },
   {
     name: "sheet",
@@ -273,6 +351,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/character-window/neon-character-window-equip-uiguide-02.jpg",
     ],
     Demo: SheetDemo,
+    Playground: SheetPlayground,
   },
   {
     name: "popover",
@@ -286,6 +365,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/crafting/neon-crafting-log-patch71-01.png",
     ],
     Demo: PopoverDemo,
+    Playground: PopoverPlayground,
   },
   {
     name: "hover-card",
@@ -300,6 +380,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/tooltip/neon-tooltip-limit-break-uiguide-03.jpg",
     ],
     Demo: HoverCardDemo,
+    Playground: HoverCardPlayground,
   },
   {
     name: "tooltip",
@@ -314,6 +395,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/character-window/neon-character-window-gearset-uiguide-01.jpg",
     ],
     Demo: TooltipDemo,
+    Playground: TooltipPlayground,
   },
   {
     name: "card",
@@ -328,6 +410,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/card/neon-card-aethernet-list-patch71-01.png",
     ],
     Demo: CardDemo,
+    Playground: CardPlayground,
   },
   {
     name: "separator",
@@ -342,6 +425,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg",
     ],
     Demo: SeparatorDemo,
+    Playground: SeparatorPlayground,
   },
   {
     name: "scroll-area",
@@ -356,6 +440,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg",
     ],
     Demo: ScrollAreaDemo,
+    Playground: ScrollAreaPlayground,
   },
   {
     name: "toast",
@@ -369,6 +454,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/toast/neon-toast-unspoiled-node-uiguide-02.jpg",
     ],
     Demo: ToastDemo,
+    Playground: ToastPlayground,
   },
   {
     name: "input",
@@ -383,6 +469,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/input/neon-input-chat-command-uiguide-02.jpg",
     ],
     Demo: InputDemo,
+    Playground: InputPlayground,
   },
   {
     name: "number-field",
@@ -397,6 +484,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/textarea/neon-textarea-party-finder-wiki-01.png",
     ],
     Demo: NumberFieldDemo,
+    Playground: NumberFieldPlayground,
   },
   {
     name: "textarea",
@@ -410,6 +498,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/textarea/neon-textarea-party-finder-wiki-01.png",
     ],
     Demo: TextareaDemo,
+    Playground: TextareaPlayground,
   },
   {
     name: "slider",
@@ -424,6 +513,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/slider/neon-slider-sysconfig-lighting-uiguide-02.jpg",
     ],
     Demo: SliderDemo,
+    Playground: SliderPlayground,
   },
   {
     name: "toggle-group",
@@ -438,6 +528,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-party-finder-filters-wiki-02.png",
     ],
     Demo: ToggleGroupDemo,
+    Playground: ToggleGroupPlayground,
   },
   {
     name: "kbd",
@@ -451,6 +542,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/kbd/neon-kbd-keybind-dialog-uiguide-01.jpg",
     ],
     Demo: KbdDemo,
+    Playground: KbdPlayground,
   },
   {
     name: "spinner",
@@ -464,6 +556,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/spinner/neon-spinner-backup-preparing-uiguide-01.jpg",
     ],
     Demo: SpinnerDemo,
+    Playground: SpinnerPlayground,
   },
   {
     name: "switch",
@@ -478,6 +571,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/sidebar/neon-sidebar-charconfig-hud-uiguide-02.jpg",
     ],
     Demo: SwitchDemo,
+    Playground: SwitchPlayground,
   },
   {
     name: "progress",
@@ -491,6 +585,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/progress/neon-progress-gathering-integrity-patch70-01.png",
     ],
     Demo: ProgressDemo,
+    Playground: ProgressPlayground,
   },
   {
     name: "sidebar",
@@ -507,6 +602,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg",
     ],
     Demo: SidebarDemo,
+    Playground: SidebarPlayground,
   },
   {
     name: "table",
@@ -525,6 +621,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png",
     ],
     Demo: TableDemo,
+    Playground: TablePlayground,
   },
   {
     name: "pagination",
@@ -539,6 +636,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/table/neon-table-party-finder-wiki-03.png",
     ],
     Demo: PaginationDemo,
+    Playground: PaginationPlayground,
   },
   {
     name: "accordion",
@@ -554,6 +652,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png",
     ],
     Demo: AccordionDemo,
+    Playground: AccordionPlayground,
   },
   {
     name: "menubar",
@@ -569,6 +668,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/main-menu/neon-main-menu-uiguide-01.jpg",
     ],
     Demo: MenubarDemo,
+    Playground: MenubarPlayground,
   },
   {
     name: "badge",
@@ -585,6 +685,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/table/neon-table-party-finder-wiki-03.png",
     ],
     Demo: BadgeDemo,
+    Playground: BadgePlayground,
   },
   {
     name: "avatar",
@@ -598,6 +699,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/avatar/neon-avatar-portraits-uiguide-02.jpg",
     ],
     Demo: AvatarDemo,
+    Playground: AvatarPlayground,
   },
   {
     name: "hotbar",
@@ -617,6 +719,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/job-gauge/grok-job-gauge-samurai-01.png",
     ],
     Demo: HotbarDemo,
+    Playground: HotbarPlayground,
   },
   {
     name: "party-list",
@@ -633,6 +736,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/party-list/grok-party-list-full-01.png",
     ],
     Demo: PartyListDemo,
+    Playground: PartyListPlayground,
   },
   {
     name: "target-bar",
@@ -648,6 +752,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/target-bar/grok-target-bar-focus-01.png",
     ],
     Demo: TargetBarDemo,
+    Playground: TargetBarPlayground,
   },
   {
     name: "cast-bar",
@@ -661,6 +766,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/cast-bar/neon-cast-bar-interrupt-uiguide-02.jpg",
     ],
     Demo: CastBarDemo,
+    Playground: CastBarPlayground,
   },
   {
     name: "parameter-bars",
@@ -677,6 +783,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-viper-kugane-01.png",
     ],
     Demo: ParameterBarsDemo,
+    Playground: ParameterBarsPlayground,
   },
   {
     name: "status-effects",
@@ -691,6 +798,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/party-list/grok-party-list-full-01.png",
     ],
     Demo: StatusEffectsDemo,
+    Playground: StatusEffectsPlayground,
   },
   {
     name: "limit-break",
@@ -705,6 +813,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/party-list/grok-party-list-full-01.png",
     ],
     Demo: LimitBreakDemo,
+    Playground: LimitBreakPlayground,
   },
   {
     name: "job-gauge",
@@ -720,6 +829,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/job-gauge/grok-job-gauge-machinist-02.png",
     ],
     Demo: JobGaugeDemo,
+    Playground: JobGaugePlayground,
   },
   {
     name: "enemy-list",
@@ -734,6 +844,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/target-bar/grok-target-bar-focus-01.png",
     ],
     Demo: EnemyListDemo,
+    Playground: EnemyListPlayground,
   },
   {
     name: "main-menu",
@@ -750,6 +861,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
     ],
     Demo: MainMenuDemo,
+    Playground: MainMenuPlayground,
   },
   {
     name: "chat-log",
@@ -767,6 +879,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
     ],
     Demo: ChatLogDemo,
+    Playground: ChatLogPlayground,
   },
   {
     name: "minimap",
@@ -783,6 +896,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-housing-interior-04.png",
     ],
     Demo: MinimapDemo,
+    Playground: MinimapPlayground,
   },
   {
     name: "server-info",
@@ -800,6 +914,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/enemy-list/grok-enemy-list-alliance-01.png",
     ],
     Demo: ServerInfoDemo,
+    Playground: ServerInfoPlayground,
   },
   {
     name: "currency",
@@ -814,6 +929,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
     ],
     Demo: CurrencyDemo,
+    Playground: CurrencyPlayground,
   },
   {
     name: "duty-list",
@@ -831,6 +947,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-layout/grok-hud-layout-labels-tr-08.png",
     ],
     Demo: DutyListDemo,
+    Playground: DutyListPlayground,
   },
   {
     name: "exp-bar",
@@ -848,6 +965,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-limsa-gate-09.png",
     ],
     Demo: ExpBarDemo,
+    Playground: ExpBarPlayground,
   },
   {
     name: "banners",
@@ -864,6 +982,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/banners/neon-banners-quest-complete-wiki-02.png",
     ],
     Demo: BannersDemo,
+    Playground: BannersPlayground,
   },
   {
     name: "flytext",
@@ -879,6 +998,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/flytext/grok-flytext-damage-01.jpeg",
     ],
     Demo: FlytextDemo,
+    Playground: FlytextPlayground,
   },
   {
     name: "nameplates",
@@ -895,6 +1015,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/flytext/grok-flytext-damage-01.jpeg",
     ],
     Demo: NameplatesDemo,
+    Playground: NameplatesPlayground,
   },
   {
     name: "item-tooltip",
@@ -910,6 +1031,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/item-tooltip/grok-item-tooltip-weapon-01.jpg",
     ],
     Demo: ItemTooltipDemo,
+    Playground: ItemTooltipPlayground,
   },
   {
     name: "inventory",
@@ -925,6 +1047,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/inventory/grok-inventory-items-02.png",
     ],
     Demo: InventoryDemo,
+    Playground: InventoryPlayground,
   },
   {
     name: "character-window",
@@ -941,6 +1064,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/sheet/neon-sheet-portrait-editor-uiguide-01.jpg",
     ],
     Demo: CharacterWindowDemo,
+    Playground: CharacterWindowPlayground,
   },
   {
     name: "duty-finder",
@@ -955,6 +1079,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png",
     ],
     Demo: DutyFinderDemo,
+    Playground: DutyFinderPlayground,
   },
   {
     name: "market-board",
@@ -973,6 +1098,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/market-board/grok-market-board-prices-02.png",
     ],
     Demo: MarketBoardDemo,
+    Playground: MarketBoardPlayground,
   },
   {
     name: "talk-window",
@@ -986,6 +1112,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/talk-window/neon-talk-window-retainer-choice-patch71-01.png",
     ],
     Demo: TalkWindowDemo,
+    Playground: TalkWindowPlayground,
   },
   {
     name: "crafting",
@@ -1001,6 +1128,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/crafting/neon-crafting-log-patch71-01.png",
     ],
     Demo: CraftingDemo,
+    Playground: CraftingPlayground,
   },
   {
     name: "title-screen",
@@ -1016,5 +1144,6 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/title-screen/neon-title-screen-charselect-uiguide-01.jpg",
     ],
     Demo: TitleScreenDemo,
+    Playground: TitleScreenPlayground,
   },
 ]

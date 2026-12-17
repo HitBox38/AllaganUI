@@ -24,8 +24,9 @@ A shadcn registry that recreates the Final Fantasy XIV interface one-to-one in C
 - `registry/allagan/ui/<name>.tsx`: one registry item per file.
 - `registry/allagan/items/<name>.json`: the item's metadata: `name`, `title`, `description`, `group` (`foundation`, `controls` or `hud`), `order`, `ffxiv` (what the element is called in game), `shadcn` (the shadcn equivalent, or null) and `references` (paths under `research/`).
 - `registry/allagan/examples/<name>-demo.tsx`: the item's demo, a default export. It recreates one of the referenced screenshots with that screenshot's real on-screen text.
+- `app/_playgrounds/<name>-playground.tsx`: the item's playground on its docs page, a default export that renders `Playground` from `app/_components/playground.tsx`: the item with live controls (select, boolean, number, text) for its real props and the JSX for the current values (`attrs` leaves out defaults). Docs-only, never shipped.
 - `research/ui-reference/`: reference screenshots by category, with `INDEX.md` describing each one. Reference only: never ship them.
-- `scripts/build-registry.mjs`: writes `registry.json` and `app/_registry/entries.ts` from the files above. `registry.json` and `entries.ts` are generated; don't edit them.
+- `scripts/build-registry.mjs`: writes `registry.json` and `app/_registry/entries.ts` (demos and playgrounds) from the files above. `registry.json` and `entries.ts` are generated; don't edit them.
 - `app/`: the docs site. `/components/<name>` is an item's page, `/preview/<name>` its bare demo for screenshots.
 
 ## Rules for registry files
