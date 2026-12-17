@@ -8,6 +8,7 @@ export type RegistryEntry = {
   shadcn: string | null
   references: string[]
   hasDemo: boolean
+  hasPlayground: boolean
 }
 
 export const registryEntries: RegistryEntry[] = [
@@ -24,6 +25,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "icon-tile",
@@ -35,6 +37,7 @@ export const registryEntries: RegistryEntry[] = [
     shadcn: null,
     references: [],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "gauge",
@@ -50,6 +53,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/target-bar/neon-target-bar-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "action-slot",
@@ -65,6 +69,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "button",
@@ -79,6 +84,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/dialog/neon-dialog-backup-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "checkbox",
@@ -92,6 +98,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "tabs",
@@ -107,6 +114,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/sidebar/neon-sidebar-charconfig-hud-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "select",
@@ -122,6 +130,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-shop-filter-patch73-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "radio-group",
@@ -135,6 +144,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "context-menu",
@@ -150,6 +160,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/context-menu/neon-context-menu-charselect-patch71-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "dropdown-menu",
@@ -164,6 +175,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/dropdown-menu/neon-dropdown-menu-travel-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "dialog",
@@ -179,6 +191,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/dialog/neon-dialog-system-config-patch70-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "alert-dialog",
@@ -192,6 +205,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/alert-dialog/neon-alert-dialog-readycheck-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "sheet",
@@ -206,6 +220,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/character-window/neon-character-window-equip-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "popover",
@@ -219,6 +234,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/crafting/neon-crafting-log-patch71-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "hover-card",
@@ -233,6 +249,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/tooltip/neon-tooltip-limit-break-uiguide-03.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "tooltip",
@@ -247,6 +264,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/character-window/neon-character-window-gearset-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "card",
@@ -261,6 +279,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/card/neon-card-aethernet-list-patch71-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "separator",
@@ -275,6 +294,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "scroll-area",
@@ -289,6 +309,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "toast",
@@ -302,6 +323,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/toast/neon-toast-unspoiled-node-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "input",
@@ -316,6 +338,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/input/neon-input-chat-command-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "number-field",
@@ -330,6 +353,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/textarea/neon-textarea-party-finder-wiki-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "textarea",
@@ -343,6 +367,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/textarea/neon-textarea-party-finder-wiki-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "slider",
@@ -357,6 +382,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/slider/neon-slider-sysconfig-lighting-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "toggle-group",
@@ -371,6 +397,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-party-finder-filters-wiki-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "kbd",
@@ -384,6 +411,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/kbd/neon-kbd-keybind-dialog-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "spinner",
@@ -397,6 +425,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/spinner/neon-spinner-backup-preparing-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "switch",
@@ -411,6 +440,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/sidebar/neon-sidebar-charconfig-hud-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "progress",
@@ -424,6 +454,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/progress/neon-progress-gathering-integrity-patch70-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "sidebar",
@@ -440,6 +471,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/select/neon-select-open-dropdown-uiguide-03.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "table",
@@ -458,6 +490,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "pagination",
@@ -472,6 +505,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/table/neon-table-party-finder-wiki-03.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "accordion",
@@ -487,6 +521,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "menubar",
@@ -502,6 +537,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/main-menu/neon-main-menu-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "badge",
@@ -518,6 +554,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/table/neon-table-party-finder-wiki-03.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "avatar",
@@ -531,6 +568,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/avatar/neon-avatar-portraits-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "hotbar",
@@ -550,6 +588,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/job-gauge/grok-job-gauge-samurai-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "party-list",
@@ -566,6 +605,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/party-list/grok-party-list-full-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "target-bar",
@@ -581,6 +621,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/target-bar/grok-target-bar-focus-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "cast-bar",
@@ -594,6 +635,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/cast-bar/neon-cast-bar-interrupt-uiguide-02.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "parameter-bars",
@@ -610,6 +652,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-viper-kugane-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "status-effects",
@@ -624,6 +667,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/party-list/grok-party-list-full-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "limit-break",
@@ -638,6 +682,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/party-list/grok-party-list-full-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "enemy-list",
@@ -652,6 +697,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/target-bar/grok-target-bar-focus-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "main-menu",
@@ -668,6 +714,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "chat-log",
@@ -685,6 +732,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-crystarium-08.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "minimap",
@@ -701,6 +749,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-housing-interior-04.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "server-info",
@@ -718,6 +767,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/enemy-list/grok-enemy-list-alliance-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "currency",
@@ -732,6 +782,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/neon-hud-overview-labeled-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "duty-list",
@@ -749,6 +800,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-layout/grok-hud-layout-labels-tr-08.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "exp-bar",
@@ -766,6 +818,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/hud-overview/grok-hud-overview-limsa-gate-09.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "banners",
@@ -782,6 +835,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/banners/neon-banners-quest-complete-wiki-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "flytext",
@@ -797,6 +851,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/flytext/grok-flytext-damage-01.jpeg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "nameplates",
@@ -813,6 +868,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/flytext/grok-flytext-damage-01.jpeg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "item-tooltip",
@@ -828,6 +884,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/item-tooltip/grok-item-tooltip-weapon-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "inventory",
@@ -843,6 +900,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/inventory/grok-inventory-items-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "character-window",
@@ -859,6 +917,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/sheet/neon-sheet-portrait-editor-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "duty-finder",
@@ -873,6 +932,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/duty-finder/neon-duty-finder-menu-wiki-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "market-board",
@@ -891,6 +951,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/market-board/grok-market-board-prices-02.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "talk-window",
@@ -904,6 +965,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/talk-window/neon-talk-window-retainer-choice-patch71-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "crafting",
@@ -919,6 +981,7 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/crafting/neon-crafting-log-patch71-01.png",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
   {
     name: "title-screen",
@@ -934,5 +997,6 @@ export const registryEntries: RegistryEntry[] = [
       "research/ui-reference/title-screen/neon-title-screen-charselect-uiguide-01.jpg",
     ],
     hasDemo: true,
+    hasPlayground: true,
   },
 ]

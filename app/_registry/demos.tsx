@@ -138,3 +138,118 @@ export function RegistryDemo({ name }: { name: string }) {
   const Demo = DEMOS[name]
   return Demo ? <Demo /> : null
 }
+
+const PLAYGROUNDS: Record<string, ComponentType> = {
+  window: dynamic(() => import("@/app/_playgrounds/window-playground")),
+  "icon-tile": dynamic(() => import("@/app/_playgrounds/icon-tile-playground")),
+  gauge: dynamic(() => import("@/app/_playgrounds/gauge-playground")),
+  "action-slot": dynamic(
+    () => import("@/app/_playgrounds/action-slot-playground")
+  ),
+  button: dynamic(() => import("@/app/_playgrounds/button-playground")),
+  checkbox: dynamic(() => import("@/app/_playgrounds/checkbox-playground")),
+  tabs: dynamic(() => import("@/app/_playgrounds/tabs-playground")),
+  select: dynamic(() => import("@/app/_playgrounds/select-playground")),
+  "radio-group": dynamic(
+    () => import("@/app/_playgrounds/radio-group-playground")
+  ),
+  "context-menu": dynamic(
+    () => import("@/app/_playgrounds/context-menu-playground")
+  ),
+  "dropdown-menu": dynamic(
+    () => import("@/app/_playgrounds/dropdown-menu-playground")
+  ),
+  dialog: dynamic(() => import("@/app/_playgrounds/dialog-playground")),
+  "alert-dialog": dynamic(
+    () => import("@/app/_playgrounds/alert-dialog-playground")
+  ),
+  sheet: dynamic(() => import("@/app/_playgrounds/sheet-playground")),
+  popover: dynamic(() => import("@/app/_playgrounds/popover-playground")),
+  "hover-card": dynamic(
+    () => import("@/app/_playgrounds/hover-card-playground")
+  ),
+  tooltip: dynamic(() => import("@/app/_playgrounds/tooltip-playground")),
+  card: dynamic(() => import("@/app/_playgrounds/card-playground")),
+  separator: dynamic(() => import("@/app/_playgrounds/separator-playground")),
+  "scroll-area": dynamic(
+    () => import("@/app/_playgrounds/scroll-area-playground")
+  ),
+  toast: dynamic(() => import("@/app/_playgrounds/toast-playground")),
+  input: dynamic(() => import("@/app/_playgrounds/input-playground")),
+  "number-field": dynamic(
+    () => import("@/app/_playgrounds/number-field-playground")
+  ),
+  textarea: dynamic(() => import("@/app/_playgrounds/textarea-playground")),
+  slider: dynamic(() => import("@/app/_playgrounds/slider-playground")),
+  "toggle-group": dynamic(
+    () => import("@/app/_playgrounds/toggle-group-playground")
+  ),
+  kbd: dynamic(() => import("@/app/_playgrounds/kbd-playground")),
+  spinner: dynamic(() => import("@/app/_playgrounds/spinner-playground")),
+  switch: dynamic(() => import("@/app/_playgrounds/switch-playground")),
+  progress: dynamic(() => import("@/app/_playgrounds/progress-playground")),
+  sidebar: dynamic(() => import("@/app/_playgrounds/sidebar-playground")),
+  table: dynamic(() => import("@/app/_playgrounds/table-playground")),
+  pagination: dynamic(() => import("@/app/_playgrounds/pagination-playground")),
+  accordion: dynamic(() => import("@/app/_playgrounds/accordion-playground")),
+  menubar: dynamic(() => import("@/app/_playgrounds/menubar-playground")),
+  badge: dynamic(() => import("@/app/_playgrounds/badge-playground")),
+  avatar: dynamic(() => import("@/app/_playgrounds/avatar-playground")),
+  hotbar: dynamic(() => import("@/app/_playgrounds/hotbar-playground")),
+  "party-list": dynamic(
+    () => import("@/app/_playgrounds/party-list-playground")
+  ),
+  "target-bar": dynamic(
+    () => import("@/app/_playgrounds/target-bar-playground")
+  ),
+  "cast-bar": dynamic(() => import("@/app/_playgrounds/cast-bar-playground")),
+  "parameter-bars": dynamic(
+    () => import("@/app/_playgrounds/parameter-bars-playground")
+  ),
+  "status-effects": dynamic(
+    () => import("@/app/_playgrounds/status-effects-playground")
+  ),
+  "limit-break": dynamic(
+    () => import("@/app/_playgrounds/limit-break-playground")
+  ),
+  "enemy-list": dynamic(
+    () => import("@/app/_playgrounds/enemy-list-playground")
+  ),
+  "main-menu": dynamic(() => import("@/app/_playgrounds/main-menu-playground")),
+  "chat-log": dynamic(() => import("@/app/_playgrounds/chat-log-playground")),
+  minimap: dynamic(() => import("@/app/_playgrounds/minimap-playground")),
+  "server-info": dynamic(
+    () => import("@/app/_playgrounds/server-info-playground")
+  ),
+  currency: dynamic(() => import("@/app/_playgrounds/currency-playground")),
+  "duty-list": dynamic(() => import("@/app/_playgrounds/duty-list-playground")),
+  "exp-bar": dynamic(() => import("@/app/_playgrounds/exp-bar-playground")),
+  banners: dynamic(() => import("@/app/_playgrounds/banners-playground")),
+  flytext: dynamic(() => import("@/app/_playgrounds/flytext-playground")),
+  nameplates: dynamic(() => import("@/app/_playgrounds/nameplates-playground")),
+  "item-tooltip": dynamic(
+    () => import("@/app/_playgrounds/item-tooltip-playground")
+  ),
+  inventory: dynamic(() => import("@/app/_playgrounds/inventory-playground")),
+  "character-window": dynamic(
+    () => import("@/app/_playgrounds/character-window-playground")
+  ),
+  "duty-finder": dynamic(
+    () => import("@/app/_playgrounds/duty-finder-playground")
+  ),
+  "market-board": dynamic(
+    () => import("@/app/_playgrounds/market-board-playground")
+  ),
+  "talk-window": dynamic(
+    () => import("@/app/_playgrounds/talk-window-playground")
+  ),
+  crafting: dynamic(() => import("@/app/_playgrounds/crafting-playground")),
+  "title-screen": dynamic(
+    () => import("@/app/_playgrounds/title-screen-playground")
+  ),
+}
+
+export function RegistryPlayground({ name }: { name: string }) {
+  const Playground = PLAYGROUNDS[name]
+  return Playground ? <Playground /> : null
+}

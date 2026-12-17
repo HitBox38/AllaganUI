@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 
 import { CopyCommand } from "@/app/_components/copy-command"
 import { Stage } from "@/app/_components/stage"
-import { RegistryDemo } from "@/app/_registry/demos"
+import { RegistryDemo, RegistryPlayground } from "@/app/_registry/demos"
 import { registryEntries } from "@/app/_registry/entries"
 
 export function generateStaticParams() {
@@ -67,6 +67,7 @@ export default async function ComponentPage(
           Open the demo on its own
         </Link>
       </section>
+      {entry.hasPlayground ? <RegistryPlayground name={entry.name} /> : null}
       <section className="flex flex-col gap-2">
         <h2 className="xiv-heading text-xl">Installation</h2>
         <CopyCommand command={`npx shadcn@latest add @allagan/${entry.name}`} />
