@@ -19,6 +19,12 @@ const SHAPES: Record<StatusKind, string> = {
   buff: "[clip-path:polygon(50%_0,100%_24%,100%_88%,97%_96%,90%_100%,10%_100%,3%_96%,0_88%,0_24%)]",
 }
 
+/* The same outlines as SVG points, for the edge that flashes when an effect is wearing off. */
+const OUTLINES: Record<StatusKind, string> = {
+  debuff: "0,12 3,4 10,0 90,0 97,4 100,12 100,76 50,100 0,76",
+  buff: "50,0 100,24 100,88 97,96 90,100 10,100 3,96 0,88 0,24",
+}
+
 /* Debuff art sits on a red banner; buffs keep their own color. */
 const DEBUFF_FILL =
   "linear-gradient(to bottom, #c98c8c, #b65555 18%, #993233 45%, #791e1e 72%, #8c2f2f)"
@@ -45,7 +51,7 @@ type StatusEffectProps = React.ComponentProps<"li"> & {
   dispellable?: boolean
   /* What the bar means, added to the effect's description for screen readers. */
   dispellableLabel?: string
-  /* A few seconds left: the icon blinks. */
+  /* A few seconds left: the icon's edge blinks white, art and timer staying solid. */
   expiring?: boolean
 }
 
@@ -79,7 +85,7 @@ function StatusEffect({
             .join(" ") || undefined
         }
         className={cn(
-          "group/status relative flex w-[1.8125rem] flex-col items-center gap-0.5 data-[expiring]:motion-safe:animate-[xiv-pulse_0.9s_ease-in-out_infinite]",
+          "group/status relative flex w-[1.8125rem] flex-col items-center gap-0.5",
           className
         )}
         {...props}
@@ -127,8 +133,8 @@ function StatusEffectIcon({
       className={cn(
         // The rim is silver along the top (sampled #9f9f9f over #828282 on the
         // guide's debuffs), darkening to near black down the sides. On a buff
-        // the silver lights the peak.
-        "relative block h-[2.125rem] w-[1.8125rem] bg-[linear-gradient(to_bottom,#a3a3a3,#7a7a7a_9%,#3a2a22_32%,#0d0908)] p-px drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] data-[kind=buff]:bg-[linear-gradient(to_bottom,#c8c8c0,#8a8a80_14%,#2e2a24_40%,#0d0908)]",
+        // the silver lights the peak. A newly applied effect pops in.
+        "relative block h-[2.125rem] w-[1.8125rem] bg-[linear-gradient(to_bottom,#a3a3a3,#7a7a7a_9%,#3a2a22_32%,#0d0908)] p-px drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] data-[kind=buff]:bg-[linear-gradient(to_bottom,#c8c8c0,#8a8a80_14%,#2e2a24_40%,#0d0908)] motion-safe:animate-[xiv-pop-in_150ms_ease-out]",
         // Forced colours drop the gradients: the shield is a CanvasText rim
         // round a Canvas face, so buffs and debuffs keep their shapes.
         "forced-colors:bg-[CanvasText]",
@@ -160,6 +166,23 @@ function StatusEffectIcon({
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgb(255_255_255/24%),transparent_26%,transparent_70%,rgb(0_0_0/18%))]"
         />
       </span>
+      {/* Wearing off: the rim and the face's outer pixel blink white (the stroke's outer half is
+          clipped away). Steady where motion is reduced. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 size-full opacity-0 group-data-[expiring]/status:motion-safe:animate-[xiv-status-edge_0.5s_linear_infinite] group-data-[expiring]/status:motion-reduce:opacity-100"
+      >
+        <polygon
+          points={OUTLINES[kind]}
+          fill="none"
+          strokeWidth={4}
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+          className="stroke-white forced-colors:stroke-[Highlight]"
+        />
+      </svg>
     </span>
   )
 }

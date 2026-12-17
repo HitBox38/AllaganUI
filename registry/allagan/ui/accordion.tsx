@@ -57,7 +57,7 @@ function AccordionChevron({
       aria-hidden="true"
       data-slot="accordion-trigger-icon"
       className={cn(
-        "size-3 shrink-0 -rotate-90 fill-none stroke-current stroke-[1.75] drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] transition-[rotate] duration-150 group-data-open/accordion-trigger:rotate-0! rtl:rotate-90",
+        "size-3 shrink-0 -rotate-90 fill-none stroke-current stroke-[1.75] drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] transition-[rotate] duration-150 group-data-open/accordion-trigger:rotate-0! motion-reduce:transition-none rtl:rotate-90",
         className
       )}
       {...props}
@@ -135,7 +135,7 @@ function AccordionContent({
 }: React.ComponentProps<typeof AccordionPanelPrimitive>) {
   return (
     <AccordionPanelPrimitive
-      className="h-(--accordion-panel-height) overflow-hidden text-[0.875rem] text-xiv-text transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0"
+      className="h-(--accordion-panel-height) overflow-hidden text-[0.875rem] text-xiv-text transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
       {...props}
     >
       {(state) => (

@@ -89,13 +89,15 @@ function TabsTrigger({
         cn(
           tabShape,
           "group/tab pointer-events-none relative isolate inline-flex h-6 min-w-24 flex-1 items-center justify-center px-5 text-[0.875rem] whitespace-nowrap text-(--xiv-tab-text,#ffffff) outline-none select-none [text-shadow:0_1px_1px_var(--xiv-tab-text-shadow,rgb(0_0_0/90%))] group-data-horizontal/tabs:-mx-px data-[selected]:text-(--xiv-tab-active-text,#ffffff) data-[selected]:[text-shadow:0_1px_1px_rgb(0_0_0/90%)]",
-          "before:absolute before:inset-0 before:-z-20 before:bg-(--xiv-tab-edge,rgb(0_0_0/85%)) before:[clip-path:var(--tab-shape)]",
-          "after:absolute after:inset-px after:-z-10 after:bg-[linear-gradient(to_bottom,var(--xiv-tab-face-top,#5b5c5b),var(--xiv-tab-face-mid,#3a3939)_var(--xiv-tab-face-stop,20%),var(--xiv-tab-face-bottom,#353535))] after:[clip-path:var(--tab-shape)]",
+          /* The rim: --xiv-tab-edge, softened on a closed tab to --xiv-tab-rest-edge where --xiv-button-gloss is 1 (Dark). */
+          "before:absolute before:inset-0 before:-z-20 before:bg-[color-mix(in_srgb,var(--xiv-tab-rest-edge,transparent)_calc(var(--xiv-button-gloss,0)*100%),var(--xiv-tab-edge,rgb(0_0_0/85%)))] before:[clip-path:var(--tab-shape)] data-[selected]:before:bg-(--xiv-tab-edge,rgb(0_0_0/85%))",
+          /* The face. Where --xiv-button-gloss is 1 (Dark) a shelf stop breaks it onto a darker lower half under a lit top
+             line; at 0 the shelf stop repeats the mid stop and the line is clear. */
+          "after:absolute after:inset-px after:-z-10 after:bg-[linear-gradient(in_srgb_to_bottom,var(--xiv-tab-face-top,#5b5c5b),var(--xiv-tab-face-mid,#3a3939)_var(--xiv-tab-face-stop,20%),color-mix(in_srgb,var(--xiv-tab-face-shelf,transparent)_calc(var(--xiv-button-gloss,0)*100%),var(--xiv-tab-face-mid,#3a3939))_max(var(--xiv-tab-face-stop,20%),calc(var(--xiv-tab-face-shelf-stop,0%)*var(--xiv-button-gloss,0))),var(--xiv-tab-face-bottom,#353535))] after:shadow-[inset_0_1px_0_rgb(255_255_255/calc(var(--xiv-button-gloss,0)*22%))] after:[clip-path:var(--tab-shape)]",
           /* Hover lifts the face by the theme's --xiv-tab-hover-lift and lights its rim with
              --xiv-tab-hover-edge; on Clear White the lift would wash out the white label, so only
              the rim lights there. Focus keeps the ring colour on the rim. */
           "hover:before:bg-(--xiv-tab-hover-edge,var(--xiv-tab-edge,rgb(0_0_0/85%))) hover:after:brightness-[var(--xiv-tab-hover-lift,1.2)] focus-visible:before:bg-(--ring) data-[selected]:hover:before:bg-(--xiv-tab-edge,rgb(0_0_0/85%)) data-[selected]:focus-visible:before:bg-(--ring)",
-          "data-[selected]:after:bg-[linear-gradient(to_bottom,var(--xiv-tab-active-top,#3d3d3d),var(--xiv-tab-active-mid,#1d1d1d)_55%,var(--xiv-tab-active-bottom,#0c0c0c))]",
           "data-disabled:pointer-events-none data-disabled:text-xiv-text-dim",
           /* Forced colours drop the painted face: the hexagon keeps a solid edge in every state,
              the open tab fills with Highlight, and keyboard focus gets a solid outline of its own.
@@ -103,7 +105,7 @@ function TabsTrigger({
              label with a Canvas plate; its gradient and shadow are cleared by hand. A line tab
              keeps its label and only its underline turns Highlight. */
           "forced-colors:before:bg-[CanvasText]! forced-colors:after:bg-[Canvas] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:text-[HighlightText] group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:forced-color-adjust-none group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:[text-shadow:none] forced-colors:data-[selected]:after:bg-[Highlight] group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:after:bg-none! group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:after:filter-none forced-colors:data-[selected]:focus-visible:outline-[CanvasText] forced-colors:data-disabled:text-[GrayText]",
-          "group-data-[variant=line]/tabs-list:mx-0 group-data-[variant=line]/tabs-list:min-w-0 group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:rounded-[2px] group-data-[variant=line]/tabs-list:px-1 group-data-[variant=line]/tabs-list:text-xiv-text group-data-[variant=line]/tabs-list:before:hidden group-data-[variant=line]/tabs-list:after:inset-x-0 group-data-[variant=line]/tabs-list:after:top-auto group-data-[variant=line]/tabs-list:after:bottom-0 group-data-[variant=line]/tabs-list:after:h-0.5 group-data-[variant=line]/tabs-list:after:bg-none group-data-[variant=line]/tabs-list:after:[clip-path:none] group-data-[variant=line]/tabs-list:focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_color-mix(in_oklab,var(--ring)_70%,transparent)] group-data-[variant=line]/tabs-list:data-[selected]:text-xiv-text-strong group-data-[variant=line]/tabs-list:data-[selected]:after:bg-[linear-gradient(to_right,transparent,#e6b030_20%,#fff2a0_50%,#e6b030_80%,transparent)] group-data-[variant=line]/tabs-list:[&>[data-tab-mark]]:hidden"
+          "group-data-[variant=line]/tabs-list:mx-0 group-data-[variant=line]/tabs-list:min-w-0 group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:rounded-[2px] group-data-[variant=line]/tabs-list:px-1 group-data-[variant=line]/tabs-list:text-xiv-text group-data-[variant=line]/tabs-list:before:hidden group-data-[variant=line]/tabs-list:after:inset-x-0 group-data-[variant=line]/tabs-list:after:top-auto group-data-[variant=line]/tabs-list:after:bottom-0 group-data-[variant=line]/tabs-list:after:h-0.5 group-data-[variant=line]/tabs-list:after:bg-[linear-gradient(to_right,transparent,#e6b030_20%,#fff2a0_50%,#e6b030_80%,transparent)] group-data-[variant=line]/tabs-list:after:opacity-0 group-data-[variant=line]/tabs-list:after:shadow-none group-data-[variant=line]/tabs-list:after:transition-opacity group-data-[variant=line]/tabs-list:after:duration-100 group-data-[variant=line]/tabs-list:after:[clip-path:none] group-data-[variant=line]/tabs-list:focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_color-mix(in_oklab,var(--ring)_70%,transparent)] group-data-[variant=line]/tabs-list:data-[selected]:text-xiv-text-strong group-data-[variant=line]/tabs-list:data-[selected]:after:opacity-100 group-data-[variant=line]/tabs-list:motion-reduce:after:transition-none group-data-[variant=line]/tabs-list:[&>[data-tab-mark]]:hidden"
         ),
         className
       )}
@@ -115,6 +117,12 @@ function TabsTrigger({
             aria-hidden="true"
             data-tab-hit=""
             className="pointer-events-auto absolute inset-0 group-data-[variant=line]/tabs-list:inset-x-0 group-data-disabled/tab:pointer-events-none group-data-horizontal/tabs:inset-x-px"
+          />
+          {/* The open tab's darker face, over the resting one, so the change crossfades. */}
+          <span
+            aria-hidden="true"
+            data-tab-face=""
+            className="absolute inset-px -z-5 bg-[linear-gradient(to_bottom,var(--xiv-tab-active-top,#3d3d3d),var(--xiv-tab-active-mid,#1d1d1d)_55%,var(--xiv-tab-active-bottom,#0c0c0c))] opacity-0 transition-opacity duration-100 [clip-path:var(--tab-shape)] group-hover/tab:brightness-[var(--xiv-tab-hover-lift,1.2)] group-data-[selected]/tab:opacity-100 group-data-[variant=line]/tabs-list:hidden motion-reduce:transition-none forced-colors:hidden"
           />
           <span
             aria-hidden="true"

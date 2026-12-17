@@ -63,7 +63,7 @@ function ScrollArea({
  * CanvasText.
  */
 const thumbClassName =
-  "relative flex-1 rounded-full bg-(--xiv-scroll) transition-shadow hover:shadow-[0_0_0_1px_var(--xiv-scroll)] data-dragging:shadow-[0_0_0_1px_var(--xiv-scroll)] forced-colors:bg-[CanvasText]"
+  "relative flex-1 rounded-full bg-(--xiv-scroll) transition-shadow motion-reduce:transition-none hover:shadow-[0_0_0_1px_var(--xiv-scroll)] data-dragging:shadow-[0_0_0_1px_var(--xiv-scroll)] forced-colors:bg-[CanvasText]"
 
 /*
  * Whether children are empty, decided once: null, undefined, a boolean, "" and
@@ -101,7 +101,7 @@ function ScrollBar({
     <ScrollAreaScrollbar
       orientation={orientation}
       className={withBase(
-        "flex touch-none p-0.5 opacity-0 transition-opacity duration-150 select-none data-visible:opacity-100 data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:px-2 data-vertical:h-full data-vertical:w-2.5 data-vertical:py-2",
+        "flex touch-none p-0.5 opacity-0 transition-opacity duration-150 select-none data-visible:opacity-100 motion-reduce:transition-none data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:px-2 data-vertical:h-full data-vertical:w-2.5 data-vertical:py-2",
         className
       )}
       {...props}

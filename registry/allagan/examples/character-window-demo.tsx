@@ -613,13 +613,12 @@ const OPENS = {
   full: `The gear set list is full: this example keeps ${GEAR_SET_CAPACITY} gear sets.`,
 }
 
-/*
- * A rounded, recessed frame for the pages no reference shows, saying so: the window's panel recess,
- * which keeps its label and the ring legible on the pale themes too. The page takes focus, as it holds
- * nothing focusable, and shows the tabs' ring round the frame.
- */
-const emptyPage =
-  "grid min-h-72 flex-1 place-items-center rounded-[0.5rem] bg-[color-mix(in_srgb,var(--xiv-window-bottom)_80%,var(--xiv-outline))] px-6 text-center text-[0.9375rem] text-xiv-label shadow-[inset_0_0_0_1px_rgb(0_0_0/35%),inset_0_1px_0_1px_rgb(255_255_255/4%)] xiv-outline"
+/* The pages no reference shows, or shows only in part, say so under the window rather than inside it. */
+const PAGE_NOTES: Record<string, string> = {
+  attributes: "The rest of the Attributes page isn't part of this example.",
+  profile: "The Profile page isn't part of this example.",
+  reputation: "The Reputation page isn't part of this example.",
+}
 
 /* Whether an element is fully inside the stage that pans it, or the viewport without one. */
 function inView(element: HTMLElement | null) {
@@ -674,6 +673,7 @@ export default function CharacterWindowDemo() {
   const [chosen, setChosen] = React.useState<string | null>(null)
   const [equipped, setEquipped] = React.useState<number | null>(null)
   const [note, post, revision] = useStageNote()
+  const [page, setPage] = React.useState("attributes")
   const rootRef = React.useRef<HTMLDivElement>(null)
   const reopened = React.useRef(false)
 
@@ -771,7 +771,14 @@ export default function CharacterWindowDemo() {
           }}
         >
           {/* The tabs switch the left half; the gear and the character stay on the right, as in grok-character-window-jobs-01. */}
-          <Tabs defaultValue="attributes" className="px-3 pt-2">
+          <Tabs
+            value={page}
+            onValueChange={(value) => {
+              setPage(String(value))
+              post("")
+            }}
+            className="px-3 pt-2"
+          >
             <TabsList aria-label="Character">
               <TabsTrigger value="attributes">Attributes</TabsTrigger>
               <TabsTrigger value="profile">Profile</TabsTrigger>
@@ -782,12 +789,14 @@ export default function CharacterWindowDemo() {
               <div className="flex min-w-0 flex-col">
                 {/* The reference's page: its three visible tabs (Profile, Classes/Jobs, Reputation) are all the inactive grey (#595859), so the open one is Attributes, off the crop's left edge. */}
                 <TabsContent value="attributes" className="flex flex-col">
-                  <CharacterParameters className="grid-cols-1 pr-[2.375rem]">
+                  {/* The crop shows only MP, the right-hand figure; HP, left of it, is cut off and left blank. */}
+                  <CharacterParameters className="pr-[2.375rem]">
                     <CharacterParameter
                       label="MP"
                       tone="mp"
                       value="10000"
                       max="10000"
+                      className="col-start-2"
                     />
                   </CharacterParameters>
                   <div aria-hidden="true" className="mt-[1.6875rem] xiv-rule" />
@@ -803,21 +812,11 @@ export default function CharacterWindowDemo() {
                     </CharacterAttributesHeading>
                     <CharacterAttribute label="Defense" value="173" />
                     <CharacterAttribute label="Magic Defense" value="173" />
-                    {/* The crop ends on this heading, cut off at "…ntal Properties" (INDEX.md), at the same pitch below Magic Defense as Defensive Properties below Mind. None of its rows are in the crop, so none are drawn. */}
-                    <CharacterAttributesHeading className="mt-[2.125rem]">
-                      Mental Properties
-                    </CharacterAttributesHeading>
                   </CharacterAttributes>
+                  {/* The crop ends below Magic Defense, on a cut-off "…ntal Properties" with no rows; the page stops there. */}
                 </TabsContent>
-                {/* No reference shows the Profile page: its frame says so. */}
-                <TabsContent
-                  value="profile"
-                  className="flex flex-col rounded-[0.5rem]"
-                >
-                  <p className={emptyPage}>
-                    The Profile page isn&apos;t part of this example.
-                  </p>
-                </TabsContent>
+                {/* No reference shows the Profile or Reputation page: they stay empty. */}
+                <TabsContent value="profile" className="rounded-[0.5rem]" />
                 {/* The DoW/DoM and DotL/DotH halves under a gold-rimmed two-part bar, as in grok-character-window-jobs-01. Kept mounted, so the half you chose survives a trip to another tab. */}
                 <TabsContent value="classes" keepMounted>
                   <DutyFinderTabs defaultValue="dow" className="gap-2.5">
@@ -853,15 +852,7 @@ export default function CharacterWindowDemo() {
                     </DutyFinderPanel>
                   </DutyFinderTabs>
                 </TabsContent>
-                {/* No reference shows this page: its frame says so. */}
-                <TabsContent
-                  value="reputation"
-                  className="flex flex-col rounded-[0.5rem]"
-                >
-                  <p className={emptyPage}>
-                    The Reputation page isn&apos;t part of this example.
-                  </p>
-                </TabsContent>
+                <TabsContent value="reputation" className="rounded-[0.5rem]" />
               </div>
               <div className="flex flex-col gap-2.5">
                 <CharacterGearToolbar>
@@ -1043,9 +1034,9 @@ export default function CharacterWindowDemo() {
           </Window>
         ) : null}
       </div>
-      {/* Outside the game composition: empty at rest, so captures don't change. */}
+      {/* Outside the game composition. A posted note wins over the open page's. */}
       <StageNote revision={revision} className="scroll-mb-2">
-        {note}
+        {note || PAGE_NOTES[page]}
       </StageNote>
     </div>
   )

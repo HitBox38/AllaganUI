@@ -74,8 +74,12 @@ type FlytextKind = keyof typeof FLYTEXT_KINDS
 
 type FlytextProps = React.ComponentProps<"span"> & {
   kind?: FlytextKind
-  /* Pop in as the game does when the text first appears. */
-  animated?: boolean
+  /*
+   * "pop" (or true): arrive a little large and settle, as the game's text
+   * does, then stay. "fly": the whole life, the pop, then a drift upward as
+   * it fades, in 1.4s; unmount it on animationend. Crits pop larger.
+   */
+  animated?: boolean | "pop" | "fly"
   /*
    * Spoken before the text, since the kind is shown only by its glow. Defaults
    * to the kind's name ("Damage dealt"); pass "" to leave it out.
@@ -110,8 +114,13 @@ function Flytext({
       data-kind={kind}
       className={cn(
         "group/flytext inline-flex flex-wrap items-baseline gap-x-1.5 leading-none whitespace-nowrap select-none [--fly-shadow:0_0_1px_var(--fly-glow),0_0_3px_var(--fly-glow),0_0_7px_var(--fly-glow),0_0_13px_color-mix(in_oklab,var(--fly-glow)_65%,transparent),0_1px_1px_rgb(0_0_0/80%)]",
-        animated &&
-          "motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-3 motion-safe:zoom-in-150",
+        "has-[[data-critical]]:[--xiv-pop-from:1.6]",
+        (animated === true || animated === "pop") &&
+          "motion-safe:animate-[xiv-pop-in_120ms_ease-out]",
+        // Where motion is reduced the text holds still for as long, so
+        // animationend still tells the caller when to remove it.
+        animated === "fly" &&
+          "motion-safe:animate-[xiv-fly_1.4s_forwards] motion-reduce:animate-[xiv-fly-still_1.4s_forwards]",
         className
       )}
       style={
@@ -191,8 +200,11 @@ function FlytextValue({
   return (
     <span
       data-slot="flytext-value"
+      data-critical={marks ? "" : undefined}
       className={cn(
-        "font-xiv-serif text-[5.25rem] leading-none font-semibold text-(--fly-tint) [font-variant-numeric:oldstyle-nums] [text-shadow:var(--fly-shadow)]",
+        // A critical or direct hit stays larger once its pop settles: 1.35 times a plain hit.
+        marks ? "text-[5.25rem]" : "text-[3.875rem]",
+        "font-xiv-serif leading-none font-semibold text-(--fly-tint) [font-variant-numeric:oldstyle-nums] [text-shadow:var(--fly-shadow)]",
         "group-data-[kind=status]/flytext:font-normal",
         className
       )}

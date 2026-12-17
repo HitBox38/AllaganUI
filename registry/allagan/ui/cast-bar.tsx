@@ -41,7 +41,7 @@ type CastBarProps = Omit<
   variant?: CastBarVariant
   /* The enemy cast can be stopped with Interject or Head Graze: a ring pulses around it. */
   interruptible?: boolean
-  /* The cast was stopped: the fill greys out. */
+  /* The cast was stopped: the bar flashes red, then the fill greys out. */
   interrupted?: boolean
 }
 
@@ -62,12 +62,15 @@ function CastBar({
   ...props
 }: CastBarProps) {
   const enemy = variant === "enemy"
+  // A full bar that wasn't stopped has gone off: it flares once.
+  const complete = !interrupted && finite(value, 0) >= finite(props.max, 100)
   return (
     <CastBarContext.Provider value={variant}>
       <Gauge
         data-variant={variant}
         data-interruptible={interruptible ? "" : undefined}
         data-interrupted={interrupted ? "" : undefined}
+        data-complete={complete ? "" : undefined}
         tone="cast"
         variant={enemy ? "glow" : "framed"}
         value={finite(value, 0)}
@@ -79,12 +82,16 @@ function CastBar({
           className
         )}
         trackClassName={cn(
+          // Completion flares the whole bar; an interruption lights a red wash over it.
+          "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-[#ff3b26] after:opacity-0 motion-safe:group-data-[complete]/cast:animate-[xiv-cast-done_450ms_ease-out] motion-safe:group-data-[interrupted]/cast:after:animate-[xiv-cast-flash_600ms_ease-out] forced-colors:after:hidden",
           enemy
             ? "h-[0.5625rem] rounded-full bg-[#4a2808] p-0.5 shadow-[inset_0_0_0_2px_#c44726,inset_0_0_3px_2px_rgb(200_75_35/70%),0_0_0_2px_#d7a969,0_0_0_3px_rgb(110_45_15/85%),0_0_6px_3px_rgb(150_60_20/55%)] group-data-[interrupted]/cast:bg-[#2b2421] group-data-[interrupted]/cast:shadow-[inset_0_0_0_2px_#6d5d55,0_0_0_2px_#9a8d84,0_0_0_3px_#2a1d18]"
             : "group-data-[interrupted]/cast:saturate-0",
           trackClassName
         )}
         indicatorClassName={cn(
+          // A cast runs at a constant rate: follow each new reading in a straight line.
+          "duration-100 ease-linear",
           enemy
             ? "rounded-[inherit] bg-white bg-none shadow-[0_0_1px_1px_rgb(240_200_190/85%)] group-data-[interrupted]/cast:bg-[#8d8580] group-data-[interrupted]/cast:shadow-none"
             : "group-data-[interrupted]/cast:brightness-75",
@@ -183,7 +190,7 @@ function CastBarInterrupted({
       data-slot="cast-bar-interrupted"
       role="status"
       className={cn(
-        "inline-block origin-center scale-x-[1.4] xiv-wide text-[0.96875rem] leading-none tracking-[-0.01em] text-[#fffaf2] [-webkit-text-stroke:2px_#e0721e] [paint-order:stroke_fill] [text-shadow:0_0_1px_#6a2606,0_0_3px_rgb(235_110_35/60%),0_0_6px_rgb(255_122_24/35%)]",
+        "inline-block origin-center scale-x-[1.4] xiv-wide text-[0.96875rem] leading-none tracking-[-0.01em] text-[#fffaf2] [--xiv-pop-from:1.5] [-webkit-text-stroke:2px_#e0721e] [paint-order:stroke_fill] [text-shadow:0_0_1px_#6a2606,0_0_3px_rgb(235_110_35/60%),0_0_6px_rgb(255_122_24/35%)] motion-safe:animate-[xiv-pop-in_150ms_ease-out]",
         className
       )}
       {...props}

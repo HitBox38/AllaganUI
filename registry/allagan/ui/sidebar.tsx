@@ -474,7 +474,7 @@ function Sidebar({
       data-side={side}
       data-variant={variant}
       className={cn(
-        "group/sidebar peer relative flex shrink-0 flex-col text-xiv-text transition-[width] duration-200 ease-linear data-[side=right]:order-last",
+        "group/sidebar peer relative flex shrink-0 flex-col text-xiv-text transition-[width] duration-200 ease-linear data-[side=right]:order-last motion-reduce:transition-none",
         "after:pointer-events-none after:absolute after:inset-y-0 after:w-0.5 data-[side=left]:after:right-0 data-[side=right]:after:left-0",
         "w-(--sidebar-width) data-[variant=sidebar]:after:bg-[linear-gradient(to_right,var(--xiv-rule-dark)_50%,var(--xiv-rule-light)_50%)]",
         "data-[variant=rail]:w-(--sidebar-width-icon) data-[variant=rail]:items-center data-[variant=rail]:after:w-px data-[variant=rail]:after:bg-(--xiv-frame-hi) data-[variant=rail]:after:shadow-[1px_0_0_var(--xiv-frame-shadow)]",
@@ -575,7 +575,6 @@ function SidebarTrigger({
     <Button
       ref={setRef}
       data-sidebar="trigger"
-      data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
       aria-expanded={foldable.length > 0 ? expanded : undefined}
@@ -617,14 +616,13 @@ function SidebarRail({ className, onClick, ...props }: SidebarRailProps) {
   return (
     <ButtonPrimitive
       data-sidebar="rail"
-      data-slot="sidebar-rail"
       aria-label="Toggle Sidebar"
       tabIndex={-1}
       onClick={handleClick}
       title="Toggle Sidebar"
       className={withBase(
         cn(
-          "absolute inset-y-0 z-20 hidden w-3 outline-none group-data-[side=left]/sidebar:-right-1.5 group-data-[side=right]/sidebar:-left-1.5 after:absolute after:inset-y-1 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-[background-color,box-shadow] after:duration-150 hover:after:bg-(--xiv-frame-hi) hover:after:shadow-[0_0_4px_var(--xiv-frame-hi)] sm:flex",
+          "absolute inset-y-0 z-20 hidden w-3 outline-none group-data-[side=left]/sidebar:-right-1.5 group-data-[side=right]/sidebar:-left-1.5 after:absolute after:inset-y-1 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-[background-color,box-shadow] after:duration-150 hover:after:bg-(--xiv-frame-hi) hover:after:shadow-[0_0_4px_var(--xiv-frame-hi)] motion-reduce:after:transition-none sm:flex",
           "group-data-[side=left]/sidebar:cursor-w-resize group-data-[side=right]/sidebar:cursor-e-resize group-data-[side=left]/sidebar:group-data-[state=collapsed]/sidebar:cursor-e-resize group-data-[side=right]/sidebar:group-data-[state=collapsed]/sidebar:cursor-w-resize",
           "group-data-[collapsible=offcanvas]/sidebar:hidden"
         ),
@@ -660,7 +658,6 @@ function SidebarInput({
 }: React.ComponentProps<typeof Input>) {
   return (
     <Input
-      data-slot="sidebar-input"
       data-sidebar="input"
       className={withBase("h-[1.375rem] w-full text-[0.8125rem]", className)}
       {...props}
@@ -696,7 +693,6 @@ function SidebarSeparator({
 }: React.ComponentProps<typeof Separator>) {
   return (
     <Separator
-      data-slot="sidebar-separator"
       data-sidebar="separator"
       className={withBase("mx-2 xiv-rule w-auto shrink-0", className)}
       {...props}
@@ -900,7 +896,7 @@ const sidebarMenuButtonVariants = cva(
         ),
         icon: cn(
           iconFrame,
-          "size-12 rounded-[0.375rem] transition-[filter,box-shadow] focus-visible:shadow-[0_0_0_2px_var(--ring),0_0_8px_var(--ring)] disabled:opacity-45 data-active:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_9px_3px_rgb(255_226_150/75%)] data-active:focus-visible:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_0_5px_var(--ring),0_0_9px_3px_rgb(255_226_150/75%)] [&>svg]:size-7",
+          "size-12 rounded-[0.375rem] transition-[filter,box-shadow] focus-visible:shadow-[0_0_0_2px_var(--ring),0_0_8px_var(--ring)] disabled:opacity-45 motion-reduce:transition-none data-active:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_9px_3px_rgb(255_226_150/75%)] data-active:focus-visible:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_0_5px_var(--ring),0_0_9px_3px_rgb(255_226_150/75%)] [&>svg]:size-7",
           forcedFocus,
           forcedActiveFrame
         ),
@@ -998,7 +994,7 @@ function SidebarTooltipContent({
     <TooltipContent
       sideOffset={sideOffset}
       className={withBase(
-        "z-50 rounded-full bg-[radial-gradient(closest-side,rgb(0_0_0/80%),rgb(0_0_0/55%)_70%,transparent)] px-3 py-0.5 text-[0.9375rem] whitespace-nowrap text-white duration-100 [text-shadow:0_0_2px_#000,0_1px_1px_#000] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "z-50 rounded-full bg-[radial-gradient(closest-side,rgb(0_0_0/80%),rgb(0_0_0/55%)_70%,transparent)] px-3 py-0.5 text-[0.9375rem] whitespace-nowrap text-white [text-shadow:0_0_2px_#000,0_1px_1px_#000]",
         className
       )}
       {...props}
@@ -1108,12 +1104,12 @@ function SidebarMenuSkeleton({
       {showIcon && (
         <div
           data-sidebar="menu-skeleton-icon"
-          className="size-4 shrink-0 animate-pulse rounded-[0.1875rem] bg-[color-mix(in_oklab,var(--xiv-text)_16%,transparent)]"
+          className="size-4 shrink-0 animate-pulse rounded-[0.1875rem] bg-[color-mix(in_oklab,var(--xiv-text)_16%,transparent)] motion-reduce:animate-none"
         />
       )}
       <div
         data-sidebar="menu-skeleton-text"
-        className="h-2.5 max-w-(--skeleton-width) flex-1 animate-pulse rounded-full bg-[color-mix(in_oklab,var(--xiv-text)_16%,transparent)]"
+        className="h-2.5 max-w-(--skeleton-width) flex-1 animate-pulse rounded-full bg-[color-mix(in_oklab,var(--xiv-text)_16%,transparent)] motion-reduce:animate-none"
         style={{ "--skeleton-width": width } as React.CSSProperties}
       />
     </div>

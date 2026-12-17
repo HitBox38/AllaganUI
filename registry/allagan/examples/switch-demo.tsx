@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
   Expand,
-  Gamepad2,
   MessagesSquare,
   Plus,
   Shield,
@@ -521,11 +520,11 @@ function RailTile({
       tone="lacquer"
       style={{
         /*
-         * The open category floods ivory: a bright rim (#fef6c9), a cream face
-         * (#e8d7b3) warming toward the card (#e0c3ad), as sampled.
+         * The open category floods ivory over its red: a bright rim (#f8ecc4)
+         * warming through cream to a rose wash around the card, as sampled.
          */
         background: selected
-          ? "radial-gradient(ellipse 62% 58% at 50% 52%, #d9b9a2, #e6d0b0 58%, #efe0bc 82%, #f8ecc4)"
+          ? "radial-gradient(ellipse 62% 58% at 50% 52%, #c4867a, #d7ad98 52%, #eedcb8 74%, #f8ecc4)"
           : "linear-gradient(to bottom, #c4524c, #a63634 22%, #902a29 70%, #7a2020)",
       }}
       className={cn(
@@ -534,7 +533,7 @@ function RailTile({
           "[&>svg]:fill-[#e2b552] [&>svg]:stroke-[#5a2a0c] [&>svg]:[stroke-width:1.75]",
         /* A thin dark keyline outside the bright rim frames the tile on the pale themes; on Dark it sinks into the floor. */
         selected &&
-          "shadow-[0_0_0_1.5px_#fff6ca,0_0_0_2.5px_rgb(232_220_170/80%),0_0_0_3.5px_rgb(70_46_24/60%),0_0_7px_4px_rgb(246_232_176/55%),inset_0_0_0_1px_rgb(255_250_214/90%),inset_0_0_4px_2px_rgb(255_248_210/70%)] [&>svg]:size-[76%] [&>svg]:[filter:drop-shadow(0_0_1px_rgb(120_60_40/45%))]"
+          "shadow-[0_0_0_1.5px_#fff6ca,0_0_0_2.5px_rgb(232_220_170/80%),0_0_0_3.5px_rgb(70_46_24/60%),0_0_9px_4px_rgb(246_232_176/55%),inset_0_0_0_2px_#fff1c9,inset_0_0_4px_2px_rgb(255_248_210/70%)] [&>svg]:size-[86%] [&>svg]:[filter:drop-shadow(0_0_1px_rgb(120_60_40/45%))]"
       )}
     />
   )
@@ -549,6 +548,32 @@ function RailTile({
   )
 }
 
+/* The gamepad half's art: a controller sunk into the key, its two sticks picked out. */
+function GamepadArt() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-full">
+      <path
+        stroke="none"
+        d="M6.6 6.2h2.2c1.2 0 1.9 1.4 3.2 1.4s2-1.4 3.2-1.4h2.2c2 0 3.2 1.3 3.8 3.3l1.2 5.6c.4 2.1-.6 3.5-2.1 3.5-1.1 0-1.9-.7-2.7-1.8l-.9-1.2c-.4-.5-.9-.7-1.5-.7H8.8c-.6 0-1.1.2-1.5.7l-.9 1.2c-.8 1.1-1.6 1.8-2.7 1.8-1.5 0-2.5-1.4-2.1-3.5l1.2-5.6c.6-2 1.8-3.3 3.8-3.3Z"
+      />
+      <circle
+        cx="8.3"
+        cy="12.7"
+        r="1.75"
+        className="fill-(--xiv-switch-detail)"
+        strokeWidth="0.6"
+      />
+      <circle
+        cx="15.7"
+        cy="12.7"
+        r="1.75"
+        className="fill-(--xiv-switch-detail)"
+        strokeWidth="0.6"
+      />
+    </svg>
+  )
+}
+
 /* The mouse half's art: a tilted mouse trailing its cable to the top left. */
 function MouseArt() {
   return (
@@ -556,13 +581,34 @@ function MouseArt() {
       viewBox="0 0 24 24"
       aria-hidden="true"
       className="size-full"
-      strokeWidth="1.4"
       strokeLinecap="round"
     >
-      <path d="M4.5 2c.3 2.6 1.6 4.4 4.2 5.6" fill="none" />
+      <path
+        d="M4.5 2c.3 2.6 1.6 4.4 4.2 5.6"
+        fill="none"
+        strokeWidth="1.2"
+        className="stroke-(--xiv-switch-ink)"
+      />
       <g transform="rotate(-38 13.5 14)">
-        <rect x="8.25" y="6.5" width="10.5" height="15" rx="5.25" />
-        <path d="M13.5 6.5v5.25M8.4 11.75h10.2" />
+        <rect
+          x="8.25"
+          y="6.5"
+          width="10.5"
+          height="15"
+          rx="5.25"
+          strokeWidth="0.9"
+          strokeOpacity="0.6"
+        />
+        <path d="M13.5 6.5v2.5M8.4 11.75h10.2" strokeWidth="1.4" />
+        <rect
+          x="12.6"
+          y="9"
+          width="1.8"
+          height="3"
+          rx="0.9"
+          stroke="none"
+          className="fill-(--xiv-switch-detail)"
+        />
       </g>
     </svg>
   )
@@ -686,7 +732,7 @@ export default function SwitchDemo() {
                       mouseMode: checked,
                     }))
                   }
-                  uncheckedIcon={<Gamepad2 strokeWidth={1.25} />}
+                  uncheckedIcon={<GamepadArt />}
                   checkedIcon={<MouseArt />}
                 />
                 <div aria-hidden="true" className="mt-7 flex flex-col gap-1">
@@ -702,7 +748,11 @@ export default function SwitchDemo() {
                   <RailTile icon={<MessagesSquare />} solid />
                 </div>
               </div>
-              <div aria-hidden="true" className="my-0.5 xiv-rule-vertical" />
+              {/* The rail's divider is warm gold in every theme, unlike the neutral rules in other windows. */}
+              <div
+                aria-hidden="true"
+                className="my-0.5 xiv-rule-vertical [--xiv-rule-dark:#433327] [--xiv-rule-light:#bd9665]"
+              />
               <div className="flex min-w-0 flex-1 flex-col pt-[15px] pr-2.5 pl-2">
                 <Tabs
                   value={tab}

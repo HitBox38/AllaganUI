@@ -45,8 +45,11 @@ function CombatCluster() {
           239
         </FlytextValue>
       </Flytext>
+      {/* The fresh texts pop in as the scene opens; the earlier hit above is
+          already fading, so it doesn't. */}
       <Flytext
         kind="damage-dealt"
+        animated
         className="absolute top-[8.7%] left-[27.6%] items-center gap-x-2"
       >
         {/* The reference sets the name 2px lower against 417 than centring does. */}
@@ -61,6 +64,7 @@ function CombatCluster() {
       {/* The form's icon carries its numeral; the text after it is white in a 1px green edge. */}
       <Flytext
         kind="buff"
+        animated
         className="absolute top-[55.6%] left-[69.2%] items-center gap-x-3"
       >
         <FlytextIcon
@@ -84,6 +88,7 @@ function CombatCluster() {
       </Flytext>
       <Flytext
         kind="damage-dealt"
+        animated
         className="absolute top-[82.9%] left-[48.2%] items-center gap-x-3"
       >
         <FlytextDamageType className="size-10" />

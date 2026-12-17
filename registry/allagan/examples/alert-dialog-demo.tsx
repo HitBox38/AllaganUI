@@ -23,6 +23,10 @@ const ANSWERS = {
   no: "Your party would be told you are not ready. Not part of this example.",
 } as const
 
+/* As in the reference the three answers rest alike; the one under the keyboard cursor lights, so Yes
+   is lit when the check opens from the keyboard. */
+const lit = "focus-visible:brightness-[var(--xiv-button-hover-lift,1.15)]"
+
 export default function AlertDialogDemo() {
   const [note, post, revision] = useStageNote()
   return (
@@ -44,15 +48,23 @@ export default function AlertDialogDemo() {
             {/* Answering Yes closes the check, so the action is composed inside a Close. */}
             <AlertDialogClose
               value="confirm"
-              render={<AlertDialogAction />}
+              render={<AlertDialogAction className={lit} />}
               onClick={() => post(ANSWERS.yes)}
             >
               Yes
             </AlertDialogClose>
-            <AlertDialogCancel value="hold" onClick={() => post(ANSWERS.hold)}>
+            <AlertDialogCancel
+              value="hold"
+              className={lit}
+              onClick={() => post(ANSWERS.hold)}
+            >
               Hold
             </AlertDialogCancel>
-            <AlertDialogCancel value="no" onClick={() => post(ANSWERS.no)}>
+            <AlertDialogCancel
+              value="no"
+              className={lit}
+              onClick={() => post(ANSWERS.no)}
+            >
               No
             </AlertDialogCancel>
           </AlertDialogFooter>

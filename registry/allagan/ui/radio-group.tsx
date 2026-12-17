@@ -78,7 +78,7 @@ function RadioGroupItem({
       {/* Your own indicator or content, as content or a function of the state, replaces the gold orb. */}
       {withFallback(
         children,
-        <RadioIndicator className="size-full rounded-full bg-[radial-gradient(circle_at_40%_35%,#fffbe0,#f0d35b_40%,#c4900f)] shadow-[0_0_5px_1px_rgb(255_206_70/65%)] forced-colors:size-1.5 forced-colors:bg-[CanvasText]" />
+        <RadioIndicator className="size-full xiv-motion-pop rounded-full bg-[radial-gradient(circle_at_40%_35%,#fffbe0,#f0d35b_40%,#c4900f)] shadow-[0_0_5px_1px_rgb(255_206_70/65%)] forced-colors:size-1.5 forced-colors:bg-[CanvasText]" />
       )}
     </Radio>
   )

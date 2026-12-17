@@ -51,6 +51,31 @@ type SlotAction = {
   tone: IconTone
   icon: React.ReactElement
   cost?: number
+  /* A spell on the global cooldown: casting one sets them all recasting. */
+  gcd?: boolean
+}
+
+const GCD_MS = 2500
+
+/* The global cooldown: the share of its 2.5s still to go, and a starter. */
+function useGlobalCooldown() {
+  const [startedAt, setStartedAt] = React.useState<number | null>(null)
+  const [left, setLeft] = React.useState(0)
+  React.useEffect(() => {
+    if (startedAt === null) return
+    let frame = requestAnimationFrame(function tick(now) {
+      const share = Math.min(1, Math.max(0, 1 - (now - startedAt) / GCD_MS))
+      setLeft(share)
+      if (share > 0) frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [startedAt])
+  // The cooldown counts as running from the click, so a second click before the next frame waits.
+  const start = () => {
+    setLeft(1)
+    setStartedAt(performance.now())
+  }
+  return [left, start] as const
 }
 
 /*
@@ -60,8 +85,14 @@ type SlotAction = {
  * own reference.
  */
 const MANUAL_HOTBAR: (SlotAction | null)[] = [
-  { name: "Blizzard", tone: "ice", icon: <SnowflakeIcon />, cost: 400 },
-  { name: "Fire", tone: "fire", icon: <FlameIcon />, cost: 800 },
+  {
+    name: "Blizzard",
+    tone: "ice",
+    icon: <SnowflakeIcon />,
+    cost: 400,
+    gcd: true,
+  },
+  { name: "Fire", tone: "fire", icon: <FlameIcon />, cost: 800, gcd: true },
   null,
   null,
   null,
@@ -237,9 +268,21 @@ export default function HotbarDemo() {
   const [note, setNote, revision] = useStageNote()
   const dragFrom = React.useRef<number | null>(null)
   const slots = bars[hotbar] ?? EMPTY_HOTBAR
+  const [gcd, startGcd] = useGlobalCooldown()
 
-  const use = (name: string) =>
+  const announce = (name: string) =>
     setNote(`${name} would be used now. Actions don't run in this example.`)
+
+  /* Blizzard and Fire wait out the global cooldown, then start it. */
+  const spend = (action: SlotAction) => {
+    if (!action.gcd) return announce(action.name)
+    if (gcd > 0)
+      return setNote(
+        `${action.name} is not ready: the global cooldown is still running.`
+      )
+    startGcd()
+    announce(action.name)
+  }
 
   /* An unlocked bar lets an action be dragged onto any slot; the two swap. */
   function move(from: number, to: number) {
@@ -266,7 +309,7 @@ export default function HotbarDemo() {
           chargesUnit={slot.count != null ? "held" : undefined}
           aria-label={slotLabel(position, slot)}
           onClick={() =>
-            use(
+            announce(
               slot.count != null
                 ? `The item on ${position}`
                 : `The action on ${position}`
@@ -303,6 +346,7 @@ export default function HotbarDemo() {
                 key={keys[index]}
                 keybind={keys[index]}
                 cost={action?.cost}
+                cooldown={action?.gcd ? gcd : 0}
                 aria-label={action ? action.name : `Empty slot ${keys[index]}`}
                 draggable={Boolean(action) && !locked}
                 aria-keyshortcuts={
@@ -366,7 +410,7 @@ export default function HotbarDemo() {
                 }}
                 onClick={() =>
                   action
-                    ? use(action.name)
+                    ? spend(action)
                     : setNote(
                         locked
                           ? `Slot ${keys[index]} is empty. Unlock the hotbar, then drag an action onto it.`
@@ -397,7 +441,8 @@ export default function HotbarDemo() {
           {/* The bar above the cross hotbar: twelve slots with the empty ones
               hidden, as the game draws a hotbar set to hide empty slots. */}
           <Hotbar aria-label="Hotbar above the cross hotbar" className="ml-1">
-            <HotbarSlots aria-label="Actions" className="pt-0">
+            {/* Sized from the cross crop, not the keyboard bar: 55px slots on a 61px pitch. */}
+            <HotbarSlots aria-label="Actions" className="gap-x-1.5 pt-0">
               {UPPER_ROW.map((slot, index) => {
                 const position = `Slot ${index + 1}`
                 return slot ? (
@@ -412,9 +457,9 @@ export default function HotbarDemo() {
                     }
                     chargesUnit={slot.count != null ? "held" : undefined}
                     aria-label={slotLabel(position, slot)}
-                    className="size-[3.4375rem]"
+                    className="size-[3.4375rem] [--slot-label:0.75rem]"
                     onClick={() =>
-                      use(
+                      announce(
                         slot.count != null
                           ? `The item in slot ${index + 1}`
                           : `The action in slot ${index + 1}`
@@ -429,7 +474,7 @@ export default function HotbarDemo() {
                     size="lg"
                     aria-label={`Empty slot ${index + 1}`}
                     disabled
-                    className="invisible size-[3.4375rem]"
+                    className="invisible size-[3.4375rem] [--slot-label:0.75rem]"
                   />
                 )
               })}

@@ -69,10 +69,11 @@ function Toast({
         cn(
           "group/toast pointer-events-auto absolute inset-x-0 z-[calc(100-var(--toast-index))] mx-auto h-(--toast-height) w-fit max-w-full rounded-[0.75rem] outline-none select-none group-data-[align=end]/toast-region:mr-0 group-data-[align=start]/toast-region:ml-0 group-data-[side=bottom]/toast-region:bottom-0 group-data-[side=top]/toast-region:top-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f0e2c5] focus-visible:outline-solid",
           "[translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] [scale:calc(1-var(--toast-index)*0.04)] [--y:calc(var(--toast-index)*0.375rem)] group-data-[side=bottom]/toast-region:[--y:calc(var(--toast-index)*-0.375rem)]",
-          "transition-[translate,scale,opacity,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity",
+          /* A notice fades in and out where it sits; older ones step down the stack on the same quick beat. */
+          "transition-[translate,scale,opacity,height] duration-150 ease-out motion-reduce:transition-none",
           "not-data-front:not-data-expanded:h-(--toast-front-height)",
           "data-expanded:[scale:1] data-expanded:[--y:calc(var(--toast-offset)+var(--toast-index)*0.375rem)] group-data-[side=bottom]/toast-region:data-expanded:[--y:calc(-1*(var(--toast-offset)+var(--toast-index)*0.375rem))]",
-          "data-ending-style:opacity-0 data-starting-style:[scale:0.96] data-starting-style:opacity-0 data-swiping:transition-none"
+          "data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:transition-none"
         ),
         className
       )}
@@ -87,7 +88,7 @@ function ToastContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="toast-content"
       className={cn(
-        "relative flex h-full items-center gap-2.5 rounded-[0.75rem] bg-[rgb(18_13_10/90%)] px-3.5 py-0 shadow-[0_0_6px_3px_rgb(18_13_10/55%)] transition-opacity duration-250 group-not-data-front/toast:opacity-0 group-data-expanded/toast:opacity-100",
+        "relative flex h-full items-center gap-2.5 rounded-[0.75rem] bg-[rgb(18_13_10/90%)] px-3.5 py-0 shadow-[0_0_6px_3px_rgb(18_13_10/55%)] transition-opacity duration-150 group-not-data-front/toast:opacity-0 group-data-expanded/toast:opacity-100 motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -183,7 +184,7 @@ function ToastClose({
     <ToastPrimitive.ToastClose
       aria-label="Close notice"
       className={withBase(
-        "absolute top-1/2 -right-6 grid size-5 -translate-y-1/2 place-items-center rounded-full text-[#f0e2c5] opacity-0 drop-shadow-[0_0_2px_#000] transition-opacity outline-none group-hover/toast:opacity-100 focus-visible:bg-[rgb(18_13_10/90%)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#f0e2c5] focus-visible:outline-solid [&_svg]:size-3.5",
+        "absolute top-1/2 -right-6 grid size-5 -translate-y-1/2 place-items-center rounded-full text-[#f0e2c5] opacity-0 drop-shadow-[0_0_2px_#000] transition-opacity outline-none group-hover/toast:opacity-100 focus-visible:bg-[rgb(18_13_10/90%)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#f0e2c5] focus-visible:outline-solid motion-reduce:transition-none [&_svg]:size-3.5",
         className
       )}
       {...props}
@@ -225,7 +226,7 @@ const TOAST_ICONS = new Map<string, React.ReactElement>([
     <Loader2Icon
       key="loading"
       aria-hidden="true"
-      className="animate-spin text-[#f0e2c5]"
+      className="animate-spin text-[#f0e2c5] motion-reduce:[animation-duration:2.4s]"
     />,
   ],
 ])

@@ -741,7 +741,8 @@ const corner = (
   </svg>
 )
 
-/* The duty's detail card: a parchment window in a bronze frame with vine corners. */
+/* The duty's detail card: a parchment window in a bronze frame with vine corners. Inside the frame the
+   parchment falls off to grey over about 5px (#aca7a1 to #e6dfd7 in the reference). */
 function DutyFinderDetail({
   className,
   children,
@@ -751,7 +752,7 @@ function DutyFinderDetail({
     <section
       data-slot="duty-finder-detail"
       className={cn(
-        "relative isolate flex w-[29.6875rem] shrink-0 flex-col rounded-[0.4rem] border-8 border-transparent px-11 pt-[1.8125rem] pb-5 text-[#333] shadow-[0_0_0_1px_#2d2f2d,inset_0_0_0_1px_#5a4426,inset_0_0_0_3px_#cfc8bc,0_6px_18px_rgb(0_0_0/55%)] [background:linear-gradient(#e6e0d7,#e6e0d7)_padding-box,linear-gradient(160deg,#dcc48e,#8a6a3a_28%,#caa96b_52%,#6f5434_78%,#b8965c)_border-box]",
+        "relative isolate flex w-[29.6875rem] shrink-0 flex-col rounded-[0.4rem] border-8 border-transparent px-11 pt-[1.8125rem] pb-5 text-[#333] shadow-[0_0_0_1px_#2d2f2d,inset_0_0_0_1px_#5a4426,inset_0_0_5px_1px_rgb(60_50_40/55%),0_6px_18px_rgb(0_0_0/55%)] [background:linear-gradient(#e6e0d7,#e6e0d7)_padding-box,linear-gradient(160deg,#dcc48e,#8a6a3a_28%,#caa96b_52%,#6f5434_78%,#b8965c)_border-box]",
         className
       )}
       {...props}

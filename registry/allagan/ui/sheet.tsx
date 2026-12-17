@@ -43,7 +43,7 @@ function SheetOverlay({
   return (
     <SheetPrimitive.DialogBackdrop
       className={withBase(
-        "fixed inset-0 z-50 bg-black/20 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
+        "fixed inset-0 z-50 bg-black/20 xiv-motion-backdrop",
         className
       )}
       {...props}
@@ -54,7 +54,7 @@ function SheetOverlay({
 /*
  * FFXIV has no slide-in drawer: the nearest thing is a full window parked
  * against an edge of the screen, like Portraits or the Gear Set List. The sheet
- * is that window, sliding in from its side.
+ * is that window, opening as windows do: a fast fade from barely smaller, with no slide.
  */
 function SheetContent({
   className,
@@ -73,11 +73,11 @@ function SheetContent({
         data-side={side}
         className={withBase(
           cn(
-            "group/sheet-content xiv-window fixed z-50 flex flex-col gap-3 overflow-y-auto overscroll-contain pb-3.5 text-sm transition-[translate,opacity] duration-200 ease-out outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid data-ending-style:opacity-0 data-starting-style:opacity-0",
-            "data-[side=bottom]:inset-x-2 data-[side=bottom]:bottom-2 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[calc(100%-1rem)] data-[side=bottom]:data-ending-style:translate-y-10 data-[side=bottom]:data-starting-style:translate-y-10",
-            "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:w-3/4 data-[side=left]:data-ending-style:-translate-x-10 data-[side=left]:data-starting-style:-translate-x-10",
-            "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:w-3/4 data-[side=right]:data-ending-style:translate-x-10 data-[side=right]:data-starting-style:translate-x-10",
-            "data-[side=top]:inset-x-2 data-[side=top]:top-2 data-[side=top]:h-auto data-[side=top]:max-h-[calc(100%-1rem)] data-[side=top]:data-ending-style:-translate-y-10 data-[side=top]:data-starting-style:-translate-y-10",
+            "group/sheet-content xiv-window fixed z-50 flex xiv-motion-window flex-col gap-3 overflow-y-auto overscroll-contain pb-3.5 text-sm outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid",
+            "data-[side=bottom]:inset-x-2 data-[side=bottom]:bottom-2 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[calc(100%-1rem)]",
+            "data-[side=left]:inset-y-2 data-[side=left]:left-2 data-[side=left]:w-3/4",
+            "data-[side=right]:inset-y-2 data-[side=right]:right-2 data-[side=right]:w-3/4",
+            "data-[side=top]:inset-x-2 data-[side=top]:top-2 data-[side=top]:h-auto data-[side=top]:max-h-[calc(100%-1rem)]",
             "data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm"
           ),
           className

@@ -82,7 +82,8 @@ type TargetVariant = "target" | "focus" | "target-of-target"
 /*
  * One target: its readout line (level or HP percentage, marker, name) over a
  * thin glowing HP bar. The focus target and the target's own target draw
- * shorter bars in the same style.
+ * shorter bars in the same style. It fades in as it appears: key it by the
+ * target, so a new target fades in and its HP doesn't trail from the last one.
  *
  * Each target is a group named by its visible name, after its own
  * `aria-label` when it has one: "Black Eft", "Target of target Square
@@ -114,7 +115,11 @@ function TargetBarTarget({
         data-variant={variant}
         role="group"
         id={groupId}
-        className={cn(targetVariants({ variant }), className)}
+        className={cn(
+          targetVariants({ variant }),
+          "motion-safe:animate-[xiv-fade-in_150ms_ease-out]",
+          className
+        )}
         {...props}
         aria-labelledby={labelledBy}
       />
@@ -311,7 +316,7 @@ function TargetBarArrow({
       viewBox="0 0 36 24"
       aria-hidden="true"
       className={cn(
-        "mb-[-0.6875rem] h-[1.5625rem] w-[2.4375rem] shrink-0 overflow-visible [filter:drop-shadow(0_0_1px_#04305a)_drop-shadow(0_0_2px_rgb(70_195_255/95%))_drop-shadow(0_0_5px_rgb(40_150_255/60%))]",
+        "mb-[-0.6875rem] h-[1.5625rem] w-[2.4375rem] shrink-0 overflow-visible [filter:drop-shadow(0_0_1px_#04305a)_drop-shadow(0_0_2px_rgb(70_195_255/95%))_drop-shadow(0_0_5px_rgb(40_150_255/60%))] motion-safe:animate-[xiv-fade-in_150ms_ease-out]",
         className
       )}
       {...props}

@@ -13,6 +13,8 @@ export default function ToastDemo() {
   const [toaster] = React.useState(() => createToaster())
   /* Bumped on every use of the action so the flytext plays again. */
   const [cast, setCast] = React.useState(0)
+  /* The buff line waits for the notice, which mounts a frame after it is queued, so the two fade in together. */
+  const [noticed, setNoticed] = React.useState(false)
 
   const announce = React.useCallback(() => {
     toaster(NOTICE, { id: "unspoiled-node", duration: Infinity })
@@ -21,7 +23,11 @@ export default function ToastDemo() {
   /* The scene opens with the notice already up, as in the game when the node is sensed. */
   React.useEffect(() => {
     announce()
-    return () => toaster.dismiss()
+    const frame = requestAnimationFrame(() => setNoticed(true))
+    return () => {
+      cancelAnimationFrame(frame)
+      toaster.dismiss()
+    }
   }, [announce, toaster])
 
   return (
@@ -37,9 +43,11 @@ export default function ToastDemo() {
         aria-hidden="true"
         className="mt-[8.75rem] h-6 w-full [anchor-name:--unspoiled-notice]"
       />
+      {/* Fades in on the notice's own 150ms beat, in place. */}
       <p
         key={cast}
-        className="mt-1.5 flex animate-in items-center gap-1.5 self-end text-[1.0625rem] leading-6 text-[#eef8e6] duration-500 [text-shadow:0_0_1px_#0c1a04,0_0_3px_#4a8a1c] fade-in slide-in-from-bottom-2"
+        data-waiting={noticed ? undefined : ""}
+        className="mt-1.5 flex items-center gap-1.5 self-end text-[1.0625rem] leading-6 text-[#eef8e6] duration-150 ease-out [text-shadow:0_0_1px_#0c1a04,0_0_3px_#4a8a1c] fade-in data-[waiting]:invisible motion-safe:animate-in"
       >
         <IconTile
           aria-hidden="true"

@@ -10,18 +10,22 @@ const actionSlotVariants = cva(
      L 0.84 so it reads on the dark stage, over a dark 2px band that carries it on a pale window.
      Forced colours drop the frame's fill and shadows: the slot keeps a solid edge, keyboard focus a
      Highlight outline, and an unavailable action greys its glyph. */
-  "group/slot relative isolate inline-grid shrink-0 place-items-center overflow-visible rounded-[0.375rem] outline-none select-none focus-visible:shadow-[0_0_0_2px_rgb(0_0_0/80%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_max(l,0.84)_c_h)] focus-visible:outline-solid active:scale-[0.94] forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-disabled:active:scale-100",
+  "group/slot relative isolate inline-grid shrink-0 place-items-center overflow-visible rounded-[0.375rem] outline-none select-none focus-visible:shadow-[0_0_0_2px_rgb(0_0_0/80%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_max(l,0.84)_c_h)] focus-visible:outline-solid forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid",
   {
     variants: {
+      // The keybind, cost and charges scale with the face.
       size: {
         sm: "size-8 [--slot-label:0.5625rem]",
         default: "size-10 [--slot-label:0.6875rem]",
-        lg: "size-12 [--slot-label:0.75rem]",
+        lg: "size-12 [--slot-label:0.825rem]",
       },
     },
     defaultVariants: { size: "default" },
   }
 )
+
+/* How long a use's white flash stays mounted: a little past its 120ms fade. */
+const FLASH_MS = 200
 
 /* Content counts when it draws something, decided once per prop: 0 counts (keybind 0, recast 0,
    cost 0, no charges left). Booleans, null, undefined and the empty string don't, and neither does
@@ -83,6 +87,14 @@ function ActionSlot({
   unavailable = false,
   disabled,
   children,
+  onClick,
+  onPointerDown,
+  onPointerUp,
+  onPointerLeave,
+  onPointerCancel,
+  onKeyDown,
+  onKeyUp,
+  onBlur,
   ...props
 }: ActionSlotProps) {
   // Artwork counts when it is anything React renders, 0 included.
@@ -91,6 +103,23 @@ function ActionSlot({
   const sweep = Number.isFinite(cooldown)
     ? Math.min(1, Math.max(0, cooldown))
     : 0
+  const usable = !empty && !disabled && !unavailable
+  // Held down by pointer, Enter or Space: the icon dips. Each use flashes the icon white; the
+  // count keys the flash so a second use restarts it.
+  const [held, setHeld] = React.useState(false)
+  const [flashes, setFlashes] = React.useState(0)
+  const release = () => setHeld(false)
+  // A slot disabled mid-press may never see its pointerup or keyup: release it as it goes.
+  React.useEffect(() => {
+    if (usable) return () => setHeld(false)
+  }, [usable])
+  // Timed rather than on animationend, which never fires where motion is reduced (the flash is
+  // display: none there).
+  React.useEffect(() => {
+    if (flashes === 0) return
+    const timer = setTimeout(() => setFlashes(0), FLASH_MS)
+    return () => clearTimeout(timer)
+  }, [flashes])
   const id = React.useId()
   const costId = `${id}-cost`
   const keybindId = `${id}-keybind`
@@ -118,6 +147,7 @@ function ActionSlot({
       data-proc={proc ? "" : undefined}
       data-unavailable={unavailable ? "" : undefined}
       data-cooldown={sweep > 0 ? "" : undefined}
+      data-held={held && usable ? "" : undefined}
       disabled={disabled || unavailable}
       focusableWhenDisabled={unavailable && !disabled ? true : undefined}
       // The SDK accepts className as a function of the button state; keep both forms.
@@ -128,11 +158,54 @@ function ActionSlot({
       }
       {...props}
       aria-describedby={describedBy}
+      onPointerDown={(event) => {
+        onPointerDown?.(event)
+        if (usable && event.button === 0 && !event.defaultPrevented)
+          setHeld(true)
+      }}
+      onPointerUp={(event) => {
+        onPointerUp?.(event)
+        release()
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event)
+        release()
+      }}
+      onPointerCancel={(event) => {
+        onPointerCancel?.(event)
+        release()
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (
+          usable &&
+          (event.key === "Enter" || event.key === " ") &&
+          !event.repeat &&
+          !event.defaultPrevented
+        )
+          setHeld(true)
+      }}
+      onKeyUp={(event) => {
+        onKeyUp?.(event)
+        if (event.key === "Enter" || event.key === " ") release()
+      }}
+      onBlur={(event) => {
+        onBlur?.(event)
+        release()
+      }}
+      onClick={(event, details) => {
+        // The result is returned: a Promise keeps the button pending.
+        const result = onClick?.(event, details)
+        // An action still recasting doesn't go off, so it doesn't flash.
+        if (usable && sweep === 0 && !event.defaultPrevented)
+          setFlashes((count) => count + 1)
+        return result
+      }}
     >
       <span
         aria-hidden={empty || undefined}
         className={cn(
-          "absolute inset-0 -z-10 overflow-hidden rounded-[inherit]",
+          "absolute inset-0 -z-10 overflow-hidden rounded-[inherit] transition-[scale,filter] duration-[60ms] ease-out group-data-held/slot:scale-95 group-data-held/slot:brightness-[0.88] motion-reduce:transition-none",
           empty
             ? "bg-[linear-gradient(to_bottom,rgb(46_46_46/88%),rgb(37_38_37/88%))] shadow-[inset_0_0_0_1px_rgb(0_0_0/55%),inset_0_1px_0_1px_rgb(255_255_255/7%)]"
             : "border border-black/85 bg-[#1b1b1b] shadow-[0_1px_2px_rgb(0_0_0/70%)] [&>img]:size-full [&>img]:object-cover [&>svg]:size-full",
@@ -142,6 +215,14 @@ function ActionSlot({
         {children}
         {!empty ? (
           <span className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(to_bottom,rgb(255_255_255/24%),transparent_36%,transparent_70%,rgb(0_0_0/30%))] shadow-[inset_0_0_0_1px_rgb(255_255_255/18%)]" />
+        ) : null}
+        {!empty ? (
+          // The ready flash: held hidden at its peak while the action recasts, it shows and fades
+          // when the recast ends. A transition, so it never plays when the slot first draws.
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-[250ms] ease-out group-data-cooldown/slot:invisible group-data-cooldown/slot:opacity-55 group-data-cooldown/slot:transition-none motion-reduce:hidden forced-colors:hidden"
+          />
         ) : null}
         {sweep > 0 ? (
           // The recast clock: the time still to go is shaded, and the time gone is a
@@ -157,6 +238,14 @@ function ActionSlot({
             />
             <RecastWedge elapsed={1 - sweep} />
           </>
+        ) : null}
+        {flashes > 0 ? (
+          // A use: drawn over the recast clock, which a weaponskill starts as it goes off.
+          <span
+            key={flashes}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 animate-[xiv-flash_120ms_ease-out_forwards] bg-white motion-reduce:hidden forced-colors:hidden"
+          />
         ) : null}
       </span>
       {proc ? (

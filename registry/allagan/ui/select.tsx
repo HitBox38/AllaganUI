@@ -97,7 +97,7 @@ function SelectContent({
       alignOffset={alignOffset}
       alignItemWithTrigger={alignItemWithTrigger}
       className={withBase(
-        "max-h-(--available-height) w-max max-w-(--available-width) min-w-[min(max(9rem,calc(var(--anchor-width)-0.75rem)),var(--available-width))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto xiv-menu px-1 py-1 duration-100 outline-none focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-(--xiv-menu-text) focus-visible:outline-solid data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "max-h-(--available-height) w-max max-w-(--available-width) min-w-[min(max(9rem,calc(var(--anchor-width)-0.75rem)),var(--available-width))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto xiv-menu px-1 py-1 xiv-motion-popup outline-none focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-(--xiv-menu-text) focus-visible:outline-solid",
         className
       )}
       {...props}

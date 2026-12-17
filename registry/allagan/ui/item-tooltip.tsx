@@ -54,10 +54,7 @@ function ItemTooltipContent({
       align={align}
       sideOffset={sideOffset}
       className={withBase(
-        cn(
-          surfaceClassName,
-          "origin-(--transform-origin) transition-opacity duration-100 data-ending-style:opacity-0 data-starting-style:opacity-0"
-        ),
+        cn(surfaceClassName, "origin-(--transform-origin) xiv-motion-popup"),
         className
       )}
       {...props}

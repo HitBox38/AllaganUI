@@ -25,7 +25,7 @@ A shadcn registry that recreates the Final Fantasy XIV interface one-to-one in C
 - `registry/allagan/items/<name>.json`: the item's metadata: `name`, `title`, `description`, `group` (`foundation`, `controls` or `hud`), `order`, `ffxiv` (what the element is called in game), `shadcn` (the shadcn equivalent, or null) and `references` (paths under `research/`).
 - `registry/allagan/examples/<name>-demo.tsx`: the item's demo, a default export. It recreates one of the referenced screenshots with that screenshot's real on-screen text.
 - `research/ui-reference/`: reference screenshots by category, with `INDEX.md` describing each one. Reference only: never ship them.
-- `scripts/build-registry.mjs`: writes `registry.json` and `app/_registry/entries.ts` from the files above. `registry.json` and `entries.ts` are generated; don't edit them.
+- `scripts/build-registry.mjs`: writes `registry.json`, `app/_registry/entries.ts` (item metadata) and `app/_registry/demos.tsx` (each demo behind `next/dynamic`, so a page loads only its own) from the files above. All three are generated; don't edit them.
 - `app/`: the docs site. `/components/<name>` is an item's page, `/preview/<name>` its bare demo for screenshots.
 
 ## Rules for registry files
@@ -42,7 +42,7 @@ A shadcn registry that recreates the Final Fantasy XIV interface one-to-one in C
 
 ```bash
 pnpm dev              # docs site
-pnpm registry:build   # registry.json, entries.ts, then shadcn build into public/r
+pnpm registry:build   # registry.json, entries.ts, demos.tsx, then shadcn build into public/r
 pnpm typecheck        # next typegen && tsc --noEmit
 pnpm lint
 pnpm build

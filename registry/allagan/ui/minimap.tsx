@@ -220,7 +220,7 @@ function MinimapMap({
       >
         <div
           data-slot="minimap-world"
-          className="absolute inset-0 origin-center transition-transform duration-300 ease-out"
+          className="absolute inset-0 origin-center transition-transform duration-300 ease-out motion-reduce:transition-none"
           style={{ transform: `rotate(${rotation}deg) scale(${zoom})` }}
         >
           {children}
@@ -932,7 +932,7 @@ function AreaMapView({
       ) : null}
       <div
         data-slot="area-map-world"
-        className="absolute inset-0 origin-[60%_55%] transition-transform duration-300 ease-out"
+        className="absolute inset-0 origin-[60%_55%] transition-transform duration-300 ease-out motion-reduce:transition-none"
         style={{ transform: `scale(${scale})` }}
       >
         {children}
@@ -1313,7 +1313,7 @@ function AreaMapZoom({
       >
         <span
           data-area-map-zoom-thumb=""
-          className="absolute left-1/2 h-[0.625rem] w-[1.0625rem] -translate-x-1/2 -translate-y-1/2 rounded-[0.1875rem] bg-[radial-gradient(ellipse_at_100%_0,#fccb7d,#efc57a_22%,transparent_62%),radial-gradient(ellipse_at_0_100%,#fdcc7d,#f2c678_28%,transparent_66%),linear-gradient(#a68b5f,#a68b5f)] shadow-[inset_0_1px_0_rgb(255_236_190/45%),inset_0_-1px_0_#896b46,0_0_0_1px_#383326,0_0_1px_2px_rgb(28_24_12/35%)] transition-[top] duration-300 after:absolute after:inset-x-[0.25rem] after:top-1/2 after:h-[2px] after:-translate-y-1/2 after:bg-[#2f2b22] after:shadow-[0_1px_0_#e2d296] after:content-[''] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]"
+          className="absolute left-1/2 h-[0.625rem] w-[1.0625rem] -translate-x-1/2 -translate-y-1/2 rounded-[0.1875rem] bg-[radial-gradient(ellipse_at_100%_0,#fccb7d,#efc57a_22%,transparent_62%),radial-gradient(ellipse_at_0_100%,#fdcc7d,#f2c678_28%,transparent_66%),linear-gradient(#a68b5f,#a68b5f)] shadow-[inset_0_1px_0_rgb(255_236_190/45%),inset_0_-1px_0_#896b46,0_0_0_1px_#383326,0_0_1px_2px_rgb(28_24_12/35%)] transition-[top] duration-300 after:absolute after:inset-x-[0.25rem] after:top-1/2 after:h-[2px] after:-translate-y-1/2 after:bg-[#2f2b22] after:shadow-[0_1px_0_#e2d296] after:content-[''] motion-reduce:transition-none forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]"
           style={{ top: `${(1 - share) * 100}%` }}
         />
       </span>

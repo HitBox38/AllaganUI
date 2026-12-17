@@ -1,17 +1,20 @@
+"use client"
+
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const bannerVariants = cva(
-  "group/banner relative isolate inline-flex flex-col items-center text-center select-none motion-safe:animate-in motion-safe:fade-in-0",
+  "group/banner relative isolate inline-flex flex-col items-center text-center transition-opacity ease-in select-none motion-reduce:transition-none data-closed:opacity-0",
   {
     variants: {
       variant: {
-        /* Zone and duty title cards: gold small caps over a gold rule. */
-        location: "gap-1 font-xiv-serif motion-safe:duration-1000",
+        /* Zone and duty title cards: gold small caps over a gold rule. Nearly full size from the start, so the streak carries the entrance. */
+        location:
+          "gap-1 font-xiv-serif duration-1000 [--xiv-banner-from:1.04] motion-safe:animate-[xiv-banner-in_400ms_ease-out]",
         /* QUEST ACCEPTED / QUEST COMPLETE, in the Cosmic Exploration style. */
         quest:
-          "px-[1.8em] pt-[2.3em] pb-[0.75em] font-xiv-numeric text-[3rem] motion-safe:duration-500 motion-safe:zoom-in-110",
+          "px-[1.8em] pt-[2.3em] pb-[0.75em] font-xiv-numeric text-[3rem] duration-500 motion-safe:animate-[xiv-banner-in_450ms_ease-out]",
       },
     },
     defaultVariants: { variant: "location" },
@@ -19,17 +22,69 @@ const bannerVariants = cva(
 )
 
 type BannerProps = React.ComponentProps<"div"> &
-  VariantProps<typeof bannerVariants>
+  VariantProps<typeof bannerVariants> & {
+    open?: boolean
+    onOpenChangeComplete?: (open: boolean) => void
+  }
 
-/* The large text that flashes up mid-screen: a zone or duty name, or a quest milestone. */
-function Banner({ className, variant = "location", ...props }: BannerProps) {
+/*
+ * The large text that flashes up mid-screen: a zone or duty name, or a quest milestone. It lands
+ * as it mounts; set `open` to false to fade it out, and unmount it in `onOpenChangeComplete`.
+ */
+function Banner({
+  className,
+  variant = "location",
+  open = true,
+  onOpenChangeComplete,
+  ref,
+  ...props
+}: BannerProps) {
+  const node = React.useRef<HTMLDivElement>(null)
+  /* Composed inside a stable callback, so the caller's ref is never read during render. It returns a
+     cleanup, so React detaches through that rather than calling it again with null. */
+  const setRef = React.useCallback(
+    (element: HTMLDivElement | null) => {
+      node.current = element
+      const cleanup = typeof ref === "function" ? ref(element) : undefined
+      if (ref && typeof ref === "object") ref.current = element
+      return () => {
+        node.current = null
+        if (typeof cleanup === "function") cleanup()
+        else if (typeof ref === "function") ref(null)
+        else if (ref) ref.current = null
+      }
+    },
+    [ref]
+  )
+  const settled = React.useRef(open)
+  const complete = React.useEffectEvent((next: boolean) =>
+    onOpenChangeComplete?.(next)
+  )
+
+  React.useEffect(() => {
+    if (settled.current === open || !node.current) return
+    settled.current = open
+    let current = true
+    Promise.allSettled(
+      node.current.getAnimations().map((animation) => animation.finished)
+    ).then(() => {
+      if (current) complete(open)
+    })
+    return () => {
+      current = false
+    }
+  }, [open])
+
   return (
     <div
       role="status"
       data-slot="banner"
       data-variant={variant}
+      data-closed={open ? undefined : ""}
+      aria-hidden={open ? undefined : true}
       className={cn(bannerVariants({ variant }), className)}
       {...props}
+      ref={setRef}
     />
   )
 }
@@ -39,11 +94,13 @@ function LayeredText({
   children,
   back,
   front,
+  streak = false,
   className,
 }: {
   children: React.ReactNode
   back: string
   front: string
+  streak?: boolean
   className?: string
 }) {
   return (
@@ -54,6 +111,15 @@ function LayeredText({
       <span className={cn("relative bg-clip-text text-transparent", front)}>
         {children}
       </span>
+      {streak ? (
+        <span
+          aria-hidden="true"
+          data-slot="banner-streak"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,transparent_43%,#fff_50%,transparent_57%)] bg-size-[300%_100%] bg-clip-text bg-position-[100%_0] bg-no-repeat text-transparent [filter:drop-shadow(0_0_0.06em_#fff)_drop-shadow(0_0_0.15em_rgb(255_255_255/70%))] group-data-[variant=location]/banner:motion-safe:animate-[xiv-banner-streak_900ms_ease-in-out_200ms_backwards] group-data-[variant=quest]/banner:motion-safe:animate-[xiv-banner-streak_650ms_ease-in-out_350ms_backwards]"
+        >
+          {children}
+        </span>
+      ) : null}
     </span>
   )
 }
@@ -93,12 +159,13 @@ function BannerTitle({
       {...props}
     >
       <span className="contents group-data-[variant=quest]/banner:hidden">
-        <LayeredText back={goldBack} front={goldFront}>
+        <LayeredText back={goldBack} front={goldFront} streak>
           {children}
         </LayeredText>
       </span>
       <span className="hidden group-data-[variant=quest]/banner:contents">
         <LayeredText
+          streak
           back="text-[#2a8fd4] [-webkit-text-stroke:0.11em_#2a8fd4] [filter:drop-shadow(0_0_0.12em_rgb(70_170_255/90%))_drop-shadow(0_0_0.3em_rgb(110_190_255/55%))]"
           front="bg-[repeating-linear-gradient(to_bottom,transparent_0_0.05em,rgb(255_255_255/38%)_0.05em_0.08em),linear-gradient(to_bottom,#b8ffe3_15%,#b8fff9_34%,#bdffff_43%,#c4f8ff_52%,#deedff_58%,#e7e7ff_63%,#f4e0ff_68%,#ffdbff_72%,#ffd8ff_78%)] [-webkit-text-stroke:0.05em_rgb(214_236_252/50%)]"
         >

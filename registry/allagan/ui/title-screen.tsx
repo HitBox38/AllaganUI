@@ -64,7 +64,7 @@ const STARFIELD: React.CSSProperties = {
   ].join(", "),
 }
 
-/* The character select screen: a deep blue starfield that the lobby UI floats over. */
+/* The character select screen: a deep blue starfield that the lobby UI floats over. It fades in whole. */
 function TitleScreen({
   className,
   style,
@@ -74,7 +74,7 @@ function TitleScreen({
     <div
       data-slot="title-screen"
       className={cn(
-        "dark relative isolate flex min-h-[24rem] w-full overflow-hidden font-xiv-body text-xiv-lobby-text",
+        "dark relative isolate flex min-h-[24rem] w-full overflow-hidden font-xiv-body text-xiv-lobby-text motion-safe:animate-[xiv-fade-in_200ms_ease-out]",
         className
       )}
       style={{ ...STARFIELD, ...style }}
@@ -321,11 +321,11 @@ function CharacterSelectCharacter({
 }) {
   return (
     <ButtonPrimitive
-      data-slot="character-select-character"
+      data-character-select-item=""
       data-current={selected ? "" : undefined}
       aria-current={selected ? "true" : undefined}
       className={partClass(
-        "group/character flex w-full flex-col items-start rounded-[0.6rem] border border-transparent pt-1 pr-2.5 pb-1.5 pl-[1.1875rem] text-left outline-none hover:border-xiv-lobby-line/70 hover:bg-[radial-gradient(ellipse_at_30%_50%,rgb(40_170_190/22%),transparent_75%)] hover:shadow-[0_0_8px_1px_rgb(70_220_210/45%),inset_0_0_10px_rgb(70_220_210/25%)] focus-visible:border-xiv-lobby-line focus-visible:shadow-[0_0_8px_color-mix(in_oklab,var(--xiv-lobby-glow)_60%,transparent)] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[current]:border-[CanvasText]",
+        "group/character relative isolate flex w-full flex-col items-start rounded-[0.6rem] border border-transparent pt-1 pr-2.5 pb-1.5 pl-[1.1875rem] text-left transition-[border-color,box-shadow] duration-100 outline-none before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_at_30%_50%,rgb(40_170_190/22%),transparent_75%)] before:opacity-0 before:transition-opacity before:duration-100 hover:border-xiv-lobby-line/70 hover:shadow-[0_0_8px_1px_rgb(70_220_210/45%),inset_0_0_10px_rgb(70_220_210/25%)] hover:before:opacity-100 focus-visible:border-xiv-lobby-line focus-visible:shadow-[0_0_8px_color-mix(in_oklab,var(--xiv-lobby-glow)_60%,transparent)] motion-reduce:transition-none motion-reduce:before:transition-none forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[current]:border-[CanvasText]",
         className
       )}
       {...props}

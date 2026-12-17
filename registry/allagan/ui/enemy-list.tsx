@@ -102,7 +102,7 @@ function EnemyListItem({
           // height and gone by 171px, rim and all.
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 bottom-px -z-10 rounded-[0.25rem] bg-[linear-gradient(to_bottom,rgb(80_40_0/30%),rgb(80_40_0/10%)_25%,transparent_45%,transparent_55%,rgb(80_40_0/10%)_75%,rgb(80_40_0/30%)),linear-gradient(to_right,#837a52,#8d8058_12%)] [mask-image:linear-gradient(to_right,black_48%,rgb(0_0_0/45%)_66%,transparent_82%)] shadow-[inset_0_0_0_1px_#c4bb8e] forced-colors:border-2 forced-colors:border-[Highlight] forced-colors:[mask-image:none]"
+            className="pointer-events-none absolute inset-x-0 top-0 bottom-px -z-10 rounded-[0.25rem] bg-[linear-gradient(to_bottom,rgb(80_40_0/30%),rgb(80_40_0/10%)_25%,transparent_45%,transparent_55%,rgb(80_40_0/10%)_75%,rgb(80_40_0/30%)),linear-gradient(to_right,#837a52,#8d8058_12%)] [mask-image:linear-gradient(to_right,black_48%,rgb(0_0_0/45%)_66%,transparent_82%)] shadow-[inset_0_0_0_1px_#c4bb8e] motion-safe:animate-[xiv-fade-in_150ms_ease-out] forced-colors:border-2 forced-colors:border-[Highlight] forced-colors:[mask-image:none]"
           />
         ) : null}
         {children}
@@ -247,6 +247,8 @@ function EnemyListCast({
   return (
     <Gauge
       tone="neutral"
+      // A new cast starts from empty: no trail of the last one.
+      trail="none"
       variant="glow"
       aria-label={named ? undefined : "Cast"}
       className={withBase(
@@ -255,7 +257,7 @@ function EnemyListCast({
       )}
       trackClassName={cn(barTrackClassName, trackClassName)}
       indicatorClassName={cn(
-        "rounded-none bg-[#d2d1d2] bg-none shadow-none",
+        "rounded-none bg-[#d2d1d2] bg-none shadow-none duration-100 ease-linear",
         indicatorClassName
       )}
       {...props}

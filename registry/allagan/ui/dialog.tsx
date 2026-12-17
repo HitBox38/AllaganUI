@@ -48,7 +48,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.DialogBackdrop
       className={withBase(
-        "fixed inset-0 bg-black/30 duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards",
+        "fixed inset-0 bg-black/30 xiv-motion-backdrop",
         className
       )}
       {...props}
@@ -112,7 +112,7 @@ function DialogContent({
             "group/dialog-content fixed top-1/2 left-1/2 flex max-h-[calc(100%-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto overscroll-contain px-3.5 pb-3.5 text-sm outline-none sm:max-w-md",
             /* The window takes focus itself when it holds nothing focusable: a solid ring inside its frame, cyan on the lobby panel. */
             "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid data-[variant=lobby]:focus-visible:outline-[#7dd0f8]",
-            "duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95",
+            "xiv-motion-window",
             dialogVariants[variant]
           ),
           className

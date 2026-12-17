@@ -6,7 +6,10 @@ function Window({ className, ...props }: React.ComponentProps<"section">) {
   return (
     <section
       data-slot="window"
-      className={cn("xiv-window flex min-w-0 flex-col text-sm", className)}
+      className={cn(
+        "xiv-window flex min-w-0 flex-col text-sm motion-safe:animate-[xiv-window-open_110ms_ease-out]",
+        className
+      )}
       {...props}
     />
   )
@@ -240,7 +243,7 @@ function WindowClose({
 /* Keyboard focus keeps the ring-coloured glow and adds a solid 2px ring (3.4:1 or better against
    the title bar in every theme); in forced colours, where the glow is dropped, a Highlight outline. */
 const windowCloseClassName =
-  "-mr-1 inline-grid size-5 shrink-0 place-items-center rounded-sm opacity-90 outline-none transition-[filter,opacity] hover:opacity-100 hover:drop-shadow-[0_0_3px_rgb(255_230_160/70%)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:drop-shadow-[0_0_3px_var(--ring)] active:translate-y-px forced-colors:focus-visible:outline-[Highlight]"
+  "-mr-1 inline-grid size-5 shrink-0 place-items-center rounded-sm opacity-90 outline-none transition-[filter,opacity] hover:opacity-100 motion-reduce:transition-none hover:drop-shadow-[0_0_3px_rgb(255_230_160/70%)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:drop-shadow-[0_0_3px_var(--ring)] motion-safe:active:translate-y-px forced-colors:focus-visible:outline-[Highlight]"
 
 export {
   Window,

@@ -429,7 +429,7 @@ function PaginationArrow({ className, ...props }: React.ComponentProps<"svg">) {
         d="M27 1.5v17L1.5 10z"
         strokeWidth="1.25"
         strokeLinejoin="round"
-        className="transition-[fill]"
+        className="transition-[fill] motion-reduce:transition-none"
         style={{ fill: arrowFill, stroke: arrowStroke }}
       />
     </svg>

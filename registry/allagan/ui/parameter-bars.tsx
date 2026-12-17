@@ -187,9 +187,9 @@ const figureEdge =
   "[text-shadow:-1px_0_1px_rgb(70_52_28/92%),1px_0_1px_rgb(70_52_28/92%),0_-1px_1px_rgb(70_52_28/92%),0_1px_1px_rgb(70_52_28/92%),0_0_3px_rgb(0_0_0/70%),0_0_5px_rgb(0_0_0/40%)]"
 
 /*
- * One framed gauge with its label and the value set large beneath. The
- * figures' tops reach 1–3px into the frame's lower rim (0.14–0.2 of their
- * height on the two crops).
+ * One framed gauge with its label and the value set large beneath. On the
+ * manual the figures' tops stand one pixel above the frame's lower gold rim,
+ * just under the fill.
  */
 function ParameterBar({
   kind = "hp",
@@ -243,7 +243,7 @@ function ParameterBar({
     >
       {/* In forced colours the figures' text plates would cut the bar, so
           they drop clear of it. */}
-      <div className="relative z-10 -mt-2 grid grid-cols-[2.75rem_1fr] items-end px-0.5 forced-colors:mt-2.5">
+      <div className="relative z-10 -mt-[0.3125rem] grid grid-cols-[2.75rem_1fr] items-end px-0.5 forced-colors:mt-2.5">
         <MeterLabel
           className={cn(
             "xiv-wide text-[1.0625rem] leading-none tracking-[0.1em] text-white",
@@ -327,7 +327,7 @@ function ParameterBarsExp({
       data-slot="parameter-bars-exp"
       data-rested={rested ? "" : undefined}
       className={cn(
-        "col-span-full row-start-3 grid grid-cols-[1fr_auto] items-center gap-x-1.5 pt-3.5",
+        "col-span-full row-start-3 grid grid-cols-[1fr_auto] items-center gap-x-1.5 pt-[0.6875rem]",
         className
       )}
     >

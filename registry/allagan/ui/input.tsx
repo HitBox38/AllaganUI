@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const inputVariants = cva(
-  "w-full min-w-0 px-1.5 font-xiv-body text-[0.75rem] transition-[box-shadow,filter] duration-100 outline-none selection:[text-shadow:none] file:mr-2 file:h-full file:border-0 file:bg-transparent file:text-xs file:text-xiv-text placeholder:text-xiv-placeholder disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--xiv-error),0_0_4px_var(--xiv-error)] forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:aria-invalid:outline-dashed",
+  "w-full min-w-0 px-1.5 font-xiv-body text-[0.75rem] transition-[box-shadow,filter] duration-100 outline-none selection:[text-shadow:none] file:mr-2 file:h-full file:border-0 file:bg-transparent file:text-xs file:text-xiv-text placeholder:text-xiv-placeholder disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--xiv-error),0_0_4px_var(--xiv-error)] motion-reduce:transition-none forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:aria-invalid:outline-dashed",
   {
     variants: {
       variant: {

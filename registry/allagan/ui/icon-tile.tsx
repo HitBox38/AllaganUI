@@ -29,6 +29,12 @@ const ICON_TONES = {
 
 type IconTone = keyof typeof ICON_TONES
 
+/* Over the art tones: a narrow reflection under the top edge and a darker falloff into the
+   corners, so the depth doesn't rest on the bright centre alone. */
+const ICON_GLOSS =
+  "linear-gradient(to bottom, transparent 3%, rgb(255 255 255 / 26%) 6%, rgb(255 255 255 / 7%) 18%, transparent 26%), radial-gradient(farthest-corner at 50% 42%, transparent 52%, rgb(0 0 0 / 34%))"
+const FLAT_TONES = new Set<IconTone>(["empty", "lacquer", "plate"])
+
 type IconTileProps = React.ComponentProps<"span"> & {
   tone?: IconTone
   /* Stand-in art: a lucide icon element (`<Shield />`) or component (`Shield`). Pass the element from Server Components. */
@@ -58,7 +64,12 @@ function IconTile({
         "relative inline-grid size-full place-items-center overflow-hidden text-[#fff8e4] *:[grid-area:1/1] [&>svg]:size-[58%] [&>svg]:[stroke-width:2.25] [&>svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/85%)]",
         className
       )}
-      style={{ background: ICON_TONES[tone], ...style }}
+      style={{
+        background: FLAT_TONES.has(tone)
+          ? ICON_TONES[tone]
+          : `${ICON_GLOSS}, ${ICON_TONES[tone]}`,
+        ...style,
+      }}
       {...props}
     >
       {React.isValidElement(icon) ? (
