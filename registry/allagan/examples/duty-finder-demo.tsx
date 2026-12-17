@@ -303,7 +303,54 @@ const DUTY_NAMES: Record<string, string> = {
   frontline: "Frontline",
 }
 
-/* An icon-only button, named by the floating white label the game shows on hover. */
+/*
+ * Stand-in art for the Expert banner, not the game's: a muted crag line behind a dark foreground
+ * along the lower third, with a few cream rim lights, so the warm card reads as a scene.
+ */
+function ExpertArt() {
+  return (
+    <svg
+      viewBox="0 0 372 115"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      className="absolute inset-0 size-full forced-colors:hidden"
+    >
+      <path
+        d="M0 115L0 72L8 69L15 71L22 62L27 64L33 55L38 58L44 52L50 57L55 56L60 46L63 45L66 48L69 44L72 47L74 58L82 60L90 57L97 63L106 60L114 66L124 62L131 64L140 57L147 59L156 52L163 55L170 48L176 50L184 43L190 45L197 37L203 39L208 30L212 31L216 24L219 26L222 22L226 27L230 33L236 32L241 40L249 43L256 41L263 49L272 47L279 54L288 52L296 58L305 55L313 61L322 58L330 63L340 60L348 65L357 62L365 66L372 64L372 115Z"
+        fill="#a64d28"
+        opacity="0.92"
+      />
+      <path
+        d="M0 115L0 80L6 76L12 70L17 72L22 68L28 74L36 79L46 83L58 86L70 84L82 88L96 87L108 90L122 88L136 91L150 89L164 92L178 90L192 87L206 89L220 86L234 88L248 84L260 85L272 81L284 82L296 78L306 79L316 74L324 75L331 69L337 71L343 66L350 70L357 73L364 72L372 75L372 115Z"
+        fill="#502819"
+        opacity="0.45"
+      />
+      <g fill="#fbe8c0">
+        <path
+          d="M176 50L184 43L190 45L197 37L203 39L208 30L212 31L216 24L219 26L222 22L219 26.8L216 25.2L212 32.7L208 32L203 41L197 38.7L190 46.2L184 43.8Z"
+          opacity="0.6"
+        />
+        <path
+          d="M44 52L50 57L55 56L60 46L63 45L66 48L69 44L66 48.8L63 46.4L60 47.8L55 57.4L50 57.8Z"
+          opacity="0.5"
+        />
+        <path
+          d="M124 62L131 64L140 57L147 59L156 52L163 55L170 48L163 55.6L156 53.1L147 60.4L140 58.1L131 64.6Z"
+          opacity="0.35"
+        />
+        <path
+          d="M0 80L6 76L12 70L17 72L22 68L17 73L12 71.6L6 77Z"
+          opacity="0.4"
+        />
+        <path
+          d="M306 79L316 74L324 75L331 69L337 71L343 66L337 71.8L331 70.4L324 76.4L316 74.8Z"
+          opacity="0.35"
+        />
+      </g>
+    </svg>
+  )
+}
+
 /*
  * The badge beside the settings button: a gold swallowtail ribbon behind a blue pennant, drawn from the
  * reference at 22px. Icon art, so it keeps the game's colours in every theme.
@@ -330,6 +377,7 @@ function PennantBadge(props: React.ComponentProps<"svg">) {
   )
 }
 
+/* An icon-only button, named by the floating white label the game shows on hover. */
 function Labelled({
   label,
   children,
@@ -684,7 +732,9 @@ export default function DutyFinderDemo() {
             >
               Duty Roulette: Expert
             </DutyFinderDetailHeader>
-            <DutyFinderDetailBanner stars={3} />
+            <DutyFinderDetailBanner stars={3}>
+              <ExpertArt />
+            </DutyFinderDetailBanner>
             <DutyFinderDetailHeading icon={<CoinsIcon />}>
               Reward
             </DutyFinderDetailHeading>

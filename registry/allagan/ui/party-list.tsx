@@ -60,7 +60,8 @@ function PartyListTitle({ className, ...props }: React.ComponentProps<"h2">) {
     <h2
       data-slot="party-list-title"
       className={cn(
-        "-ml-2.5 origin-left scale-x-[1.1] xiv-wide text-[1.03125rem] leading-none tracking-[0.12em] text-[#fffaf0] [-webkit-text-stroke:0.5px_currentColor] [text-shadow:0_0_1px_#000,0_1px_1px_#000,0_0_3px_rgb(120_90_40/70%)]",
+        // On the guide the letters are thin, wide and set close: little tracking, a wider stretch.
+        "-ml-2.5 origin-left scale-x-[1.14] xiv-wide text-[1.03125rem] leading-none tracking-[0.08em] text-[#fffaf0] [text-shadow:0_0_1px_#000,0_1px_1px_#000,0_0_3px_rgb(120_90_40/70%)]",
         className
       )}
       {...props}

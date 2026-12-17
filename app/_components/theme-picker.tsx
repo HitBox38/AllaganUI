@@ -62,7 +62,7 @@ function ThemePicker() {
       <select
         value={value}
         onChange={(event) => choose(event.target.value as XivTheme)}
-        className="h-6 cursor-pointer xiv-button-face rounded-full px-3 text-xs"
+        className="h-6 cursor-pointer xiv-button-face rounded-full px-3 text-xs outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid max-lg:h-10"
       >
         {THEMES.map((theme) => (
           <option

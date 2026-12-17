@@ -1,7 +1,7 @@
 {
   "name": "switch",
   "title": "Switch",
-  "description": "FFXIV has no sliding switch. Its one two-state control is the gamepad/mouse mode rocker at the top of Character Configuration's icon rail, so Switch draws that: a gold-rimmed housing split into two halves, the active half pressed in and lit cyan and the other raised as a silver key. Vertical by default, as in the game, or horizontal; pass uncheckedIcon and checkedIcon for the halves' art. Settings themselves are Checkboxes in the game.",
+  "description": "The gamepad/mouse mode rocker from the top of Character Configuration's icon rail: a paddle in a gold-rimmed housing that pivots like a light switch, the end that is on lit cyan and flush, the other raised as a silver key. Press the raised end to rock it over; Space and a wrapping label also toggle it.",
   "group": "controls",
   "order": 77,
   "ffxiv": "Gamepad/mouse mode toggle (Character Configuration icon rail)",

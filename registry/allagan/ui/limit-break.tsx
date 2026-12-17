@@ -158,24 +158,34 @@ function LimitBreakBars({ bars, charge }: { bars: number; charge: number }) {
               )}
             />
             <span className="absolute inset-x-[calc(var(--lb-slant)*1.75)] inset-y-[0.21875rem] overflow-hidden rounded-full bg-[linear-gradient(to_bottom,#1a232d,#30445e_45%,#263648)] shadow-[inset_0_0_0_1px_#3a3020,0_0_0_1px_rgb(70_55_25/80%)] forced-colors:bg-[Canvas] forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid">
+              {/* The charge ticks up in a short straight step, as the game's chunks jump. */}
               <span
                 className={cn(
-                  "block h-full rounded-full transition-[width] duration-500 ease-out forced-colors:bg-[Highlight]",
+                  "block h-full rounded-full transition-[width] duration-[120ms] ease-linear motion-reduce:transition-none forced-colors:bg-[Highlight]",
                   fill >= 1
                     ? "bg-xiv-lb bg-[linear-gradient(to_bottom,rgb(45_40_0/70%),rgb(45_40_0/40%)_14%,rgb(255_255_255/12%)_26%,rgb(255_255_255/45%)_36%,rgb(255_255_255/40%)_72%,rgb(60_50_0/12%)_84%,rgb(60_50_0/28%)_94%)]"
                     : "bg-[linear-gradient(to_bottom,rgb(0_20_40/55%),transparent_30%,transparent_80%,rgb(0_20_40/25%)),linear-gradient(to_right,#0f8ee0,#4fdbf8)]"
                 )}
                 style={{ width: `${fill * 100}%` }}
               />
+              {/* The fill flash: held hidden at its peak while the bar fills, it shows and fades as
+                  the bar turns full. A transition, so a bar that is full when it first draws never flashes. */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none invisible absolute inset-0 bg-[#fffbe6] opacity-85 group-data-[full]/bar:visible group-data-[full]/bar:opacity-0 group-data-[full]/bar:transition-opacity group-data-[full]/bar:duration-200 group-data-[full]/bar:ease-out motion-reduce:hidden forced-colors:hidden"
+              />
+              {fill >= 1 ? (
+                // Then a pale band crosses the full bar every 2.4s.
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full animate-[xiv-lb-sheen_2.4s_linear_200ms_infinite] bg-[linear-gradient(100deg,transparent_30%,rgb(255_255_235/70%)_50%,transparent_70%)] motion-reduce:hidden forced-colors:hidden"
+                />
+              ) : null}
             </span>
             {/* The full bar's end mark, drawn only in forced colours. */}
             <span
               data-slot="limit-break-bar-full-mark"
               className="absolute top-1/2 right-[calc(var(--lb-slant)*0.5)] hidden size-2 -translate-y-1/2 bg-[CanvasText] forced-colors:group-data-[full]/bar:block"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-0 [background:radial-gradient(ellipse_at_center,rgb(255_255_190/35%),transparent_70%)] group-data-[full]/bar:opacity-100 motion-safe:group-data-[full]/bar:animate-[xiv-pulse_1.6s_ease-in-out_infinite]"
             />
           </span>
         )

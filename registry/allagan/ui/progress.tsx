@@ -49,7 +49,6 @@ function Progress({
     : undefined
   return (
     <ProgressRoot
-      data-slot="progress"
       data-tone={tone}
       className={withBase(
         "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center has-data-[slot=progress-label]:gap-y-0.5 has-data-[slot=progress-value]:gap-x-2",
@@ -81,7 +80,6 @@ function ProgressTrack({
   const { tone } = React.useContext(ProgressContext)
   return (
     <ProgressTrackPrimitive
-      data-slot="progress-track"
       className={withBase(
         cn(
           "relative col-start-1 row-start-2 flex h-3 w-full items-center overflow-hidden rounded-full forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid",
@@ -103,10 +101,9 @@ function ProgressIndicator({
   const { tone } = React.useContext(ProgressContext)
   return (
     <ProgressIndicatorPrimitive
-      data-slot="progress-indicator"
       className={withBase(
         cn(
-          "h-full rounded-full transition-[width] duration-300 ease-out data-indeterminate:w-full data-indeterminate:animate-[xiv-shine_1.6s_linear_infinite] data-indeterminate:bg-[length:50%_100%] data-indeterminate:bg-no-repeat forced-colors:bg-[CanvasText] forced-colors:data-indeterminate:bg-transparent forced-colors:data-indeterminate:bg-[linear-gradient(90deg,transparent,CanvasText,transparent)] forced-colors:data-indeterminate:[forced-color-adjust:none]",
+          "h-full rounded-full transition-[width] duration-300 ease-out data-indeterminate:w-full data-indeterminate:animate-[xiv-shine_1.6s_linear_infinite] data-indeterminate:bg-[length:50%_100%] data-indeterminate:bg-no-repeat motion-reduce:transition-none motion-reduce:data-indeterminate:animate-none forced-colors:bg-[CanvasText] forced-colors:data-indeterminate:bg-transparent forced-colors:data-indeterminate:bg-[linear-gradient(90deg,transparent,CanvasText,transparent)] forced-colors:data-indeterminate:[forced-color-adjust:none]",
           tone
             ? "bg-(image:--gauge-fill) shadow-[inset_0_1px_0_rgb(255_255_255/45%),inset_0_-1px_0_rgb(0_0_0/35%)] data-indeterminate:bg-[linear-gradient(90deg,transparent,var(--gauge-glow),transparent)]"
             : "bg-[linear-gradient(to_bottom,#ffffff,#f4f4f4_60%,#dedede)] shadow-[0_0_2px_rgb(255_255_255/25%)] data-indeterminate:bg-[linear-gradient(90deg,transparent,#ffffff,transparent)]"
@@ -124,7 +121,6 @@ function ProgressLabel({
 }: React.ComponentProps<typeof ProgressLabelPrimitive>) {
   return (
     <ProgressLabelPrimitive
-      data-slot="progress-label"
       className={withBase(
         "col-start-1 row-start-1 text-[0.8125rem] leading-tight text-xiv-label xiv-outline",
         className
@@ -141,7 +137,6 @@ function ProgressValue({
 }: React.ComponentProps<typeof ProgressValuePrimitive>) {
   return (
     <ProgressValuePrimitive
-      data-slot="progress-value"
       className={withBase(
         "col-start-2 row-start-2 font-xiv-body text-[0.9375rem] leading-none text-xiv-text tabular-nums xiv-outline",
         className

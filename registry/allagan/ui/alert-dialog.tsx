@@ -40,7 +40,7 @@ function AlertDialogOverlay({
   return (
     <AlertDialogPrimitive.AlertDialogBackdrop
       className={withBase(
-        "fixed inset-0 isolate z-50 bg-black/25 duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards",
+        "fixed inset-0 isolate z-50 bg-black/25 xiv-motion-backdrop",
         className
       )}
       {...props}
@@ -70,7 +70,7 @@ function AlertDialogContent({
         className={withBase(
           cn(
             "group/alert-dialog-content xiv-window fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100%-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-1.5 overflow-y-auto overscroll-contain px-[1.4375rem] pt-4 pb-2.5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid data-[size=default]:sm:max-w-[23rem] data-[size=sm]:sm:max-w-xs",
-            "duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:fill-mode-forwards data-closed:zoom-out-95"
+            "xiv-motion-window"
           ),
           className
         )}
@@ -188,7 +188,7 @@ function AlertDialogAction({
 }: React.ComponentProps<typeof Button>) {
   return (
     <Button
-      data-slot="alert-dialog-action"
+      data-alert-dialog-action=""
       className={withBase("h-5 min-w-[5.5rem]", className)}
       {...props}
     />

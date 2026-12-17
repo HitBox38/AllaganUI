@@ -311,10 +311,13 @@
       "xiv-tab-top": "#7b7c7b",
       "xiv-tab-mid": "#5a5b5a",
       "xiv-tab-bottom": "#3f403f",
-      "xiv-tab-face-top": "#5b5c5b",
-      "xiv-tab-face-stop": "20%",
-      "xiv-tab-face-mid": "#3a3939",
-      "xiv-tab-face-bottom": "#353535",
+      "xiv-tab-face-top": "#696869",
+      "xiv-tab-face-stop": "45%",
+      "xiv-tab-face-mid": "#565556",
+      "xiv-tab-face-shelf": "#383738",
+      "xiv-tab-face-shelf-stop": "52%",
+      "xiv-tab-face-bottom": "#454444",
+      "xiv-tab-rest-edge": "#272627",
       "xiv-tab-active-top": "#3d3d3d",
       "xiv-tab-active-mid": "#1d1d1d",
       "xiv-tab-active-bottom": "#0c0c0c",
@@ -324,7 +327,7 @@
       "xiv-tab-text-shadow": "rgb(0 0 0 / 90%)",
       "xiv-tab-mark": "#5a5c59",
       "xiv-tab-hover-lift": "1.2",
-      "xiv-tab-hover-edge": "var(--xiv-tab-edge)",
+      "xiv-tab-hover-edge": "var(--xiv-tab-rest-edge)",
       "xiv-check-rim": "#6a645e",
       "xiv-socket-edge": "rgb(0 0 0 / 12%)",
       "xiv-title": "#dcdcdc",
@@ -349,7 +352,7 @@
       "xiv-field-selection-text": "#231200",
       "xiv-scroll": "#989898",
       "xiv-rule-dark": "#232323",
-      "xiv-rule-light": "#3e3e3e",
+      "xiv-rule-light": "#505050",
       "xiv-inset": "#4a494a",
       "xiv-inset-edge": "#2a2a2b",
       "xiv-button-top": "#555455",
@@ -358,6 +361,10 @@
       "xiv-button-text": "#f7f7f7",
       "xiv-button-text-dim": "#c4c4c4",
       "xiv-button-gloss": "1",
+      "xiv-button-face-top": "#636263",
+      "xiv-button-face-mid": "#515051",
+      "xiv-button-face-shelf": "#383738",
+      "xiv-button-face-bottom": "#454444",
       "xiv-noise-opacity": "0.06",
       "xiv-menu-shade": "45%",
       "xiv-positive": "#8ef067",
@@ -494,8 +501,8 @@
     "@utility xiv-button-face": {
       "border": "1px solid var(--xiv-button-edge)",
       "border-radius": "999px",
-      "background": "linear-gradient(\n      to bottom,\n      transparent,\n      rgb(255 255 255 / calc(var(--xiv-button-gloss, 0) * 4%)) 12%,\n      rgb(0 0 0 / calc(var(--xiv-button-gloss, 0) * 22%)) 58%,\n      rgb(255 255 255 / calc(var(--xiv-button-gloss, 0) * 2%)) 82%,\n      rgb(0 0 0 / calc(var(--xiv-button-gloss, 0) * 20%))\n    ),\n    linear-gradient(to bottom, var(--xiv-button-top), var(--xiv-button-bottom))",
-      "box-shadow": "inset 0 1px 0 rgb(255 255 255 / 14%),\n    0 1px 1px rgb(0 0 0 / 40%)",
+      "background": "linear-gradient(\n    in srgb to bottom,\n    color-mix(\n      in srgb,\n      var(--xiv-button-face-top, transparent)\n        calc(var(--xiv-button-gloss, 0) * 100%),\n      var(--xiv-button-top)\n    ),\n    color-mix(\n        in srgb,\n        var(--xiv-button-face-mid, transparent)\n          calc(var(--xiv-button-gloss, 0) * 100%),\n        color-mix(in srgb, var(--xiv-button-top), var(--xiv-button-bottom) 45%)\n      )\n      45%,\n    color-mix(\n        in srgb,\n        var(--xiv-button-face-shelf, transparent)\n          calc(var(--xiv-button-gloss, 0) * 100%),\n        color-mix(in srgb, var(--xiv-button-top), var(--xiv-button-bottom) 52%)\n      )\n      52%,\n    color-mix(\n      in srgb,\n      var(--xiv-button-face-bottom, transparent)\n        calc(var(--xiv-button-gloss, 0) * 100%),\n      var(--xiv-button-bottom)\n    )\n  )",
+      "box-shadow": "inset 0 1px 0 rgb(255 255 255 / calc(14% + var(--xiv-button-gloss, 0) * 8%)),\n    0 1px 1px rgb(0 0 0 / 40%)",
       "color": "var(--xiv-button-text)",
       "text-shadow": "0 1px 1px var(--xiv-outline)"
     },
@@ -572,6 +579,189 @@
       },
       "to": {
         "background-position": "200% 0"
+      }
+    },
+    "@property --xiv-switch-ink": {
+      "syntax": "\"<color>\"",
+      "inherits": "true",
+      "initial-value": "#494949"
+    },
+    "@property --xiv-switch-detail": {
+      "syntax": "\"<color>\"",
+      "inherits": "true",
+      "initial-value": "#c4c4c4"
+    },
+    "@keyframes xiv-gauge-gain": {
+      "65%": {
+        "opacity": "1"
+      },
+      "to": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes xiv-gauge-sweep": {
+      "from": {
+        "translate": "-66.667% 0"
+      }
+    },
+    "@keyframes xiv-flash": {
+      "from": {
+        "opacity": "var(--xiv-flash-peak, 0.55)"
+      },
+      "to": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes xiv-lb-sheen": {
+      "from": {
+        "translate": "-100% 0"
+      },
+      "20%, to": {
+        "translate": "100% 0"
+      }
+    },
+    "@keyframes xiv-status-edge": {
+      "0%, 60%, to": {
+        "opacity": "0"
+      },
+      "15%, 35%": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes xiv-cast-done": {
+      "from": {
+        "filter": "brightness(1.9) drop-shadow(0 0 4px rgb(255 238 190 / 90%))"
+      }
+    },
+    "@keyframes xiv-cast-flash": {
+      "from": {
+        "opacity": "0.9"
+      },
+      "to": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes xiv-pop-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "scale(var(--xiv-pop-from, 1.3))"
+      }
+    },
+    "@keyframes xiv-fly": {
+      "0%": {
+        "opacity": "0",
+        "transform": "scale(var(--xiv-pop-from, 1.3))",
+        "animation-timing-function": "ease-out"
+      },
+      "9%": {
+        "opacity": "1",
+        "transform": "none",
+        "animation-timing-function": "linear"
+      },
+      "55%": {
+        "opacity": "1"
+      },
+      "100%": {
+        "opacity": "0",
+        "transform": "translateY(-2.5rem)"
+      }
+    },
+    "@keyframes xiv-fly-still": {
+      "0%, 99%": {
+        "opacity": "1"
+      },
+      "100%": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes xiv-fade-in": {
+      "from": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes xiv-window-open": {
+      "from": {
+        "opacity": "0",
+        "scale": "0.98"
+      }
+    },
+    "@utility xiv-motion-window": {
+      "transition-property": "opacity, scale",
+      "transition-duration": "110ms",
+      "transition-timing-function": "ease-out",
+      "&:is([data-starting-style], [data-ending-style])": {
+        "opacity": "0",
+        "scale": "0.98"
+      },
+      "&[data-ending-style]": {
+        "transition-duration": "80ms",
+        "transition-timing-function": "ease-in"
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        "transition": "none"
+      }
+    },
+    "@utility xiv-motion-backdrop": {
+      "transition": "opacity 110ms ease-out",
+      "&:is([data-starting-style], [data-ending-style])": {
+        "opacity": "0"
+      },
+      "&[data-ending-style]": {
+        "transition-duration": "80ms",
+        "transition-timing-function": "ease-in"
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        "transition": "none"
+      }
+    },
+    "@utility xiv-motion-popup": {
+      "transition": "opacity 90ms ease-out",
+      "&:is([data-starting-style], [data-ending-style])": {
+        "opacity": "0"
+      },
+      "&[data-ending-style]": {
+        "transition-duration": "70ms",
+        "transition-timing-function": "ease-in"
+      },
+      "&[data-instant]": {
+        "transition": "none"
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        "transition": "none"
+      }
+    },
+    "@utility xiv-motion-pop": {
+      "transition-property": "opacity, scale",
+      "transition-duration": "100ms",
+      "transition-timing-function": "ease-out",
+      "&[data-starting-style]": {
+        "opacity": "0",
+        "scale": "0.6"
+      },
+      "&[data-ending-style]": {
+        "transition": "none"
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        "transition": "none"
+      }
+    },
+    "@keyframes xiv-banner-in": {
+      "from": {
+        "opacity": "0",
+        "scale": "var(--xiv-banner-from, 1.15)"
+      }
+    },
+    "@keyframes xiv-banner-streak": {
+      "from": {
+        "background-position": "100% 0"
+      },
+      "to": {
+        "background-position": "0% 0"
+      }
+    },
+    "@keyframes xiv-bob": {
+      "50%": {
+        "translate": "0 0.1875rem"
       }
     },
     "@layer base": {

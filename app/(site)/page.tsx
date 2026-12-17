@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { SiteShell } from "@/app/_components/site-shell"
+import { CopyCommand } from "@/app/_components/copy-command"
 import { registryEntries } from "@/app/_registry/entries"
 
 const GROUPS = [
@@ -25,7 +25,7 @@ const GROUPS = [
 
 export default function Home() {
   return (
-    <SiteShell>
+    <>
       <header className="flex flex-col gap-3">
         <h1 className="xiv-heading text-5xl text-xiv-gold">AllaganUI</h1>
         <p className="max-w-3xl text-base xiv-outline">
@@ -33,10 +33,7 @@ export default function Home() {
           CSS and SVG, built on Vercel&apos;s UI SDK. Every item installs with
           the shadcn CLI and follows all eight in-game themes.
         </p>
-        <pre className="max-w-3xl overflow-x-auto xiv-panel px-4 py-3 font-mono text-[0.8125rem] text-xiv-text-strong">
-          npx shadcn@latest add @allagan/theme-allagan @allagan/window
-          @allagan/button
-        </pre>
+        <CopyCommand command="npx shadcn@latest add @allagan/theme-allagan @allagan/window @allagan/button" />
       </header>
       {GROUPS.map((group) => {
         const entries = registryEntries.filter(
@@ -54,7 +51,7 @@ export default function Home() {
                 <li key={entry.name}>
                   <Link
                     href={`/components/${entry.name}`}
-                    className="flex h-full flex-col gap-1 xiv-panel px-3.5 py-3 hover:brightness-115"
+                    className="flex h-full flex-col gap-1 xiv-panel px-3.5 py-3 outline-none hover:brightness-115 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid"
                   >
                     <span className="xiv-heading text-lg">{entry.title}</span>
                     <span className="line-clamp-3 text-[0.8125rem] xiv-outline">
@@ -67,6 +64,6 @@ export default function Home() {
           </section>
         )
       })}
-    </SiteShell>
+    </>
   )
 }

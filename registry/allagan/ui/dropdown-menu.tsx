@@ -17,7 +17,7 @@ function withBase<State>(
 /* The popup. When it holds focus itself (the pointer left it after the keys moved), it shows a
    ring in the menu's own ink, 4.5:1 or better on the menu in every theme. */
 const menuContentClassName =
-  "xiv-menu max-h-(--available-height) max-w-(--available-width) min-w-40 origin-(--transform-origin) overflow-x-hidden overflow-y-auto px-1 py-1.5 outline-none focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-(--xiv-menu-text) focus-visible:outline-solid duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0"
+  "xiv-menu max-h-(--available-height) max-w-(--available-width) min-w-40 origin-(--transform-origin) overflow-x-hidden overflow-y-auto px-1 py-1.5 outline-none focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-(--xiv-menu-text) focus-visible:outline-solid xiv-motion-popup"
 
 const menuItemClassName =
   "xiv-menu-item flex cursor-default items-center gap-2 px-2.5 text-[0.9375rem] leading-[1.6rem] select-none [overflow-wrap:anywhere] data-inset:pl-7 data-[variant=destructive]:text-xiv-menu-error [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"

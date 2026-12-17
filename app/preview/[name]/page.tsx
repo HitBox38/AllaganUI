@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 
 import { Stage } from "@/app/_components/stage"
+import { RegistryDemo } from "@/app/_registry/demos"
 import { registryEntries } from "@/app/_registry/entries"
 
 export function generateStaticParams() {
@@ -11,12 +12,11 @@ export function generateStaticParams() {
 export default async function PreviewPage(props: PageProps<"/preview/[name]">) {
   const { name } = await props.params
   const entry = registryEntries.find((e) => e.name === name)
-  if (!entry?.Demo) notFound()
-  const { Demo } = entry
+  if (!entry?.hasDemo) notFound()
 
   return (
     <Stage className="min-h-svh rounded-none" data-preview={entry.name}>
-      <Demo />
+      <RegistryDemo name={entry.name} />
     </Stage>
   )
 }

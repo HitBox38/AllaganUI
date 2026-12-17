@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   CastleIcon,
   CircleIcon,
@@ -47,20 +47,58 @@ function Shift({ children }: { children: React.ReactNode }) {
   )
 }
 
+const GCD_MS = 2500
+
+/*
+ * The global cooldown weaponskills and spells share: using one sets all of
+ * them recasting for 2.5s. Returns the share still to go and a starter.
+ */
+function useGlobalCooldown() {
+  const [startedAt, setStartedAt] = useState<number | null>(null)
+  const [left, setLeft] = useState(0)
+  useEffect(() => {
+    if (startedAt === null) return
+    let frame = requestAnimationFrame(function tick(now) {
+      const share = Math.min(1, Math.max(0, 1 - (now - startedAt) / GCD_MS))
+      setLeft(share)
+      if (share > 0) frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [startedAt])
+  // The cooldown counts as running from the click, so a second click before the next frame waits.
+  const start = () => {
+    setLeft(1)
+    setStartedAt(performance.now())
+  }
+  return [left, start] as const
+}
+
 /*
  * One Paladin's hotbar, so every slot belongs to the job you are on, with each
  * state the slot draws: plain, an MP cost, not enough MP, a long and a short
  * recast, charges, an empty slot, then the manual's Limit Break (its gold globe),
  * Teleport, Return and Sprint in 9 to ^. Neither reference lights a slot at rest:
  * using Fast Blade lights Riot Blade as the next step of the combo, as the game
- * does, and using Riot Blade puts it out.
+ * does, and using Riot Blade puts it out. Using a weaponskill or spell runs
+ * the global cooldown over all of them.
  */
 export default function ActionSlotDemo() {
   /* Outside the game composition: what activating a slot would do. Actions don't run here. */
   const [note, post, revision] = useStageNote()
   const [combo, setCombo] = useState(false)
-  const use = (name: string) =>
+  const [gcd, startGcd] = useGlobalCooldown()
+  const announce = (name: string) =>
     post(`${name} would be used now. Actions don't run in this example.`)
+  /* A weaponskill or spell: it waits out the global cooldown, then starts it. */
+  const spendGcd = (name: string, then?: () => void) => {
+    if (gcd > 0) {
+      post(`${name} is not ready: the global cooldown is still running.`)
+      return
+    }
+    startGcd()
+    if (then) then()
+    else announce(name)
+  }
   return (
     <div
       className="flex flex-col gap-3"
@@ -74,12 +112,15 @@ export default function ActionSlotDemo() {
         <ActionSlot
           keybind="1"
           aria-label="Fast Blade"
-          onClick={() => {
-            setCombo(true)
-            post(
-              "Fast Blade would be used now, so Riot Blade lights up as the next step of the combo. Actions don't run in this example."
-            )
-          }}
+          cooldown={gcd}
+          onClick={() =>
+            spendGcd("Fast Blade", () => {
+              setCombo(true)
+              post(
+                "Fast Blade would be used now, so Riot Blade lights up as the next step of the combo. Actions don't run in this example."
+              )
+            })
+          }
         >
           <IconTile tone="steel" icon={SwordIcon} />
         </ActionSlot>
@@ -87,7 +128,8 @@ export default function ActionSlotDemo() {
           keybind="2"
           aria-label="Holy Spirit"
           cost={1000}
-          onClick={() => use("Holy Spirit")}
+          cooldown={gcd}
+          onClick={() => spendGcd("Holy Spirit")}
         >
           <IconTile tone="light" icon={SunIcon} />
         </ActionSlot>
@@ -112,10 +154,13 @@ export default function ActionSlotDemo() {
           keybind="5"
           aria-label={combo ? "Riot Blade, combo ready" : "Riot Blade"}
           proc={combo}
-          onClick={() => {
-            setCombo(false)
-            use("Riot Blade")
-          }}
+          cooldown={gcd}
+          onClick={() =>
+            spendGcd("Riot Blade", () => {
+              setCombo(false)
+              announce("Riot Blade")
+            })
+          }
         >
           <IconTile tone="steel" icon={SwordsIcon} />
         </ActionSlot>
@@ -132,7 +177,7 @@ export default function ActionSlotDemo() {
           keybind="7"
           aria-label="Intervene"
           charges={2}
-          onClick={() => use("Intervene")}
+          onClick={() => announce("Intervene")}
         >
           <IconTile tone="gold" icon={MoveRightIcon} />
         </ActionSlot>
@@ -148,28 +193,28 @@ export default function ActionSlotDemo() {
         <ActionSlot
           keybind="9"
           aria-label="Limit Break"
-          onClick={() => use("Limit Break")}
+          onClick={() => announce("Limit Break")}
         >
           <IconTile tone="gold" icon={GlobeIcon} />
         </ActionSlot>
         <ActionSlot
           keybind="0"
           aria-label="Teleport"
-          onClick={() => use("Teleport")}
+          onClick={() => announce("Teleport")}
         >
           <IconTile tone="water" icon={PersonArmsSpreadIcon} />
         </ActionSlot>
         <ActionSlot
           keybind="-"
           aria-label="Return"
-          onClick={() => use("Return")}
+          onClick={() => announce("Return")}
         >
           <IconTile tone="lightning" icon={GemIcon} />
         </ActionSlot>
         <ActionSlot
           keybind="^"
           aria-label="Sprint"
-          onClick={() => use("Sprint")}
+          onClick={() => announce("Sprint")}
         >
           <IconTile tone="steel" icon={FootprintsIcon} />
         </ActionSlot>
@@ -179,7 +224,8 @@ export default function ActionSlotDemo() {
           size="sm"
           keybind={<Ctrl>1</Ctrl>}
           aria-label="Total Eclipse"
-          onClick={() => use("Total Eclipse")}
+          cooldown={gcd}
+          onClick={() => spendGcd("Total Eclipse")}
         >
           <IconTile tone="dark" icon={CircleIcon} />
         </ActionSlot>
@@ -187,7 +233,8 @@ export default function ActionSlotDemo() {
           size="lg"
           keybind={<Shift>2</Shift>}
           aria-label="Royal Authority"
-          onClick={() => use("Royal Authority")}
+          cooldown={gcd}
+          onClick={() => spendGcd("Royal Authority")}
         >
           <IconTile tone="gold" icon={CrownIcon} />
         </ActionSlot>

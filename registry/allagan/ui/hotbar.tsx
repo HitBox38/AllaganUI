@@ -156,7 +156,7 @@ function CycleChevron({ className, ...props }: React.ComponentProps<"svg">) {
 }
 
 const cycleButtonClassName = cn(
-  "grid h-3.5 w-9 place-items-center rounded-sm text-[#4c4c4c] transition-colors outline-none hover:text-[#9a917e] focus-visible:text-[#d9cfb6] active:translate-y-px forced-colors:text-[ButtonText] data-disabled:hover:text-[#4c4c4c] data-disabled:active:translate-y-0 forced-colors:data-disabled:text-[GrayText]",
+  "grid h-3.5 w-9 place-items-center rounded-sm text-[#4c4c4c] transition-colors outline-none hover:text-[#9a917e] focus-visible:text-[#d9cfb6] motion-safe:active:translate-y-px motion-reduce:transition-none forced-colors:text-[ButtonText] data-disabled:hover:text-[#4c4c4c] data-disabled:active:translate-y-0 forced-colors:data-disabled:text-[GrayText]",
   hudFocusRing
 )
 
@@ -203,7 +203,8 @@ function HotbarCycle({
   )
 }
 
-/* The slot grid. Its column count follows the hotbar's layout. */
+/* The slot grid. Its column count follows the hotbar's layout. On the manual's bar the 48px
+   slots stand on a 52px pitch. */
 function HotbarSlots({
   className,
   ...props
@@ -211,7 +212,7 @@ function HotbarSlots({
   return (
     <ToolbarGroup
       className={withBase(
-        "grid grid-cols-[repeat(var(--hotbar-columns),max-content)] gap-x-1.5 gap-y-3 pt-1.5",
+        "grid grid-cols-[repeat(var(--hotbar-columns),max-content)] gap-x-1 gap-y-3 pt-1.5",
         className
       )}
       {...props}
@@ -223,9 +224,11 @@ function HotbarSlots({
  * An ActionSlot that takes its place in the hotbar's arrow-key order. An
  * empty slot stays enabled: it's a well an action can be dropped onto. A
  * `disabled` slot (one the bar hides) is skipped by the arrow keys; an
- * `unavailable` action stays reachable and says why it can't be used.
+ * `unavailable` action stays reachable and says why it can't be used. Large
+ * by default, as the manual's keyboard bar draws its slots.
  */
 function HotbarSlot({
+  size = "lg",
   disabled,
   unavailable,
   className,
@@ -237,6 +240,7 @@ function HotbarSlot({
       focusableWhenDisabled={!disabled}
       render={
         <ActionSlot
+          size={size}
           disabled={disabled}
           unavailable={unavailable}
           className={withBase(hudFocusRing, className)}
@@ -309,7 +313,7 @@ function CrossHotbar({
 }: Omit<React.ComponentProps<typeof Toolbar>, "orientation">) {
   return (
     <Toolbar
-      data-slot="cross-hotbar"
+      data-cross-hotbar=""
       orientation="horizontal"
       className={withBase(
         "inline-grid w-fit grid-cols-[auto_1.8125rem_auto] items-start select-none",
@@ -336,7 +340,7 @@ function CrossHotbarSide({
 }) {
   return (
     <ToolbarGroup
-      data-slot="cross-hotbar-side"
+      data-cross-hotbar-side=""
       className={withBase("relative flex gap-[1.125rem]", className)}
       {...props}
     >
@@ -400,7 +404,8 @@ function CrossHotbarSlot({
           unavailable={unavailable}
           className={withBase(
             cn(
-              "absolute size-[3.4375rem]",
+              // The cross crop's costs and counts are sized on their own, not with the face.
+              "absolute size-[3.4375rem] [--slot-label:0.75rem]",
               CROSS_POSITIONS[position],
               hudFocusRing
             ),
