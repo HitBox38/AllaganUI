@@ -4,17 +4,21 @@ A shadcn registry that recreates the Final Fantasy XIV interface in CSS and SVG:
 
 No game assets ship with it. Shapes are drawn in CSS and inline SVG, icon art is a stand-in (`IconTile`: a gradient tile with a lucide icon), and the fonts are open-source stand-ins.
 
+Docs and live demos: https://allagan-ui.vercel.app
+
 ## Install
 
-Add the registry to your project's `components.json`, pointing at wherever this site is served (`http://localhost:3000` while `pnpm dev` runs):
+Add the registry to your project's `components.json`:
 
 ```json
 {
   "registries": {
-    "@allagan": "https://<host>/r/{name}.json"
+    "@allagan": "https://allagan-ui.vercel.app/r/{name}.json"
   }
 }
 ```
+
+To try unreleased changes, point it at `http://localhost:3000/r/{name}.json` while `pnpm dev` runs here.
 
 Then add the theme and any component. Components pull in the theme, fonts and foundation items they need.
 
