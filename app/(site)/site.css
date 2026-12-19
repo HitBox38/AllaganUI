@@ -1,0 +1,230 @@
+/*
+ * The site's own ground, deeper or paler than the chosen theme's windows so they stand out on it.
+ * Each in-game theme has a set; theme-color.tsx repeats the grounds for the browser's own bar.
+ */
+:root {
+  --site-ground: #eef2f7;
+  --site-ink: #1d222b;
+  --site-soft: #4e5664;
+  --site-raise: #dde4ee;
+  --site-stage: #a3b7d3;
+  --site-focus: #1d5fd0;
+}
+
+.dark {
+  --site-ground: #111a2b;
+  --site-ink: #f1ede3;
+  --site-soft: #b4bccb;
+  --site-raise: #1d2940;
+  --site-stage: #2f4c7c;
+  --site-focus: #7db4ff;
+}
+
+body[data-xiv-theme="classic-ff"] {
+  --site-ground: #12005a;
+  --site-ink: #f8f7fc;
+  --site-soft: #c3bdec;
+  --site-raise: #1f0c78;
+  --site-stage: #4a44c4;
+  --site-focus: #9ecbff;
+}
+
+body[data-xiv-theme="clear-blue"] {
+  --site-ground: #0f1d3d;
+  --site-ink: #f2ede2;
+  --site-soft: #b7c5de;
+  --site-raise: #1a2d57;
+  --site-stage: #4a7cbf;
+  --site-focus: #8fc0ff;
+}
+
+body[data-xiv-theme="clear-white"] {
+  --site-ground: #ebecf0;
+  --site-ink: #24211f;
+  --site-soft: #55524f;
+  --site-raise: #dadce3;
+  --site-stage: #98a3b8;
+}
+
+body[data-xiv-theme="clear-green"] {
+  --site-ground: #152a0d;
+  --site-ink: #f5f0e2;
+  --site-soft: #bfcdb3;
+  --site-raise: #213c16;
+  --site-stage: #6d9a4c;
+}
+
+body[data-xiv-theme="clear-grey"] {
+  --site-ground: #23262b;
+  --site-ink: #f2eee4;
+  --site-soft: #c0c3c9;
+  --site-raise: #31353b;
+  --site-stage: #7a828d;
+}
+
+body[data-xiv-theme="clear-pink"] {
+  --site-ground: #fae8f4;
+  --site-ink: #352029;
+  --site-soft: #6b4d5e;
+  --site-raise: #f2d3e8;
+  --site-stage: #c583b1;
+}
+
+/* The theme's own menu lettering: gold, brown or, in Classic FF, pale blue. */
+body {
+  --site-heading: var(--xiv-heading);
+}
+
+/* Dark's gold is muted for small text on a grey window. Large on the page it takes the gold of the zone titles. */
+.dark body:not([data-xiv-theme]) {
+  --site-heading: #e6cc98;
+}
+
+.site {
+  --site-edge: max(1.25rem, (100vw - 88rem) / 2);
+  --code-name: #8a4b00;
+  --code-string: #0b57a8;
+  background: var(--site-ground);
+  color: var(--site-ink);
+}
+
+.dark .site {
+  --code-name: #e6c47c;
+  --code-string: #9cc9ef;
+}
+
+@media (min-width: 48rem) {
+  .site {
+    --site-edge: max(2.5rem, (100vw - 88rem) / 2);
+  }
+}
+
+/* The hidden page is set at night, whatever the theme of its windows. */
+.site:has([data-night]) {
+  --site-ground: #0a0e0c;
+  --site-ink: #f3efe4;
+  --site-soft: #b9b6ab;
+  --site-raise: #151b18;
+  --site-focus: #f1d99a;
+  --site-heading: #e6cc98;
+  --site-bar-rest: transparent;
+  --code-name: #ecd08c;
+  --code-string: #9cc9ef;
+  color-scheme: dark;
+}
+
+/* The ground also shows where the browser scrolls past the page's ends. */
+body:has(.site) {
+  background: var(--site-ground);
+}
+
+body:has([data-night]) {
+  background: #0a0e0c;
+}
+
+/* The bar follows the page. Once the page moves under it, it takes the raised tone. */
+.site-bar {
+  background: var(--site-ground);
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-bar {
+    animation: site-bar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 5rem;
+  }
+}
+
+@keyframes site-bar {
+  from {
+    background: var(--site-bar-rest, var(--site-ground));
+  }
+  to {
+    background: var(--site-raise);
+  }
+}
+
+/* Links and keyboard focus stop below the bar, and below the gallery's toolbar where that sticks too. */
+html:has(.site) {
+  scroll-padding-top: 5rem;
+}
+
+@media (min-width: 64rem) {
+  html:has([data-gallery]) {
+    scroll-padding-top: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The gallery's toolbar joins the bar while it sticks to it. */
+.site-toolbar {
+  container-type: scroll-state;
+}
+
+.site-toolbar > * {
+  background: var(--site-ground);
+}
+
+@container scroll-state(stuck: top) {
+  .site-toolbar > * {
+    background: var(--site-raise);
+  }
+}
+
+/* A gallery picture keeps to its box: popups its demo opens by itself would draw over the page, and its notes stick to the window. */
+[data-picture] :popover-open,
+[data-picture] [data-stage-note] {
+  display: none !important;
+}
+
+/*
+ * Between pages the old page leaves and the next one settles in, below the bar. Whatever takes part
+ * in a transition can't be clicked until it ends, so the bar and the document itself stay out of it.
+ */
+html:has(.site) {
+  view-transition-name: none;
+}
+
+::view-transition {
+  clip-path: inset(4rem 0 0);
+  pointer-events: none;
+}
+
+::view-transition-old(.site-page) {
+  animation: site-page-in 110ms ease-in reverse both;
+}
+
+::view-transition-new(.site-page) {
+  animation: site-page-in 220ms ease-out 60ms both;
+}
+
+/* A picture opened from the gallery grows into the stage on its own page. */
+::view-transition-group(.site-picture) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes site-page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes site-shutter {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 0);
+  }
+}

@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 
+import { siteHeading } from "@/app/_components/site-link"
 import { Stage } from "@/app/_components/stage"
 import { Button } from "@/registry/allagan/ui/button"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
@@ -190,7 +192,9 @@ function Playground<const T extends Controls>({
 
   return (
     <section className="flex flex-col gap-3" data-playground>
-      <h2 className="xiv-heading text-xl">Playground</h2>
+      <h2 className={cn(siteHeading, "text-[1.625rem] leading-9")}>
+        Playground
+      </h2>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <Stage className={stageClassName ?? "min-h-64"}>{render(values)}</Stage>
         <Window className="self-start">

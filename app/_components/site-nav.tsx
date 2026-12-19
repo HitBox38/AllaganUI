@@ -3,9 +3,11 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu } from "lucide-react"
+import { ListIcon } from "lucide-react"
 import { cn } from "cn"
 
+import { search, type Searchable } from "@/app/_components/search"
+import type { RegistryEntry } from "@/app/_registry/entries"
 import { Button } from "@/registry/allagan/ui/button"
 import { Input } from "@/registry/allagan/ui/input"
 import {
@@ -16,12 +18,7 @@ import {
   SheetTrigger,
 } from "@/registry/allagan/ui/sheet"
 
-type NavItem = {
-  name: string
-  title: string
-  group: "foundation" | "controls" | "hud"
-  ffxiv: string
-}
+type NavItem = Searchable & { group: RegistryEntry["group"] }
 
 const GROUPS = [
   { key: "foundation", label: "Foundation" },
@@ -29,17 +26,39 @@ const GROUPS = [
   { key: "hud", label: "HUD" },
 ] as const
 
+const NAV_LINK =
+  "block rounded-[2px] px-2.5 xiv-heading text-[0.9375rem] leading-6 outline-none hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid aria-[current=page]:xiv-selected aria-[current=page]:text-xiv-selected-text forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:decoration-2 forced-colors:aria-[current=page]:underline-offset-3"
+
 function useCurrentItem() {
   const pathname = usePathname()
   const match = /^\/components\/([^/]+)/.exec(pathname)
   return match?.[1]
 }
 
-function matches(item: NavItem, query: string) {
-  const q = query.trim().toLowerCase()
-  if (!q) return true
-  return [item.title, item.name, item.ffxiv].some((text) =>
-    text.toLowerCase().includes(q)
+function NavLinks({
+  items,
+  current,
+  onNavigate,
+}: {
+  items: NavItem[]
+  current?: string
+  onNavigate?: () => void
+}) {
+  return (
+    <ul className="flex flex-col">
+      {items.map((item) => (
+        <li key={item.name}>
+          <Link
+            href={`/components/${item.name}`}
+            aria-current={item.name === current ? "page" : undefined}
+            onClick={onNavigate}
+            className={NAV_LINK}
+          >
+            {item.title}
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -57,9 +76,8 @@ function NavList({
   const [query, setQuery] = React.useState("")
   const scroller = React.useRef<HTMLDivElement>(null)
   const filterId = React.useId()
-  const visible = items.filter((item) => matches(item, query))
-
-  const unfiltered = query.trim() === ""
+  const visible = search(query, items)
+  const unfiltered = visible === items
 
   /*
    * Bring the open page's link into view when it is out of sight: on a deep
@@ -101,11 +119,12 @@ function NavList({
           type="search"
           placeholder="Filter components"
           autoComplete="off"
-          value={query}
-          onChange={(event) => setQuery(event.currentTarget.value)}
+          /* Uncontrolled, so redrawing the list can't put old text back mid-word. */
+          onValueChange={(next) => setQuery(String(next))}
           onKeyDown={(event) => {
-            if (event.key === "Escape" && query) {
+            if (event.key === "Escape" && event.currentTarget.value) {
               event.preventDefault()
+              event.currentTarget.value = ""
               setQuery("")
             }
           }}
@@ -117,33 +136,32 @@ function NavList({
         className="min-h-0 flex-1 xiv-scrollbar overflow-y-auto overscroll-contain"
       >
         <nav aria-label="Components" className="flex flex-col gap-4 pb-2">
-          {GROUPS.map((group) => {
-            const entries = visible.filter((item) => item.group === group.key)
-            if (entries.length === 0) return null
-            return (
+          {unfiltered ? (
+            <Link href="/components" onClick={onNavigate} className={NAV_LINK}>
+              All components
+            </Link>
+          ) : null}
+          {unfiltered ? (
+            GROUPS.map((group) => (
               <div key={group.key} className="flex flex-col">
                 <span className="px-2.5 pb-1 xiv-wide text-[0.625rem] text-xiv-text-strong xiv-outline">
                   {group.label}
                 </span>
-                <ul className="flex flex-col">
-                  {entries.map((entry) => (
-                    <li key={entry.name}>
-                      <Link
-                        href={`/components/${entry.name}`}
-                        aria-current={
-                          entry.name === current ? "page" : undefined
-                        }
-                        onClick={onNavigate}
-                        className="block rounded-[2px] px-2.5 xiv-heading text-[0.9375rem] leading-6 outline-none hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid aria-[current=page]:xiv-selected aria-[current=page]:text-xiv-selected-text forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:decoration-2 forced-colors:aria-[current=page]:underline-offset-3"
-                      >
-                        {entry.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <NavLinks
+                  items={items.filter((item) => item.group === group.key)}
+                  current={current}
+                  onNavigate={onNavigate}
+                />
               </div>
-            )
-          })}
+            ))
+          ) : (
+            /* Best match first, as in the gallery. */
+            <NavLinks
+              items={visible}
+              current={current}
+              onNavigate={onNavigate}
+            />
+          )}
           {visible.length === 0 ? (
             <p className="px-2.5 text-[0.8125rem] text-xiv-text-dim">
               No component matches “{query.trim()}”.
@@ -159,7 +177,7 @@ function SiteNav({ items }: { items: NavItem[] }) {
   return <NavList items={items} />
 }
 
-/* Below the lg breakpoint the sidebar moves into a sheet opened from the top bar. */
+/* Below the lg breakpoint the sidebar moves into a sheet opened above the page's title. */
 function MobileNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = React.useState(false)
   return (
@@ -168,28 +186,19 @@ function MobileNav({ items }: { items: NavItem[] }) {
         render={
           <Button
             variant="default"
-            size="sm"
-            className="gap-1.5 max-lg:h-10 max-lg:px-4 lg:hidden"
+            className="h-11 gap-2 self-start px-5 text-[0.9375rem] lg:hidden"
           />
         }
       >
-        <Menu aria-hidden="true" className="size-3.5" />
-        Components
+        <ListIcon aria-hidden="true" className="size-4" />
+        Component list
       </SheetTrigger>
       <SheetContent
         side="left"
         className="w-72 max-w-[85vw] gap-2 overflow-hidden"
       >
         <SheetHeader>
-          <SheetTitle>
-            <Link
-              href="/"
-              onClick={() => setOpen(false)}
-              className="rounded-[2px] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid"
-            >
-              AllaganUI
-            </Link>
-          </SheetTitle>
+          <SheetTitle>Components</SheetTitle>
         </SheetHeader>
         <NavList
           items={items}

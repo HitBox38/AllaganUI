@@ -108,7 +108,7 @@ function Stage({
         {stage}
       </div>
       {pans ? (
-        <p id={hintId} className="text-[0.8125rem] text-xiv-text-dim">
+        <p id={hintId} className="mt-2 text-[0.9375rem] text-(--site-soft)">
           The demo is wider than this stage: swipe it sideways, or focus it and
           use the arrow keys.
         </p>
