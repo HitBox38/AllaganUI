@@ -700,19 +700,27 @@ function MinimapWeather({
  * stands out at 3:1 or more on the parchment, the bezel or the scene. In
  * forced colours the shadows drop and the band is a Highlight outline; the
  * buttons, whose fills drop too, keep a ButtonText edge.
+ *
+ * Disabled buttons darken their own brass and fade their glyph: the zoom
+ * steppers stay focusable at their limits, and a filter would dull this ring.
  */
 const hudFocusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#fff4d6] focus-visible:outline-solid focus-visible:ring-4 focus-visible:ring-[#0b0b0b] forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-[Highlight]"
 
+const hudDisabled =
+  "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:aria-pressed:border-[GrayText]"
+
 const minimapButtonClassName = cn(
-  "inline-grid shrink-0 place-items-center text-[#1d1408] outline-none select-none hover:brightness-115 active:brightness-90 forced-colors:aria-pressed:border-2 forced-colors:aria-pressed:border-[Highlight] data-disabled:pointer-events-none data-disabled:brightness-[0.82]",
-  hudFocusRing
+  "inline-grid shrink-0 place-items-center text-[#1d1408] outline-none select-none hover:brightness-115 active:brightness-90 forced-colors:aria-pressed:border-2 forced-colors:aria-pressed:border-[Highlight] data-disabled:pointer-events-none",
+  hudFocusRing,
+  hudDisabled
 )
 
 const minimapShapedButtonClassName = cn(
   minimapButtonClassName,
   "data-[shape=square]:size-[calc(var(--minimap-size)*0.105)] data-[shape=square]:rounded-[0.3rem] data-[shape=square]:bg-[linear-gradient(to_bottom,#e2cc8a,#c4a060_35%,#93774a_70%,#745c38)] data-[shape=square]:shadow-[0_0_0_1px_#2a1d0c,inset_0_1px_0_rgb(255_255_255/45%),0_1px_2px_rgb(0_0_0/60%)] data-[shape=square]:[&_svg]:size-[68%]",
-  "data-[shape=round]:size-[calc(var(--minimap-size)*0.135)] data-[shape=round]:rounded-full data-[shape=round]:bg-[radial-gradient(circle_at_50%_40%,#4a4436,#262219_70%)] data-[shape=round]:text-[#d8bf82] data-[shape=round]:shadow-[0_0_0_2px_#a89466,0_0_0_3px_#1b140a,0_2px_3px_rgb(0_0_0/60%)] data-[shape=round]:[&_svg]:size-[55%]"
+  "data-[shape=round]:size-[calc(var(--minimap-size)*0.135)] data-[shape=round]:rounded-full data-[shape=round]:bg-[radial-gradient(circle_at_50%_40%,#4a4436,#262219_70%)] data-[shape=round]:text-[#d8bf82] data-[shape=round]:shadow-[0_0_0_2px_#a89466,0_0_0_3px_#1b140a,0_2px_3px_rgb(0_0_0/60%)] data-[shape=round]:[&_svg]:size-[55%]",
+  "data-disabled:data-[shape=round]:text-[#6f6751] data-disabled:data-[shape=square]:bg-[linear-gradient(to_bottom,#8f866c,#766b52_35%,#5a503d_70%,#463d2e)] data-disabled:data-[shape=square]:text-[#1d1408]/55 forced-colors:data-disabled:data-[shape=round]:text-[GrayText] forced-colors:data-disabled:data-[shape=square]:text-[GrayText]"
 )
 
 /* A small brass tile, like the zoom buttons. */
@@ -807,7 +815,7 @@ function MinimapSettings({
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className="size-[68%]! drop-shadow-[0_1px_1px_rgb(0_0_0/80%)]"
+          className="size-[68%]! drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] in-data-disabled:opacity-45 in-data-disabled:saturate-0 forced-colors:in-data-disabled:opacity-100 forced-colors:in-data-disabled:[&>path]:fill-[GrayText] forced-colors:in-data-disabled:[&>path]:stroke-[GrayText]"
         >
           <path
             fillRule="evenodd"
@@ -1220,8 +1228,9 @@ const areaMapToolClassName = cn(
   "bg-[radial-gradient(ellipse_0.5rem_0.875rem_at_0_0,var(--tool-lit,#b48c4e),color-mix(in_oklab,var(--tool-lit,#b48c4e),var(--tool-base,#6f5a37)_20%)_30%,color-mix(in_oklab,var(--tool-lit,#b48c4e),var(--tool-base,#6f5a37)_70%)_55%,transparent_85%),radial-gradient(ellipse_0.5rem_0.625rem_at_100%_100%,var(--tool-glint,#a98349),var(--tool-glint,#a98349)_30%,color-mix(in_oklab,var(--tool-glint,#a98349),var(--tool-base,#6f5a37)_45%)_60%,transparent_95%),linear-gradient(var(--tool-base,#6f5a37),var(--tool-base,#6f5a37))]",
   "shadow-[inset_1px_1px_0_rgb(255_240_160/36%),inset_-1px_-1px_0_rgb(40_26_8/35%),0_0_0_1px_#36321f,0_0_1px_2px_rgb(28_24_12/40%)]",
   "[&_svg]:size-3 [&_svg]:drop-shadow-[1px_1px_0_rgb(236_206_124/55%)] forced-colors:[&_svg]:filter-none",
-  "hover:brightness-115 active:brightness-90 data-disabled:pointer-events-none data-disabled:brightness-[0.82]",
+  "hover:brightness-115 active:brightness-90 data-disabled:pointer-events-none data-disabled:text-[#140e06]/60 data-disabled:[--tool-base:#4a4234] data-disabled:[--tool-glint:#655a46] data-disabled:[--tool-lit:#6b604b] data-disabled:[&_svg]:drop-shadow-none",
   hudFocusRing,
+  hudDisabled,
   "forced-colors:aria-pressed:border-2 forced-colors:aria-pressed:border-[Highlight]",
   "aria-pressed:shadow-[inset_1px_1px_0_rgb(255_240_170/45%),inset_-1px_-1px_0_rgb(40_26_8/35%),0_0_0_1px_#1e1d18,0_0_0_2px_#bea26e,0_-1px_0_2px_#e0e0cb,0_1px_0_2px_#896629] aria-pressed:[--tool-base:#8a7554] aria-pressed:[--tool-glint:#c6a067] aria-pressed:[--tool-lit:#d4ac6e]"
 )
@@ -1356,8 +1365,9 @@ function AreaMapZones({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const areaMapZoneButtonClassName = cn(
-  "inline-grid size-4 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_35%,#5a5953,#3e3d38_70%,#2a2925)] text-[#e4e1e4] shadow-[0_0_0_1px_#1c1b17,inset_0_1px_0_rgb(255_255_255/22%)] outline-none hover:brightness-125 active:brightness-90",
-  hudFocusRing
+  "inline-grid size-4 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_35%,#5a5953,#3e3d38_70%,#2a2925)] text-[#e4e1e4] shadow-[0_0_0_1px_#1c1b17,inset_0_1px_0_rgb(255_255_255/22%)] outline-none hover:brightness-125 active:brightness-90 data-disabled:pointer-events-none data-disabled:bg-[radial-gradient(circle_at_50%_35%,#3d3c3a,#2c2c2a_70%,#1f1e1c)] data-disabled:text-[#e4e1e4]/40",
+  hudFocusRing,
+  hudDisabled
 )
 
 /* A row: the round ▷ button that lists the region's areas, then the name. */

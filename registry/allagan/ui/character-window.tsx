@@ -239,7 +239,9 @@ function CharacterGearButton({
         cn(
           "grid size-8 place-items-center rounded-[0.45rem] border border-(--xiv-button-edge) text-[color-mix(in_oklab,var(--xiv-button-text)_85%,#c8a868)] shadow-[inset_0_1px_0_rgb(255_255_255/24%),0_1px_1px_rgb(0_0_0/50%)] outline-none hover:brightness-120 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)] data-pressed:brightness-90 [&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/90%)]",
           "bg-[linear-gradient(to_bottom,rgb(255_255_255/calc(var(--xiv-button-gloss,0)*7%)),rgb(255_255_255/calc(var(--xiv-button-gloss,0)*2%))_46%,rgb(0_0_0/calc(var(--xiv-button-gloss,0)*24%))_50%,rgb(0_0_0/calc(var(--xiv-button-gloss,0)*13%))_74%,rgb(255_255_255/calc(var(--xiv-button-gloss,0)*4.5%))_92%,rgb(0_0_0/calc(var(--xiv-button-gloss,0)*12%))),linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-button-top),white_8%),var(--xiv-button-bottom)_70%,color-mix(in_oklab,var(--xiv-button-bottom),white_4%))]",
-          "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid"
+          "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid",
+          /* Disabled: the face and glyph at 40% over the window floor, as colours, so the focus ring keeps its strength. */
+          "data-disabled:pointer-events-none data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_40%,var(--xiv-window-bottom))] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] data-disabled:[&_svg]:drop-shadow-none"
         ),
         className
       )}
@@ -257,7 +259,7 @@ function CharacterGearSetsButton({
     <ButtonPrimitive
       data-character-gear-sets-button=""
       className={withBase(
-        "grid size-[1.875rem] shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top),white_4%),var(--xiv-button-bottom)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_25%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/16%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-disabled:text-xiv-text-dim data-disabled:opacity-60 forced-colors:data-disabled:text-[GrayText] [&_svg]:size-[1.125rem] [&_svg]:stroke-[2.75] [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/90%)]",
+        "grid size-[1.875rem] shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top),white_4%),var(--xiv-button-bottom)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_25%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/16%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-disabled:pointer-events-none data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_40%,var(--xiv-window-bottom))] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:size-[1.125rem] [&_svg]:stroke-[2.75] [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/90%)] data-disabled:[&_svg]:drop-shadow-none",
         className
       )}
       {...props}
@@ -351,17 +353,19 @@ function CharacterEquipmentSlot({
         data-empty={empty ? "" : undefined}
         className={withBase(
           cn(
-            "relative isolate grid size-12 place-items-center rounded-[0.45rem] outline-none focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)]",
+            "group/equip-slot relative isolate grid size-12 place-items-center rounded-[0.45rem] outline-none focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)]",
             "data-[empty]:bg-[color-mix(in_oklab,var(--xiv-inset)_70%,black)] data-[empty]:shadow-[inset_0_0_0_1px_rgb(0_0_0/45%),inset_0_1px_0_1px_rgb(255_255_255/5%)]",
             /* Forced colours drop the shadows: focus is a Highlight outline, and an empty slot keeps an edge. */
-            "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[empty]:border forced-colors:data-[empty]:border-[CanvasText]"
+            "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[empty]:border forced-colors:data-[empty]:border-[CanvasText]",
+            /* Disabled, the art inside dims, so the focus ring keeps its strength. */
+            "data-disabled:pointer-events-none forced-colors:data-disabled:border forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[empty]:border-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText]"
           ),
           className
         )}
         {...props}
       >
         {empty ? null : (
-          <span className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] border border-black/85 bg-[#1b1b1b] shadow-[0_1px_2px_rgb(0_0_0/70%)] [&>img]:size-full [&>img]:object-cover">
+          <span className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] border border-black/85 bg-[#1b1b1b] shadow-[0_1px_2px_rgb(0_0_0/70%)] group-data-disabled/equip-slot:brightness-50 group-data-disabled/equip-slot:saturate-0 forced-colors:group-data-disabled/equip-slot:[filter:none] [&>img]:size-full [&>img]:object-cover">
             {children}
             <span className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(to_bottom,rgb(255_255_255/30%),transparent_38%,transparent_70%,rgb(0_0_0/30%))] shadow-[inset_0_0_0_1px_rgb(255_255_255/18%)]" />
           </span>
@@ -370,7 +374,7 @@ function CharacterEquipmentSlot({
         {dot && !empty ? (
           <span
             aria-hidden="true"
-            className="absolute -top-0.5 -right-0.5 size-2 rounded-full border border-[#141414] bg-[radial-gradient(circle_at_50%_40%,#8a8b8a,#7b7c79)] shadow-[inset_0_0_0_1px_#a3a3a3,inset_-1px_1px_0_#cfcfcf]"
+            className="absolute -top-0.5 -right-0.5 size-2 rounded-full border border-[#141414] bg-[radial-gradient(circle_at_50%_40%,#8a8b8a,#7b7c79)] shadow-[inset_0_0_0_1px_#a3a3a3,inset_-1px_1px_0_#cfcfcf] group-data-disabled/equip-slot:brightness-50"
           />
         ) : null}
       </ButtonPrimitive>
@@ -597,7 +601,8 @@ function CharacterGearSet({
            */
           "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-[2px] focus-visible:after:rounded-l-[0.2rem] focus-visible:after:shadow-[inset_0_0_0_1px_rgb(0_0_0/85%)]",
           "group-focus-visible/gearsets:data-highlighted:outline-2 group-focus-visible/gearsets:data-highlighted:-outline-offset-2 group-focus-visible/gearsets:data-highlighted:outline-(--ring) group-focus-visible/gearsets:data-highlighted:outline-solid",
-          "forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/gearsets:data-highlighted:outline-[Highlight]"
+          "forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/gearsets:data-highlighted:outline-[Highlight]",
+          "data-disabled:pointer-events-none forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText] data-disabled:[&>*]:opacity-45 data-disabled:[&>*]:saturate-0 forced-colors:data-disabled:[&>*]:opacity-100"
         ),
         className
       )}
@@ -619,7 +624,7 @@ function CharacterGearSet({
           <span className="ml-1.5 grid place-items-center text-xiv-gold [&_svg]:size-[1.5rem] [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/90%)]">
             {icon}
           </span>
-          <span className="ml-[0.4375rem] flex h-full min-w-0 items-center rounded-r-[0.2rem] pl-3 group-data-[selected]/gearset:bg-(--xiv-select) group-data-[selected]/gearset:shadow-[inset_0_1px_0_rgb(255_255_255/6%)] forced-colors:group-data-[selected]/gearset:border-2 forced-colors:group-data-[selected]/gearset:border-[Highlight]">
+          <span className="ml-[0.4375rem] flex h-full min-w-0 items-center rounded-r-[0.2rem] pl-3 group-data-[selected]/gearset:bg-(--xiv-select) group-data-[selected]/gearset:shadow-[inset_0_1px_0_rgb(255_255_255/6%)] forced-colors:group-data-[selected]/gearset:border-2 forced-colors:group-data-[selected]/gearset:border-[Highlight] forced-colors:group-data-disabled/gearset:group-data-[selected]/gearset:border-[GrayText]">
             <span className="w-[8.4375rem] shrink-0 truncate text-[1.125rem] tracking-[0.01em] text-xiv-text-strong xiv-outline group-data-[selected]/gearset:text-xiv-selected-text">
               {typeof children === "function" ? children(state) : children}
             </span>

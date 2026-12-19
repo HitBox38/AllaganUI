@@ -20,7 +20,7 @@ const menuContentClassName =
   "xiv-menu max-h-(--available-height) max-w-(--available-width) min-w-40 origin-(--transform-origin) overflow-x-hidden overflow-y-auto px-1 py-1.5 outline-none focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-(--xiv-menu-text) focus-visible:outline-solid xiv-motion-popup"
 
 const menuItemClassName =
-  "xiv-menu-item flex cursor-default items-center gap-2 px-2.5 text-[0.9375rem] leading-[1.6rem] select-none [overflow-wrap:anywhere] data-inset:pl-7 data-[variant=destructive]:text-xiv-menu-error [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "group/menu-item xiv-menu-item flex cursor-default items-center gap-2 px-2.5 text-[0.9375rem] leading-[1.6rem] select-none [overflow-wrap:anywhere] data-inset:pl-7 not-data-disabled:data-[variant=destructive]:text-xiv-menu-error data-disabled:[&_[data-slot=icon-tile]]:opacity-45 data-disabled:[&_[data-slot=icon-tile]]:saturate-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 
 /* The small white pointer FFXIV draws beside submenus and dropdown triggers. */
 function MenuArrow({ className, ...props }: React.ComponentProps<"svg">) {
@@ -30,7 +30,7 @@ function MenuArrow({ className, ...props }: React.ComponentProps<"svg">) {
       viewBox="0 0 8 8"
       aria-hidden="true"
       className={cn(
-        "size-2 fill-current drop-shadow-[0_1px_1px_rgb(0_0_0/90%)]",
+        "size-2 fill-current drop-shadow-[0_1px_1px_rgb(0_0_0/90%)] group-data-disabled/menu-item:drop-shadow-none",
         className
       )}
       {...props}
@@ -194,8 +194,8 @@ function DropdownMenuCheckboxItem({
       {/* The check box, then your content: plain, or a function of the item state. */}
       {(state) => (
         <>
-          <span className="pointer-events-none absolute left-2.5 size-2.5 rounded-[2px] border border-black/80 bg-[linear-gradient(to_bottom,#4f4c4a,#6b6764)]">
-            <MenuPrimitive.MenuItemIndicator className="block size-full rounded-[1px] bg-[radial-gradient(circle_at_50%_40%,#ffe46a,#ffcf31_45%,#e39a12)] forced-colors:m-px forced-colors:size-auto forced-colors:bg-[CanvasText]" />
+          <span className="pointer-events-none absolute left-2.5 size-2.5 rounded-[2px] border border-black/80 bg-[linear-gradient(to_bottom,#4f4c4a,#6b6764)] group-data-disabled/menu-item:opacity-45 group-data-disabled/menu-item:saturate-0 forced-colors:group-data-disabled/menu-item:border-[GrayText] forced-colors:group-data-disabled/menu-item:opacity-100">
+            <MenuPrimitive.MenuItemIndicator className="block size-full rounded-[1px] bg-[radial-gradient(circle_at_50%_40%,#ffe46a,#ffcf31_45%,#e39a12)] forced-colors:m-px forced-colors:size-auto forced-colors:bg-[CanvasText] forced-colors:group-data-disabled/menu-item:bg-[GrayText]" />
           </span>
           {typeof children === "function" ? children(state) : children}
         </>
@@ -227,8 +227,8 @@ function DropdownMenuRadioItem({
       {/* The radio socket, then your content: plain, or a function of the item state. */}
       {(state) => (
         <>
-          <span className="pointer-events-none absolute left-2.5 size-2.5 rounded-full bg-[radial-gradient(circle_at_40%_35%,#7a7677,#3a3838)] shadow-[inset_0_0_0_1px_rgb(0_0_0/70%)] forced-colors:border forced-colors:border-[CanvasText]">
-            <MenuPrimitive.MenuItemIndicator className="block size-full rounded-full bg-[radial-gradient(circle_at_40%_35%,#fff6c0,#f0d35b_45%,#c08a1a)] shadow-[0_0_4px_rgb(255_210_80/70%)] forced-colors:m-px forced-colors:size-auto forced-colors:bg-[CanvasText]" />
+          <span className="pointer-events-none absolute left-2.5 size-2.5 rounded-full bg-[radial-gradient(circle_at_40%_35%,#7a7677,#3a3838)] shadow-[inset_0_0_0_1px_rgb(0_0_0/70%)] group-data-disabled/menu-item:opacity-45 group-data-disabled/menu-item:saturate-0 forced-colors:border forced-colors:border-[CanvasText] forced-colors:group-data-disabled/menu-item:border-[GrayText] forced-colors:group-data-disabled/menu-item:opacity-100">
+            <MenuPrimitive.MenuItemIndicator className="block size-full rounded-full bg-[radial-gradient(circle_at_40%_35%,#fff6c0,#f0d35b_45%,#c08a1a)] shadow-[0_0_4px_rgb(255_210_80/70%)] forced-colors:m-px forced-colors:size-auto forced-colors:bg-[CanvasText] forced-colors:group-data-disabled/menu-item:bg-[GrayText]" />
           </span>
           {typeof children === "function" ? children(state) : children}
         </>

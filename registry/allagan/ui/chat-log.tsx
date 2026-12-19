@@ -246,7 +246,7 @@ function ChatLogChannel({ className, ...props }: React.ComponentProps<"span">) {
 
 /* Keyboard focus keeps the well and adds the HUD's two-tone ring around it. */
 const chatLogFieldClassName = cn(
-  "col-start-2 row-start-2 h-7 w-full min-w-0 rounded-[0.5625rem] bg-black/45 px-3 text-[0.9375rem] text-[#f4f4f4] shadow-[inset_0_0_0_1px_rgb(255_255_255/13%),inset_0_2px_3px_rgb(0_0_0/60%),0_0_0_1px_rgb(0_0_0/55%)] outline-none xiv-outline placeholder:text-[#8f8f8f]",
+  "col-start-2 row-start-2 h-7 w-full min-w-0 rounded-[0.5625rem] bg-black/45 px-3 text-[0.9375rem] text-[#f4f4f4] shadow-[inset_0_0_0_1px_rgb(255_255_255/13%),inset_0_2px_3px_rgb(0_0_0/60%),0_0_0_1px_rgb(0_0_0/55%)] outline-none xiv-outline placeholder:text-[#8f8f8f] disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:disabled:outline-1 forced-colors:disabled:outline-[GrayText] forced-colors:disabled:outline-solid forced-colors:disabled:placeholder:text-[GrayText]",
   hudFocusRing
 )
 
@@ -269,9 +269,10 @@ function ChatLogField({
   )
 }
 
-/* A grey sphere with a white glyph: the chat mode, new tab, settings and close buttons. */
+/* A grey sphere with a white glyph: the chat mode, new tab, settings and close buttons. Disabled, the sphere
+   darkens and the glyph fades, as colours, so the focus ring keeps its full strength. */
 const chatLogButtonClassName = cn(
-  "inline-grid shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_28%,#b9b9b9,#7a7a7a_45%,#3e3e3e_90%)] text-white shadow-[0_0_0_1px_#0b0b0b,inset_0_1px_0_rgb(255_255_255/35%),0_1px_2px_rgb(0_0_0/60%)] outline-none hover:brightness-120 active:brightness-90 forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText] data-open:brightness-120 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/80%)]",
+  "inline-grid shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_28%,#b9b9b9,#7a7a7a_45%,#3e3e3e_90%)] text-white shadow-[0_0_0_1px_#0b0b0b,inset_0_1px_0_rgb(255_255_255/35%),0_1px_2px_rgb(0_0_0/60%)] outline-none hover:brightness-120 active:brightness-90 forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText] data-open:brightness-120 data-disabled:pointer-events-none data-disabled:bg-[radial-gradient(circle_at_50%_28%,#626262,#464646_45%,#2a2a2a_90%)] data-disabled:text-white/40 data-disabled:not-focus-visible:shadow-[0_0_0_1px_#0b0b0b,inset_0_1px_0_rgb(255_255_255/14%)] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/80%)]",
   hudFocusRing
 )
 
@@ -306,7 +307,7 @@ function ChatLogChannelTrigger({
           <svg
             viewBox="0 0 16 16"
             aria-hidden="true"
-            className="size-4 fill-[#f2f2f2] forced-colors:fill-[ButtonText]"
+            className="size-4 fill-[#f2f2f2] in-data-disabled:fill-[#f2f2f2]/40 forced-colors:fill-[ButtonText] forced-colors:in-data-disabled:fill-[GrayText]"
           >
             <path d="M8 2.2c3.6 0 6.3 2.1 6.3 4.8S11.6 11.8 8 11.8c-.6 0-1.2 0-1.7-.2l-2.9 2 .7-2.8C2.6 9.9 1.7 8.6 1.7 7 1.7 4.3 4.4 2.2 8 2.2z" />
           </svg>
@@ -378,9 +379,9 @@ function ChatLogChannelContent({
  * mode. In forced colours the highlighted row is outlined in Highlight.
  */
 const chatLogChannelItemClassName = cn(
-  "relative flex cursor-default items-center pr-3 pl-[1.9rem] text-[1.0625rem] leading-[1.9rem] whitespace-nowrap text-xiv-text outline-none select-none xiv-outline data-highlighted:bg-[radial-gradient(ellipse_62%_58%_at_24%_50%,var(--chat-menu-wash),color-mix(in_oklab,var(--chat-menu-wash)_45%,transparent)_55%,transparent)] data-highlighted:text-(--chat-menu-highlight-text) data-disabled:text-xiv-text-dim",
+  "group/chat-channel relative flex cursor-default items-center pr-3 pl-[1.9rem] text-[1.0625rem] leading-[1.9rem] whitespace-nowrap text-xiv-text outline-none select-none xiv-outline not-data-disabled:data-highlighted:bg-[radial-gradient(ellipse_62%_58%_at_24%_50%,var(--chat-menu-wash),color-mix(in_oklab,var(--chat-menu-wash)_45%,transparent)_55%,transparent)] not-data-disabled:data-highlighted:text-(--chat-menu-highlight-text) data-disabled:text-[color-mix(in_oklab,var(--xiv-text)_50%,var(--chat-menu-floor))] data-disabled:[text-shadow:none]",
   "before:absolute before:inset-y-1 before:left-1 before:hidden before:w-[3px] before:rounded-full before:bg-(--chat-menu-highlight-text) before:content-[''] in-data-[modality=keyboard]:data-highlighted:before:block",
-  "forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] forced-colors:data-highlighted:outline-solid"
+  "forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] forced-colors:data-highlighted:outline-solid forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:not-focus-visible:outline-none"
 )
 
 function ChatLogChannelItem({
@@ -405,7 +406,7 @@ function ChatLogChannelItem({
             <svg
               viewBox="0 0 16 16"
               aria-hidden="true"
-              className="size-4 stroke-(--chat-menu-tick) drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] forced-colors:stroke-[CanvasText]"
+              className="size-4 stroke-(--chat-menu-tick) drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] group-data-disabled/chat-channel:opacity-45 group-data-disabled/chat-channel:drop-shadow-none forced-colors:stroke-[CanvasText] forced-colors:group-data-disabled/chat-channel:stroke-[GrayText] forced-colors:group-data-disabled/chat-channel:opacity-100"
             >
               <path
                 d="M1.8 8.6 5.6 12.2 14.4 3.6"
@@ -471,8 +472,8 @@ const chatLogTabClassName = cn(
   "group/chat-tab relative flex shrink-0 items-center justify-center px-[1.2rem] text-[1.0625rem] whitespace-nowrap text-[#ece3ce] outline-none select-none [text-shadow:0_1px_1px_rgb(0_0_0/85%),0_0_1px_rgb(0_0_0/70%)]",
   "before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-[linear-gradient(to_right,rgb(160_162_160/75%)_33%,#262527_33%_66%,rgb(160_162_160/75%)_66%)]",
   /* Hover brightens only the bevel above the letters, so the field behind them keeps its contrast. */
-  "hover:bg-[linear-gradient(to_bottom,rgb(255_255_255/18%),transparent_0.25rem)] focus-visible:shadow-[inset_0_0_0_2px_#0b0b0b,inset_0_0_0_4px_#fff4d6] data-[selected]:text-[#f6efdd] data-disabled:text-[#9a968c]",
-  "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid"
+  "hover:bg-[linear-gradient(to_bottom,rgb(255_255_255/18%),transparent_0.25rem)] focus-visible:shadow-[inset_0_0_0_2px_#0b0b0b,inset_0_0_0_4px_#fff4d6] data-[selected]:text-[#f6efdd] data-disabled:pointer-events-none data-disabled:text-[#97948d] data-disabled:[text-shadow:none] data-disabled:data-[selected]:text-[#97948d]",
+  "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:-outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-disabled:text-[GrayText]"
 )
 
 function ChatLogTab({
@@ -493,7 +494,7 @@ function ChatLogTab({
         <>
           <span
             aria-hidden="true"
-            className="absolute top-[0.35rem] left-2.5 hidden size-1.5 rounded-full bg-[#fffaf0] shadow-[0_0_2px_1px_#f0a42a,0_0_5px_1px_rgb(240_164_42/55%)] group-data-[selected]/chat-tab:block forced-colors:bg-[CanvasText]"
+            className="absolute top-[0.35rem] left-2.5 hidden size-1.5 rounded-full bg-[#fffaf0] shadow-[0_0_2px_1px_#f0a42a,0_0_5px_1px_rgb(240_164_42/55%)] group-data-[selected]/chat-tab:block group-data-disabled/chat-tab:opacity-45 group-data-disabled/chat-tab:shadow-none forced-colors:bg-[CanvasText] forced-colors:group-data-disabled/chat-tab:bg-[GrayText] forced-colors:group-data-disabled/chat-tab:opacity-100"
           />
           {typeof children === "function" ? children(state) : children}
         </>

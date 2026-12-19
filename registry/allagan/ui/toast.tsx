@@ -174,7 +174,8 @@ function withCross(children: ToastCloseChildren): ToastCloseChildren {
   return isEmpty(children) ? cross : children
 }
 
-/* Notices have no close button in game; this one stays hidden until hovered or focused. */
+/* Notices have no close button in game; this one stays hidden until hovered or focused. Disabled, its cross
+   fades rather than the button, so it stays hidden at rest and its focus ring keeps full strength. */
 function ToastClose({
   className,
   children,
@@ -184,7 +185,7 @@ function ToastClose({
     <ToastPrimitive.ToastClose
       aria-label="Close notice"
       className={withBase(
-        "absolute top-1/2 -right-6 grid size-5 -translate-y-1/2 place-items-center rounded-full text-[#f0e2c5] opacity-0 drop-shadow-[0_0_2px_#000] transition-opacity outline-none group-hover/toast:opacity-100 focus-visible:bg-[rgb(18_13_10/90%)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#f0e2c5] focus-visible:outline-solid motion-reduce:transition-none [&_svg]:size-3.5",
+        "absolute top-1/2 -right-6 grid size-5 -translate-y-1/2 place-items-center rounded-full text-[#f0e2c5] opacity-0 drop-shadow-[0_0_2px_#000] transition-opacity outline-none group-hover/toast:opacity-100 focus-visible:bg-[rgb(18_13_10/90%)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-[#f0e2c5] focus-visible:outline-solid motion-reduce:transition-none data-disabled:pointer-events-none data-disabled:text-[#f0e2c5]/40 forced-colors:data-disabled:text-[GrayText] [&_svg]:size-3.5",
         className
       )}
       {...props}

@@ -396,7 +396,7 @@ function MarketBoardIconButton({
   return (
     <ButtonPrimitive
       className={partClass(
-        "grid size-5 shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top),white_22%),color-mix(in_oklab,var(--xiv-button-bottom),white_8%)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_6%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/22%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:hover:brightness-100 [&_svg]:size-3 [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] data-disabled:[&>svg]:opacity-40",
+        "grid size-5 shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top),white_22%),color-mix(in_oklab,var(--xiv-button-bottom),white_8%)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_6%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/22%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:hover:brightness-100 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:size-3 [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] data-disabled:[&>svg]:opacity-40 forced-colors:data-disabled:[&>svg]:opacity-100",
         className
       )}
       {...props}
@@ -492,7 +492,7 @@ function MarketBoardSearchInput({
   return (
     <InputPrimitive
       className={partClass(
-        "h-5 w-full rounded-[0.2rem] bg-(--input) px-1.5 text-[0.875rem] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_rgb(0_0_0/50%)] outline-none placeholder:text-xiv-placeholder focus:shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_var(--ring)] forced-colors:focus:outline-2 forced-colors:focus:outline-offset-1 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid",
+        "h-5 w-full rounded-[0.2rem] bg-(--input) px-1.5 text-[0.875rem] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_rgb(0_0_0/50%)] outline-none placeholder:text-xiv-placeholder focus:shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 forced-colors:focus:outline-2 forced-colors:focus:outline-offset-1 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:disabled:outline-1 forced-colors:disabled:outline-[GrayText] forced-colors:disabled:outline-solid forced-colors:disabled:placeholder:text-[GrayText]",
         className
       )}
       {...props}
@@ -545,7 +545,8 @@ const CATEGORY_TONES = {
   blue: "linear-gradient(to bottom, #f0fbff, #b4e2f4 45%, #6aa8c4)",
 } as const
 
-/* A category icon: a small metal tile with a dark glyph. The chosen one sits in a gold frame. */
+/* A category icon: a small metal tile with a dark glyph. The chosen one sits in a gold frame. The arrow keys
+   still reach a disabled one, so a grey veil over the tile fades it and leaves its focus ring alone. */
 function MarketBoardCategory({
   className,
   tone = "gold",
@@ -558,7 +559,7 @@ function MarketBoardCategory({
     <TogglePrimitive
       data-tone={tone}
       className={partClass(
-        "relative grid size-[1.375rem] place-items-center rounded-[0.2rem] text-[#3a2a10] shadow-[0_0_0_1px_rgb(0_0_0/70%),inset_0_1px_0_rgb(255_255_255/60%)] outline-none hover:brightness-110 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ring) focus-visible:outline-solid data-pressed:after:pointer-events-none data-pressed:after:absolute data-pressed:after:-inset-[3px] data-pressed:after:rounded-[0.3rem] data-pressed:after:shadow-[0_0_0_2px_#c89a4a,0_0_0_3px_#3a2606,0_0_5px_1px_rgb(255_210_120/50%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [&_svg]:size-3.5",
+        "relative grid size-[1.375rem] place-items-center rounded-[0.2rem] text-[#3a2a10] shadow-[0_0_0_1px_rgb(0_0_0/70%),inset_0_1px_0_rgb(255_255_255/60%)] outline-none hover:brightness-110 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ring) focus-visible:outline-solid data-pressed:after:pointer-events-none data-pressed:after:absolute data-pressed:after:-inset-[3px] data-pressed:after:rounded-[0.3rem] data-pressed:after:shadow-[0_0_0_2px_#c89a4a,0_0_0_3px_#3a2606,0_0_5px_1px_rgb(255_210_120/50%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] data-disabled:pointer-events-none data-disabled:before:pointer-events-none data-disabled:before:absolute data-disabled:before:inset-0 data-disabled:before:rounded-[inherit] data-disabled:before:bg-[color-mix(in_oklab,var(--xiv-window-bottom)_55%,transparent)] data-disabled:before:[backdrop-filter:saturate(0)] data-disabled:data-pressed:after:opacity-45 data-disabled:data-pressed:after:saturate-0 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:before:hidden forced-colors:data-disabled:data-pressed:border-[GrayText] [&_svg]:size-3.5",
         className
       )}
       style={(state) => ({
@@ -630,14 +631,18 @@ function MarketBoardItem({
     <ListboxPrimitive.ListboxItem
       data-rare={rare ? "" : undefined}
       className={partClass(
-        "group/item xiv-menu-item flex h-9 cursor-default items-center gap-3 px-1 text-[1rem] text-xiv-message select-none data-[rare]:data-[selected]:[&:not([data-highlighted],:hover)]:text-(--xiv-selected-text) data-[rare]:[&:not([data-selected],[data-highlighted],:hover)]:text-xiv-uncommon",
+        "group/item xiv-menu-item flex h-9 cursor-default items-center gap-3 px-1 text-[1rem] select-none not-data-disabled:text-xiv-message data-disabled:pointer-events-none not-data-disabled:data-[rare]:data-[selected]:[&:not([data-highlighted],:hover)]:text-(--xiv-selected-text) not-data-disabled:data-[rare]:[&:not([data-selected],[data-highlighted],:hover)]:text-xiv-uncommon",
         className
       )}
       {...props}
     >
       {(state) => (
         <>
-          {hasContent(icon) ? <ItemIcon>{icon}</ItemIcon> : null}
+          {hasContent(icon) ? (
+            <ItemIcon className="group-data-disabled/item:opacity-45 group-data-disabled/item:saturate-0">
+              {icon}
+            </ItemIcon>
+          ) : null}
           <span className="truncate">
             {typeof children === "function" ? children(state) : children}
           </span>
