@@ -263,7 +263,7 @@ function TalkWindowNext({
       data-talk-window-next=""
       className={partClass(
         /* While the line types out the triangle is hidden and still. */
-        "absolute right-5 bottom-3 grid size-5 place-items-center rounded-full outline-none group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:animate-none focus-visible:shadow-[0_0_6px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid motion-safe:animate-[xiv-bob_0.6s_ease-in-out_infinite] forced-colors:focus-visible:outline-[Highlight] motion-safe:group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:[&>*]:opacity-0",
+        "absolute right-5 bottom-3 grid size-5 place-items-center rounded-full outline-none group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:animate-none focus-visible:shadow-[0_0_6px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid motion-safe:animate-[xiv-bob_0.6s_ease-in-out_infinite] forced-colors:focus-visible:outline-[Highlight] data-disabled:pointer-events-none data-disabled:animate-none data-disabled:text-xiv-disabled-text forced-colors:data-disabled:text-[GrayText] motion-safe:group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:[&>*]:opacity-0 data-disabled:[&>*]:opacity-35 data-disabled:[&>*]:saturate-0 forced-colors:data-disabled:[&>*]:opacity-100 forced-colors:data-disabled:[&>svg_path]:fill-[GrayText] forced-colors:data-disabled:[&>svg_path]:stroke-[GrayText]",
         className
       )}
       onClick={(event, details) => {

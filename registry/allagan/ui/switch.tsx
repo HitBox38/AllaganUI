@@ -56,7 +56,7 @@ const CAP =
 
 /* The flush end, lit cyan from behind over the key and brightest along its top edge. */
 const LIT_FACE =
-  "after:absolute after:inset-0 after:-z-10 after:rounded-(--r) after:border after:border-[#3fe0e8] after:border-t-[#03fffe] after:bg-[linear-gradient(to_bottom,#9efbff,#94e2ef_9%,#80d7e8_18%,#76d3e2_27%,#3fbecf_32%,#27b3c4_36%,#2eadbc_45%,#3da9b5_55%,#4ea1a9_70%,#5c9da3_82%,#6fbdc1_92%,#77d4d9_95%,#61a8ae)] after:opacity-0 after:shadow-[0_0_3px_rgb(40_230_240/45%),inset_0_0_2px_rgb(160_255_255/45%)] forced-colors:after:border-[Highlight] forced-colors:after:bg-none forced-colors:after:bg-[Highlight] forced-colors:after:shadow-none forced-colors:after:forced-color-adjust-none"
+  "after:absolute after:inset-0 after:-z-10 after:rounded-(--r) after:border after:border-[#3fe0e8] after:border-t-[#03fffe] after:bg-[linear-gradient(to_bottom,#9efbff,#94e2ef_9%,#80d7e8_18%,#76d3e2_27%,#3fbecf_32%,#27b3c4_36%,#2eadbc_45%,#3da9b5_55%,#4ea1a9_70%,#5c9da3_82%,#6fbdc1_92%,#77d4d9_95%,#61a8ae)] after:opacity-0 after:shadow-[0_0_3px_rgb(40_230_240/45%),inset_0_0_2px_rgb(160_255_255/45%)] forced-colors:after:border-[Highlight] forced-colors:after:bg-none forced-colors:after:bg-[Highlight] forced-colors:after:shadow-none forced-colors:after:forced-color-adjust-none forced-colors:group-data-disabled/switch:after:border-[GrayText] forced-colors:group-data-disabled/switch:after:bg-[GrayText]"
 
 /*
  * Icon art: grey sunk into the silver key with pale sticks or buttons, pale
@@ -64,7 +64,7 @@ const LIT_FACE =
  * either face.
  */
 const ART =
-  "[&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-[88%] [&>svg]:fill-(--xiv-switch-ink) [&>svg]:stroke-(--xiv-switch-detail) [--xiv-switch-ink:#494949] [--xiv-switch-detail:#c4c4c4] [&>svg]:[filter:drop-shadow(0_1px_0_rgb(255_255_255/50%))_drop-shadow(0_-1px_0_rgb(0_0_0/22%))] forced-colors:[--xiv-switch-ink:ButtonText] forced-colors:[--xiv-switch-detail:Canvas] forced-colors:[&>svg]:forced-color-adjust-none forced-colors:[&>svg]:filter-none!"
+  "[&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-[88%] [&>svg]:fill-(--xiv-switch-ink) [&>svg]:stroke-(--xiv-switch-detail) [--xiv-switch-ink:#494949] [--xiv-switch-detail:#c4c4c4] [&>svg]:[filter:drop-shadow(0_1px_0_rgb(255_255_255/50%))_drop-shadow(0_-1px_0_rgb(0_0_0/22%))] forced-colors:[--xiv-switch-ink:ButtonText] forced-colors:[--xiv-switch-detail:Canvas] forced-colors:group-data-disabled/switch:[--xiv-switch-ink:GrayText] forced-colors:[&>svg]:forced-color-adjust-none forced-colors:[&>svg]:filter-none!"
 
 /*
  * The lit half's art, behind the group state that lights it. On the raised key
@@ -72,9 +72,9 @@ const ART =
  */
 const LIT_ART = {
   unchecked:
-    "group-data-unchecked/switch:[--xiv-switch-ink:#e2fbff] group-data-unchecked/switch:[--xiv-switch-detail:#0a6f99] group-data-unchecked/switch:[&>svg]:[filter:drop-shadow(0_0_1.5px_rgb(0_70_110/70%))] forced-colors:group-data-unchecked/switch:[--xiv-switch-ink:HighlightText]! forced-colors:group-data-unchecked/switch:[--xiv-switch-detail:Highlight]!",
+    "group-data-unchecked/switch:[--xiv-switch-ink:#e2fbff] group-data-unchecked/switch:[--xiv-switch-detail:#0a6f99] group-data-unchecked/switch:[&>svg]:[filter:drop-shadow(0_0_1.5px_rgb(0_70_110/70%))] forced-colors:group-data-unchecked/switch:[--xiv-switch-ink:HighlightText]! forced-colors:group-data-unchecked/switch:[--xiv-switch-detail:Highlight]! forced-colors:group-data-disabled/switch:group-data-unchecked/switch:[--xiv-switch-ink:Canvas]! forced-colors:group-data-disabled/switch:group-data-unchecked/switch:[--xiv-switch-detail:GrayText]!",
   checked:
-    "group-data-checked/switch:[--xiv-switch-ink:#e2fbff] group-data-checked/switch:[--xiv-switch-detail:#0a6f99] group-data-checked/switch:[&>svg]:[filter:drop-shadow(0_0_1.5px_rgb(0_70_110/70%))] forced-colors:group-data-checked/switch:[--xiv-switch-ink:HighlightText]! forced-colors:group-data-checked/switch:[--xiv-switch-detail:Highlight]!",
+    "group-data-checked/switch:[--xiv-switch-ink:#e2fbff] group-data-checked/switch:[--xiv-switch-detail:#0a6f99] group-data-checked/switch:[&>svg]:[filter:drop-shadow(0_0_1.5px_rgb(0_70_110/70%))] forced-colors:group-data-checked/switch:[--xiv-switch-ink:HighlightText]! forced-colors:group-data-checked/switch:[--xiv-switch-detail:Highlight]! forced-colors:group-data-disabled/switch:group-data-checked/switch:[--xiv-switch-ink:Canvas]! forced-colors:group-data-disabled/switch:group-data-checked/switch:[--xiv-switch-detail:GrayText]!",
 }
 
 /*
@@ -151,8 +151,8 @@ function Switch({
           "data-readonly:[--press:1]! data-checked:has-[[data-switch-half=checked]:active]:[--press:1.08] data-unchecked:has-[[data-switch-half=unchecked]:active]:[--press:1.08] data-disabled:[--press:1]!",
           /* Focus is a pale band of the ring colour between dark edges, so it reads on dark and pale windows alike. */
           "focus-visible:shadow-[0_0_0_1px_#2a2118,0_0_0_3px_color-mix(in_oklab,var(--ring),white_45%),0_0_0_4.5px_rgb(0_0_0/70%),0_0_6px_2px_color-mix(in_oklab,var(--ring)_60%,transparent)]",
-          /* Forced colours drop the gradients and shadows: a ButtonText housing, a Highlight lit half and a Highlight focus outline. */
-          "forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid",
+          /* Forced colours drop the gradients and shadows: a ButtonText housing, a Highlight lit half and a Highlight focus outline. Disabled, the housing, the art and the lit half are GrayText. */
+          "forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100",
           /* Disabled and read-only keys neither light on hover nor take the press. */
           "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:saturate-0 data-readonly:[&_[data-switch-half]]:pointer-events-none data-disabled:[&_[data-switch-half]]:pointer-events-none",
           vertical

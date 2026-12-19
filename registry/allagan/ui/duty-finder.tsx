@@ -191,7 +191,9 @@ function DutyFinderTab({
            * Forced colours drop the gradients: the chosen half is underlined in Highlight (a fill would sit
            * under the text's Canvas backplate and hide the label), focus is a Highlight outline.
            */
-          "forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[selected]:border-b-[3px] forced-colors:data-[selected]:border-b-[Highlight] forced-colors:data-[selected]:[&_svg]:text-[CanvasText]"
+          "forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[selected]:border-b-[3px] forced-colors:data-[selected]:border-b-[Highlight] forced-colors:data-[selected]:[&_svg]:text-[CanvasText]",
+          /* Disabled, the label and icon fade into the half by colour: it can still take focus, and the ring keeps its strength. */
+          "data-disabled:pointer-events-none data-disabled:text-[color-mix(in_oklab,var(--xiv-tab-text)_50%,var(--xiv-tab-bottom))] data-disabled:[text-shadow:none] data-disabled:data-[selected]:text-[#f2f2f2]/50 data-disabled:data-[selected]:[text-shadow:none] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[selected]:border-b-[GrayText] forced-colors:data-disabled:data-[selected]:text-[GrayText] data-disabled:[&_svg]:opacity-45 data-disabled:[&_svg]:saturate-0 forced-colors:data-disabled:[&_svg]:text-[GrayText]! forced-colors:data-disabled:[&_svg]:opacity-100"
         ),
         className
       )}
@@ -248,7 +250,9 @@ function DutyFinderCategory({
           "relative grid size-7 place-items-center rounded-[0.3rem] outline-none select-none hover:brightness-120 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)]",
           "after:pointer-events-none after:absolute after:-inset-[3px] after:rounded-[0.45rem] data-[selected]:after:shadow-[0_0_0_2px_#b4975a,0_0_0_3px_rgb(0_0_0/70%),0_0_5px_1px_rgb(255_210_120/45%)]",
           /* Forced colours drop the shadows: the chosen frame becomes a Highlight border, focus a Highlight outline outside it. */
-          "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-[5px] forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[selected]:after:border-2 forced-colors:data-[selected]:after:border-[Highlight]"
+          "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-[5px] forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[selected]:after:border-2 forced-colors:data-[selected]:after:border-[Highlight]",
+          /* Disabled, the art fades, not the tab, so the focus ring keeps its strength. */
+          "data-disabled:pointer-events-none data-disabled:data-[selected]:after:opacity-45 data-disabled:data-[selected]:after:saturate-0 forced-colors:data-disabled:border forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[selected]:after:border-[GrayText] forced-colors:data-disabled:data-[selected]:after:opacity-100 data-disabled:[&>*]:opacity-45 data-disabled:[&>*]:saturate-0 forced-colors:data-disabled:[&>*]:opacity-100"
         ),
         className
       )}
@@ -271,7 +275,8 @@ function DutyFinderCategory({
   )
 }
 
-/* The round icon buttons: sort, refresh, help. Grey in Dark, the theme's button face elsewhere. A pressed toggle (aria-pressed) is drawn darker. */
+/* The round icon buttons: sort, refresh, help. Grey in Dark, the theme's button face elsewhere. A pressed toggle (aria-pressed) is drawn darker.
+   A disabled one draws its face and glyph at 40% over the window floor, as colours, so its focus ring keeps its strength. */
 function DutyFinderIconButton({
   className,
   ...props
@@ -279,7 +284,7 @@ function DutyFinderIconButton({
   return (
     <ButtonPrimitive
       className={withBase(
-        "grid size-5 shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top),white_16%),var(--xiv-button-bottom)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_18%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/20%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] aria-pressed:brightness-75 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] data-disabled:opacity-40 [&_svg]:size-3",
+        "grid size-5 shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top),white_16%),var(--xiv-button-bottom)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_18%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/20%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] aria-pressed:brightness-75 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:not-data-disabled:aria-pressed:bg-[Highlight] forced-colors:not-data-disabled:aria-pressed:text-[HighlightText] data-disabled:pointer-events-none data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_40%,var(--xiv-window-bottom))] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:size-3 data-disabled:[&_svg]:drop-shadow-none",
         className
       )}
       {...props}
@@ -424,7 +429,7 @@ function DutyFinderRoleBonus({
       <svg
         viewBox="0 0 10 10"
         aria-hidden="true"
-        className="absolute -right-1 -bottom-1 size-2.5 drop-shadow-[0_0_1px_#000]"
+        className="absolute -right-1 -bottom-1 size-2.5 drop-shadow-[0_0_1px_#000] forced-colors:in-data-disabled:[&>path]:fill-[GrayText] forced-colors:in-data-disabled:[&>path]:stroke-[GrayText]"
       >
         <path
           d="M5 1 9 5.5H6.6V9H3.4V5.5H1z"
@@ -437,13 +442,16 @@ function DutyFinderRoleBonus({
   )
 }
 
-/* A padlock in place of the checkbox, for duties you haven't unlocked. */
+/* A padlock in place of the checkbox, for duties you haven't unlocked. It keeps its gold while the row fades. */
 function LockIcon({ className, ...props }: React.ComponentProps<"svg">) {
   return (
     <svg
       viewBox="0 0 12 14"
       aria-hidden="true"
-      className={cn("h-3.5 w-3", className)}
+      className={cn(
+        "h-3.5 w-3 forced-colors:[&>circle]:fill-[Canvas] forced-colors:[&>path]:stroke-[GrayText] forced-colors:[&>rect]:fill-[GrayText] forced-colors:[&>rect]:stroke-[GrayText]",
+        className
+      )}
       {...props}
     >
       <path
@@ -515,12 +523,12 @@ function DutyFinderDuty({
       className={withBase(
         cn(
           "group/duty relative grid h-6 cursor-default grid-cols-[0.8125rem_1fr_auto_auto] items-center gap-x-[0.1875rem] rounded-l-full pl-0.5 outline-none select-none",
-          "[--duty-hover:linear-gradient(to_right,var(--xiv-select),color-mix(in_oklab,var(--xiv-select)_55%,transparent)_40%,transparent_85%)] hover:bg-(image:--duty-hover) data-highlighted:bg-(image:--duty-hover) data-[current]:bg-(image:--duty-hover)",
+          "[--duty-hover:linear-gradient(to_right,var(--xiv-select),color-mix(in_oklab,var(--xiv-select)_55%,transparent)_40%,transparent_85%)] not-data-disabled:hover:bg-(image:--duty-hover) data-highlighted:bg-(image:--duty-hover) data-[current]:bg-(image:--duty-hover)",
           /* Keyboard focus gets an outline of its own, so the row the card shows (already lit) still shows it, with a dark keyline inside it that keeps it apart from the warm band in every theme. */
           "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-px focus-visible:after:rounded-[inherit] focus-visible:after:shadow-[inset_0_0_0_1px_rgb(0_0_0/80%)]",
           "group-focus-visible/duty-list:data-highlighted:outline-1 group-focus-visible/duty-list:data-highlighted:-outline-offset-1 group-focus-visible/duty-list:data-highlighted:outline-(--ring) group-focus-visible/duty-list:data-highlighted:outline-solid group-focus-visible/duty-list:data-highlighted:after:pointer-events-none group-focus-visible/duty-list:data-highlighted:after:absolute group-focus-visible/duty-list:data-highlighted:after:inset-px group-focus-visible/duty-list:data-highlighted:after:rounded-[inherit] group-focus-visible/duty-list:data-highlighted:after:shadow-[inset_0_0_0_1px_rgb(0_0_0/80%)]",
           /* Forced colours drop the warm band: focus is a Highlight outline and the current row's name is underlined. */
-          "forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/duty-list:data-highlighted:outline-[Highlight]"
+          "forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/duty-list:data-highlighted:outline-[Highlight] forced-colors:data-disabled:[&_*]:text-[GrayText]!"
         ),
         className
       )}
@@ -533,16 +541,16 @@ function DutyFinderDuty({
           ) : (
             <span
               aria-hidden="true"
-              className="size-3 rounded-[2px] border border-[color-mix(in_oklab,var(--xiv-inset-edge),black_45%)] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset),#4f4c4a_15%),color-mix(in_oklab,var(--xiv-inset),white_16%))] shadow-[inset_0_1px_1px_rgb(0_0_0/60%),0_1px_0_rgb(255_255_255/8%)] group-data-[selected]/duty:border-[#4a3205] group-data-[selected]/duty:bg-[radial-gradient(circle_at_50%_40%,#ffe46a,#ffcf31_45%,#e39a12)] group-data-[selected]/duty:shadow-[inset_0_0_0_1px_rgb(255_240_170/60%),0_0_4px_rgb(255_190_40/55%)] forced-colors:border-[CanvasText] forced-colors:bg-clip-content forced-colors:p-[2px] forced-colors:group-data-[selected]/duty:bg-[CanvasText]"
+              className="size-3 rounded-[2px] border border-[color-mix(in_oklab,var(--xiv-inset-edge),black_45%)] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset),#4f4c4a_15%),color-mix(in_oklab,var(--xiv-inset),white_16%))] shadow-[inset_0_1px_1px_rgb(0_0_0/60%),0_1px_0_rgb(255_255_255/8%)] group-data-[selected]/duty:border-[#4a3205] group-data-[selected]/duty:bg-[radial-gradient(circle_at_50%_40%,#ffe46a,#ffcf31_45%,#e39a12)] group-data-[selected]/duty:shadow-[inset_0_0_0_1px_rgb(255_240_170/60%),0_0_4px_rgb(255_190_40/55%)] group-data-disabled/duty:opacity-45 group-data-disabled/duty:shadow-none! group-data-disabled/duty:saturate-0 forced-colors:border-[CanvasText] forced-colors:bg-clip-content forced-colors:p-[2px] forced-colors:group-data-[selected]/duty:bg-[CanvasText] forced-colors:group-data-disabled/duty:border-[GrayText] forced-colors:group-data-disabled/duty:opacity-100 forced-colors:group-data-disabled/duty:group-data-[selected]/duty:bg-[GrayText]"
             />
           )}
-          <span className="ml-[0.1875rem] truncate text-[0.9375rem] text-xiv-text xiv-outline group-hover/duty:text-xiv-selected-text group-data-highlighted/duty:text-xiv-selected-text group-data-[current]/duty:text-xiv-selected-text group-data-disabled/duty:text-xiv-text forced-colors:group-data-[current]/duty:underline">
+          <span className="ml-[0.1875rem] truncate text-[0.9375rem] text-xiv-text xiv-outline group-not-data-disabled/duty:group-hover/duty:text-xiv-selected-text group-data-highlighted/duty:text-xiv-selected-text group-data-[current]/duty:text-xiv-selected-text group-data-disabled/duty:text-xiv-disabled-text group-data-disabled/duty:[text-shadow:none] group-data-disabled/duty:group-data-[current]/duty:text-[color-mix(in_oklab,var(--xiv-selected-text)_65%,var(--xiv-select))] forced-colors:group-data-[current]/duty:underline forced-colors:group-data-disabled/duty:text-[GrayText]">
             {typeof children === "function" ? children(state) : children}
           </span>
-          <span className="flex items-center gap-[0.1875rem]">
+          <span className="flex items-center gap-[0.1875rem] group-data-disabled/duty:opacity-50 group-data-disabled/duty:saturate-50 forced-colors:group-data-disabled/duty:opacity-100">
             {bonus}
             {hasContent(level) ? (
-              <span className="min-w-[3.25rem] text-right text-[0.9375rem] text-xiv-text tabular-nums xiv-outline">
+              <span className="min-w-[3.25rem] text-right text-[0.9375rem] text-xiv-text tabular-nums xiv-outline group-data-disabled/duty:[text-shadow:none]">
                 Lv. {level}
               </span>
             ) : null}
@@ -554,7 +562,7 @@ function DutyFinderDuty({
               }
               className={cn(
                 COUNT_CELL,
-                "min-w-8 px-1 text-[0.75rem] leading-[1.0625rem] data-[zero]:text-[color-mix(in_oklab,var(--xiv-message)_75%,black)]"
+                "min-w-8 px-1 text-[0.75rem] leading-[1.0625rem] group-data-disabled/duty:opacity-50 data-[zero]:text-[color-mix(in_oklab,var(--xiv-message)_75%,black)] forced-colors:group-data-disabled/duty:border-[GrayText] forced-colors:group-data-disabled/duty:opacity-100"
               )}
             >
               {count}

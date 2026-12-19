@@ -34,7 +34,7 @@ function Pagination({
   "aria-label": ariaLabel = "Pagination",
   ...props
 }: React.ComponentProps<typeof PaginationPrimitive.Pagination>) {
-  const base = "flex w-full items-center justify-center gap-4"
+  const base = "group/pagination flex w-full items-center justify-center gap-4"
   const links = getHref !== undefined
   const scope = React.useMemo(() => ({ disabled, links }), [disabled, links])
   return (
@@ -299,9 +299,10 @@ function PaginationItem({
   )
 }
 
-/* A page number. The game pages with arrows alone; the current number takes the count's orange glow. */
+/* A page number. The game pages with arrows alone; the current number takes the count's orange glow. Disabled,
+   it fades by colour: disabled pages can keep focus, and their ring keeps its strength. */
 const paginationLinkVariants = cva(
-  "inline-flex items-center justify-center gap-1 rounded-sm font-xiv-numeric text-xiv-text tabular-nums outline-none select-none xiv-outline hover:text-xiv-text-strong focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] aria-[current=page]:xiv-glow-orange forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:decoration-2 forced-colors:aria-[current=page]:underline-offset-2 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-1 rounded-sm font-xiv-numeric text-xiv-text tabular-nums outline-none select-none xiv-outline hover:not-data-disabled:not-aria-disabled:text-xiv-text-strong focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] aria-disabled:cursor-default aria-disabled:text-xiv-disabled-text aria-disabled:[text-shadow:none] aria-[current=page]:xiv-glow-orange forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:decoration-2 forced-colors:aria-[current=page]:underline-offset-2 data-disabled:cursor-default data-disabled:text-xiv-disabled-text data-disabled:[text-shadow:none] aria-[current=page]:data-disabled:text-[color-mix(in_oklab,var(--xiv-notice)_50%,var(--xiv-window-bottom))] aria-[current=page]:data-disabled:[text-shadow:none] forced-colors:data-disabled:text-[GrayText] forced-colors:aria-[current=page]:data-disabled:text-[GrayText] [&_svg]:shrink-0",
   {
     variants: {
       size: {
@@ -436,9 +437,10 @@ function PaginationArrow({ className, ...props }: React.ComponentProps<"svg">) {
   )
 }
 
-/* In forced colours the arrow takes the button text colour, and GrayText at its end. */
+/* At its end the arrow itself fades, not the step, which stays focusable: its ring keeps full strength.
+   In forced colours the arrow takes the button text colour, and GrayText at its end. */
 const stepClassName =
-  "hover:not-data-disabled:not-aria-disabled:drop-shadow-[0_0_3px_rgb(255_240_200/35%)] hover:not-data-disabled:not-aria-disabled:[--xiv-arrow-lift:1] data-disabled:cursor-default aria-disabled:cursor-default forced-colors:[&_[data-slot=pagination-arrow]_path]:fill-[ButtonText]! forced-colors:[&_[data-slot=pagination-arrow]_path]:stroke-[ButtonText]! forced-colors:aria-disabled:[&_[data-slot=pagination-arrow]_path]:fill-[GrayText]! forced-colors:aria-disabled:[&_[data-slot=pagination-arrow]_path]:stroke-[GrayText]! [&>[data-slot=pagination-step-text]]:font-xiv-body"
+  "hover:not-data-disabled:not-aria-disabled:drop-shadow-[0_0_3px_rgb(255_240_200/35%)] hover:not-data-disabled:not-aria-disabled:[--xiv-arrow-lift:1] data-disabled:[&_[data-slot=pagination-arrow]]:opacity-40 data-disabled:[&_[data-slot=pagination-arrow]]:saturate-0 aria-disabled:[&_[data-slot=pagination-arrow]]:opacity-40 aria-disabled:[&_[data-slot=pagination-arrow]]:saturate-0 forced-colors:data-disabled:[&_[data-slot=pagination-arrow]]:opacity-100 forced-colors:aria-disabled:[&_[data-slot=pagination-arrow]]:opacity-100 forced-colors:[&_[data-slot=pagination-arrow]_path]:fill-[ButtonText]! forced-colors:[&_[data-slot=pagination-arrow]_path]:stroke-[ButtonText]! forced-colors:aria-disabled:[&_[data-slot=pagination-arrow]_path]:fill-[GrayText]! forced-colors:aria-disabled:[&_[data-slot=pagination-arrow]_path]:stroke-[GrayText]! [&>[data-slot=pagination-step-text]]:font-xiv-body"
 
 type PaginationStepProps = React.ComponentProps<
   typeof PaginationPrimitive.PaginationPrevious
@@ -581,7 +583,7 @@ function PaginationEllipsis({
   ...props
 }: React.ComponentProps<typeof PaginationPrimitive.PaginationEllipsis>) {
   const base =
-    "inline-grid h-5 min-w-5 place-items-center text-xiv-label xiv-outline"
+    "inline-grid h-5 min-w-5 place-items-center text-xiv-label xiv-outline group-data-disabled/pagination:text-xiv-disabled-text group-data-disabled/pagination:[text-shadow:none] forced-colors:group-data-disabled/pagination:text-[GrayText]"
   return (
     <PaginationPrimitive.PaginationEllipsis
       className={
@@ -603,7 +605,7 @@ function PaginationCount({
     <output
       data-slot="pagination-count"
       className={cn(
-        "xiv-wide text-[0.8125rem] leading-none tracking-normal xiv-glow-orange tabular-nums",
+        "xiv-wide text-[0.8125rem] leading-none tracking-normal xiv-glow-orange tabular-nums group-data-disabled/pagination:opacity-45 group-data-disabled/pagination:saturate-50 forced-colors:group-data-disabled/pagination:text-[GrayText] forced-colors:group-data-disabled/pagination:opacity-100",
         className
       )}
       {...props}

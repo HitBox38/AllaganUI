@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const inputVariants = cva(
-  "w-full min-w-0 px-1.5 font-xiv-body text-[0.75rem] transition-[box-shadow,filter] duration-100 outline-none selection:[text-shadow:none] file:mr-2 file:h-full file:border-0 file:bg-transparent file:text-xs file:text-xiv-text placeholder:text-xiv-placeholder disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--xiv-error),0_0_4px_var(--xiv-error)] motion-reduce:transition-none forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:aria-invalid:outline-dashed",
+  "w-full min-w-0 px-1.5 font-xiv-body text-[0.75rem] transition-[box-shadow,filter] duration-100 outline-none selection:[text-shadow:none] file:mr-2 file:h-full file:border-0 file:bg-transparent file:text-xs file:text-xiv-text placeholder:text-xiv-placeholder disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:shadow-[inset_0_0_0_1px_var(--xiv-error),0_0_4px_var(--xiv-error)] motion-reduce:transition-none forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:disabled:outline-[GrayText] forced-colors:disabled:placeholder:text-[GrayText] forced-colors:aria-invalid:outline-dashed",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ const inputVariants = cva(
          * while hovered.
          */
         default:
-          "h-[1.375rem] rounded-[3px] bg-input text-xiv-input-text shadow-[inset_0_1px_2px_rgb(0_0_0/40%),0_1px_0_rgb(255_255_255/5%)] [text-shadow:0_1px_1px_rgb(0_0_0/45%)] selection:bg-(--xiv-field-selection) selection:text-(--xiv-field-selection-text) hover:brightness-110 focus-visible:shadow-[inset_0_0_0_1.5px_oklch(from_color-mix(in_oklab,var(--ring),#5a4818_55%)_clamp(0.36,(l_-_0.52)*1000,l)_c_h),inset_0_0_0_3.25px_color-mix(in_oklab,var(--ring),white_76%),inset_0_0_0_4.5px_color-mix(in_oklab,var(--input),white_34%),inset_0_0_0_5.75px_color-mix(in_oklab,var(--input),black_16%),0_0_0_1px_rgb(0_0_0/30%)]",
+          "h-[1.375rem] rounded-[3px] bg-input text-xiv-input-text shadow-[inset_0_1px_2px_rgb(0_0_0/40%),0_1px_0_rgb(255_255_255/5%)] [text-shadow:0_1px_1px_rgb(0_0_0/45%)] selection:bg-(--xiv-field-selection) selection:text-(--xiv-field-selection-text) not-disabled:hover:brightness-110 focus-visible:shadow-[inset_0_0_0_1.5px_oklch(from_color-mix(in_oklab,var(--ring),#5a4818_55%)_clamp(0.36,(l_-_0.52)*1000,l)_c_h),inset_0_0_0_3.25px_color-mix(in_oklab,var(--ring),white_76%),inset_0_0_0_4.5px_color-mix(in_oklab,var(--input),white_34%),inset_0_0_0_5.75px_color-mix(in_oklab,var(--input),black_16%),0_0_0_1px_rgb(0_0_0/30%)]",
         /*
          * The chat log's black input line, the same in every theme. Its focus
          * ring is two-tone, a pale band of the theme's ring colour between black

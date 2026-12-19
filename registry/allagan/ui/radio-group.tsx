@@ -34,7 +34,7 @@ function RadioGroup({
    In forced colours, where fills and shadows are dropped, the socket gets a solid rim, the orb a
    solid dot, and keyboard focus a Highlight outline. */
 const radioItemClassName =
-  "peer relative inline-grid size-3 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_40%,color-mix(in_oklab,var(--xiv-inset),white_10%),var(--xiv-inset)_55%,color-mix(in_oklab,var(--xiv-inset),var(--xiv-inset-edge)_60%))] shadow-[0_0_0_1px_var(--xiv-socket-edge,rgb(0_0_0/55%)),inset_0_1px_1px_rgb(0_0_0/55%),inset_0_-1px_0_color-mix(in_oklab,var(--xiv-check-rim,#6a645e),white_25%)] outline-none after:absolute after:-inset-x-2 after:-inset-y-[3px] hover:brightness-130 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] data-disabled:cursor-not-allowed data-disabled:opacity-40 forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid"
+  "group/radio peer relative inline-grid size-3 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_40%,color-mix(in_oklab,var(--xiv-inset),white_10%),var(--xiv-inset)_55%,color-mix(in_oklab,var(--xiv-inset),var(--xiv-inset-edge)_60%))] shadow-[0_0_0_1px_var(--xiv-socket-edge,rgb(0_0_0/55%)),inset_0_1px_1px_rgb(0_0_0/55%),inset_0_-1px_0_color-mix(in_oklab,var(--xiv-check-rim,#6a645e),white_25%)] outline-none after:absolute after:-inset-x-2 after:-inset-y-[3px] not-data-disabled:hover:brightness-130 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] data-disabled:cursor-not-allowed data-disabled:opacity-40 data-disabled:saturate-50 forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100"
 
 /* Content counts when it draws something, decided once: 0 does; null, undefined, booleans, "" and
    arrays or fragments holding only those don't. Empty content, or a render callback that returns
@@ -78,7 +78,7 @@ function RadioGroupItem({
       {/* Your own indicator or content, as content or a function of the state, replaces the gold orb. */}
       {withFallback(
         children,
-        <RadioIndicator className="size-full xiv-motion-pop rounded-full bg-[radial-gradient(circle_at_40%_35%,#fffbe0,#f0d35b_40%,#c4900f)] shadow-[0_0_5px_1px_rgb(255_206_70/65%)] forced-colors:size-1.5 forced-colors:bg-[CanvasText]" />
+        <RadioIndicator className="size-full xiv-motion-pop rounded-full bg-[radial-gradient(circle_at_40%_35%,#fffbe0,#f0d35b_40%,#c4900f)] shadow-[0_0_5px_1px_rgb(255_206_70/65%)] group-data-disabled/radio:shadow-none forced-colors:size-1.5 forced-colors:bg-[CanvasText] forced-colors:group-data-disabled/radio:bg-[GrayText]" />
       )}
     </Radio>
   )

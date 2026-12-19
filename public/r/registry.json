@@ -28,6 +28,7 @@
           "color-xiv-text": "var(--xiv-text)",
           "color-xiv-text-strong": "var(--xiv-text-strong)",
           "color-xiv-text-dim": "var(--xiv-text-dim)",
+          "color-xiv-disabled-text": "var(--xiv-disabled-text)",
           "color-xiv-gold": "var(--xiv-gold)",
           "color-xiv-notice": "var(--xiv-notice)",
           "color-xiv-select": "var(--xiv-select)",
@@ -211,6 +212,7 @@
           "xiv-menu-label": "#6f5e4c",
           "xiv-item-level": "#1d6a60",
           "xiv-disabled-filter": "saturate(0.7) brightness(0.96)",
+          "xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )",
           "xiv-hp": "#8fd14f",
           "xiv-hp-deep": "#3e8a1e",
           "xiv-mp": "#e86fb4",
@@ -397,7 +399,8 @@
           "xiv-menu-error": "#ff9f9f",
           "xiv-menu-label": "#d3d3d3",
           "xiv-item-level": "#59b6ab",
-          "xiv-disabled-filter": "brightness(0.75) saturate(0.55)"
+          "xiv-disabled-filter": "brightness(0.75) saturate(0.55)",
+          "xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )"
         }
       },
       "css": {
@@ -537,17 +540,20 @@
             "color": "var(--xiv-selected-text)",
             "background": "linear-gradient(\n      to right,\n      var(--xiv-select),\n      color-mix(in oklab, var(--xiv-select) 60%, transparent) 55%,\n      transparent 96%\n    )"
           },
-          "&:where([data-highlighted], :focus-visible)": {
+          "&:where([data-highlighted]:not([data-disabled]), :focus-visible)": {
             "--xiv-menu-hover": "color-mix(\n      in srgb,\n      black var(--xiv-menu-shade, 45%),\n      transparent\n    )",
             "background": "linear-gradient(\n      to right,\n      var(--xiv-menu-hover) 3%,\n      color-mix(in oklab, var(--xiv-menu-hover) 50%, transparent) 50%,\n      transparent 97%\n    )"
           },
-          "&:where([data-selected]):where([data-highlighted], :focus-visible)": {
+          "&:where([data-selected]):where( [data-highlighted]:not([data-disabled]), :focus-visible )": {
             "background": "linear-gradient(\n      to right,\n      var(--xiv-select),\n      color-mix(in oklab, var(--xiv-select) 60%, transparent) 55%,\n      transparent 96%\n    )",
             "box-shadow": "inset 0 0 0 1px\n      color-mix(in oklab, var(--xiv-selected-text) 55%, transparent)"
           },
-          "&:where([data-disabled])": {
-            "color": "var(--xiv-text-dim)",
+          "&[data-disabled]": {
+            "color": "color-mix(\n      in oklab,\n      var(--xiv-menu-text) 50%,\n      var(--xiv-window-bottom)\n    )",
             "text-shadow": "none"
+          },
+          "&:where([data-selected][data-disabled]:not(:focus-visible))": {
+            "background": "linear-gradient(\n      to right,\n      color-mix(in oklab, var(--xiv-select) 45%, transparent),\n      transparent 96%\n    )"
           },
           "&:where(:focus-visible)": {
             "outline": "1px solid currentColor",
@@ -775,7 +781,7 @@
           }
         },
         "@media (forced-colors: active)": {
-          ".xiv-menu-item:where([data-highlighted], :focus-visible)": {
+          ".xiv-menu-item:where([data-highlighted]:not([data-disabled]), :focus-visible)": {
             "outline": "2px solid Highlight",
             "outline-offset": "-2px"
           },
@@ -784,7 +790,7 @@
             "position": "absolute",
             "inset-inline-end": "0.5rem"
           },
-          ".xiv-menu-item:where([data-disabled])": {
+          ".xiv-menu-item[data-disabled]": {
             "color": "GrayText"
           }
         },
@@ -902,7 +908,8 @@
           "--xiv-menu-error": "#ffa0a0",
           "--xiv-menu-label": "#c4c4c4",
           "--xiv-item-level": "#59b6ab",
-          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)"
+          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)",
+          "--xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )"
         },
         "[data-xiv-theme=\"clear-blue\"]": {
           "--xiv-header-from": "#3a6fc0",
@@ -1020,7 +1027,8 @@
           "--xiv-menu-error": "#ff9393",
           "--xiv-menu-label": "#c4c4c4",
           "--xiv-item-level": "#59b6ab",
-          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)"
+          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)",
+          "--xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )"
         },
         "[data-xiv-theme=\"clear-white\"]": {
           "--xiv-header-from": "#f2f2f4",
@@ -1136,7 +1144,8 @@
           "--xiv-menu-error": "#7e1511",
           "--xiv-menu-label": "#4f4f52",
           "--xiv-item-level": "#17564f",
-          "--xiv-disabled-filter": "saturate(0.7) brightness(0.96)"
+          "--xiv-disabled-filter": "saturate(0.7) brightness(0.96)",
+          "--xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )"
         },
         "[data-xiv-theme=\"clear-green\"]": {
           "--xiv-header-from": "#5e9e33",
@@ -1255,7 +1264,8 @@
           "--xiv-menu-error": "#ffeaea",
           "--xiv-menu-label": "#efefef",
           "--xiv-item-level": "#a2d6d0",
-          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)"
+          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)",
+          "--xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )"
         },
         "[data-xiv-theme=\"clear-grey\"]": {
           "--xiv-header-from": "#6a6e72",
@@ -1373,7 +1383,8 @@
           "--xiv-menu-error": "#ffc2c2",
           "--xiv-menu-label": "#d1d1d1",
           "--xiv-item-level": "#63bab0",
-          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)"
+          "--xiv-disabled-filter": "brightness(0.75) saturate(0.55)",
+          "--xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )"
         },
         "[data-xiv-theme=\"clear-pink\"]": {
           "--xiv-header-from": "#fbdcf2",
@@ -1489,7 +1500,8 @@
           "--xiv-menu-error": "#7a1410",
           "--xiv-menu-label": "#5e4058",
           "--xiv-item-level": "#154c46",
-          "--xiv-disabled-filter": "saturate(0.7) brightness(0.96)"
+          "--xiv-disabled-filter": "saturate(0.7) brightness(0.96)",
+          "--xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )"
         }
       }
     },

@@ -82,14 +82,18 @@ function AccordionChevron({
  */
 const holdDark = (stop: string) =>
   `oklch(from var(${stop}) min(l, calc(0.6 - c * 1.1 + clamp(0, (l - 0.68) * 20, 1))) min(c, 0.12) h)`
-const headerBar = `linear-gradient(to bottom, ${holdDark("--xiv-list-header-from")}, ${holdDark("--xiv-list-header-to")})`
+/* --bar-fade takes the bar toward the window floor: 0% at rest, part way when disabled. */
+const barStop = (stop: string) =>
+  `color-mix(in oklab, var(--xiv-window-bottom) var(--bar-fade, 0%), ${holdDark(stop)})`
+const headerBar = `linear-gradient(to bottom, ${barStop("--xiv-list-header-from")}, ${barStop("--xiv-list-header-to")})`
 
 /*
  * The category bar of the Duty Finder's expansion lists: a slim bar shaded
  * from the frame color, lit at the left, with the chevron before the label.
  * Put a level range or count after the label with ml-auto. Hover draws a rim
  * rather than brightening the bar, so the lettering keeps its contrast, and
- * keyboard focus is an outline of its own.
+ * keyboard focus is an outline of its own. A disabled trigger can still be
+ * focused, so its bar and lettering fade as colours and the outline stays.
  */
 function AccordionTrigger({
   className,
@@ -105,7 +109,8 @@ function AccordionTrigger({
             "group/accordion-trigger relative flex min-h-[1.5625rem] flex-1 items-center gap-2 rounded-[0.1875rem] px-2.5 text-left text-[0.875rem] text-(--xiv-list-header-text) xiv-list-header outline-none select-none",
             "[text-shadow:0_0_2px_var(--xiv-title-outline),0_1px_1px_var(--xiv-title-outline)]",
             "hover:shadow-[inset_0_1px_0_rgb(255_255_255/12%),inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-frame-hi)_85%,transparent),0_1px_0_rgb(0_0_0/45%)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid",
-            "data-disabled:pointer-events-none data-disabled:text-xiv-text-dim data-disabled:saturate-0"
+            "data-disabled:pointer-events-none data-disabled:text-[color-mix(in_oklab,var(--xiv-list-header-text)_55%,var(--xiv-list-header-to))] data-disabled:[--bar-fade:30%] data-disabled:[text-shadow:none] data-disabled:[&_svg]:drop-shadow-none",
+            "forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText]"
           ),
           className
         )}
