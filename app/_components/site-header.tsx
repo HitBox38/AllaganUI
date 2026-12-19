@@ -122,7 +122,7 @@ function SiteHeader() {
       <div className="ml-auto flex min-w-0 items-center gap-x-2 sm:gap-x-3">
         <ThemePicker
           labelClassName="text-[0.9375rem] text-(--site-ink) max-md:sr-only"
-          selectClassName="h-8 text-sm max-lg:h-11 max-sm:min-w-0"
+          selectClassName="text-sm data-[size=default]:h-8 max-lg:data-[size=default]:h-11 max-sm:w-32 max-sm:min-w-0 max-sm:pr-3"
         />
         <DropdownMenu>
           <DropdownMenuTrigger
