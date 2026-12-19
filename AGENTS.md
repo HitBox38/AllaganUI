@@ -27,7 +27,11 @@ A shadcn registry that recreates the Final Fantasy XIV interface one-to-one in C
 - `app/_playgrounds/<name>-playground.tsx`: the item's playground on its docs page, a default export that renders `Playground` from `app/_components/playground.tsx`: the item with live controls (select, boolean, number, text) for its real props and the JSX for the current values (`attrs` leaves out defaults). Docs-only, never shipped.
 - `research/ui-reference/`: reference screenshots by category, with `INDEX.md` describing each one. Reference only: never ship them.
 - `scripts/build-registry.mjs`: writes `registry.json`, `app/_registry/entries.ts` (item metadata) and `app/_registry/demos.tsx` (each demo and playground behind `next/dynamic`, so a page loads only its own) from the files above. All three are generated; don't edit them.
-- `app/`: the docs site. `/components/<name>` is an item's page, `/preview/<name>` its bare demo for screenshots.
+- `app/(site)/`: the docs site. Its layout gives every page the same bar (`app/_components/site-header.tsx`), footer and colors (`site.css`). `/` is the home page (its parts in `app/_components/home/`), `/components` the gallery of every item (`app/_components/gallery/`), `/components/<name>` an item's page. `/aetheryte` is the hidden easter egg, a playable HUD (its parts in `app/_components/aetheryte/`) reached by the crystal in the footer: keep it out of menus and search.
+- `app/preview/<name>`: an item's bare demo, for screenshots.
+- `app/_components/search.ts`: the search of the gallery and the sidebar. Give a new item a line in `ALIASES` with what people call it elsewhere.
+- `app/_components/gallery/preview.tsx`: shows each item's live demo, scaled to its card. A demo that starts closed, opens a list by itself or is empty at times gets a drawing in `pictures.tsx` instead: an open list takes the next click anywhere on the page.
+- `public/aetheryte/`: the hidden page's scenes, rendered for this site and not taken from the game.
 
 ## Rules for registry files
 
