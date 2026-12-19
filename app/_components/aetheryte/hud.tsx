@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import {
   DropletsIcon,
@@ -30,7 +29,6 @@ import {
   type LogLine,
 } from "@/app/_components/aetheryte/combat"
 import { useTour } from "@/app/_components/aetheryte/tour"
-import dummy from "@/public/aetheryte/dummy.webp"
 import {
   Banner,
   BannerEmblem,
@@ -191,30 +189,10 @@ function FlyingText({ fly }: { fly: Fly }) {
 }
 
 function StrikingDummy({ className }: { className?: string }) {
-  const hits = useCombat((combat) => combat.hits)
-  const heavy = useCombat((combat) => combat.lastHit > 4000)
   const down = useCombat((combat) => combat.downAt !== null)
   const started = useCombat((combat) => combat.started)
   const share = useCombat((combat) => Math.ceil((combat.hp / DUMMY_HP) * 100))
   const fly = useCombat((combat) => combat.fly)
-  const body = React.useRef<HTMLDivElement>(null)
-
-  /* It rocks on its post once for each hit, further for a heavy one. */
-  React.useEffect(() => {
-    if (hits === 0) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const angle = heavy ? 7 : 3.5
-    const rock = body.current?.animate(
-      [
-        { transform: "rotate(0deg)" },
-        { transform: `rotate(${angle}deg)`, offset: 0.2 },
-        { transform: `rotate(${-angle * 0.45}deg)`, offset: 0.55 },
-        { transform: "rotate(0deg)" },
-      ],
-      { duration: heavy ? 520 : 360, easing: "cubic-bezier(0.2, 0, 0, 1)" }
-    )
-    return () => rock?.cancel()
-  }, [hits, heavy])
 
   return (
     <div
@@ -236,24 +214,20 @@ function StrikingDummy({ className }: { className?: string }) {
           <NameplateName>Striking Dummy</NameplateName>
           {started ? <NameplateMarker>A</NameplateMarker> : null}
         </NameplateRow>
-        {started ? (
-          <NameplateHealth value={share} aria-label="Striking Dummy HP" />
-        ) : null}
+        <NameplateHealth
+          value={share}
+          aria-label="Striking Dummy HP"
+          aria-hidden={!started || undefined}
+          className={cn(!started && "invisible")}
+        />
       </Nameplate>
-      <div className="relative mt-1 aspect-[880/1060] min-h-0 flex-1">
-        <div ref={body} className="size-full origin-[46%_94%]">
-          <Image
-            src={dummy}
-            alt="A straw striking dummy with a red and white target painted on its chest"
-            preload
-            sizes="(min-width: 768px) 17rem, 13rem"
-            className={cn(
-              "size-full object-contain object-bottom transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.2,0,0,1)]",
-              down &&
-                "opacity-40 motion-safe:origin-[46%_94%] motion-safe:rotate-[16deg]"
-            )}
-          />
-        </div>
+      {/* Empty on purpose: the scene behind stands its dummy in this box. */}
+      <div
+        data-dummy-stage=""
+        role="img"
+        aria-label="3D Striking Dummy"
+        className="relative mt-1 aspect-[100/103] min-h-0 w-auto max-w-[min(100%,32rem)] flex-1"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10"
@@ -305,6 +279,15 @@ const SLOTS: (Slot | null)[] = [
 ]
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="]
 
+/* Each slot's tooltip: the spell, then what it does to MP. */
+function slotTitle(id: ActionId) {
+  const { name, mp, restore } = ACTIONS[id]
+  if (id === "limit-break") return `${name} (Limit Break): no MP cost`
+  if (mp) return `${name}: ${mp.toLocaleString("en-US")} MP`
+  if (restore) return `${name}: restores ${restore.toLocaleString("en-US")} MP`
+  return `${name}: no MP cost`
+}
+
 function ActionButton({
   slot,
   keybind,
@@ -347,7 +330,9 @@ function ActionButton({
       ref={ref}
       keybind={keybind}
       aria-label={id === "limit-break" ? "Limit Break" : action.name}
+      aria-description={slotTitle(id)}
       aria-keyshortcuts={keybind}
+      title={slotTitle(id)}
       cost={action.mp}
       cooldown={sweep}
       recast={recast}
@@ -426,12 +411,72 @@ function PlayerHotbar({ className }: { className?: string }) {
         </HotbarSlots>
         <HotbarLock
           aria-label="Turn off number keys"
+          aria-description={
+            locked ? "Number keys are off" : "Number keys are on"
+          }
           title={locked ? "Number keys are off" : "Number keys are on"}
           pressed={locked}
           onPressedChange={setLocked}
           className="max-md:hidden"
         />
       </Hotbar>
+    </div>
+  )
+}
+
+const cue =
+  "flex items-center gap-2 rounded-full border border-[#e6cc98]/35 bg-[#0a0e0c]/75 whitespace-nowrap text-[#f3efe4]"
+
+/* How to start. It fades once the first action is used. */
+function CombatPrompt({ className }: { className?: string }) {
+  const started = useCombat((combat) => combat.started)
+  return (
+    <p
+      aria-hidden={started || undefined}
+      className={cn(
+        cue,
+        "pointer-events-none px-4 py-1 text-[1.0625rem] leading-6 transition-opacity duration-300 max-md:text-[0.9375rem]",
+        started && "opacity-0",
+        className
+      )}
+    >
+      <span className="max-md:hidden">
+        Press 1–8 or click a spell to strike the dummy
+      </span>
+      <span className="md:hidden">Tap a spell to strike the dummy</span>
+    </p>
+  )
+}
+
+/* What is running now: the next spell made instant, or Thunder still burning. */
+function CombatCues({ className }: { className?: string }) {
+  const swift = useCombat((combat) => combat.swift)
+  const thunder = useCombat((combat) => combat.dot !== null)
+  const chip = cn(
+    cue,
+    "py-0.5 pr-3 pl-2 text-[0.9375rem] leading-6 motion-safe:animate-[xiv-fade-in_200ms_ease-out]"
+  )
+  return (
+    <div
+      role="status"
+      className={cn(
+        "pointer-events-none flex flex-col items-end gap-1",
+        className
+      )}
+    >
+      {swift ? (
+        <span className={chip}>
+          <TimerIcon aria-hidden="true" className="size-4 text-[#f1d99a]" />
+          Swiftcast
+          <span className="max-md:hidden">: next spell is instant</span>
+        </span>
+      ) : null}
+      {thunder ? (
+        <span className={chip}>
+          <ZapIcon aria-hidden="true" className="size-4 text-[#c9a8ff]" />
+          Thunder active
+        </span>
+      ) : null}
     </div>
   )
 }
@@ -799,6 +844,8 @@ function SiteMainMenu({
 
 export {
   Clocks,
+  CombatCues,
+  CombatPrompt,
   Log,
   Map,
   Party,

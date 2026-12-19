@@ -6,9 +6,9 @@ import {
   ComponentBrowser,
   type BrowserGroup,
 } from "@/app/_components/home/component-browser"
-import { CopyButton } from "@/app/_components/home/copy-button"
-import { keepWhole } from "@/app/_components/home/keep-whole"
+import { CodeCard } from "@/app/_components/home/code-card"
 import { LightTheme } from "@/app/_components/home/light-theme"
+import { DiamondRule, Eyebrow } from "@/app/_components/home/ornament"
 import { siteHeading } from "@/app/_components/site-link"
 import {
   SameCodePanels,
@@ -20,11 +20,15 @@ import { buttonVariants } from "@/registry/allagan/ui/button"
 
 function Section({
   id,
+  number,
+  eyebrow,
   title,
   lead,
   children,
 }: {
   id: string
+  number: string
+  eyebrow: string
   title: React.ReactNode
   lead?: React.ReactNode
   children: React.ReactNode
@@ -33,9 +37,13 @@ function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="-scroll-mt-22 px-(--site-edge) pt-28 lg:-scroll-mt-38 lg:pt-44"
+      className="-scroll-mt-20 px-(--site-edge) pt-24 lg:-scroll-mt-28 lg:pt-32"
     >
-      <div className="mb-10 grid items-end gap-x-10 gap-y-5 lg:mb-14 xl:grid-cols-2">
+      <DiamondRule className="mb-12 lg:mb-16" />
+      <Eyebrow number={number} className="mb-3">
+        {eyebrow}
+      </Eyebrow>
+      <div className="mb-10 grid items-end gap-x-10 gap-y-5 lg:mb-12 xl:grid-cols-2">
         <h2
           id={`${id}-title`}
           className={cn(
@@ -144,6 +152,8 @@ function Components() {
   return (
     <Section
       id="components"
+      number="01"
+      eyebrow="Components"
       title="Game windows and everyday controls"
       lead={
         <>
@@ -169,12 +179,14 @@ function SameCode() {
   return (
     <Section
       id="code"
+      number="02"
+      eyebrow="Drop-in API"
       title="Your shadcn code stays the same"
       lead="Each part keeps the name shadcn gave it, so your JSX doesn’t change. Both panels run this code and share one state: move something in either."
     >
       <div className="grid gap-x-10 gap-y-8 xl:grid-cols-2">
         <SameCodePanels stacked />
-        <SameCodeSource className="rounded-lg bg-(--site-raise) p-5 focus-visible:outline-(--site-focus) sm:p-8" />
+        <SameCodeSource />
       </div>
     </Section>
   )
@@ -184,6 +196,8 @@ function Themes() {
   return (
     <Section
       id="themes"
+      number="03"
+      eyebrow="Eight themes"
       title={
         <>
           All eight <span className="whitespace-nowrap">in-game</span> themes
@@ -210,6 +224,7 @@ const STEPS = [
     code: `"registries": {
   "@allagan": "https://allagan-ui.vercel.app/r/{name}.json"
 }`,
+    file: "components.json",
     label: "Copy the registry entry",
   },
   {
@@ -222,37 +237,48 @@ const STEPS = [
 
 function Install() {
   return (
-    <Section id="install" title="Installed in three steps">
-      <ol className="flex flex-col gap-12 lg:gap-14">
-        {STEPS.map((step) => (
+    <Section
+      id="install"
+      number="04"
+      eyebrow="Installation"
+      title="Installed in three steps"
+    >
+      <ol className="flex flex-col gap-5">
+        {STEPS.map((step, index) => (
           <li
             key={step.title}
-            className="grid gap-x-10 gap-y-5 lg:grid-cols-[5fr_7fr]"
+            className="grid gap-x-10 gap-y-6 rounded-xl border border-(--site-line) p-5 sm:p-7 lg:grid-cols-[5fr_7fr] lg:p-8"
           >
-            <div>
-              <h3
+            <div className="flex gap-5 sm:gap-7">
+              <span
+                aria-hidden="true"
                 className={cn(
                   siteHeading,
-                  "text-[1.3125rem] leading-7 text-balance"
+                  "w-9 shrink-0 border-r border-(--site-line) text-[2.25rem] leading-none sm:w-12 sm:text-[3rem]"
                 )}
               >
-                {step.title}
-              </h3>
-              <p className="mt-2 max-w-[30rem] text-[1.0625rem] leading-7 text-pretty">
-                {step.text}
-              </p>
+                {index + 1}
+              </span>
+              <div>
+                <h3
+                  className={cn(
+                    siteHeading,
+                    "text-[1.3125rem] leading-7 text-balance"
+                  )}
+                >
+                  {step.title}
+                </h3>
+                <p className="mt-2 max-w-[30rem] text-[1.0625rem] leading-7 text-pretty">
+                  {step.text}
+                </p>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 self-start rounded-lg bg-(--site-raise) p-5 sm:px-8 sm:py-6">
-              <pre className="min-w-0 flex-1 basis-64 font-mono text-[0.875rem] leading-6 break-words whitespace-pre-wrap sm:text-[0.9375rem]">
-                <code translate="no">{keepWhole(step.code)}</code>
-              </pre>
-              <CopyButton
-                text={step.code}
-                label="Copy"
-                aria-label={step.label}
-                className="h-10 min-w-24 text-[0.9375rem]"
-              />
-            </div>
+            <CodeCard
+              code={step.code}
+              copyLabel={step.label}
+              file={step.file}
+              className="self-center"
+            />
           </li>
         ))}
       </ol>

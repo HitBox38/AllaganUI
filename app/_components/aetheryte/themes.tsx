@@ -1,7 +1,9 @@
 import { cn } from "cn"
 
+import { nightPanel } from "@/app/_components/aetheryte/page-link"
 import { TourThemeWindow } from "@/app/_components/aetheryte/tour-theme-window"
 import { LightTheme } from "@/app/_components/home/light-theme"
+import { DiamondRule, Eyebrow } from "@/app/_components/home/ornament"
 import { siteHeading } from "@/app/_components/site-link"
 
 function Themes() {
@@ -9,9 +11,11 @@ function Themes() {
     <section
       id="themes"
       aria-labelledby="themes-title"
-      className="-scroll-mt-22 px-(--site-edge) pt-28 lg:-scroll-mt-34 lg:pt-40"
+      className="-scroll-mt-20 px-(--site-edge) pt-24 lg:-scroll-mt-28 lg:pt-32"
     >
       <LightTheme />
+      <DiamondRule className="mb-12 lg:mb-16" />
+      <Eyebrow className="mb-3">Eight themes</Eyebrow>
       <div className="flex flex-col gap-x-12 gap-y-4 lg:flex-row lg:items-end lg:justify-between">
         <h2
           id="themes-title"
@@ -27,7 +31,12 @@ function Themes() {
           and the whole site changes to it.
         </p>
       </div>
-      <div className="mt-10">
+      <div
+        className={cn(
+          nightPanel,
+          "mt-10 max-xl:border-0 max-xl:bg-transparent max-xl:shadow-none xl:p-6"
+        )}
+      >
         <TourThemeWindow />
       </div>
     </section>

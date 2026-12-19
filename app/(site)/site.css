@@ -84,6 +84,8 @@ body {
   --site-edge: max(1.25rem, (100vw - 88rem) / 2);
   --code-name: #8a4b00;
   --code-string: #0b57a8;
+  /* Hairlines and frames: the heading colour, thinned. */
+  --site-line: color-mix(in oklab, var(--site-heading) 34%, transparent);
   background: var(--site-ground);
   color: var(--site-ink);
 }
@@ -97,6 +99,17 @@ body {
   .site {
     --site-edge: max(2.5rem, (100vw - 88rem) / 2);
   }
+}
+
+/* Light from above on a stage, over its own colour. */
+.site-stage-depth {
+  background-image:
+    radial-gradient(
+      ellipse 75% 60% at 50% 22%,
+      rgb(255 255 255 / 16%),
+      transparent
+    ),
+    linear-gradient(to bottom, transparent 55%, rgb(0 0 0 / 14%));
 }
 
 /* The hidden page is set at night, whatever the theme of its windows. */
