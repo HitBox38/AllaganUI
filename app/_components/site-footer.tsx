@@ -19,7 +19,7 @@ function Crystal({ lit }: { lit: boolean }) {
         viewBox="0 0 14 24"
         aria-hidden="true"
         className={cn(
-          "h-6 transition-colors duration-200 group-hover:text-[#3f9be0]",
+          "h-6 overflow-visible transition-[color,filter] duration-200 group-hover:text-[#3f9be0] group-hover:drop-shadow-[0_0_6px_rgb(63_155_224/60%)]",
           lit && "text-[#3f9be0] group-hover:text-[#8fc9f5]"
         )}
       >

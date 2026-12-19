@@ -5,6 +5,7 @@ import { flushSync } from "react-dom"
 import { CheckIcon, SwordIcon } from "lucide-react"
 import { cn } from "cn"
 
+import { Diamond } from "@/app/_components/home/ornament"
 import { THEMES, useXivTheme, type XivTheme } from "@/app/_components/xiv-theme"
 import { buttonVariants } from "@/registry/allagan/ui/button"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
@@ -83,6 +84,7 @@ function Cell({ label, active }: { label: string; active: boolean }) {
  * radio buttons laid over them are the control.
  */
 function ThemeWindow({ onChoose }: { onChoose?: () => void }) {
+  const radioName = React.useId()
   const [value, choose] = useXivTheme()
   const active = Math.max(
     0,
@@ -107,69 +109,85 @@ function ThemeWindow({ onChoose }: { onChoose?: () => void }) {
   }
 
   return (
-    <fieldset className="relative h-[34.25rem] lg:h-[28rem]">
-      <legend className="sr-only">In-game theme</legend>
-      <div aria-hidden="true" inert data-ui="" className="absolute inset-0">
-        {THEMES.map((theme, index) => {
-          const first = index === 0
-          const last = index === THEMES.length - 1
-          const { start, size } = parts[index]
-          const band = {
-            "--start": `${start}%`,
-            "--size": `${size}%`,
-            "--top": `${HEADER + index * ROW}rem`,
-            "--clip-x": `inset(-1rem ${last ? "-1rem" : `${100 - start - size}%`} -1rem ${first ? "-1rem" : `${start}%`})`,
-            "--clip-y": `inset(${first ? "-1rem" : `${HEADER + index * ROW}rem`} -1rem ${last ? "-1rem" : `${(THEMES.length - 1 - index) * ROW}rem`} -1rem)`,
-          } as React.CSSProperties
-          return (
-            <div
-              key={theme.value}
-              style={band}
-              className="home-light absolute inset-0 [clip-path:var(--clip-y)] lg:[clip-path:var(--clip-x)]"
-            >
-              <div
-                className={cn("size-full", theme.mode === "dark" && "dark")}
-                data-xiv-theme={theme.value}
-              >
-                <Window className="relative size-full animate-none!">
-                  <div className="flex h-9 items-center px-2.5">
-                    <WindowTitle>Theme Settings</WindowTitle>
-                    <WindowCloseIcon />
-                  </div>
-                  <div className="-mt-1 xiv-rule" />
-                  <div className="absolute inset-x-0 top-(--top) h-16 lg:top-9 lg:bottom-0 lg:left-(--start) lg:h-auto lg:w-(--size)">
-                    <Cell label={theme.label} active={index === active} />
-                  </div>
-                </Window>
-              </div>
-            </div>
-          )
-        })}
-      </div>
-      {THEMES.map((theme, index) => (
-        <label
-          key={theme.value}
-          style={
-            {
-              "--start": `${parts[index].start}%`,
-              "--size": `${parts[index].size}%`,
+    <div>
+      {/* The radio buttons already announce the choice. */}
+      <p
+        aria-hidden="true"
+        className="mb-5 flex w-fit items-center gap-2.5 rounded-full border border-(--site-line) bg-(--site-raise) py-1.5 pr-4 pl-3.5 text-[0.9375rem] leading-6"
+      >
+        <Diamond className="text-(--site-heading)" />
+        <span className="text-(--site-soft)">Theme in use</span>
+        <span className="font-semibold">{THEMES[active].label}</span>
+      </p>
+      <fieldset className="relative h-[34.25rem] lg:h-[28rem]">
+        <legend className="sr-only">In-game theme</legend>
+        <div aria-hidden="true" inert data-ui="" className="absolute inset-0">
+          {THEMES.map((theme, index) => {
+            const first = index === 0
+            const last = index === THEMES.length - 1
+            const { start, size } = parts[index]
+            const band = {
+              "--start": `${start}%`,
+              "--size": `${size}%`,
               "--top": `${HEADER + index * ROW}rem`,
+              "--clip-x": `inset(-1rem ${last ? "-1rem" : `${100 - start - size}%`} -1rem ${first ? "-1rem" : `${start}%`})`,
+              "--clip-y": `inset(${first ? "-1rem" : `${HEADER + index * ROW}rem`} -1rem ${last ? "-1rem" : `${(THEMES.length - 1 - index) * ROW}rem`} -1rem)`,
             } as React.CSSProperties
-          }
-          className="absolute inset-x-0 top-(--top) h-16 cursor-pointer rounded-md outline-none hover:bg-white/8 has-checked:cursor-default has-checked:hover:bg-transparent has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-[#1d6fd6] has-focus-visible:outline-solid lg:inset-y-0 lg:right-auto lg:left-(--start) lg:h-auto lg:w-(--size)"
-        >
-          <input
-            type="radio"
-            name="home-theme"
-            value={theme.value}
-            checked={index === active}
-            onChange={() => pick(theme.value)}
-            className="sr-only"
-          />
-          <span className="sr-only">{theme.label}</span>
-        </label>
-      ))}
-    </fieldset>
+            return (
+              <div
+                key={theme.value}
+                style={band}
+                className="home-light absolute inset-0 [clip-path:var(--clip-y)] lg:[clip-path:var(--clip-x)]"
+              >
+                <div
+                  className={cn("size-full", theme.mode === "dark" && "dark")}
+                  data-xiv-theme={theme.value}
+                >
+                  <Window className="relative size-full animate-none!">
+                    <div className="flex h-9 items-center px-2.5">
+                      <WindowTitle>Theme Settings</WindowTitle>
+                      <WindowCloseIcon />
+                    </div>
+                    <div className="-mt-1 xiv-rule" />
+                    <div className="absolute inset-x-0 top-(--top) h-16 lg:top-9 lg:bottom-0 lg:left-(--start) lg:h-auto lg:w-(--size)">
+                      <Cell label={theme.label} active={index === active} />
+                    </div>
+                  </Window>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        {THEMES.map((theme, index) => (
+          <label
+            key={theme.value}
+            style={
+              {
+                "--start": `${parts[index].start}%`,
+                "--size": `${parts[index].size}%`,
+                "--top": `${HEADER + index * ROW}rem`,
+              } as React.CSSProperties
+            }
+            className={cn(
+              "absolute inset-x-0 top-(--top) h-16 cursor-pointer rounded-md outline-none has-checked:cursor-default has-checked:hover:bg-transparent has-focus-visible:outline-3 has-focus-visible:-outline-offset-3 has-focus-visible:outline-solid lg:inset-y-0 lg:right-auto lg:left-(--start) lg:h-auto lg:w-(--size)",
+              theme.mode === "dark"
+                ? "hover:bg-white/8 has-focus-visible:outline-[#f1d99a]"
+                : "hover:bg-black/6 has-focus-visible:outline-[#1d5fd0]"
+            )}
+          >
+            <input
+              type="radio"
+              name={radioName}
+              value={theme.value}
+              checked={index === active}
+              onChange={() => pick(theme.value)}
+              className="sr-only"
+            />
+            <span className="sr-only">{theme.label}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
   )
 }
 

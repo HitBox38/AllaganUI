@@ -1,9 +1,10 @@
-import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
 import {
   Clocks,
+  CombatCues,
+  CombatPrompt,
   Log,
   Map,
   Party,
@@ -16,8 +17,8 @@ import {
   Tour,
   type SiteMenu,
 } from "@/app/_components/aetheryte/hud"
+import { AetheryteHeroStage } from "@/app/_components/aetheryte/loading-screen"
 import { registryEntries } from "@/app/_registry/entries"
-import meadow from "@/public/aetheryte/meadow.webp"
 import { buttonVariants } from "@/registry/allagan/ui/button"
 
 /* The game's menus, each holding the components that live behind it in the game. */
@@ -97,22 +98,8 @@ function TitleCard({ children }: { children: string }) {
 
 function Hero() {
   return (
-    <section
-      aria-labelledby="home-title"
-      className="relative isolate flex min-h-[max(100svh,40rem)] flex-col overflow-clip pt-16"
-    >
-      <Image
-        src={meadow}
-        alt=""
-        fill
-        preload
-        fetchPriority="high"
-        placeholder="blur"
-        sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
-        className="-z-10 [mask-image:linear-gradient(to_bottom,black_88%,transparent)] object-cover object-[64%_100%] md:object-bottom"
-      />
-
-      <div className="grid flex-1 grid-cols-1 px-5 pb-4 md:px-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-4 xl:pb-5">
+    <AetheryteHeroStage>
+      <div className="relative z-10 grid flex-1 grid-cols-1 px-5 pb-4 md:px-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-4 xl:pb-5">
         <div className="flex min-h-0 flex-col items-center lg:col-start-2 lg:row-start-1">
           <div
             data-ui=""
@@ -120,18 +107,18 @@ function Hero() {
           >
             <Target />
           </div>
-          <div className="mt-[max(1rem,3.5svh)] flex flex-col items-center text-center motion-safe:animate-[xiv-banner-in_500ms_ease-out] motion-safe:[--xiv-banner-from:1.04]">
+          <div className="mt-[max(0.75rem,2.5svh)] flex flex-col items-center text-center motion-safe:animate-[xiv-banner-in_500ms_ease-out] motion-safe:[--xiv-banner-from:1.04]">
             <h1
               id="home-title"
               translate="no"
-              className="font-xiv-serif text-[clamp(3.25rem,6.4vw,6.5rem)] leading-none"
+              className="font-xiv-serif text-[clamp(3rem,5.4vw,5.75rem)] leading-none"
             >
               <TitleCard>AllaganUI</TitleCard>
             </h1>
-            <p className="mt-3 max-w-[34rem] text-[1.125rem] leading-7 font-medium text-balance text-white xiv-hud-outline md:text-[1.375rem] md:leading-8">
+            <p className="mt-2 max-w-[34rem] text-[1.0625rem] leading-6 font-medium text-balance text-white xiv-hud-outline md:text-[1.25rem] md:leading-7">
               The Final Fantasy XIV interface, rebuilt as shadcn components
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
               <Link
                 href="/components"
                 className={cn(
@@ -152,11 +139,16 @@ function Hero() {
 
           <div
             data-ui=""
-            className="flex min-h-0 w-full flex-1 flex-col items-center justify-end pt-5"
+            className="flex min-h-0 w-full flex-1 flex-col items-center justify-end pt-3 md:pt-5"
           >
-            <StrikingDummy className="max-h-[max(18.5rem,38svh)] min-h-[13rem] w-full flex-1 basis-0" />
-            <div className="-mt-1 flex [zoom:0.84] flex-col items-center motion-safe:animate-[xiv-fade-in_500ms_ease-out_250ms_backwards] max-md:[zoom:1]">
-              <PlayerCast className="max-md:mb-2" />
+            <StrikingDummy className="max-h-[max(18.5rem,42svh)] min-h-[10rem] w-full flex-1 basis-0 md:min-h-[11.5rem]" />
+            <div className="relative mt-1 flex [zoom:0.84] flex-col items-center motion-safe:animate-[xiv-fade-in_500ms_ease-out_250ms_backwards] max-md:[zoom:1]">
+              <CombatCues className="absolute right-0 bottom-full mb-1 max-md:right-auto max-md:left-1/2 max-md:-translate-x-1/2 max-md:flex-row max-md:items-center" />
+              {/* Before the fight the cast bar is empty, so the hint sits in its place. */}
+              <div className="relative max-md:mb-2">
+                <PlayerCast className="max-w-[calc(100vw-2.5rem)]" />
+                <CombatPrompt className="absolute top-1/2 left-1/2 -translate-1/2" />
+              </div>
               <PlayerBars className="max-md:hidden" />
               <PlayerHotbar className="mt-1" />
             </div>
@@ -184,7 +176,7 @@ function Hero() {
           <SiteMainMenu menus={siteMenus()} className="mt-auto max-xl:hidden" />
         </div>
       </div>
-    </section>
+    </AetheryteHeroStage>
   )
 }
 

@@ -1,8 +1,9 @@
+import type * as React from "react"
 import { cn } from "cn"
 
-import { CopyButton } from "@/app/_components/home/copy-button"
 import { InstallFinder } from "@/app/_components/aetheryte/install-finder"
-import { keepWhole } from "@/app/_components/home/keep-whole"
+import { CodeCard } from "@/app/_components/home/code-card"
+import { DiamondRule, Eyebrow } from "@/app/_components/home/ornament"
 import { registryEntries } from "@/app/_registry/entries"
 import { siteHeading } from "@/app/_components/site-link"
 
@@ -19,19 +20,39 @@ const STEPS = [
   {
     title: "Add the registry to components.json",
     code: REGISTRY,
+    file: "components.json",
     label: "Copy the registry entry",
   },
 ]
+
+function StepTitle({
+  number,
+  children,
+}: {
+  number: number
+  children: React.ReactNode
+}) {
+  return (
+    <h3 className={cn(siteHeading, "flex gap-3 text-[1.3125rem] leading-7")}>
+      <span aria-hidden="true" className="w-5 shrink-0">
+        {number}
+      </span>
+      {children}
+    </h3>
+  )
+}
 
 function Install() {
   return (
     <section
       id="install"
       aria-labelledby="install-title"
-      className="-scroll-mt-22 px-(--site-edge) pt-28 lg:-scroll-mt-34 lg:pt-40"
+      className="-scroll-mt-20 px-(--site-edge) pt-24 lg:-scroll-mt-28 lg:pt-32"
     >
+      <DiamondRule className="mb-12 lg:mb-16" />
       <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
+          <Eyebrow className="mb-3">Installation</Eyebrow>
           <h2
             id="install-title"
             className={cn(
@@ -42,29 +63,22 @@ function Install() {
             Install the parts you need
           </h2>
           <ol className="mt-10 flex flex-col gap-9">
-            {STEPS.map((step) => (
+            {STEPS.map((step, index) => (
               <li key={step.title}>
-                <h3 className={cn(siteHeading, "text-[1.3125rem] leading-7")}>
-                  {step.title}
-                </h3>
-                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-lg bg-[#151b18] p-5">
-                  <pre className="min-w-0 flex-1 basis-72 font-mono text-[0.875rem] leading-6 break-words whitespace-pre-wrap text-[#e4e0d4] sm:text-[0.9375rem]">
-                    <code translate="no">{keepWhole(step.code)}</code>
-                  </pre>
-                  <CopyButton
-                    text={step.code}
-                    label="Copy"
-                    aria-label={step.label}
-                    className="h-10 min-w-24 text-[0.9375rem]"
-                  />
-                </div>
+                <StepTitle number={index + 1}>{step.title}</StepTitle>
+                <CodeCard
+                  code={step.code}
+                  copyLabel={step.label}
+                  file={step.file}
+                  className="mt-3 bg-[#111815] sm:ml-8"
+                />
               </li>
             ))}
             <li>
-              <h3 className={cn(siteHeading, "text-[1.3125rem] leading-7")}>
+              <StepTitle number={3}>
                 Tick what you need and copy the command
-              </h3>
-              <p className="mt-2 max-w-[34rem] text-[1.0625rem] leading-7">
+              </StepTitle>
+              <p className="mt-2 max-w-[34rem] text-[1.0625rem] leading-7 sm:pl-8">
                 The theme, the fonts and any parts a component is built on come
                 with it. The files land in your project, so you can edit them.
               </p>

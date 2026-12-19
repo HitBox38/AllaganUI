@@ -4,16 +4,19 @@ import {
   SameCodePanels,
   SameCodeSource,
 } from "@/app/_components/home/same-code"
+import { DiamondRule, Eyebrow } from "@/app/_components/home/ornament"
 import { siteHeading } from "@/app/_components/site-link"
 
 function SameCode() {
   return (
     <section
       aria-labelledby="code-title"
-      className="px-(--site-edge) pt-28 lg:pt-40"
+      className="px-(--site-edge) pt-20 lg:pt-28"
     >
+      <DiamondRule className="mb-12 lg:mb-16" />
       <div className="grid gap-x-10 gap-y-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div className="flex flex-col">
+          <Eyebrow className="mb-3">Drop-in API</Eyebrow>
           <h2
             id="code-title"
             className={cn(
@@ -30,7 +33,7 @@ function SameCode() {
           </p>
           <SameCodePanels className="mt-8 flex-1" />
         </div>
-        <SameCodeSource className="rounded-lg bg-[#151b18] p-5 text-[#e4e0d4] [--code-name:#ecd08c] [--code-string:#9cc9ef] focus-visible:outline-[#f1d99a] sm:p-8 xl:self-stretch" />
+        <SameCodeSource className="rounded-xl bg-[#111815] shadow-[0_1.5rem_3rem_-1rem_rgb(0_0_0/60%)] xl:self-stretch" />
       </div>
     </section>
   )

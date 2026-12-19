@@ -11,7 +11,9 @@ import {
   SlidersHorizontalIcon,
   SwordsIcon,
 } from "lucide-react"
+import { cn } from "cn"
 
+import { nightPanel } from "@/app/_components/aetheryte/page-link"
 import { completeObjective } from "@/app/_components/aetheryte/tour"
 import { CopyButton } from "@/app/_components/home/copy-button"
 import type { RegistryEntry } from "@/app/_registry/entries"
@@ -78,7 +80,13 @@ function InstallFinder({ items }: { items: Item[] }) {
   const command = `npx shadcn@latest add ${selected.map((name) => `@allagan/${name}`).join(" ")}`
 
   return (
-    <div data-ui="" className="flex min-w-0 items-stretch gap-1.5">
+    <div
+      data-ui=""
+      className={cn(
+        nightPanel,
+        "flex min-w-0 items-stretch gap-1.5 p-2 max-sm:border-0 max-sm:bg-transparent max-sm:p-0"
+      )}
+    >
       <DutyFinder title="Component Finder" className="w-full lg:w-[28.25rem]">
         <DutyFinderList
           aria-label="Components to install"

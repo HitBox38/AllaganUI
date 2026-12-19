@@ -16,6 +16,7 @@ const DOT_MS = 9000
 const DOT_TICK_MS = 1500
 const RESET_MS = 2400
 const LOG_LINES = 40
+const MAX_EVENTS = 16
 
 type ActionId =
   | "fire"
@@ -74,6 +75,38 @@ type Fly = {
   lane: number
 }
 
+type CombatEvent =
+  | {
+      id: number
+      at: number
+      kind: "cast-start"
+      action: ActionId
+      duration: number
+    }
+  | {
+      id: number
+      at: number
+      kind: "action"
+      action: ActionId
+      damage?: number
+      critical?: boolean
+      directHit?: boolean
+      defeated?: boolean
+    }
+  | {
+      id: number
+      at: number
+      kind: "dot-tick"
+      action: "thunder"
+      damage: number
+      defeated?: boolean
+    }
+  | {
+      id: number
+      at: number
+      kind: "respawn"
+    }
+
 type Combat = {
   now: number
   hp: number
@@ -93,6 +126,7 @@ type Combat = {
   started: boolean
   log: LogLine[]
   fly: Fly[]
+  events: CombatEvent[]
 }
 
 const INITIAL: Combat = {
@@ -113,6 +147,7 @@ const INITIAL: Combat = {
   started: false,
   log: [],
   fly: [],
+  events: [],
 }
 
 let state = INITIAL
@@ -132,10 +167,24 @@ function withLog(log: LogLine[], ...lines: LogLine[]) {
   return [...log, ...lines].slice(-LOG_LINES)
 }
 
+function withEvent(events: CombatEvent[], event: CombatEvent) {
+  return [...events, event].slice(-MAX_EVENTS)
+}
+
+function withFly(fly: Fly[], item: Fly) {
+  if (listeners.size === 0) return fly
+  return [...fly, item].slice(-12)
+}
+
 const figure = (value: number) => value.toLocaleString("en-US")
 
 /* One hit on the dummy, with the game's spread, critical and direct hits. */
-function hit(current: Combat, base: number, dot = false): Combat {
+function hit(
+  current: Combat,
+  base: number,
+  dot = false,
+  action: ActionId = "thunder"
+): Combat {
   const critical = !dot && Math.random() < 0.22
   const directHit = !dot && Math.random() < 0.18
   const amount = Math.round(
@@ -153,6 +202,25 @@ function hit(current: Combat, base: number, dot = false): Combat {
     directHit,
     lane: nextId % 4,
   }
+  const event: CombatEvent = dot
+    ? {
+        id: nextId++,
+        at: current.now,
+        kind: "dot-tick",
+        action: "thunder",
+        damage: amount,
+        defeated: hp === 0,
+      }
+    : {
+        id: nextId++,
+        at: current.now,
+        kind: "action",
+        action,
+        damage: amount,
+        critical,
+        directHit,
+        defeated: hp === 0,
+      }
   const opening =
     critical && directHit
       ? "Critical direct hit! The"
@@ -167,7 +235,8 @@ function hit(current: Combat, base: number, dot = false): Combat {
     hits: current.hits + 1,
     lastHit: amount,
     limit: Math.min(1, current.limit + (dot ? 0.01 : 0.06)),
-    fly: [...current.fly, fly],
+    fly: withFly(current.fly, fly),
+    events: withEvent(current.events, event),
     log: withLog(
       current.log,
       say(
@@ -188,7 +257,7 @@ function hit(current: Combat, base: number, dot = false): Combat {
       downAt: current.now,
       dot: null,
       exp: (next.exp + exp) % 1940,
-      fly: [...next.fly, { id: nextId++, kind: "exp", amount: exp, lane: 4 }],
+      fly: withFly(next.fly, { id: nextId++, kind: "exp", amount: exp, lane: 4 }),
       log: withLog(
         next.log,
         say("action", ["You defeat the striking dummy."]),
@@ -217,16 +286,20 @@ function resolve(current: Combat, id: ActionId): Combat {
     next.readyAt = { ...next.readyAt, [id]: current.now + action.recast }
   if (id === "limit-break") next.limit = 0
   if (action.restore)
-    next.fly = [
-      ...next.fly,
-      { id: nextId++, kind: "mp", amount: action.restore, lane: 5 },
-    ]
+    next.fly = withFly(next.fly, {
+      id: nextId++,
+      kind: "mp",
+      amount: action.restore,
+      lane: 5,
+    })
   if (id === "swiftcast") {
     next.swift = true
-    next.fly = [
-      ...next.fly,
-      { id: nextId++, kind: "buff", label: "Swiftcast", lane: 5 },
-    ]
+    next.fly = withFly(next.fly, {
+      id: nextId++,
+      kind: "buff",
+      label: "Swiftcast",
+      lane: 5,
+    })
     next.log = withLog(
       next.log,
       say(
@@ -237,9 +310,16 @@ function resolve(current: Combat, id: ActionId): Combat {
     )
   }
   if (action.damage && next.hp > 0) {
-    next = hit(next, action.damage)
+    next = hit(next, action.damage, false, id)
     /* Meteor empties the gauge; its own hit doesn't start the next one. */
     if (id === "limit-break") next.limit = 0
+  } else {
+    next.events = withEvent(next.events, {
+      id: nextId++,
+      at: current.now,
+      kind: "action",
+      action: id,
+    })
   }
   if (id === "thunder" && next.hp > 0) {
     next.dot = { end: current.now + DOT_MS, next: current.now + DOT_TICK_MS }
@@ -281,6 +361,13 @@ function begin(current: Combat, id: ActionId): Combat {
   return {
     ...next,
     cast: { id, start: current.now, duration: action.cast ?? 0 },
+    events: withEvent(next.events, {
+      id: nextId++,
+      at: current.now,
+      kind: "cast-start",
+      action: id,
+      duration: action.cast ?? 0,
+    }),
   }
 }
 
@@ -292,17 +379,28 @@ function advance(current: Combat, now: number): Combat {
   }
   if (next.dot && now >= next.dot.next) {
     const { end, next: due } = next.dot
+    const missed = Math.floor((now - due) / DOT_TICK_MS)
+    const nextDue = due + (missed + 1) * DOT_TICK_MS
     next = hit(
       {
         ...next,
-        dot: due + DOT_TICK_MS > end ? null : { end, next: due + DOT_TICK_MS },
+        dot: nextDue > end ? null : { end, next: nextDue },
       },
       320,
       true
     )
   }
   if (next.downAt !== null && now >= next.downAt + RESET_MS)
-    next = { ...next, downAt: null, hp: DUMMY_HP }
+    next = {
+      ...next,
+      downAt: null,
+      hp: DUMMY_HP,
+      events: withEvent(next.events, {
+        id: nextId++,
+        at: now,
+        kind: "respawn",
+      }),
+    }
   if (next.queued && blocked(next, next.queued) !== "busy")
     next =
       blocked(next, next.queued) === null
@@ -325,7 +423,7 @@ function running(current: Combat) {
 function tick(now: number) {
   state = advance(state, now)
   emit()
-  frame = running(state) ? requestAnimationFrame(tick) : 0
+  frame = listeners.size > 0 && running(state) ? requestAnimationFrame(tick) : 0
 }
 
 function performAction(id: ActionId) {
@@ -348,7 +446,15 @@ function clearFly(id: number) {
 
 function subscribe(listener: () => void) {
   listeners.add(listener)
-  return () => listeners.delete(listener)
+  if (!frame && running(state) && typeof requestAnimationFrame !== "undefined")
+    frame = requestAnimationFrame(tick)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+function getCombatState() {
+  return state
 }
 
 /* Reads one value. Return a primitive or a reference held in the store, so equal values skip the render. */
@@ -366,9 +472,13 @@ export {
   GCD_MS,
   MAX_MP,
   clearFly,
+  getCombatState,
+  subscribe as subscribeCombat,
   useCombat,
   performAction,
   type ActionId,
+  type Combat,
+  type CombatEvent,
   type Fly,
   type LogLine,
 }

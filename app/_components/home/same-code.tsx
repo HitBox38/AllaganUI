@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Field, FieldLabel } from "@ui-sdk/react/field"
+import { FileCode2Icon, Link2Icon } from "lucide-react"
 import { cn } from "cn"
 
 import * as StockButton from "@/components/ui/button"
@@ -221,10 +222,18 @@ function SameCodePanels({
       )}
     >
       <figure className="flex flex-col gap-3">
+        <figcaption className="flex items-baseline justify-between gap-3 border-b border-(--site-line) pb-2 leading-6">
+          <span className="font-xiv-serif text-[1.0625rem] font-semibold text-(--site-heading)">
+            shadcn
+          </span>
+          <span className="text-[0.9375rem] text-(--site-soft)">
+            Default style
+          </span>
+        </figcaption>
         <div
           data-ui=""
           style={STOCK_THEME}
-          className="flex min-h-[21rem] flex-1 rounded-xl bg-background p-5 font-sans text-sm text-foreground xl:group-data-stacked/panels:min-h-0"
+          className="flex min-h-[21rem] flex-1 rounded-xl bg-background p-5 font-sans text-sm text-foreground ring-1 ring-(--site-line) xl:group-data-stacked/panels:min-h-0"
         >
           <Rows
             label="shadcn"
@@ -234,11 +243,16 @@ function SameCodePanels({
             popupStyle={STOCK_THEME}
           />
         </div>
-        <figcaption className="text-[0.9375rem]">
-          shadcn’s default style
-        </figcaption>
       </figure>
       <figure className="flex flex-col gap-3">
+        <figcaption className="flex items-baseline justify-between gap-3 border-b border-(--site-line) pb-2 leading-6">
+          <span className="font-xiv-serif text-[1.0625rem] font-semibold text-(--site-heading)">
+            AllaganUI
+          </span>
+          <span className="text-[0.9375rem] text-(--site-soft)">
+            In-game style
+          </span>
+        </figcaption>
         <Window
           data-ui=""
           className="min-h-[21rem] flex-1 xl:group-data-stacked/panels:min-h-0"
@@ -255,27 +269,43 @@ function SameCodePanels({
             />
           </WindowContent>
         </Window>
-        <figcaption className="text-[0.9375rem]">AllaganUI</figcaption>
       </figure>
     </div>
   )
 }
 
-/* The code both panels run. `--code-name` and `--code-string` color its tokens. */
+/* The code both panels run, as a file. `--code-name` and `--code-string` color its tokens. */
 function SameCodeSource({ className }: { className?: string }) {
   return (
-    <pre
-      tabIndex={0}
-      role="region"
-      aria-label="The code both panels run"
-      translate="no"
+    <div
       className={cn(
-        "overflow-x-auto font-mono text-[0.875rem] leading-6 outline-none focus-visible:outline-2 focus-visible:outline-solid xl:max-[88rem]:text-[0.8125rem]",
+        "flex min-w-0 flex-col overflow-hidden rounded-lg border border-(--site-line) bg-(--site-raise)",
         className
       )}
     >
-      <Code />
-    </pre>
+      <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 border-b border-(--site-line) px-5 py-2.5 text-[0.875rem] leading-6 sm:px-8">
+        <span translate="no" className="flex items-center gap-2 font-medium">
+          <FileCode2Icon
+            aria-hidden="true"
+            className="size-4 text-(--site-soft)"
+          />
+          hud-layout.tsx
+        </span>
+        <span className="flex items-center gap-2 text-(--site-soft)">
+          <Link2Icon aria-hidden="true" className="size-4" />
+          Both panels in sync
+        </span>
+      </div>
+      <pre
+        tabIndex={0}
+        role="region"
+        aria-label="The code both panels run"
+        translate="no"
+        className="flex-1 overflow-x-auto p-5 font-mono text-[0.875rem] leading-6 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--site-focus) focus-visible:outline-solid sm:p-8 xl:max-[88rem]:text-[0.8125rem]"
+      >
+        <Code />
+      </pre>
+    </div>
   )
 }
 
