@@ -111,9 +111,10 @@ function InventoryTab({
           "after:absolute after:inset-px after:-z-10 after:bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-tab-top),black_14%),color-mix(in_srgb,var(--xiv-tab-mid),black_14%)_45%,color-mix(in_srgb,var(--xiv-tab-bottom),black_14%))] after:[clip-path:var(--tab-shape)]",
           "data-[shape=rounded]:ml-1 data-[shape=rounded]:w-[2.875rem] data-[shape=rounded]:before:rounded-[0.4rem] data-[shape=rounded]:before:[clip-path:none] data-[shape=rounded]:after:rounded-[0.35rem] data-[shape=rounded]:after:[clip-path:none]",
           "hover:text-(--xiv-tab-text) hover:after:brightness-110 focus-visible:before:bg-(--ring) data-[selected]:text-white data-[selected]:[text-shadow:0_1px_1px_rgb(0_0_0/90%)] data-[selected]:after:bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-tab-bottom),black_8%),color-mix(in_srgb,var(--xiv-tab-bottom),black_44%)_15%,color-mix(in_srgb,var(--xiv-tab-bottom),black_58%)_55%,color-mix(in_srgb,var(--xiv-tab-bottom),black_81%))]",
-          "data-disabled:text-xiv-text-dim not-data-[selected]:data-disabled:hover:text-xiv-text-dim data-disabled:hover:after:brightness-100 forced-colors:data-disabled:text-[GrayText] data-disabled:[&_svg]:opacity-45",
           /* Forced colours drop the drawn faces: the open bag gets a thick Highlight edge (a fill would sit under the numeral's Canvas backplate), and focus a Highlight outline. */
-          "forced-colors:rounded-[0.35rem] forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[selected]:border-2 forced-colors:data-[selected]:border-[Highlight]"
+          "forced-colors:rounded-[0.35rem] forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[selected]:border-2 forced-colors:data-[selected]:border-[Highlight]",
+          /* Disabled, the label and face fade by colour: the tab can still take focus, and its rim shows the ring. */
+          "data-disabled:pointer-events-none data-disabled:text-[color-mix(in_oklab,var(--xiv-tab-text)_45%,var(--xiv-tab-bottom))] data-disabled:[text-shadow:none] data-disabled:after:[filter:saturate(0.5)_brightness(0.85)] data-disabled:data-[selected]:text-white/45 data-disabled:data-[selected]:[text-shadow:none] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[selected]:border-[GrayText] forced-colors:data-disabled:data-[selected]:text-[GrayText] data-disabled:[&_svg]:drop-shadow-none"
         ),
         className
       )}
@@ -143,8 +144,9 @@ function InventoryCategory({
           /* Hover lifts the gear art only: a filter on the whole tile would pale the orange count below 4.5:1 on the light themes. */
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid hover:[&_svg]:brightness-125",
           "data-[selected]:border-[#c4a565] data-[selected]:bg-[linear-gradient(to_bottom,rgb(255_235_180/16%),rgb(0_0_0/20%))] data-[selected]:shadow-[inset_0_0_0_1px_rgb(0_0_0/60%),0_0_4px_rgb(230_190_100/40%)]",
-          "data-disabled:hover:[&_svg]:brightness-100 data-disabled:[&>*]:opacity-45",
-          "forced-colors:border-[Canvas] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[selected]:border-2 forced-colors:data-[selected]:border-[Highlight]"
+          "forced-colors:border-[Canvas] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-[selected]:border-2 forced-colors:data-[selected]:border-[Highlight]",
+          /* Disabled, the art and count fade, not the tile, so the focus ring keeps its strength. */
+          "data-disabled:pointer-events-none data-disabled:data-[selected]:border-[#c4a565]/45 data-disabled:data-[selected]:not-focus-visible:shadow-[inset_0_0_0_1px_rgb(0_0_0/60%)] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[selected]:border-[GrayText] data-disabled:[&>*]:opacity-45 data-disabled:[&>*]:saturate-0 forced-colors:data-disabled:[&>*]:opacity-100"
         ),
         className
       )}
@@ -665,10 +667,10 @@ function InventorySlot({
            */
           "focus-visible:outline-2 focus-visible:outline-offset-[0.375rem] focus-visible:outline-(--ring) focus-visible:outline-solid group-focus-visible/inventory-grid:data-highlighted:outline-2 group-focus-visible/inventory-grid:data-highlighted:outline-offset-[0.375rem] group-focus-visible/inventory-grid:data-highlighted:outline-(--ring) group-focus-visible/inventory-grid:data-highlighted:outline-solid",
           "data-[selected]:after:absolute data-[selected]:after:-inset-[3px] data-[selected]:after:rounded-[0.55rem] data-[selected]:after:shadow-[0_0_0_2px_#efe6b8,0_0_7px_2px_rgb(255_236_160/65%),inset_0_0_4px_rgb(255_236_160/55%)]",
-          /* An item you can't use here, such as one that can't be traded, greys out. */
-          "forced-colors:data-disabled:border-[GrayText] data-disabled:[&>*]:opacity-40 data-disabled:[&>*]:grayscale",
           /* Forced colours drop the glow and the recess: the chosen slot gets a solid frame, the cursor a Highlight outline, and every slot its edge. */
-          "forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/inventory-grid:data-highlighted:outline-[Highlight] forced-colors:data-[selected]:after:border-2 forced-colors:data-[selected]:after:border-solid forced-colors:data-[selected]:after:border-[Highlight]"
+          "forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/inventory-grid:data-highlighted:outline-[Highlight] forced-colors:data-[selected]:after:border-2 forced-colors:data-[selected]:after:border-solid forced-colors:data-[selected]:after:border-[Highlight]",
+          /* An item you can't use here, such as one that can't be traded, greys out. */
+          "data-disabled:pointer-events-none data-disabled:opacity-45 data-disabled:saturate-0 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 forced-colors:data-disabled:data-[selected]:after:border-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText]"
         ),
         className
       )}

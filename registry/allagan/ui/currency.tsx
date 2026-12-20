@@ -69,12 +69,13 @@ type CurrencyCategoryProps = React.ComponentProps<
 const currencyCategoryClassName = cn(
   "group/currency-category relative isolate grid size-[2.875rem] shrink-0 place-items-center overflow-visible rounded-[0.375rem] shadow-[0_0_0_1px_rgb(0_0_0/85%),0_1px_2px_rgb(0_0_0/60%)] outline-none select-none [&_[data-slot=icon-tile]]:rounded-[0.3125rem] [&_[data-slot=icon-tile]>svg]:size-[64%]",
   "hover:brightness-115 focus-visible:outline-2 focus-visible:outline-offset-[0.25rem] focus-visible:outline-(--ring) focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight]",
-  "data-[selected]:shadow-[0_0_0_2px_#c3ac68,0_0_0_3px_#2e2108,0_0_6px_2px_rgb(232_200_110/45%)] data-disabled:pointer-events-none data-disabled:opacity-45",
+  "data-[selected]:shadow-[0_0_0_2px_#c3ac68,0_0_0_3px_#2e2108,0_0_6px_2px_rgb(232_200_110/45%)] data-disabled:pointer-events-none data-disabled:data-[selected]:not-focus-visible:shadow-[0_0_0_2px_#7d7455,0_0_0_3px_#2e2108] data-disabled:[&>*]:opacity-45 data-disabled:[&>*]:saturate-0",
   /* Forced colours drop the gold frame: the open category gets a thick Highlight edge instead. */
-  "forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText] forced-colors:data-[selected]:border-[3px] forced-colors:data-[selected]:border-[Highlight]"
+  "forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText] forced-colors:data-[selected]:border-[3px] forced-colors:data-[selected]:border-[Highlight] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[selected]:border-[GrayText] forced-colors:data-disabled:[&>*]:opacity-100"
 )
 
-/* A square category icon. The open one sits in a gold frame. */
+/* A square category icon. The open one sits in a gold frame. A disabled one can still take focus, so its art
+   fades rather than the tab, and the focus ring keeps its strength. */
 function CurrencyCategory({
   className,
   badge,

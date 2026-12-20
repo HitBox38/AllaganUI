@@ -9,9 +9,9 @@ const actionSlotVariants = cva(
   /* Keyboard focus is the hotbar's ring: a solid 2px outline in the ring colour, lifted to at least
      L 0.84 so it reads on the dark stage, over a dark 2px band that carries it on a pale window.
      Forced colours drop the frame's fill and shadows: the slot keeps a solid edge, keyboard focus a
-     Highlight outline, and an unavailable action greys its glyph. A disabled slot half fades; an
-     unavailable action has its own dimming and an empty well has nothing to fade. */
-  "group/slot relative isolate inline-grid shrink-0 place-items-center overflow-visible rounded-[0.375rem] outline-none select-none focus-visible:shadow-[0_0_0_2px_rgb(0_0_0/80%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_max(l,0.84)_c_h)] focus-visible:outline-solid forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-disabled:not-data-slot-empty:not-data-unavailable:opacity-50 forced-colors:data-disabled:border-[GrayText]",
+     Highlight outline, and a disabled or unavailable action is GrayText. Only a truly disabled slot
+     drops the pointer: an unavailable one stays reachable and says why. */
+  "group/slot relative isolate inline-grid shrink-0 place-items-center overflow-visible rounded-[0.375rem] outline-none select-none focus-visible:shadow-[0_0_0_2px_rgb(0_0_0/80%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_max(l,0.84)_c_h)] focus-visible:outline-solid forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-disabled:not-data-unavailable:pointer-events-none forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText]",
   {
     variants: {
       // The keybind, cost and charges scale with the face.
@@ -214,7 +214,8 @@ function ActionSlot({
           empty
             ? "bg-[linear-gradient(to_bottom,rgb(46_46_46/88%),rgb(37_38_37/88%))] shadow-[inset_0_0_0_1px_rgb(0_0_0/55%),inset_0_1px_0_1px_rgb(255_255_255/7%)]"
             : "border border-black/85 bg-[#1b1b1b] shadow-[0_1px_2px_rgb(0_0_0/70%)] [&>img]:size-full [&>img]:object-cover [&>svg]:size-full",
-          "group-data-unavailable/slot:brightness-50 group-data-unavailable/slot:hue-rotate-[-30deg] group-data-unavailable/slot:sepia forced-colors:group-data-unavailable/slot:text-[GrayText]"
+          /* Disabled, the art greys out; unavailable, it dims and reddens instead. */
+          "group-data-unavailable/slot:brightness-50 group-data-unavailable/slot:hue-rotate-[-30deg] group-data-unavailable/slot:saturate-100 group-data-unavailable/slot:sepia group-data-disabled/slot:brightness-50 group-data-disabled/slot:saturate-0 forced-colors:group-data-disabled/slot:text-[GrayText] forced-colors:group-data-disabled/slot:[filter:none]"
         )}
       >
         {children}
@@ -256,21 +257,21 @@ function ActionSlot({
       {proc ? (
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-0.5 size-[calc(100%+0.25rem)] overflow-visible drop-shadow-[0_0_3px_rgb(255_200_80/85%)]"
+          className="pointer-events-none absolute -inset-0.5 size-[calc(100%+0.25rem)] overflow-visible drop-shadow-[0_0_3px_rgb(255_200_80/85%)] group-data-unavailable/slot:opacity-100 group-data-disabled/slot:opacity-45 forced-colors:group-data-disabled/slot:opacity-100"
         >
           {/* Marching gold dashes, as the game draws a combo or proc; still when motion is reduced. */}
           <rect
             x="1"
             y="1"
             rx="7"
-            className="[height:calc(100%-2px)] [width:calc(100%-2px)] fill-none stroke-[#ffe9a0] stroke-2 [stroke-dasharray:6_4] motion-safe:animate-[xiv-ants_0.6s_linear_infinite] forced-colors:stroke-[Highlight]"
+            className="[height:calc(100%-2px)] [width:calc(100%-2px)] fill-none stroke-[#ffe9a0] stroke-2 [stroke-dasharray:6_4] group-data-disabled/slot:animate-none motion-safe:animate-[xiv-ants_0.6s_linear_infinite] forced-colors:stroke-[Highlight] forced-colors:group-data-disabled/slot:stroke-[GrayText]"
           />
         </svg>
       ) : null}
       {showKeybind ? (
         <span
           id={keybindId}
-          className="pointer-events-none absolute -top-0.5 left-0.5 font-xiv-numeric text-[calc(var(--slot-label)*1.12)] leading-none text-white [text-shadow:-1px_-1px_0_#000,1px_-1px_0_#000,-1px_1px_0_#000,1px_1px_0_#000,0_0_3px_rgb(0_0_0/70%)]"
+          className="pointer-events-none absolute -top-0.5 left-0.5 font-xiv-numeric text-[calc(var(--slot-label)*1.12)] leading-none text-white [text-shadow:-1px_-1px_0_#000,1px_-1px_0_#000,-1px_1px_0_#000,1px_1px_0_#000,0_0_3px_rgb(0_0_0/70%)] group-data-unavailable/slot:opacity-100 group-data-disabled/slot:opacity-45 forced-colors:group-data-disabled/slot:opacity-100"
         >
           <span className="sr-only">Key </span>
           {keybind}
@@ -279,7 +280,7 @@ function ActionSlot({
       {showRecast ? (
         <span
           id={recastId}
-          className="pointer-events-none absolute -bottom-0.5 left-0.5 origin-bottom-left scale-x-[0.8] font-xiv-numeric text-[calc(var(--slot-label)*1.2)] leading-none text-white xiv-hud-outline"
+          className="pointer-events-none absolute -bottom-0.5 left-0.5 origin-bottom-left scale-x-[0.8] font-xiv-numeric text-[calc(var(--slot-label)*1.2)] leading-none text-white xiv-hud-outline group-data-unavailable/slot:opacity-100 group-data-disabled/slot:opacity-45 forced-colors:group-data-disabled/slot:opacity-100"
         >
           <span className="sr-only">Recast </span>
           {recast}
@@ -291,7 +292,7 @@ function ActionSlot({
         // overhangs the bottom edge by 0.13 of it, and is edged in blue-violet (#5b4a80).
         <span
           id={costId}
-          className="pointer-events-none absolute -bottom-1.5 left-0 origin-bottom-left scale-x-[0.7] font-xiv-numeric text-[calc(var(--slot-label)*1.1)] leading-none whitespace-nowrap text-[#ffd5f9] [text-shadow:0_0_1px_#4e3f7a,0_0_2px_#5d4a86,0_1px_1px_rgb(0_0_0/70%)]"
+          className="pointer-events-none absolute -bottom-1.5 left-0 origin-bottom-left scale-x-[0.7] font-xiv-numeric text-[calc(var(--slot-label)*1.1)] leading-none whitespace-nowrap text-[#ffd5f9] [text-shadow:0_0_1px_#4e3f7a,0_0_2px_#5d4a86,0_1px_1px_rgb(0_0_0/70%)] group-data-unavailable/slot:opacity-100 group-data-disabled/slot:opacity-45 forced-colors:group-data-disabled/slot:opacity-100"
         >
           {cost}
           <span className="sr-only"> {costResource}</span>
@@ -301,8 +302,7 @@ function ActionSlot({
         <span
           id={chargesId}
           className={cn(
-            "pointer-events-none absolute right-0.5 bottom-0 font-xiv-numeric text-(length:--slot-label) leading-none text-white",
-            // The charges' edge in grok-job-gauge-samurai-01: a solid pixel of burnt orange, then a soft one.
+            "pointer-events-none absolute right-0.5 bottom-0 font-xiv-numeric text-(length:--slot-label) leading-none text-white group-data-unavailable/slot:opacity-100 group-data-disabled/slot:opacity-45 forced-colors:group-data-disabled/slot:opacity-100",
             chargesKind === "charges"
               ? "[text-shadow:-1px_0_#b53a06,1px_0_#b53a06,0_-1px_#b53a06,0_1px_#b53a06,-1px_-1px_#b53a06,1px_-1px_#b53a06,-1px_1px_#b53a06,1px_1px_#b53a06,0_0_3px_#b53a06]"
               : "xiv-hud-outline"

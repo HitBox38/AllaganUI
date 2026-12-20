@@ -170,6 +170,13 @@
   --xiv-item-level: #1d6a60;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: saturate(0.7) brightness(0.96);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 .dark {
@@ -325,6 +332,13 @@
   --xiv-item-level: #59b6ab;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: brightness(0.75) saturate(0.55);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 [data-xiv-theme="classic-ff"] {
@@ -454,6 +468,13 @@
   --xiv-item-level: #59b6ab;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: brightness(0.75) saturate(0.55);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 [data-xiv-theme="clear-blue"] {
@@ -587,6 +608,13 @@
   --xiv-item-level: #59b6ab;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: brightness(0.75) saturate(0.55);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 [data-xiv-theme="clear-white"] {
@@ -717,6 +745,13 @@
   --xiv-item-level: #17564f;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: saturate(0.7) brightness(0.96);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 [data-xiv-theme="clear-green"] {
@@ -851,6 +886,13 @@
   --xiv-item-level: #a2d6d0;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: brightness(0.75) saturate(0.55);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 [data-xiv-theme="clear-grey"] {
@@ -982,6 +1024,13 @@
   --xiv-item-level: #63bab0;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: brightness(0.75) saturate(0.55);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 [data-xiv-theme="clear-pink"] {
@@ -1113,6 +1162,13 @@
   --xiv-item-level: #154c46;
   /* A disabled pill: darker and greyer on dark faces, only faded on the pale ones so it stays warm. */
   --xiv-disabled-filter: saturate(0.7) brightness(0.96);
+  /* Disabled lettering on a window floor: the text faded into the floor, as --xiv-text-dim is nearly the
+     body text itself on the pale and Clear themes. */
+  --xiv-disabled-text: color-mix(
+    in oklab,
+    var(--xiv-text) 55%,
+    var(--xiv-window-bottom)
+  );
 }
 
 /*
@@ -1193,6 +1249,7 @@
   --color-xiv-text: var(--xiv-text);
   --color-xiv-text-strong: var(--xiv-text-strong);
   --color-xiv-text-dim: var(--xiv-text-dim);
+  --color-xiv-disabled-text: var(--xiv-disabled-text);
   --color-xiv-gold: var(--xiv-gold);
   --color-xiv-notice: var(--xiv-notice);
   --color-xiv-select: var(--xiv-select);
@@ -1624,7 +1681,8 @@
     );
   }
 
-  &:where([data-highlighted], :focus-visible) {
+  /* A disabled row under the pointer keeps no band: only keyboard focus lights it. */
+  &:where([data-highlighted]:not([data-disabled]), :focus-visible) {
     /* A see-through shade, so the band darkens whatever list colour it sits on. */
     --xiv-menu-hover: color-mix(
       in srgb,
@@ -1644,7 +1702,10 @@
 
   /* The chosen option under the pointer or keyboard keeps its amber wash, so the selected text
      stays on the fill it was tuned for; a thin ring in the selected text colour marks the highlight. */
-  &:where([data-selected]):where([data-highlighted], :focus-visible) {
+  &:where([data-selected]):where(
+      [data-highlighted]:not([data-disabled]),
+      :focus-visible
+    ) {
     background: linear-gradient(
       to right,
       var(--xiv-select),
@@ -1655,9 +1716,24 @@
       color-mix(in oklab, var(--xiv-selected-text) 55%, transparent);
   }
 
-  &:where([data-disabled]) {
-    color: var(--xiv-text-dim);
+  /* Faded into the list on every theme. Not in :where(), so it also beats a plain text colour class
+     on the row; a row that colours itself by an attribute guards that with not-data-disabled. */
+  &[data-disabled] {
+    color: color-mix(
+      in oklab,
+      var(--xiv-menu-text) 50%,
+      var(--xiv-window-bottom)
+    );
     text-shadow: none;
+  }
+
+  /* A chosen option that is disabled keeps a faint wash. */
+  &:where([data-selected][data-disabled]:not(:focus-visible)) {
+    background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--xiv-select) 45%, transparent),
+      transparent 96%
+    );
   }
 
   /* Keyboard: the row the arrow keys moved to also gets a solid edge in its own ink, on top of
@@ -1678,7 +1754,7 @@
      Highlight fill: Chrome draws a Canvas backplate behind the text, so HighlightText would vanish,
      and forced-color-adjust: none would bring back the painted sockets inside the row. */
   @media (forced-colors: active) {
-    &:where([data-highlighted], :focus-visible) {
+    &:where([data-highlighted]:not([data-disabled]), :focus-visible) {
       outline: 2px solid Highlight;
       outline-offset: -2px;
     }
@@ -1689,7 +1765,7 @@
       inset-inline-end: 0.5rem;
     }
 
-    &:where([data-disabled]) {
+    &[data-disabled] {
       color: GrayText;
     }
   }

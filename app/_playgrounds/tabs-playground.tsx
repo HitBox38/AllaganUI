@@ -44,7 +44,7 @@ export default function TabsPlayground() {
         disabled: {
           type: "boolean",
           default: false,
-          note: "Dims the closed tabs and keeps the open page where it is.",
+          note: "Dims the tabs and keeps the open page where it is.",
         },
         lastDisabled: {
           type: "boolean",

@@ -83,7 +83,7 @@ function NumberFieldScrubArea({
   return (
     <NumberInputScrubArea
       className={withBase(
-        "cursor-ew-resize text-[0.875rem] text-xiv-label select-none xiv-outline data-disabled:cursor-default",
+        "cursor-ew-resize text-[0.875rem] text-xiv-label select-none xiv-outline data-disabled:cursor-default data-disabled:opacity-50 data-disabled:[text-shadow:none] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
         className
       )}
       {...props}
@@ -91,16 +91,14 @@ function NumberFieldScrubArea({
   )
 }
 
+/* Disabled, the box and the steppers each dim themselves: fading the group too would dim the steppers twice. */
 function NumberFieldGroup({
   className,
   ...props
 }: React.ComponentProps<typeof NumberInputGroup>) {
   return (
     <NumberInputGroup
-      className={withBase(
-        "inline-flex items-center gap-px data-disabled:opacity-50",
-        className
-      )}
+      className={withBase("inline-flex items-center gap-px", className)}
       {...props}
     />
   )
@@ -114,7 +112,7 @@ function NumberFieldInput({
   return (
     <NumberInputControl
       className={withBase(
-        "mr-0.5 h-5 w-[2.125rem] min-w-0 rounded-[3px] bg-input px-1 text-center text-[0.875rem] leading-none text-xiv-input-text tabular-nums shadow-[inset_0_1px_2px_rgb(0_0_0/40%),0_1px_0_rgb(255_255_255/5%)] outline-none [text-shadow:0_1px_1px_rgb(0_0_0/45%)] selection:bg-(--xiv-field-selection) selection:text-(--xiv-field-selection-text) selection:[text-shadow:none] hover:brightness-110 focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--ring),var(--input)_55%),0_0_0_2px_color-mix(in_oklab,var(--ring),white_40%),0_0_0_3px_rgb(0_0_0/65%),0_0_4px_2px_color-mix(in_oklab,var(--ring)_30%,transparent)] not-focus-visible:aria-invalid:shadow-[inset_0_0_0_1px_var(--xiv-error),0_0_4px_var(--xiv-error)] aria-invalid:focus-visible:outline-1 aria-invalid:focus-visible:outline-offset-[3px] aria-invalid:focus-visible:outline-(--xiv-error) aria-invalid:focus-visible:outline-solid forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:aria-invalid:outline-dashed forced-colors:aria-invalid:focus-visible:outline-2 forced-colors:aria-invalid:focus-visible:outline-offset-2 forced-colors:aria-invalid:focus-visible:outline-[Highlight] data-disabled:pointer-events-none",
+        "mr-0.5 h-5 w-[2.125rem] min-w-0 rounded-[3px] bg-input px-1 text-center text-[0.875rem] leading-none text-xiv-input-text tabular-nums shadow-[inset_0_1px_2px_rgb(0_0_0/40%),0_1px_0_rgb(255_255_255/5%)] outline-none [text-shadow:0_1px_1px_rgb(0_0_0/45%)] selection:bg-(--xiv-field-selection) selection:text-(--xiv-field-selection-text) selection:[text-shadow:none] not-data-disabled:hover:brightness-110 focus-visible:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--ring),var(--input)_55%),0_0_0_2px_color-mix(in_oklab,var(--ring),white_40%),0_0_0_3px_rgb(0_0_0/65%),0_0_4px_2px_color-mix(in_oklab,var(--ring)_30%,transparent)] not-focus-visible:aria-invalid:shadow-[inset_0_0_0_1px_var(--xiv-error),0_0_4px_var(--xiv-error)] aria-invalid:focus-visible:outline-1 aria-invalid:focus-visible:outline-offset-[3px] aria-invalid:focus-visible:outline-(--xiv-error) aria-invalid:focus-visible:outline-solid forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:aria-invalid:outline-dashed forced-colors:aria-invalid:focus-visible:outline-2 forced-colors:aria-invalid:focus-visible:outline-offset-2 forced-colors:aria-invalid:focus-visible:outline-[Highlight] data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 forced-colors:data-disabled:outline-[GrayText]",
         className
       )}
       {...props}
@@ -132,7 +130,7 @@ function NumberFieldInput({
  * tan on the pale themes).
  */
 const stepButtonClassName =
-  "relative inline-grid h-5 w-[1.5625rem] shrink-0 place-items-center rounded-[3px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset),white_24%),color-mix(in_oklab,var(--xiv-inset),white_16%)_50%,color-mix(in_oklab,var(--xiv-inset),white_9%))] [color:oklch(from_color-mix(in_oklab,var(--xiv-inset),white_16%)_clamp(0.14,(0.48_-_l)_*_1000,0.97)_0_0)] shadow-[inset_0_1px_0_rgb(255_255_255/22%),inset_0_0_0_1px_rgb(0_0_0/30%),0_1px_1px_rgb(0_0_0/40%)] outline-none select-none hover:brightness-115 focus-visible:z-10 focus-visible:shadow-[0_0_0_1px_rgb(0_0_0/55%),0_0_0_2.5px_var(--ring),0_0_0_3.5px_rgb(0_0_0/50%),0_0_5px_1px_var(--ring)] forced-colors:outline-1 forced-colors:outline-solid forced-colors:outline-[ButtonText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:data-disabled:outline-[GrayText] motion-safe:active:translate-y-px active:brightness-90 data-disabled:pointer-events-none data-disabled:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset-edge),white_3%),color-mix(in_oklab,var(--xiv-inset-edge),black_6%))] data-disabled:text-[color-mix(in_oklab,var(--xiv-inset-edge),black_25%)] data-disabled:shadow-[inset_0_1px_0_rgb(255_255_255/6%),inset_0_0_0_1px_rgb(0_0_0/30%)] data-disabled:[&_svg]:drop-shadow-none [&_svg]:pointer-events-none [&_svg]:drop-shadow-[0_1px_0_rgb(255_255_255/22%)] [&_svg:not([class*='size-'])]:size-3"
+  "relative inline-grid h-5 w-[1.5625rem] shrink-0 place-items-center rounded-[3px] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset),white_24%),color-mix(in_oklab,var(--xiv-inset),white_16%)_50%,color-mix(in_oklab,var(--xiv-inset),white_9%))] [color:oklch(from_color-mix(in_oklab,var(--xiv-inset),white_16%)_clamp(0.14,(0.48_-_l)_*_1000,0.97)_0_0)] shadow-[inset_0_1px_0_rgb(255_255_255/22%),inset_0_0_0_1px_rgb(0_0_0/30%),0_1px_1px_rgb(0_0_0/40%)] outline-none select-none hover:brightness-115 focus-visible:z-10 focus-visible:shadow-[0_0_0_1px_rgb(0_0_0/55%),0_0_0_2.5px_var(--ring),0_0_0_3.5px_rgb(0_0_0/50%),0_0_5px_1px_var(--ring)] forced-colors:outline-1 forced-colors:outline-solid forced-colors:outline-[ButtonText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:outline-[GrayText] motion-safe:active:translate-y-px active:brightness-90 data-disabled:pointer-events-none data-disabled:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset-edge),white_3%),color-mix(in_oklab,var(--xiv-inset-edge),black_6%))] data-disabled:text-[color-mix(in_oklab,var(--xiv-inset-edge),black_25%)] data-disabled:shadow-[inset_0_1px_0_rgb(255_255_255/6%),inset_0_0_0_1px_rgb(0_0_0/30%)] data-disabled:[&_svg]:drop-shadow-none [&_svg]:pointer-events-none [&_svg]:drop-shadow-[0_1px_0_rgb(255_255_255/22%)] [&_svg:not([class*='size-'])]:size-3"
 
 /* The square + button that sits after the box. */
 function NumberFieldIncrement({

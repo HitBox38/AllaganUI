@@ -622,7 +622,7 @@ function SidebarRail({ className, onClick, ...props }: SidebarRailProps) {
       title="Toggle Sidebar"
       className={withBase(
         cn(
-          "absolute inset-y-0 z-20 hidden w-3 outline-none group-data-[side=left]/sidebar:-right-1.5 group-data-[side=right]/sidebar:-left-1.5 after:absolute after:inset-y-1 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-[background-color,box-shadow] after:duration-150 hover:after:bg-(--xiv-frame-hi) hover:after:shadow-[0_0_4px_var(--xiv-frame-hi)] motion-reduce:after:transition-none sm:flex",
+          "absolute inset-y-0 z-20 hidden w-3 outline-none group-data-[side=left]/sidebar:-right-1.5 group-data-[side=right]/sidebar:-left-1.5 after:absolute after:inset-y-1 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-[background-color,box-shadow] after:duration-150 hover:after:bg-(--xiv-frame-hi) hover:after:shadow-[0_0_4px_var(--xiv-frame-hi)] motion-reduce:after:transition-none sm:flex data-disabled:pointer-events-none",
           "group-data-[side=left]/sidebar:cursor-w-resize group-data-[side=right]/sidebar:cursor-e-resize group-[[data-side=left][data-state=collapsed]]/sidebar:cursor-e-resize group-[[data-side=right][data-state=collapsed]]/sidebar:cursor-w-resize",
           "group-data-[collapsible=offcanvas]/sidebar:hidden"
         ),
@@ -771,6 +771,7 @@ function SidebarGroupAction({
           className: cn(
             "absolute top-1 right-2 flex size-[1.125rem] items-center justify-center xiv-button-face rounded-full p-0 outline-none group-data-[collapsible=icon]/sidebar:hidden group-data-[variant=rail]/sidebar:hidden after:absolute after:-inset-x-1.5 after:-inset-y-0.5 hover:brightness-115 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)] forced-colors:border-[ButtonText] [&>svg]:size-2.5 [&>svg]:shrink-0",
             forcedFocus,
+            disabledPill,
             className
           ),
         },
@@ -823,9 +824,10 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 /*
  * Icon buttons are frames: put an IconTile (the "lacquer" tone for command
  * categories) or an <img> inside and the frame adds the bevel and active ring.
+ * Disabled, the art inside dims, not the frame, so a focused link keeps its ring.
  */
 const iconFrame =
-  "relative justify-center overflow-hidden bg-black/60 p-0 text-[#ecc165] shadow-[0_0_0_1px_#260706,0_1px_2px_rgb(0_0_0/60%)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_1px_0_rgb(255_196_160/35%),inset_0_-2px_2px_rgb(40_0_0/50%)] hover:brightness-125 aria-disabled:brightness-50 aria-disabled:saturate-50 [&>[data-slot=icon-tile]]:size-full [&_[data-slot=icon-tile]>svg]:size-[72%]"
+  "relative justify-center overflow-hidden bg-black/60 p-0 text-[#ecc165] shadow-[0_0_0_1px_#260706,0_1px_2px_rgb(0_0_0/60%)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-[inset_0_1px_0_rgb(255_196_160/35%),inset_0_-2px_2px_rgb(40_0_0/50%)] hover:brightness-125 disabled:text-[#ecc165]/40 disabled:[&>*]:brightness-50 disabled:[&>*]:saturate-50 aria-disabled:text-[#ecc165]/40 aria-disabled:[&>*]:brightness-50 aria-disabled:[&>*]:saturate-50 [&>[data-slot=icon-tile]]:size-full [&_[data-slot=icon-tile]>svg]:size-[72%]"
 
 /*
  * Forced colours drop shadows, gradients and filters, so every state drawn
@@ -836,9 +838,22 @@ const iconFrame =
 const forcedFocus =
   "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid"
 const forcedActiveText =
-  "forced-colors:data-active:bg-none forced-colors:data-active:bg-[SelectedItem] forced-colors:data-active:text-[SelectedItemText] forced-colors:data-active:[forced-color-adjust:none]"
+  "forced-colors:not-disabled:not-aria-disabled:data-active:bg-none forced-colors:not-disabled:not-aria-disabled:data-active:bg-[SelectedItem] forced-colors:not-disabled:not-aria-disabled:data-active:text-[SelectedItemText] forced-colors:not-disabled:not-aria-disabled:data-active:[forced-color-adjust:none]"
 const forcedActiveFrame =
   "forced-colors:border forced-colors:border-[ButtonText] forced-colors:data-active:border-[3px] forced-colors:data-active:border-[SelectedItem]"
+
+/*
+ * Disabled, by the native attribute or aria-disabled (a link stays focusable):
+ * everything fades by colour, so the focus ring keeps its full strength.
+ */
+const forcedDisabled =
+  "forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:data-active:text-[GrayText] forced-colors:disabled:[&_*]:text-[GrayText] forced-colors:disabled:[&>*]:[filter:none] forced-colors:aria-disabled:border-[GrayText] forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:data-active:text-[GrayText] forced-colors:aria-disabled:[&_*]:text-[GrayText] forced-colors:aria-disabled:[&>*]:[filter:none]"
+const disabledText = cn(
+  "disabled:text-xiv-disabled-text disabled:[text-shadow:none] aria-disabled:text-xiv-disabled-text aria-disabled:[text-shadow:none] disabled:data-active:text-[color-mix(in_oklab,var(--xiv-selected-text)_55%,var(--xiv-select))] aria-disabled:data-active:text-[color-mix(in_oklab,var(--xiv-selected-text)_55%,var(--xiv-select))] disabled:[&_[data-slot=icon-tile]]:opacity-45 disabled:[&_[data-slot=icon-tile]]:saturate-0 aria-disabled:[&_[data-slot=icon-tile]]:opacity-45 aria-disabled:[&_[data-slot=icon-tile]]:saturate-0",
+  forcedDisabled
+)
+const disabledPill =
+  "disabled:pointer-events-none disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_50%,var(--xiv-button-bottom))] disabled:[filter:var(--xiv-disabled-filter)] disabled:[text-shadow:none] aria-disabled:pointer-events-none aria-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_50%,var(--xiv-button-bottom))] aria-disabled:not-focus-visible:[filter:var(--xiv-disabled-filter)] aria-disabled:[text-shadow:none] forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:[filter:none] forced-colors:aria-disabled:border-[GrayText] forced-colors:aria-disabled:text-[GrayText] forced-colors:aria-disabled:[filter:none]"
 
 /* Keyboard focus gets its own gold ring, apart from the amber wash of the active entry. */
 const textFocusRing = cn(
@@ -858,7 +873,7 @@ const textFocusRing = cn(
  * for a dark one.
  */
 const headingLift =
-  "[--heading-lift:oklch(from_var(--xiv-heading)_calc(l_*_(1_+_clamp(0,_(l_-_0.55)_*_100,_1)_*_0.2))_c_h)] [--heading-glow:oklch(from_var(--xiv-heading)_l_c_h_/_calc(clamp(0,_(l_-_0.55)_*_100,_1)_*_0.45))] not-data-active:hover:text-(--heading-lift) not-data-active:focus-visible:text-(--heading-lift) hover:[text-shadow:0_1px_1px_var(--xiv-outline),0_0_6px_var(--heading-glow)]"
+  "[--heading-lift:oklch(from_var(--xiv-heading)_calc(l_*_(1_+_clamp(0,_(l_-_0.55)_*_100,_1)_*_0.2))_c_h)] [--heading-glow:oklch(from_var(--xiv-heading)_l_c_h_/_calc(clamp(0,_(l_-_0.55)_*_100,_1)_*_0.45))] not-data-active:hover:text-(--heading-lift) not-data-active:not-aria-disabled:focus-visible:text-(--heading-lift) hover:[text-shadow:0_1px_1px_var(--xiv-outline),0_0_6px_var(--heading-glow)]"
 
 const sidebarMenuButtonVariants = cva(
   cn(
@@ -882,23 +897,27 @@ const sidebarMenuButtonVariants = cva(
          * lift the wash too.
          */
         default: cn(
-          "min-h-[1.4rem] rounded-l-full px-2.5 xiv-heading text-[1.3125rem] leading-[1.4rem] tracking-[-0.04em] disabled:opacity-45 aria-disabled:opacity-45 data-active:xiv-selected data-active:text-[oklch(from_color-mix(in_oklch,var(--xiv-heading),var(--xiv-selected-text)_88%)_l_calc(c*1.5)_h)] [&_svg]:size-4 [&>span:last-child]:truncate",
+          "min-h-[1.4rem] rounded-l-full px-2.5 xiv-heading text-[1.3125rem] leading-[1.4rem] tracking-[-0.04em] data-active:xiv-selected data-active:text-[oklch(from_color-mix(in_oklch,var(--xiv-heading),var(--xiv-selected-text)_88%)_l_calc(c*1.5)_h)] [&_svg]:size-4 [&>span:last-child]:truncate",
           headingLift,
-          textFocusRing
+          textFocusRing,
+          disabledText
         ),
         sm: cn(
-          "min-h-6 rounded-l-full px-2.5 text-[0.875rem] xiv-outline hover:text-xiv-text-strong focus-visible:text-xiv-text-strong disabled:text-xiv-text-dim aria-disabled:text-xiv-text-dim data-active:xiv-selected data-active:text-xiv-selected-text [&_svg]:size-3.5 [&>span:last-child]:truncate",
-          textFocusRing
+          "min-h-6 rounded-l-full px-2.5 text-[0.875rem] xiv-outline hover:text-xiv-text-strong focus-visible:text-xiv-text-strong data-active:xiv-selected data-active:text-xiv-selected-text [&_svg]:size-3.5 [&>span:last-child]:truncate",
+          textFocusRing,
+          disabledText
         ),
         lg: cn(
-          "min-h-11 rounded-l-full px-2 text-[0.9375rem] leading-tight xiv-outline hover:text-xiv-text-strong focus-visible:text-xiv-text-strong disabled:text-xiv-text-dim aria-disabled:text-xiv-text-dim data-active:xiv-selected data-active:text-xiv-selected-text [&_svg]:size-5 [&>span:last-child]:truncate",
-          textFocusRing
+          "min-h-11 rounded-l-full px-2 text-[0.9375rem] leading-tight xiv-outline hover:text-xiv-text-strong focus-visible:text-xiv-text-strong data-active:xiv-selected data-active:text-xiv-selected-text [&_svg]:size-5 [&>span:last-child]:truncate",
+          textFocusRing,
+          disabledText
         ),
         icon: cn(
           iconFrame,
-          "size-12 rounded-[0.375rem] transition-[filter,box-shadow] focus-visible:shadow-[0_0_0_2px_var(--ring),0_0_8px_var(--ring)] disabled:opacity-45 motion-reduce:transition-none data-active:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_9px_3px_rgb(255_226_150/75%)] data-active:focus-visible:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_0_5px_var(--ring),0_0_9px_3px_rgb(255_226_150/75%)] [&>svg]:size-7",
+          "size-12 rounded-[0.375rem] transition-[filter,box-shadow] focus-visible:shadow-[0_0_0_2px_var(--ring),0_0_8px_var(--ring)] motion-reduce:transition-none data-active:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_9px_3px_rgb(255_226_150/75%)] data-active:focus-visible:shadow-[0_0_0_1px_#3a1c06,0_0_0_3px_#f6e3b4,0_0_0_5px_var(--ring),0_0_9px_3px_rgb(255_226_150/75%)] [&>svg]:size-7",
           forcedFocus,
-          forcedActiveFrame
+          forcedActiveFrame,
+          forcedDisabled
         ),
       },
     },
@@ -1022,8 +1041,9 @@ function SidebarMenuAction({
         },
         {
           className: cn(
-            "absolute top-1/2 right-1 flex size-5 -translate-y-1/2 items-center justify-center rounded-full p-0 text-xiv-text outline-none xiv-outline group-data-[collapsible=icon]/sidebar:hidden group-data-[variant=rail]/sidebar:hidden after:absolute after:-inset-x-1.5 after:-inset-y-px hover:text-xiv-text-strong focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)] [&>svg]:size-3.5 [&>svg]:shrink-0",
+            "absolute top-1/2 right-1 flex size-5 -translate-y-1/2 items-center justify-center rounded-full p-0 text-xiv-text outline-none xiv-outline group-data-[collapsible=icon]/sidebar:hidden group-data-[variant=rail]/sidebar:hidden after:absolute after:-inset-x-1.5 after:-inset-y-px hover:text-xiv-text-strong focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)] disabled:pointer-events-none aria-disabled:pointer-events-none [&>svg]:size-3.5 [&>svg]:shrink-0",
             forcedFocus,
+            disabledText,
             showOnHover &&
               "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 aria-expanded:opacity-100 md:opacity-0",
             className
@@ -1176,15 +1196,17 @@ function SidebarMenuSubButton({
             "flex min-w-0 items-center gap-2 outline-none select-none disabled:pointer-events-none aria-disabled:pointer-events-none [&>svg]:shrink-0",
             size !== "icon" &&
               cn(
-                "h-6 rounded-l-full px-2 text-xiv-text xiv-outline hover:text-xiv-text-strong focus-visible:text-xiv-text-strong aria-disabled:text-xiv-text-dim data-[size=md]:text-[0.875rem] data-[size=sm]:text-[0.8125rem] data-active:xiv-selected data-active:text-xiv-selected-text [&>span:last-child]:truncate [&>svg]:size-3.5",
-                textFocusRing
+                "h-6 rounded-l-full px-2 text-xiv-text xiv-outline hover:text-xiv-text-strong focus-visible:text-xiv-text-strong data-[size=md]:text-[0.875rem] data-[size=sm]:text-[0.8125rem] data-active:xiv-selected data-active:text-xiv-selected-text [&>span:last-child]:truncate [&>svg]:size-3.5",
+                textFocusRing,
+                disabledText
               ),
             size === "icon" &&
               cn(
                 iconFrame,
                 "size-[1.3125rem] rounded-[0.25rem] focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)] data-active:shadow-[0_0_0_1px_#1c1206,0_0_0_2.5px_#a0804a,0_0_3px_2px_rgb(160_128_74/45%)] data-active:focus-visible:shadow-[0_0_0_1px_#1c1206,0_0_0_2.5px_#a0804a,0_0_0_4px_var(--ring)] [&>svg]:size-3.5",
                 forcedFocus,
-                forcedActiveFrame
+                forcedActiveFrame,
+                forcedDisabled
               ),
             className
           ),

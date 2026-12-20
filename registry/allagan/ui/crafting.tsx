@@ -239,7 +239,7 @@ function CraftingLogClass({
   return (
     <TabsPrimitive.TabsTab
       className={partClass(
-        "grid size-7 place-items-center rounded-[0.3rem] bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_50%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_58%))] text-[color-mix(in_oklab,var(--xiv-button-text)_85%,var(--xiv-button-bottom))] shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_1px_0_rgb(255_255_255/7%)] outline-none select-none hover:brightness-130 focus-visible:outline-2 focus-visible:outline-offset-[4px] focus-visible:outline-(--ring) focus-visible:outline-solid data-[selected]:shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_0_0_2px_#b4975a,0_0_0_3px_rgb(0_0_0/60%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:data-[selected]:border-2 forced-colors:data-[selected]:border-[Highlight] data-disabled:hover:brightness-100 forced-colors:data-disabled:border-[GrayText] [&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_var(--xiv-outline)] data-disabled:[&>*]:opacity-40",
+        "grid size-7 place-items-center rounded-[0.3rem] bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_50%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_58%))] text-[color-mix(in_oklab,var(--xiv-button-text)_85%,var(--xiv-button-bottom))] shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_1px_0_rgb(255_255_255/7%)] outline-none select-none hover:brightness-130 focus-visible:outline-2 focus-visible:outline-offset-[4px] focus-visible:outline-(--ring) focus-visible:outline-solid data-[selected]:shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_0_0_2px_#b4975a,0_0_0_3px_rgb(0_0_0/60%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:data-[selected]:border-2 forced-colors:data-[selected]:border-[Highlight] data-disabled:pointer-events-none data-disabled:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-button-top)_35%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_35%,var(--xiv-window-bottom)))] data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_40%,var(--xiv-window-bottom))] data-disabled:data-[selected]:not-focus-visible:shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_0_0_2px_#77694a] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[selected]:border-[GrayText] [&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_var(--xiv-outline)] data-disabled:[&_svg]:drop-shadow-none data-disabled:[&>[data-slot=icon-tile]]:opacity-45 data-disabled:[&>[data-slot=icon-tile]]:saturate-0",
         className
       )}
       {...props}
@@ -316,7 +316,7 @@ function CraftingLogSearch({
       <InputPrimitive
         className={partClass(
           cn(
-            "h-[1.1875rem] min-w-0 rounded-[0.3rem] bg-[color-mix(in_srgb,var(--input),var(--xiv-outline)_15%)] px-2 text-[0.875rem] tracking-[0.02em] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_1px_rgb(0_0_0/45%)] outline-none placeholder:text-xiv-placeholder focus-visible:shadow-[inset_0_1px_1px_rgb(0_0_0/45%),0_0_0_1px_var(--ring)] disabled:opacity-50",
+            "h-[1.1875rem] min-w-0 rounded-[0.3rem] bg-[color-mix(in_srgb,var(--input),var(--xiv-outline)_15%)] px-2 text-[0.875rem] tracking-[0.02em] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_1px_rgb(0_0_0/45%)] outline-none placeholder:text-xiv-placeholder focus-visible:shadow-[inset_0_1px_1px_rgb(0_0_0/45%),0_0_0_1px_var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:disabled:outline-1 forced-colors:disabled:outline-[GrayText] forced-colors:disabled:outline-solid forced-colors:disabled:placeholder:text-[GrayText]",
             forcedFocus
           ),
           className
@@ -381,7 +381,7 @@ function CraftingLogHistoryMode({
   return (
     <SegmentedControlPrimitive.SegmentedControlItem
       className={partClass(
-        "grid place-items-center bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_15%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_35%))] text-[color-mix(in_oklab,var(--xiv-button-text)_82%,var(--xiv-button-bottom))] outline-none select-none not-first:border-l not-first:border-(--xiv-button-edge) hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-[3px] focus-visible:outline-[oklch(from_var(--ring)_calc(l_-_clamp(0,(0.6_-_l)*1000,0.07))_c_h)] focus-visible:outline-solid data-checked:rounded-[0.2rem] data-checked:bg-[linear-gradient(to_bottom,color-mix(in_oklab,color-mix(in_oklab,var(--xiv-select),#b4a77a_55%),var(--xiv-outline)_38%),color-mix(in_oklab,color-mix(in_oklab,var(--xiv-select),#7a6e48_30%),var(--xiv-outline)_38%))] data-checked:text-xiv-gold data-checked:shadow-[inset_0_0_0_1px_#b4975a] forced-colors:data-checked:border-2 forced-colors:data-checked:border-[Highlight] data-disabled:hover:brightness-100 [&_svg]:size-4 data-disabled:[&>*]:opacity-40",
+        "grid place-items-center bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_15%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_35%))] text-[color-mix(in_oklab,var(--xiv-button-text)_82%,var(--xiv-button-bottom))] outline-none select-none not-first:border-l not-first:border-(--xiv-button-edge) hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-[3px] focus-visible:outline-[oklch(from_var(--ring)_calc(l_-_clamp(0,(0.6_-_l)*1000,0.07))_c_h)] focus-visible:outline-solid data-checked:rounded-[0.2rem] data-checked:bg-[linear-gradient(to_bottom,color-mix(in_oklab,color-mix(in_oklab,var(--xiv-select),#b4a77a_55%),var(--xiv-outline)_38%),color-mix(in_oklab,color-mix(in_oklab,var(--xiv-select),#7a6e48_30%),var(--xiv-outline)_38%))] data-checked:text-xiv-gold data-checked:shadow-[inset_0_0_0_1px_#b4975a] forced-colors:data-checked:border-2 forced-colors:data-checked:border-[Highlight] data-disabled:pointer-events-none data-disabled:opacity-45 data-disabled:saturate-50 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 forced-colors:data-disabled:data-checked:border-[GrayText] [&_svg]:size-4",
         className
       )}
       {...props}
@@ -398,7 +398,7 @@ function CraftingLogHistoryItem({
     <ButtonPrimitive
       className={partClass(
         cn(
-          "flex h-[1.1875rem] w-[7.375rem] items-center rounded-full bg-[linear-gradient(to_right,color-mix(in_srgb,var(--xiv-select)_80%,var(--xiv-outline)),color-mix(in_srgb,var(--xiv-select)_40%,transparent)_70%,transparent)] px-1.5 text-[0.875rem] tracking-[0.02em] whitespace-nowrap text-(--xiv-selected-text) outline-none xiv-outline hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:opacity-50 data-disabled:hover:brightness-100",
+          "flex h-[1.1875rem] w-[7.375rem] items-center rounded-full bg-[linear-gradient(to_right,color-mix(in_srgb,var(--xiv-select)_80%,var(--xiv-outline)),color-mix(in_srgb,var(--xiv-select)_40%,transparent)_70%,transparent)] px-1.5 text-[0.875rem] tracking-[0.02em] whitespace-nowrap text-(--xiv-selected-text) outline-none xiv-outline hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:pointer-events-none data-disabled:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--xiv-select)_35%,transparent),transparent)] data-disabled:text-xiv-disabled-text data-disabled:[text-shadow:none] forced-colors:data-disabled:text-[GrayText]",
           forcedFocus
         ),
         className
@@ -443,7 +443,7 @@ function CraftingLogRecipeFilter({
     <ButtonPrimitive
       className={partClass(
         cn(
-          "flex h-5 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_15%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_30%))] pr-3.5 pl-2 text-[0.875rem] text-(--xiv-button-text) shadow-[inset_0_0_0_1px_rgb(0_0_0/75%),inset_0_1px_0_1px_rgb(255_255_255/8%)] outline-none xiv-outline hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:opacity-50 data-disabled:hover:brightness-100",
+          "flex h-5 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_15%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_30%))] pr-3.5 pl-2 text-[0.875rem] text-(--xiv-button-text) shadow-[inset_0_0_0_1px_rgb(0_0_0/75%),inset_0_1px_0_1px_rgb(255_255_255/8%)] outline-none xiv-outline hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:pointer-events-none data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_45%,var(--xiv-button-bottom))] data-disabled:[text-shadow:none] forced-colors:data-disabled:text-[GrayText]",
           forcedFocus
         ),
         className
@@ -484,7 +484,7 @@ function CraftingLogIconButton({
     <ButtonPrimitive
       className={partClass(
         cn(
-          "grid size-[1.1875rem] shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,var(--xiv-button-top),color-mix(in_oklab,var(--xiv-button-bottom),black_6%)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_35%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/16%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:hover:brightness-100 [&_svg]:size-2.5 data-disabled:[&>svg]:opacity-40",
+          "grid size-[1.1875rem] shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,var(--xiv-button-top),color-mix(in_oklab,var(--xiv-button-bottom),black_6%)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_35%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/16%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:hover:brightness-100 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:size-2.5 data-disabled:[&>svg]:opacity-40 forced-colors:data-disabled:[&>svg]:opacity-100",
           forcedFocus
         ),
         className
@@ -684,23 +684,29 @@ function CraftingLogRecipe({
     <ListboxPrimitive.ListboxItem
       data-crafted={crafted ? "" : undefined}
       className={partClass(
-        "group/recipe flex h-8 shrink-0 cursor-default items-center gap-1 rounded-[0.3rem] outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_calc(l_-_clamp(0,(0.6_-_l)*1000,0.07))_c_h)] focus-visible:outline-solid data-disabled:opacity-45",
+        "group/recipe flex h-8 shrink-0 cursor-default items-center gap-1 rounded-[0.3rem] outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_calc(l_-_clamp(0,(0.6_-_l)*1000,0.07))_c_h)] focus-visible:outline-solid data-disabled:pointer-events-none forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText]",
         className
       )}
       {...props}
     >
       {(state) => (
         <>
-          {hasContent(icon) ? <CraftingLogIcon>{icon}</CraftingLogIcon> : null}
-          <span className="flex h-full min-w-0 flex-1 flex-col justify-center rounded-[0.3rem] pl-1 leading-[0.9375rem] group-hover/recipe:bg-[color-mix(in_srgb,var(--xiv-select)_55%,transparent)] group-data-highlighted/recipe:bg-[color-mix(in_srgb,var(--xiv-select)_55%,transparent)] group-data-[selected]/recipe:bg-[color-mix(in_srgb,var(--xiv-select)_80%,var(--xiv-outline))] forced-colors:group-data-[selected]/recipe:bg-[Highlight] forced-colors:group-data-[selected]/recipe:text-[HighlightText] forced-colors:group-data-[selected]/recipe:forced-color-adjust-none forced-colors:group-data-[selected]/recipe:[&_*]:text-[HighlightText]">
-            <span className="flex items-center gap-1 text-[0.9375rem] tracking-[0.02em] text-xiv-message xiv-outline">
+          {hasContent(icon) ? (
+            <CraftingLogIcon className="group-data-disabled/recipe:opacity-45 group-data-disabled/recipe:saturate-0 forced-colors:group-data-disabled/recipe:opacity-100">
+              {icon}
+            </CraftingLogIcon>
+          ) : null}
+          <span className="flex h-full min-w-0 flex-1 flex-col justify-center rounded-[0.3rem] pl-1 leading-[0.9375rem] group-hover/recipe:bg-[color-mix(in_srgb,var(--xiv-select)_55%,transparent)] group-data-highlighted/recipe:bg-[color-mix(in_srgb,var(--xiv-select)_55%,transparent)] group-data-[selected]/recipe:bg-[color-mix(in_srgb,var(--xiv-select)_80%,var(--xiv-outline))] forced-colors:group-not-data-disabled/recipe:group-data-[selected]/recipe:bg-[Highlight] forced-colors:group-not-data-disabled/recipe:group-data-[selected]/recipe:text-[HighlightText] forced-colors:group-not-data-disabled/recipe:group-data-[selected]/recipe:forced-color-adjust-none forced-colors:group-not-data-disabled/recipe:group-data-[selected]/recipe:[&_*]:text-[HighlightText]">
+            <span className="flex items-center gap-1 text-[0.9375rem] tracking-[0.02em] text-xiv-message xiv-outline group-data-disabled/recipe:text-xiv-disabled-text group-data-disabled/recipe:[text-shadow:none]">
               <ClippedName revealClassName="group-hover/recipe:visible group-data-highlighted/recipe:visible group-focus-visible/recipe:visible">
                 {typeof children === "function" ? children(state) : children}
               </ClippedName>
-              {crafted ? <CraftedMark /> : null}
+              {crafted ? (
+                <CraftedMark className="group-data-disabled/recipe:opacity-45 group-data-disabled/recipe:saturate-0 forced-colors:group-data-disabled/recipe:opacity-100 forced-colors:group-data-disabled/recipe:[&>path]:stroke-[GrayText]" />
+              ) : null}
             </span>
             {hasContent(level) ? (
-              <span className="text-[0.9375rem] tracking-[0.02em] text-[color-mix(in_oklab,var(--xiv-gold)_40%,var(--xiv-selected-text))] tabular-nums xiv-outline">
+              <span className="text-[0.9375rem] tracking-[0.02em] text-[color-mix(in_oklab,var(--xiv-gold)_40%,var(--xiv-selected-text))] tabular-nums xiv-outline group-data-disabled/recipe:text-xiv-disabled-text group-data-disabled/recipe:[text-shadow:none]">
                 Lv.{level}
               </span>
             ) : null}
@@ -1006,7 +1012,7 @@ function CraftingLogSynthesize({
   return (
     <Button
       className={partClass(
-        "h-[1.375rem] min-w-[7.75rem] rounded-full bg-[linear-gradient(to_bottom,#fff1c4,#e8c46a_45%,#b88a2c)] text-[0.9375rem] text-[#2a1c08] shadow-[inset_0_0_0_1px_rgb(255_250_220/60%),0_0_0_1px_rgb(0_0_0/70%),0_0_6px_rgb(255_200_90/45%)] [text-shadow:0_1px_0_rgb(255_255_255/35%)] hover:brightness-110",
+        "h-[1.375rem] min-w-[7.75rem] rounded-full bg-[linear-gradient(to_bottom,#fff1c4,#e8c46a_45%,#b88a2c)] text-[0.9375rem] text-[#2a1c08] shadow-[inset_0_0_0_1px_rgb(255_250_220/60%),0_0_0_1px_rgb(0_0_0/70%),0_0_6px_rgb(255_200_90/45%)] [text-shadow:0_1px_0_rgb(255_255_255/35%)] hover:brightness-110 data-disabled:bg-[linear-gradient(to_bottom,#d8cfb6,#b6a578_45%,#8b7a52)] data-disabled:text-[#2a1c08]/55 data-disabled:not-focus-visible:shadow-[inset_0_0_0_1px_rgb(255_250_220/25%),0_0_0_1px_rgb(0_0_0/70%)]",
         className
       )}
       {...props}
@@ -1053,7 +1059,6 @@ function CraftingMaterialsList({
             onClick={onClose}
             disabled={locked}
             focusableWhenDisabled
-            className="data-disabled:opacity-40"
           />
         ) : null}
       </WindowHeader>
@@ -1078,7 +1083,7 @@ function CraftingMaterialsListLock({
       aria-label="Lock window"
       className={partClass(
         cn(
-          "grid size-5 place-items-center text-xiv-label outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-pressed:text-xiv-gold forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] data-disabled:opacity-40 data-disabled:hover:brightness-100",
+          "grid size-5 place-items-center text-xiv-label outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-pressed:text-xiv-gold forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] data-disabled:pointer-events-none data-disabled:text-xiv-disabled-text data-disabled:data-pressed:text-[color-mix(in_oklab,var(--xiv-gold)_50%,var(--xiv-window-bottom))] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-pressed:border-[GrayText] forced-colors:data-disabled:data-pressed:text-[GrayText]",
           forcedFocus
         ),
         className
@@ -1171,7 +1176,7 @@ function CraftingMaterialsListQuantity({
 > & {
   item?: string
 }) {
-  const step = `grid h-4 w-[1.1875rem] place-items-center rounded-[0.15rem] bg-[color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_35%)] text-[color-mix(in_oklab,var(--xiv-button-text)_82%,var(--xiv-button-bottom))] shadow-[inset_0_0_0_1px_rgb(0_0_0/50%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:opacity-50 data-disabled:hover:brightness-100 [&_svg]:size-2.5 ${forcedFocus}`
+  const step = `grid h-4 w-[1.1875rem] place-items-center rounded-[0.15rem] bg-[color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_35%)] text-[color-mix(in_oklab,var(--xiv-button-text)_82%,var(--xiv-button-bottom))] shadow-[inset_0_0_0_1px_rgb(0_0_0/50%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:pointer-events-none data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 [&_svg]:size-2.5 ${forcedFocus}`
   return (
     <NumberInputPrimitive.NumberInput
       className={partClass("mr-px", className)}
@@ -1184,7 +1189,7 @@ function CraftingMaterialsListQuantity({
       >
         <NumberInputPrimitive.NumberInputControl
           aria-label={item ? `Quantity of ${item}` : "Quantity"}
-          className={`h-4 w-7 rounded-[0.15rem] bg-[color-mix(in_srgb,var(--input),var(--xiv-outline)_25%)] pr-1.5 text-right text-[0.875rem] text-xiv-input-text shadow-[inset_0_0_0_1px_rgb(0_0_0/50%)] outline-none focus-visible:shadow-[0_0_0_1px_var(--ring)] disabled:opacity-50 ${forcedFocus}`}
+          className={`h-4 w-7 rounded-[0.15rem] bg-[color-mix(in_srgb,var(--input),var(--xiv-outline)_25%)] pr-1.5 text-right text-[0.875rem] text-xiv-input-text shadow-[inset_0_0_0_1px_rgb(0_0_0/50%)] outline-none focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:cursor-not-allowed data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 ${forcedFocus}`}
         />
         <NumberInputPrimitive.NumberInputIncrement
           aria-label={item ? `Increase ${item} quantity` : "Increase quantity"}
@@ -1672,7 +1677,9 @@ function CraftingRecipeTreeNode({
       data-missing={missing ? "" : undefined}
       className={partClass(
         cn(
-          "group/node relative grid h-[3.75rem] w-[15.375rem] shrink-0 cursor-default grid-cols-[2.75rem_2.625rem_minmax(0,1fr)] items-center gap-x-1 rounded-[0.3125rem] pr-1.5 data-disabled:[&>*]:opacity-45",
+          "group/node relative grid h-[3.75rem] w-[15.375rem] shrink-0 cursor-default grid-cols-[2.75rem_2.625rem_minmax(0,1fr)] items-center gap-x-1 rounded-[0.3125rem] pr-1.5",
+          /* Disabled, what the card holds fades, not the card: the item still takes focus, and the ring is the card's. */
+          "data-disabled:text-xiv-disabled-text forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText]",
           cardSurface
         ),
         className
@@ -1681,22 +1688,27 @@ function CraftingRecipeTreeNode({
     >
       {(state) => (
         <>
-          <span className={cn(amountText, "text-right text-[0.9375rem]")}>
+          <span
+            className={cn(
+              amountText,
+              "text-right text-[0.9375rem] group-data-disabled/node:opacity-45 forced-colors:group-data-disabled/node:opacity-100"
+            )}
+          >
             {amount}
           </span>
-          <CraftingLogIcon className="size-[2.625rem] rounded-[0.35rem]">
+          <CraftingLogIcon className="size-[2.625rem] rounded-[0.35rem] group-data-disabled/node:opacity-45 group-data-disabled/node:saturate-0 forced-colors:group-data-disabled/node:opacity-100">
             {icon}
           </CraftingLogIcon>
           <span className="flex min-w-0 flex-col text-[0.8125rem] leading-4 tabular-nums">
             <ClippedName
-              className="text-[0.84375rem] text-xiv-message xiv-outline"
+              className="text-[0.84375rem] text-xiv-message xiv-outline group-data-disabled/node:text-xiv-disabled-text group-data-disabled/node:[text-shadow:none]"
               revealClassName="group-hover/node:visible [:focus-visible>[data-slot=tree-label]_&]:visible"
             >
               {typeof children === "function" ? children(state) : children}
             </ClippedName>
             <span
               aria-hidden="true"
-              className="flex flex-col text-xiv-message xiv-outline group-data-[missing]/node:text-xiv-text-dim"
+              className="flex flex-col text-xiv-message xiv-outline group-data-[missing]/node:text-xiv-text-dim group-data-disabled/node:text-xiv-disabled-text! group-data-disabled/node:[text-shadow:none]"
             >
               {row(carried)}
               {row(stored)}
@@ -1794,7 +1806,7 @@ function CraftingFilterOption({
     <label
       data-slot="crafting-filter-option"
       className={cn(
-        "flex h-5 w-fit cursor-default items-center gap-2 text-[0.9375rem] tracking-[0.02em] text-xiv-text xiv-outline",
+        "flex h-5 w-fit cursor-default items-center gap-2 text-[0.9375rem] tracking-[0.02em] text-xiv-text xiv-outline has-data-disabled:text-xiv-disabled-text has-data-disabled:[text-shadow:none] forced-colors:has-data-disabled:text-[GrayText]",
         indent && "ml-5",
         className
       )}

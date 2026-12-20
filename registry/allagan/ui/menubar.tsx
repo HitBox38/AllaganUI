@@ -85,7 +85,8 @@ function MenubarGroup(props: React.ComponentProps<typeof DropdownMenuGroup>) {
  * the row and its rim turns cream gold. Keyboard focus adds an outer gold ring
  * of its own, so it reads on the open pill too. Forced colours drop the
  * glows: the pill keeps a ButtonText rim, the open one a Highlight rim, and
- * focus a Highlight outline.
+ * focus a Highlight outline. A disabled trigger can still be focused: it fades
+ * by colour, and keeps the focus ring at full strength.
  */
 function MenubarTrigger({
   className,
@@ -103,9 +104,10 @@ function MenubarTrigger({
           "group-data-[variant=gamepad]/menubar:focus-visible:shadow-[0_0_0_2px_#e8f3f8,0_0_0_3px_rgb(110_190_235/80%),0_0_8px_3px_rgb(40_150_235/65%),inset_0_0_6px_2px_rgb(30_120_200/50%),0_0_0_5px_var(--ring)]",
           "group-data-[variant=gamepad]/menubar:data-open:-top-[1.1875rem] group-data-[variant=gamepad]/menubar:data-open:bg-transparent group-data-[variant=gamepad]/menubar:data-open:text-[#fefdfa] group-data-[variant=gamepad]/menubar:data-open:shadow-[0_0_0_2px_#fff7d2,0_0_0_3px_rgb(196_160_92/90%),0_0_8px_3px_rgb(214_160_70/60%),inset_0_0_6px_2px_rgb(214_160_70/35%)] group-data-[variant=gamepad]/menubar:data-open:[text-shadow:0_0_3px_rgb(230_180_90/70%),0_1px_1px_rgb(0_0_0/80%)]",
           "group-data-[variant=gamepad]/menubar:data-open:focus-visible:shadow-[0_0_0_2px_#fff7d2,0_0_0_3px_rgb(196_160_92/90%),0_0_8px_3px_rgb(214_160_70/60%),inset_0_0_6px_2px_rgb(214_160_70/35%),0_0_0_5px_var(--ring)]",
-          /* Its own or the whole bar's disabled: the pill dims but the keyboard still reaches it. */
-          "data-disabled:pointer-events-none data-disabled:[filter:var(--xiv-disabled-filter)] group-data-[variant=default]/menubar:data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_50%,var(--xiv-button-bottom))] group-data-[variant=default]/menubar:data-disabled:[text-shadow:none] group-data-[variant=gamepad]/menubar:data-disabled:text-[#c8b28c] group-data-[variant=gamepad]/menubar:data-disabled:[text-shadow:none] forced-colors:data-disabled:border-[GrayText]! forced-colors:data-disabled:text-[GrayText]! forced-colors:data-disabled:filter-none",
-          "forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-open:border-2 forced-colors:data-open:border-[Highlight]"
+          "forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-open:border-2 forced-colors:data-open:border-[Highlight]",
+          "data-disabled:pointer-events-none group-data-[variant=default]/menubar:data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_50%,var(--xiv-button-bottom))] group-data-[variant=default]/menubar:data-disabled:[text-shadow:none] group-data-[variant=default]/menubar:data-disabled:not-focus-visible:[filter:var(--xiv-disabled-filter)]",
+          "group-data-[variant=gamepad]/menubar:data-disabled:text-[#7c8b95] group-data-[variant=gamepad]/menubar:data-disabled:shadow-[0_0_0_2px_#6f7b83,0_0_0_3px_rgb(70_88_100/70%)] group-data-[variant=gamepad]/menubar:data-disabled:[text-shadow:none] group-data-[variant=gamepad]/menubar:data-disabled:focus-visible:shadow-[0_0_0_2px_#6f7b83,0_0_0_3px_rgb(70_88_100/70%),0_0_0_5px_var(--ring)]",
+          "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:[filter:none] group-data-[variant=default]/menubar:forced-colors:data-disabled:text-[GrayText] group-data-[variant=gamepad]/menubar:forced-colors:data-disabled:text-[GrayText]"
         ),
         className
       )}
@@ -239,13 +241,15 @@ function MenubarContent({
  * fades out to the right, with the white glove pointing at it.
  */
 const gamepadItemClassName = cn(
-  "group-data-[variant=gamepad]/menubar:rounded-none group-data-[variant=gamepad]/menubar:pl-[4.4375rem] group-data-[variant=gamepad]/menubar:text-[0.875rem] group-data-[variant=gamepad]/menubar:leading-[1.8125rem] group-data-[variant=gamepad]/menubar:font-semibold group-data-[variant=gamepad]/menubar:text-[#fbf4e6] group-data-[variant=gamepad]/menubar:[text-shadow:0_1px_2px_rgb(0_0_0/90%)] group-data-[variant=gamepad]/menubar:data-highlighted:text-[#fcf6ec] group-data-[variant=gamepad]/menubar:data-disabled:text-[#c8b28c]",
+  "group-data-[variant=gamepad]/menubar:rounded-none group-data-[variant=gamepad]/menubar:pl-[4.4375rem] group-data-[variant=gamepad]/menubar:text-[0.875rem] group-data-[variant=gamepad]/menubar:leading-[1.8125rem] group-data-[variant=gamepad]/menubar:font-semibold group-data-[variant=gamepad]/menubar:text-[#fbf4e6] group-data-[variant=gamepad]/menubar:[text-shadow:0_1px_2px_rgb(0_0_0/90%)] group-data-[variant=gamepad]/menubar:data-highlighted:text-[#fcf6ec] group-data-[variant=gamepad]/menubar:data-disabled:text-[#c8b28c] group-data-[variant=gamepad]/menubar:data-disabled:[text-shadow:none] group-data-[variant=gamepad]/menubar:data-disabled:data-highlighted:text-[#c8b28c]",
   "group-data-[variant=gamepad]/menubar:isolate group-data-[variant=gamepad]/menubar:data-highlighted:[background:none]",
   "group-data-[variant=gamepad]/menubar:data-highlighted:after:pointer-events-none group-data-[variant=gamepad]/menubar:data-highlighted:after:absolute group-data-[variant=gamepad]/menubar:data-highlighted:after:inset-y-0 group-data-[variant=gamepad]/menubar:data-highlighted:after:right-0 group-data-[variant=gamepad]/menubar:data-highlighted:after:left-[3.375rem] group-data-[variant=gamepad]/menubar:data-highlighted:after:-z-10 group-data-[variant=gamepad]/menubar:data-highlighted:after:bg-[linear-gradient(to_right,transparent,#8a5505_1rem,#875307_40%,#623f07_56%,#3d2606_68%,#231708_80%,transparent_94%)] group-data-[variant=gamepad]/menubar:data-highlighted:after:[mask-image:linear-gradient(to_bottom,transparent_2%,#000_30%,#000_70%,transparent_98%)]",
   "group-data-[variant=gamepad]/menubar:data-highlighted:before:absolute group-data-[variant=gamepad]/menubar:data-highlighted:before:top-[calc(50%_+_1px)] group-data-[variant=gamepad]/menubar:data-highlighted:before:left-[0.4375rem] group-data-[variant=gamepad]/menubar:data-highlighted:before:h-[1.375rem] group-data-[variant=gamepad]/menubar:data-highlighted:before:w-8 group-data-[variant=gamepad]/menubar:data-highlighted:before:-translate-y-1/2 group-data-[variant=gamepad]/menubar:data-highlighted:before:bg-(image:--menubar-cursor) group-data-[variant=gamepad]/menubar:data-highlighted:before:bg-contain group-data-[variant=gamepad]/menubar:data-highlighted:before:bg-no-repeat group-data-[variant=gamepad]/menubar:data-highlighted:before:drop-shadow-[0_1px_2px_rgb(0_0_0/80%)]",
   "group-data-[variant=gamepad]/menubar:focus-visible:shadow-[inset_0_0_0_1px_var(--ring)]",
+  /* The band and the glove follow the pointer past a disabled row: only the keyboard cursor rests on one. */
+  "group-data-[variant=gamepad]/menubar:data-disabled:not-focus-visible:before:hidden group-data-[variant=gamepad]/menubar:data-disabled:not-focus-visible:after:hidden",
   /* Forced colours drop the amber band: the cursor row is outlined in Highlight. */
-  "group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:outline-2 group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:-outline-offset-2 group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:outline-[Highlight] group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:outline-solid"
+  "group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:outline-2 group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:-outline-offset-2 group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:outline-[Highlight] group-data-[variant=gamepad]/menubar:forced-colors:data-highlighted:outline-solid group-data-[variant=gamepad]/menubar:forced-colors:data-disabled:text-[GrayText] group-data-[variant=gamepad]/menubar:forced-colors:data-disabled:not-focus-visible:outline-none group-data-[variant=gamepad]/menubar:forced-colors:data-disabled:data-highlighted:text-[GrayText]"
 )
 
 function MenubarItem({
@@ -329,7 +333,10 @@ function MenubarShortcut({
   return (
     <DropdownMenuShortcut
       data-menubar="shortcut"
-      className={cn("ml-auto pl-4 text-[0.8125rem] text-xiv-label", className)}
+      className={cn(
+        "ml-auto pl-4 text-[0.8125rem] text-xiv-label group-data-disabled/menu-item:text-inherit",
+        className
+      )}
       {...props}
     />
   )
