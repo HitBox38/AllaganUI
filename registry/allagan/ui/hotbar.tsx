@@ -63,6 +63,7 @@ type HotbarProps = React.ComponentProps<typeof Toolbar> & {
 /*
  * One hotbar: the number with its cycle arrows, the slot grid and the lock.
  * Wide layouts run left to right; tall ones (3x4, 2x6, 1x12) stack top to bottom.
+ * `disabled` fades every control on it and ignores presses; arrow keys still reach them.
  */
 function Hotbar({
   layout = "12x1",
@@ -157,6 +158,8 @@ function CycleChevron({ className, ...props }: React.ComponentProps<"svg">) {
 
 const cycleButtonClassName = cn(
   "grid h-3.5 w-9 place-items-center rounded-sm text-[#4c4c4c] transition-colors outline-none hover:text-[#9a917e] focus-visible:text-[#d9cfb6] motion-safe:active:translate-y-px motion-reduce:transition-none forced-colors:text-[ButtonText] data-disabled:hover:text-[#4c4c4c] data-disabled:active:translate-y-0 forced-colors:data-disabled:text-[GrayText]",
+  // Faded with the rest of a disabled bar; chevrons without `onCycle` keep their ink.
+  "group-data-disabled/hotbar:opacity-50",
   hudFocusRing
 )
 
@@ -262,7 +265,7 @@ function HotbarLock({
       aria-label={ariaLabel}
       className={withBase(
         cn(
-          "group/lock grid min-h-5 min-w-5 shrink-0 place-items-center rounded-sm text-[#e6e6e6] drop-shadow-[0_1px_1px_rgb(0_0_0/90%)] outline-none hover:text-white data-pressed:text-[#b9b9b9]",
+          "group/lock grid min-h-5 min-w-5 shrink-0 place-items-center rounded-sm text-[#e6e6e6] drop-shadow-[0_1px_1px_rgb(0_0_0/90%)] outline-none hover:text-white data-pressed:text-[#b9b9b9] data-disabled:pointer-events-none data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText]",
           hudFocusRing
         ),
         className

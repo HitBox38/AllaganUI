@@ -712,7 +712,7 @@ const minimapButtonClassName = cn(
 const minimapShapedButtonClassName = cn(
   minimapButtonClassName,
   "data-[shape=square]:size-[calc(var(--minimap-size)*0.105)] data-[shape=square]:rounded-[0.3rem] data-[shape=square]:bg-[linear-gradient(to_bottom,#e2cc8a,#c4a060_35%,#93774a_70%,#745c38)] data-[shape=square]:shadow-[0_0_0_1px_#2a1d0c,inset_0_1px_0_rgb(255_255_255/45%),0_1px_2px_rgb(0_0_0/60%)] data-[shape=square]:[&_svg]:size-[68%]",
-  "data-[shape=round]:size-[calc(var(--minimap-size)*0.135)] data-[shape=round]:rounded-full data-[shape=round]:bg-[radial-gradient(circle_at_50%_40%,#4a4436,#262219_70%)] data-[shape=round]:text-[#d8bf82] data-[shape=round]:shadow-[0_0_0_2px_#a89466,0_0_0_3px_#1b140a,0_2px_3px_rgb(0_0_0/60%)] data-[shape=round]:[&_svg]:size-[55%]"
+  "data-[shape=round]:size-[calc(var(--minimap-size)*0.135)] data-[shape=round]:rounded-full data-[shape=round]:bg-[radial-gradient(circle_at_50%_40%,#4a4436,#262219_70%)] data-[shape=round]:text-[#d8bf82] data-[shape=round]:shadow-[0_0_0_2px_#a89466,0_0_0_3px_#1b140a,0_2px_3px_rgb(0_0_0/60%)] data-disabled:data-[shape=round]:brightness-[0.65] data-disabled:data-[shape=round]:saturate-50 forced-colors:data-disabled:border-[GrayText] data-[shape=round]:[&_svg]:size-[55%]"
 )
 
 /* A small brass tile, like the zoom buttons. */

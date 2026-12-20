@@ -1,6 +1,14 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  heldOpen,
+  hiddenState,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { Button } from "@/registry/allagan/ui/button"
 import {
   DropdownMenu,
@@ -57,6 +65,34 @@ const lobbyButton = "h-[1.5625rem] w-[11.5rem] text-[0.9375rem]"
 export default function TitleScreenPlayground() {
   return (
     <Playground
+      states={{
+        selected: {
+          type: "boolean",
+          of: "CharacterSelectCharacter",
+          default: true,
+          note: "Marks the current character: the name turns mint white with a teal edge.",
+        },
+        open: {
+          type: "boolean",
+          of: "DropdownMenu",
+          default: true,
+          note: "Shows the subcommand menu. The character's name opens it, Escape or a choice closes it.",
+        },
+        disabled: {
+          type: "boolean",
+          of: "CharacterSelectCharacter",
+          default: false,
+          note: "Dims the character and ignores clicks, so the menu can't be opened from it. The lobby has no such look.",
+        },
+        settingsDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "CharacterSelectSettings",
+          default: false,
+          note: "Dims the two gears and ignores clicks on them.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         world: {
           type: "select",
@@ -71,12 +107,6 @@ export default function TitleScreenPlayground() {
           label: "Character",
           default: "Final Fantasy-xiv",
         },
-        selected: {
-          type: "boolean",
-          label: "Current character",
-          default: true,
-        },
-        menu: { type: "boolean", label: "Subcommand menu", default: true },
         cursor: {
           type: "select",
           label: "Glove cursor on",
@@ -85,8 +115,20 @@ export default function TitleScreenPlayground() {
         },
       }}
       stageClassName="min-h-[28rem]"
-      render={({ world, name, selected, menu, cursor }) => (
-        <TitleScreen className="h-[24rem] w-[46rem] shrink-0">
+      render={(
+        {
+          selected,
+          open,
+          disabled,
+          settingsDisabled,
+          hidden,
+          world,
+          name,
+          cursor,
+        },
+        set
+      ) => (
+        <TitleScreen hidden={hidden} className="h-[24rem] w-[46rem] shrink-0">
           <TitleScreenTitle>Character Selection</TitleScreenTitle>
           <CharacterSelect className="absolute top-3 right-4">
             <CharacterSelectHeader>
@@ -96,7 +138,7 @@ export default function TitleScreenPlayground() {
               <Button variant="lobby" className={lobbyButton}>
                 New Character
               </Button>
-              <CharacterSelectSettings />
+              <CharacterSelectSettings disabled={settingsDisabled} />
             </CharacterSelectHeader>
             <CharacterSelectWorld
               world={world}
@@ -105,13 +147,15 @@ export default function TitleScreenPlayground() {
             />
             <CharacterSelectBody>
               <CharacterSelectList aria-label="Characters">
-                {/* Keyed on the menu control, so it opens or closes again when that changes. */}
                 <DropdownMenu
-                  key={`${menu}-${cursor}`}
-                  defaultOpen={menu}
+                  open={open && !hidden}
+                  onOpenChange={(next, details) => {
+                    if (!heldOpen(next, details)) set("open", next)
+                  }}
                   modal={false}
                 >
                   <DropdownMenuTrigger
+                    disabled={disabled}
                     render={<CharacterSelectCharacter selected={selected} />}
                   >
                     {name}
@@ -149,15 +193,24 @@ export default function TitleScreenPlayground() {
           </CharacterSelect>
         </TitleScreen>
       )}
-      code={({ world, name, selected, menu, cursor }) =>
+      code={({
+        selected,
+        open,
+        disabled,
+        settingsDisabled,
+        hidden,
+        world,
+        name,
+        cursor,
+      }) =>
         [
-          "<TitleScreen>",
+          `${stateLine("open", open)}<TitleScreen${attrs({ hidden })}>`,
           "  <TitleScreenTitle>Character Selection</TitleScreenTitle>",
           "  <CharacterSelect>",
           "    <CharacterSelectHeader>",
           '      <Button variant="lobby">World</Button>',
           '      <Button variant="lobby">New Character</Button>',
-          "      <CharacterSelectSettings />",
+          `      <CharacterSelectSettings${attrs({ disabled: settingsDisabled })} />`,
           "    </CharacterSelectHeader>",
           `    <CharacterSelectWorld${attrs({
             world,
@@ -166,12 +219,12 @@ export default function TitleScreenPlayground() {
           })} />`,
           "    <CharacterSelectBody>",
           '      <CharacterSelectList aria-label="Characters">',
-          `        <DropdownMenu${attrs({ defaultOpen: menu }, { defaultOpen: false })} modal={false}>`,
-          `          <DropdownMenuTrigger render={<CharacterSelectCharacter${attrs(
+          `        <DropdownMenu${attrs(controlled("open", "onOpenChange"))} modal={false}>`,
+          `          <DropdownMenuTrigger${attrs({ disabled })} render={<CharacterSelectCharacter${attrs(
             { selected },
             { selected: false }
           )} />}>`,
-          `            ${name}`,
+          `            ${jsxText(name)}`,
           "          </DropdownMenuTrigger>",
           "          <DropdownMenuContent>",
           cursor === SUBCOMMANDS[0].label

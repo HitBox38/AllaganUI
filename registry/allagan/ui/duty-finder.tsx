@@ -187,6 +187,7 @@ function DutyFinderTab({
            */
           "hover:not-data-[selected]:shadow-[inset_0_0_0_1px_rgb(255_236_190/40%)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-[2px] focus-visible:after:shadow-[inset_0_0_0_1px_rgb(0_0_0/85%)]",
           "data-[selected]:bg-[linear-gradient(to_bottom,#bebba2_0_1px,#8f8a70_1px,#726b55_2px,#625b43_9px,#514930_9px,#5a5235_14px,#857e60_16px,#9f9b7c)] data-[selected]:text-[#f2f2f2] data-[selected]:shadow-[inset_1px_0_0_rgb(255_255_255/22%),inset_-2px_0_0_rgb(255_255_255/25%)] data-[selected]:[text-shadow:0_1px_1px_rgb(0_0_0/90%)] data-[selected]:[&_svg]:text-[#ffd34a] data-[selected]:[&_svg]:opacity-100",
+          "data-disabled:text-xiv-text-dim not-data-[selected]:data-disabled:hover:shadow-none forced-colors:data-disabled:text-[GrayText] data-disabled:[&_svg]:opacity-40",
           /*
            * Forced colours drop the gradients: the chosen half is underlined in Highlight (a fill would sit
            * under the text's Canvas backplate and hide the label), focus is a Highlight outline.
@@ -247,6 +248,7 @@ function DutyFinderCategory({
         cn(
           "relative grid size-7 place-items-center rounded-[0.3rem] outline-none select-none hover:brightness-120 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)]",
           "after:pointer-events-none after:absolute after:-inset-[3px] after:rounded-[0.45rem] data-[selected]:after:shadow-[0_0_0_2px_#b4975a,0_0_0_3px_rgb(0_0_0/70%),0_0_5px_1px_rgb(255_210_120/45%)]",
+          "data-disabled:hover:brightness-100 data-disabled:[&>*]:opacity-45",
           /* Forced colours drop the shadows: the chosen frame becomes a Highlight border, focus a Highlight outline outside it. */
           "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-[5px] forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[selected]:after:border-2 forced-colors:data-[selected]:after:border-[Highlight]"
         ),
@@ -491,7 +493,7 @@ type DutyFinderDutyProps = React.ComponentProps<
   bonus?: React.ReactNode
   /* Not unlocked: a padlock replaces the checkbox and the row can't be chosen. */
   locked?: boolean
-  /* The duty the details card is showing: it keeps the warm band. */
+  /* The duty whose details you show: it keeps the warm band the one under the cursor gets. */
   current?: boolean
 }
 
@@ -516,6 +518,8 @@ function DutyFinderDuty({
         cn(
           "group/duty relative grid h-6 cursor-default grid-cols-[0.8125rem_1fr_auto_auto] items-center gap-x-[0.1875rem] rounded-l-full pl-0.5 outline-none select-none",
           "[--duty-hover:linear-gradient(to_right,var(--xiv-select),color-mix(in_oklab,var(--xiv-select)_55%,transparent)_40%,transparent_85%)] hover:bg-(image:--duty-hover) data-highlighted:bg-(image:--duty-hover) data-[current]:bg-(image:--duty-hover)",
+          /* A locked duty keeps its full colour beside its padlock; one that only can't be chosen now dims. */
+          "data-disabled:not-data-locked:not-data-current:hover:bg-none data-disabled:not-data-locked:[&>*]:opacity-45",
           /* Keyboard focus gets an outline of its own, so the row the card shows (already lit) still shows it, with a dark keyline inside it that keeps it apart from the warm band in every theme. */
           "focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-px focus-visible:after:rounded-[inherit] focus-visible:after:shadow-[inset_0_0_0_1px_rgb(0_0_0/80%)]",
           "group-focus-visible/duty-list:data-highlighted:outline-1 group-focus-visible/duty-list:data-highlighted:-outline-offset-1 group-focus-visible/duty-list:data-highlighted:outline-(--ring) group-focus-visible/duty-list:data-highlighted:outline-solid group-focus-visible/duty-list:data-highlighted:after:pointer-events-none group-focus-visible/duty-list:data-highlighted:after:absolute group-focus-visible/duty-list:data-highlighted:after:inset-px group-focus-visible/duty-list:data-highlighted:after:rounded-[inherit] group-focus-visible/duty-list:data-highlighted:after:shadow-[inset_0_0_0_1px_rgb(0_0_0/80%)]",
@@ -536,8 +540,9 @@ function DutyFinderDuty({
               className="size-3 rounded-[2px] border border-[color-mix(in_oklab,var(--xiv-inset-edge),black_45%)] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset),#4f4c4a_15%),color-mix(in_oklab,var(--xiv-inset),white_16%))] shadow-[inset_0_1px_1px_rgb(0_0_0/60%),0_1px_0_rgb(255_255_255/8%)] group-data-[selected]/duty:border-[#4a3205] group-data-[selected]/duty:bg-[radial-gradient(circle_at_50%_40%,#ffe46a,#ffcf31_45%,#e39a12)] group-data-[selected]/duty:shadow-[inset_0_0_0_1px_rgb(255_240_170/60%),0_0_4px_rgb(255_190_40/55%)] forced-colors:border-[CanvasText] forced-colors:bg-clip-content forced-colors:p-[2px] forced-colors:group-data-[selected]/duty:bg-[CanvasText]"
             />
           )}
-          <span className="ml-[0.1875rem] truncate text-[0.9375rem] text-xiv-text xiv-outline group-hover/duty:text-xiv-selected-text group-data-highlighted/duty:text-xiv-selected-text group-data-[current]/duty:text-xiv-selected-text group-data-disabled/duty:text-xiv-text forced-colors:group-data-[current]/duty:underline">
+          <span className="ml-[0.1875rem] truncate text-[0.9375rem] text-xiv-text xiv-outline group-hover/duty:text-xiv-selected-text group-data-highlighted/duty:text-xiv-selected-text group-data-[current]/duty:text-xiv-selected-text group-[[data-disabled]:not([data-locked]):not([data-current]):hover]/duty:text-xiv-text forced-colors:group-data-[current]/duty:underline">
             {typeof children === "function" ? children(state) : children}
+            {locked ? <span className="sr-only">, locked</span> : null}
           </span>
           <span className="flex items-center gap-[0.1875rem]">
             {bonus}

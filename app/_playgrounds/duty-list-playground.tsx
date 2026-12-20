@@ -1,6 +1,11 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+} from "@/app/_components/playground"
 import {
   DutyList,
   DutyListObjective,
@@ -27,47 +32,91 @@ const jsx = (text: string) => text.replaceAll("'", "&apos;")
 export default function DutyListPlayground() {
   return (
     <Playground
+      states={{
+        kind: {
+          type: "select",
+          of: "DutyListTitle",
+          options: KINDS,
+          default: "msq",
+          note: "The marker after the name. It turns into a green check when the quest is ready to turn in.",
+        },
+        first: {
+          type: "boolean",
+          prop: "complete",
+          of: "DutyListObjective",
+          default: true,
+          note: "Dims the first step and checks it off.",
+        },
+        second: {
+          type: "boolean",
+          prop: "complete",
+          of: "DutyListObjective",
+          default: false,
+          note: "Does the same for the second step.",
+        },
+        third: {
+          type: "boolean",
+          prop: "complete",
+          of: "DutyListObjective",
+          default: false,
+          note: "Does the same for the third step.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         title: { type: "text", label: "Quest", default: "Close to Home" },
-        kind: { type: "select", options: KINDS, default: "msq" },
         tone: { type: "select", options: ["white", "gold"], default: "white" },
         objectives: { type: "number", min: 1, max: 3, default: 3 },
-        complete: {
-          type: "number",
-          label: "Completed",
-          min: 0,
-          max: 3,
-          default: 1,
-        },
       }}
-      render={({ title, kind, tone, objectives, complete }) => (
-        <DutyList className="w-[28.375rem]">
+      render={({
+        kind,
+        first,
+        second,
+        third,
+        hidden,
+        title,
+        tone,
+        objectives,
+      }) => (
+        <DutyList hidden={hidden} className="w-[28.375rem]">
           <DutyListQuest>
             <DutyListTitle kind={kind} tone={tone}>
               {title}
             </DutyListTitle>
             {OBJECTIVES.slice(0, objectives).map((objective, index) => (
-              <DutyListObjective key={objective} complete={index < complete}>
+              <DutyListObjective
+                key={objective}
+                complete={[first, second, third][index]}
+              >
                 {objective}
               </DutyListObjective>
             ))}
           </DutyListQuest>
         </DutyList>
       )}
-      code={({ title, kind, tone, objectives, complete }) => {
+      code={({
+        kind,
+        first,
+        second,
+        third,
+        hidden,
+        title,
+        tone,
+        objectives,
+      }) => {
         const steps = OBJECTIVES.slice(0, objectives)
           .map(
             (objective, index) =>
               `\n    <DutyListObjective${attrs(
-                { complete: index < complete },
+                { complete: [first, second, third][index] },
                 { complete: false }
               )}>\n      ${jsx(objective)}\n    </DutyListObjective>`
           )
           .join("")
-        return `<DutyList className="w-[28.375rem]">\n  <DutyListQuest>\n    <DutyListTitle${attrs(
+        return `<DutyList${attrs({ hidden })} className="w-[28.375rem]">\n  <DutyListQuest>\n    <DutyListTitle${attrs(
           { kind, tone },
           { kind: "side", tone: "white" }
-        )}>${title}</DutyListTitle>${steps}\n  </DutyListQuest>\n</DutyList>`
+        )}>${jsxText(title)}</DutyListTitle>${steps}\n  </DutyListQuest>\n</DutyList>`
       }}
     />
   )

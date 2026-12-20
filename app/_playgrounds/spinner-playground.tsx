@@ -1,6 +1,11 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+} from "@/app/_components/playground"
 import { Spinner } from "@/registry/allagan/ui/spinner"
 
 const SIZES = [
@@ -16,6 +21,13 @@ const DEFAULT_THICKNESS = 4.8
 export default function SpinnerPlayground() {
   return (
     <Playground
+      framed
+      states={{
+        hidden: {
+          ...hiddenState,
+          note: "Takes it away once the data is ready. While it shows, screen readers read its label.",
+        },
+      }}
       controls={{
         size: { type: "select", options: SIZES, default: "size-[1.6875rem]" },
         strokeWidth: {
@@ -28,10 +40,10 @@ export default function SpinnerPlayground() {
         },
         label: { type: "text", default: "Preparing data..." },
       }}
-      render={({ size, strokeWidth, label }) => {
+      render={({ hidden, size, strokeWidth, label }) => {
         const thickness = Math.round(strokeWidth * 10) / 10
         return (
-          <div className="flex items-center gap-2.5">
+          <div hidden={hidden} className="flex items-center gap-2.5">
             <Spinner
               className={size}
               strokeWidth={
@@ -47,7 +59,7 @@ export default function SpinnerPlayground() {
           </div>
         )
       }}
-      code={({ size, strokeWidth, label }) => {
+      code={({ hidden, size, strokeWidth, label }) => {
         const thickness = Math.round(strokeWidth * 10) / 10
         const spinner = `<Spinner${attrs(
           {
@@ -57,9 +69,10 @@ export default function SpinnerPlayground() {
           },
           { className: "size-4", strokeWidth: DEFAULT_THICKNESS }
         )} />`
-        return label
-          ? `<div className="flex items-center gap-2.5">\n  ${spinner}\n  <span className="text-[0.8125rem] text-xiv-text-strong xiv-outline">\n    ${label}\n  </span>\n</div>`
-          : spinner
+        const wrapper = `<div${attrs({ hidden })} className="flex items-center gap-2.5">`
+        if (label)
+          return `${wrapper}\n  ${spinner}\n  <span className="text-[0.8125rem] text-xiv-text-strong xiv-outline">\n    ${jsxText(label)}\n  </span>\n</div>`
+        return hidden ? `${wrapper}\n  ${spinner}\n</div>` : spinner
       }}
     />
   )

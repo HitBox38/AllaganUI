@@ -19,20 +19,29 @@ function withBase<State>(
 const tabShape =
   "[--tab-shape:polygon(0.625rem_0,calc(100%-0.625rem)_0,100%_50%,calc(100%-0.625rem)_100%,0.625rem_100%,0_50%)]"
 
+/* The root's `disabled`, which the SDK's tabs have only one by one. */
+const TabsDisabledContext = React.createContext(false)
+
+/* `disabled` stops every tab from being opened: they dim but keep focus, and the open page stays.
+   Give it a `value` or `defaultValue`: with every tab off, none opens by itself. */
 function Tabs({
   className,
   orientation = "horizontal",
+  disabled = false,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Tabs>) {
+}: React.ComponentProps<typeof TabsPrimitive.Tabs> & { disabled?: boolean }) {
   return (
-    <TabsPrimitive.Tabs
-      orientation={orientation}
-      className={withBase(
-        "group/tabs flex gap-2 data-horizontal:flex-col",
-        className
-      )}
-      {...props}
-    />
+    <TabsDisabledContext.Provider value={disabled}>
+      <TabsPrimitive.Tabs
+        orientation={orientation}
+        data-disabled={disabled ? "" : undefined}
+        className={withBase(
+          "group/tabs flex gap-2 data-horizontal:flex-col",
+          className
+        )}
+        {...props}
+      />
+    </TabsDisabledContext.Provider>
   )
 }
 
@@ -81,10 +90,13 @@ function TabsList({
 function TabsTrigger({
   className,
   children,
+  disabled = false,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.TabsTab>) {
+  const allDisabled = React.useContext(TabsDisabledContext)
   return (
     <TabsPrimitive.TabsTab
+      disabled={disabled || allDisabled}
       className={withBase(
         cn(
           tabShape,
@@ -98,13 +110,15 @@ function TabsTrigger({
              --xiv-tab-hover-edge; on Clear White the lift would wash out the white label, so only
              the rim lights there. Focus keeps the ring colour on the rim. */
           "hover:before:bg-(--xiv-tab-hover-edge,var(--xiv-tab-edge,rgb(0_0_0/85%))) hover:after:brightness-[var(--xiv-tab-hover-lift,1.2)] focus-visible:before:bg-(--ring) data-[selected]:hover:before:bg-(--xiv-tab-edge,rgb(0_0_0/85%)) data-[selected]:focus-visible:before:bg-(--ring)",
-          "data-disabled:pointer-events-none data-disabled:text-xiv-text-dim",
+          /* Disabled, a closed tab dims like a disabled button: the face dulls and the label sinks halfway into it.
+             A line tab has no face, so it fades. */
+          "data-disabled:pointer-events-none data-disabled:text-xiv-text-dim group-data-[variant=default]/tabs-list:not-data-[selected]:data-disabled:text-[color-mix(in_oklab,var(--xiv-tab-text,#ffffff)_50%,var(--xiv-tab-face-bottom,#353535))] group-data-[variant=default]/tabs-list:not-data-[selected]:data-disabled:[filter:var(--xiv-disabled-filter)] group-data-[variant=default]/tabs-list:not-data-[selected]:data-disabled:[text-shadow:none] group-data-[variant=line]/tabs-list:not-data-[selected]:data-disabled:opacity-50 forced-colors:data-disabled:opacity-100! forced-colors:data-disabled:filter-none!",
           /* Forced colours drop the painted face: the hexagon keeps a solid edge in every state,
              the open tab fills with Highlight, and keyboard focus gets a solid outline of its own.
              The open angled tab opts out of forced colours, or Chrome would back its HighlightText
              label with a Canvas plate; its gradient and shadow are cleared by hand. A line tab
              keeps its label and only its underline turns Highlight. */
-          "forced-colors:before:bg-[CanvasText]! forced-colors:after:bg-[Canvas] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:text-[HighlightText] group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:forced-color-adjust-none group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:[text-shadow:none] forced-colors:data-[selected]:after:bg-[Highlight] group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:after:bg-none! group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:after:filter-none forced-colors:data-[selected]:focus-visible:outline-[CanvasText] forced-colors:data-disabled:text-[GrayText]",
+          "forced-colors:before:bg-[CanvasText]! forced-colors:after:bg-[Canvas] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-1 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:text-[HighlightText] group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:forced-color-adjust-none group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:[text-shadow:none] forced-colors:data-[selected]:after:bg-[Highlight] group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:after:bg-none! group-data-[variant=default]/tabs-list:forced-colors:data-[selected]:after:filter-none forced-colors:data-[selected]:focus-visible:outline-[CanvasText] group-data-[variant=default]/tabs-list:not-data-[selected]:forced-colors:data-disabled:text-[GrayText]! group-data-[variant=line]/tabs-list:forced-colors:data-disabled:text-[GrayText]!",
           "group-data-[variant=line]/tabs-list:mx-0 group-data-[variant=line]/tabs-list:min-w-0 group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:rounded-[2px] group-data-[variant=line]/tabs-list:px-1 group-data-[variant=line]/tabs-list:text-xiv-text group-data-[variant=line]/tabs-list:before:hidden group-data-[variant=line]/tabs-list:after:inset-x-0 group-data-[variant=line]/tabs-list:after:top-auto group-data-[variant=line]/tabs-list:after:bottom-0 group-data-[variant=line]/tabs-list:after:h-0.5 group-data-[variant=line]/tabs-list:after:bg-[linear-gradient(to_right,transparent,#e6b030_20%,#fff2a0_50%,#e6b030_80%,transparent)] group-data-[variant=line]/tabs-list:after:opacity-0 group-data-[variant=line]/tabs-list:after:shadow-none group-data-[variant=line]/tabs-list:after:transition-opacity group-data-[variant=line]/tabs-list:after:duration-100 group-data-[variant=line]/tabs-list:after:[clip-path:none] group-data-[variant=line]/tabs-list:focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_5px_color-mix(in_oklab,var(--ring)_70%,transparent)] group-data-[variant=line]/tabs-list:data-[selected]:text-xiv-text-strong group-data-[variant=line]/tabs-list:data-[selected]:after:opacity-100 group-data-[variant=line]/tabs-list:motion-reduce:after:transition-none group-data-[variant=line]/tabs-list:[&>[data-tab-mark]]:hidden"
         ),
         className

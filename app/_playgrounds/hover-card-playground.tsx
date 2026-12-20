@@ -2,7 +2,14 @@
 
 import { ScrollTextIcon } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  heldOpen,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { ActionSlot } from "@/registry/allagan/ui/action-slot"
 import {
   HoverCard,
@@ -29,6 +36,18 @@ function RollArt() {
 export default function HoverCardPlayground() {
   return (
     <Playground
+      states={{
+        open: {
+          type: "boolean",
+          default: false,
+          note: "Shows the card. Resting the pointer or keyboard focus on the icon sets it too.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Stops the card from opening. The icon keeps working.",
+        },
+      }}
       controls={{
         side: { type: "select", options: SIDES, default: "bottom" },
         align: { type: "select", options: ALIGNS, default: "start" },
@@ -37,8 +56,18 @@ export default function HoverCardPlayground() {
         name: { type: "text", default: "I Am the Sea Orchestrion Roll" },
         price: { type: "boolean", label: "Sell price", default: true },
       }}
-      render={({ side, align, sideOffset, delay, name, price }) => (
-        <HoverCard delay={delay}>
+      render={(
+        { open, disabled, side, align, sideOffset, delay, name, price },
+        set
+      ) => (
+        <HoverCard
+          open={open}
+          onOpenChange={(next, details) => {
+            if (!heldOpen(next, details)) set("open", next)
+          }}
+          disabled={disabled}
+          delay={delay}
+        >
           <HoverCardTrigger render={<ActionSlot aria-label={name} />}>
             <RollArt />
           </HoverCardTrigger>
@@ -73,17 +102,17 @@ export default function HoverCardPlayground() {
           </HoverCardContent>
         </HoverCard>
       )}
-      code={({ side, align, sideOffset, delay, name, price }) =>
+      code={({ open, disabled, side, align, sideOffset, delay, name, price }) =>
         [
-          `<HoverCard${attrs({ delay }, { delay: 300 })}>`,
-          `  <HoverCardTrigger render={<ActionSlot aria-label=${JSON.stringify(name)} />}>`,
+          `${stateLine("open", open)}<HoverCard${attrs({ ...controlled("open", "onOpenChange"), disabled, delay }, { delay: 300 })}>`,
+          `  <HoverCardTrigger render={<ActionSlot${attrs({ "aria-label": name })} />}>`,
           "    <IconTile icon={<ScrollTextIcon />} />",
           "  </HoverCardTrigger>",
           `  <HoverCardContent${attrs(
             { side, align, sideOffset },
             { side: "bottom", align: "start", sideOffset: 6 }
           )}>`,
-          `    <p>${name}</p>`,
+          `    <p>${jsxText(name)}</p>`,
           "    <p>Orchestrion Roll</p>",
           "    <Separator />",
           "    <p>",

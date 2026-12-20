@@ -1,50 +1,64 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
 
-const STATES = [
-  { value: "unchecked", label: "Unchecked" },
-  { value: "checked", label: "Checked" },
-  { value: "indeterminate", label: "Indeterminate" },
-] as const
+const CHECKED = ["false", "true", "indeterminate"] as const
 
-const initial = (state: (typeof STATES)[number]["value"]) =>
-  state === "checked"
-    ? true
-    : state === "indeterminate"
-      ? ("indeterminate" as const)
-      : undefined
+const checkedValue = (value: (typeof CHECKED)[number]) =>
+  value === "indeterminate" ? value : value === "true"
 
 export default function CheckboxPlayground() {
   return (
     <Playground
-      controls={{
-        defaultChecked: {
+      framed
+      states={{
+        checked: {
           type: "select",
-          label: "Default state",
-          options: STATES,
-          default: "checked",
+          options: CHECKED,
+          default: "true",
+          note: "Fills the box, or marks a group that is only partly on. Click the box and this follows.",
         },
-        label: { type: "text", default: "Enable action change." },
-        disabled: { type: "boolean", default: false },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Dims the box and ignores clicks and the keyboard.",
+        },
+        hidden: hiddenState,
       }}
-      render={({ defaultChecked, label, disabled }) => (
-        <label className="flex items-center gap-2 text-[0.9375rem] xiv-outline">
-          {/* Keyed so a new default state takes effect; the box stays clickable. */}
+      controls={{
+        label: { type: "text", default: "Enable action change." },
+      }}
+      render={({ checked, disabled, hidden, label }, set) => (
+        <label
+          hidden={hidden}
+          className="flex items-center gap-2 text-[0.9375rem] xiv-outline"
+        >
           <Checkbox
-            key={defaultChecked}
-            defaultChecked={initial(defaultChecked)}
+            checked={checkedValue(checked)}
+            onCheckedChange={(next) =>
+              set("checked", next === "indeterminate" ? next : `${next}`)
+            }
             disabled={disabled}
           />
           {label}
         </label>
       )}
-      code={({ defaultChecked, label, disabled }) =>
-        `<label className="flex items-center gap-2 text-[0.9375rem] xiv-outline">\n  <Checkbox${attrs(
-          { defaultChecked: initial(defaultChecked), disabled },
-          { disabled: false }
-        )} />\n  ${label}\n</label>`
+      code={({ checked, disabled, hidden, label }) =>
+        `${stateLine("checked", checkedValue(checked), 'boolean | "indeterminate"')}<label${attrs(
+          {
+            hidden,
+          }
+        )} className="flex items-center gap-2 text-[0.9375rem] xiv-outline">\n  <Checkbox${attrs(
+          { ...controlled("checked", "onCheckedChange"), disabled }
+        )} />\n  ${jsxText(label)}\n</label>`
       }
     />
   )

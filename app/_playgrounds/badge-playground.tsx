@@ -2,7 +2,12 @@
 
 import { GlobeIcon } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+} from "@/app/_components/playground"
 import { Badge } from "@/registry/allagan/ui/badge"
 
 /* The badgeVariants keys, with what each draws in the game. */
@@ -19,21 +24,24 @@ const VARIANTS = [
 export default function BadgePlayground() {
   return (
     <Playground
+      states={{
+        hidden: hiddenState,
+      }}
       controls={{
         variant: { type: "select", options: VARIANTS, default: "default" },
         label: { type: "text", default: "LT" },
         icon: { type: "boolean", label: "Leading icon", default: false },
       }}
-      render={({ variant, label, icon }) => (
-        <Badge variant={variant}>
+      render={({ hidden, variant, label, icon }) => (
+        <Badge variant={variant} hidden={hidden}>
           {icon ? <GlobeIcon aria-hidden="true" /> : null}
           {label}
         </Badge>
       )}
-      code={({ variant, label, icon }) =>
-        `<Badge${attrs({ variant }, { variant: "default" })}>\n  ${
+      code={({ hidden, variant, label, icon }) =>
+        `<Badge${attrs({ variant, hidden }, { variant: "default" })}>\n  ${
           icon ? '<GlobeIcon aria-hidden="true" />\n  ' : ""
-        }${label}\n</Badge>`
+        }${jsxText(label)}\n</Badge>`
       }
     />
   )

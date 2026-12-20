@@ -237,7 +237,7 @@ function CharacterGearButton({
       data-character-gear-button=""
       className={withBase(
         cn(
-          "grid size-8 place-items-center rounded-[0.45rem] border border-(--xiv-button-edge) text-[color-mix(in_oklab,var(--xiv-button-text)_85%,#c8a868)] shadow-[inset_0_1px_0_rgb(255_255_255/24%),0_1px_1px_rgb(0_0_0/50%)] outline-none hover:brightness-120 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)] data-pressed:brightness-90 [&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/90%)]",
+          "grid size-8 place-items-center rounded-[0.45rem] border border-(--xiv-button-edge) text-[color-mix(in_oklab,var(--xiv-button-text)_85%,#c8a868)] shadow-[inset_0_1px_0_rgb(255_255_255/24%),0_1px_1px_rgb(0_0_0/50%)] outline-none hover:brightness-120 focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)] data-pressed:brightness-90 data-disabled:text-xiv-text-dim data-disabled:opacity-60 data-disabled:hover:brightness-100 forced-colors:data-disabled:text-[GrayText] [&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/90%)]",
           "bg-[linear-gradient(to_bottom,rgb(255_255_255/calc(var(--xiv-button-gloss,0)*7%)),rgb(255_255_255/calc(var(--xiv-button-gloss,0)*2%))_46%,rgb(0_0_0/calc(var(--xiv-button-gloss,0)*24%))_50%,rgb(0_0_0/calc(var(--xiv-button-gloss,0)*13%))_74%,rgb(255_255_255/calc(var(--xiv-button-gloss,0)*4.5%))_92%,rgb(0_0_0/calc(var(--xiv-button-gloss,0)*12%))),linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-button-top),white_8%),var(--xiv-button-bottom)_70%,color-mix(in_oklab,var(--xiv-button-bottom),white_4%))]",
           "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid"
         ),
@@ -352,6 +352,7 @@ function CharacterEquipmentSlot({
         className={withBase(
           cn(
             "relative isolate grid size-12 place-items-center rounded-[0.45rem] outline-none focus-visible:shadow-[0_0_0_1px_var(--ring),0_0_6px_var(--ring)]",
+            "data-disabled:[&>*]:opacity-45",
             "data-[empty]:bg-[color-mix(in_oklab,var(--xiv-inset)_70%,black)] data-[empty]:shadow-[inset_0_0_0_1px_rgb(0_0_0/45%),inset_0_1px_0_1px_rgb(255_255_255/5%)]",
             /* Forced colours drop the shadows: focus is a Highlight outline, and an empty slot keeps an edge. */
             "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[empty]:border forced-colors:data-[empty]:border-[CanvasText]"
@@ -590,6 +591,7 @@ function CharacterGearSet({
         cn(
           "group/gearset relative grid h-[1.875rem] cursor-default grid-cols-[1.75rem_2.25rem_1.625rem_minmax(0,1fr)] items-center rounded-l-[0.3rem] outline-none select-none",
           "data-highlighted:bg-[color-mix(in_oklab,var(--xiv-select)_22%,transparent)]",
+          "forced-colors:data-disabled:[&_*]:text-[GrayText] data-disabled:[&>*]:opacity-45",
           /*
            * Keyboard focus is an outline of its own, so the chosen row still shows it, with a dark keyline
            * just inside it: the ring then stands off the warm band even where the theme's ring colour is

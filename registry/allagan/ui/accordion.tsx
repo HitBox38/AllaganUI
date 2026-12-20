@@ -105,7 +105,7 @@ function AccordionTrigger({
             "group/accordion-trigger relative flex min-h-[1.5625rem] flex-1 items-center gap-2 rounded-[0.1875rem] px-2.5 text-left text-[0.875rem] text-(--xiv-list-header-text) xiv-list-header outline-none select-none",
             "[text-shadow:0_0_2px_var(--xiv-title-outline),0_1px_1px_var(--xiv-title-outline)]",
             "hover:shadow-[inset_0_1px_0_rgb(255_255_255/12%),inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-frame-hi)_85%,transparent),0_1px_0_rgb(0_0_0/45%)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid",
-            "data-disabled:pointer-events-none data-disabled:text-xiv-text-dim data-disabled:saturate-0"
+            "data-disabled:pointer-events-none data-disabled:text-xiv-text-dim data-disabled:saturate-0 forced-colors:data-disabled:text-[GrayText]! forced-colors:data-disabled:filter-none"
           ),
           className
         )}

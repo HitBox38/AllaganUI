@@ -507,7 +507,8 @@
           "border": "1px solid var(--xiv-button-edge)",
           "border-radius": "999px",
           "background": "linear-gradient(\n    in srgb to bottom,\n    color-mix(\n      in srgb,\n      var(--xiv-button-face-top, transparent)\n        calc(var(--xiv-button-gloss, 0) * 100%),\n      var(--xiv-button-top)\n    ),\n    color-mix(\n        in srgb,\n        var(--xiv-button-face-mid, transparent)\n          calc(var(--xiv-button-gloss, 0) * 100%),\n        color-mix(in srgb, var(--xiv-button-top), var(--xiv-button-bottom) 45%)\n      )\n      45%,\n    color-mix(\n        in srgb,\n        var(--xiv-button-face-shelf, transparent)\n          calc(var(--xiv-button-gloss, 0) * 100%),\n        color-mix(in srgb, var(--xiv-button-top), var(--xiv-button-bottom) 52%)\n      )\n      52%,\n    color-mix(\n      in srgb,\n      var(--xiv-button-face-bottom, transparent)\n        calc(var(--xiv-button-gloss, 0) * 100%),\n      var(--xiv-button-bottom)\n    )\n  )",
-          "box-shadow": "inset 0 1px 0 rgb(255 255 255 / calc(14% + var(--xiv-button-gloss, 0) * 8%)),\n    0 1px 1px rgb(0 0 0 / 40%)",
+          "--xiv-button-shadow": "inset 0 1px 0 rgb(255 255 255 / calc(14% + var(--xiv-button-gloss, 0) * 8%)),\n    0 1px 1px rgb(0 0 0 / 40%)",
+          "box-shadow": "var(--xiv-button-shadow)",
           "color": "var(--xiv-button-text)",
           "text-shadow": "0 1px 1px var(--xiv-outline)"
         },

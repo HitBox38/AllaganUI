@@ -3,7 +3,15 @@
 import type * as React from "react"
 import { PlusIcon, SettingsIcon, XIcon } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  heldOpen,
+  hiddenState,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   CHAT_CHANNELS,
   ChatLog,
@@ -57,22 +65,50 @@ const EVENT = [
   "Lyna: Go to the Crystalline Mean and report to Katliss. She will see you measured and fitted.",
 ]
 
-/*
- * A chat window whose tab and mode start from the controls but still change
- * from its own tabs and mode menu: the playground remounts it when the
- * controls change.
- */
+type Tab = (typeof TABS)[number]["value"]
+type Mode = (typeof MODES)[number]
+
+type PreviewProps = {
+  tab: Tab
+  onTabChange: (tab: Tab) => void
+  mode: Mode
+  onModeChange: (mode: Mode) => void
+  menuOpen: boolean
+  onMenuOpenChange: (open: boolean) => void
+  draft: string
+  onDraftChange: (draft: string) => void
+  fieldDisabled: boolean
+  menuDisabled: boolean
+  tabDisabled: boolean
+  hidden: boolean
+  onClose: () => void
+  children: React.ReactNode
+}
+
+/* The whole chat window, with every state it keeps handed in. */
 function ChatLogPreview({
   tab,
+  onTabChange,
   mode,
+  onModeChange,
+  menuOpen,
+  onMenuOpenChange,
+  draft,
+  onDraftChange,
+  fieldDisabled,
+  menuDisabled,
+  tabDisabled,
+  hidden,
+  onClose,
   children,
-}: {
-  tab: string
-  mode: string
-  children: React.ReactNode
-}) {
+}: PreviewProps) {
   return (
-    <ChatLog defaultValue={tab} className="h-[18.75rem] w-[34.5rem] max-w-full">
+    <ChatLog
+      value={tab}
+      onValueChange={(next) => onTabChange((next ?? "general") as Tab)}
+      hidden={hidden}
+      className="h-[18.75rem] w-[34.5rem] max-w-full"
+    >
       <ChatLogPanel value="general">
         {GENERAL.map((line) => (
           <ChatLogMessage key={line.text} channel={line.channel}>
@@ -95,10 +131,19 @@ function ChatLogPreview({
       </ChatLogPanel>
       <ChatLogInput>
         <ChatLogChannel>{mode}</ChatLogChannel>
-        <DropdownMenu>
-          <ChatLogChannelTrigger />
+        <DropdownMenu
+          open={menuOpen && !hidden}
+          modal={false}
+          onOpenChange={(next, details) => {
+            if (!heldOpen(next, details)) onMenuOpenChange(next)
+          }}
+        >
+          <ChatLogChannelTrigger disabled={menuDisabled} />
           <ChatLogChannelContent sideOffset={-10}>
-            <DropdownMenuRadioGroup defaultValue={mode}>
+            <DropdownMenuRadioGroup
+              value={mode}
+              onValueChange={(next) => onModeChange((next ?? "Say") as Mode)}
+            >
               {MODES.map((item) => (
                 <ChatLogChannelItem key={item} value={item}>
                   {item}
@@ -107,12 +152,20 @@ function ChatLogPreview({
             </DropdownMenuRadioGroup>
           </ChatLogChannelContent>
         </DropdownMenu>
-        <ChatLogField />
+        <ChatLogField
+          value={draft}
+          onValueChange={(next) => onDraftChange(String(next))}
+          disabled={fieldDisabled}
+        />
       </ChatLogInput>
       <ChatLogBar>
         <ChatLogTabs>
           {TABS.map((item) => (
-            <ChatLogTab key={item.value} value={item.value}>
+            <ChatLogTab
+              key={item.value}
+              value={item.value}
+              disabled={tabDisabled && item.value === "event"}
+            >
               {item.label}
             </ChatLogTab>
           ))}
@@ -123,7 +176,7 @@ function ChatLogPreview({
         <ChatLogButton aria-label="Log window settings">
           <SettingsIcon />
         </ChatLogButton>
-        <ChatLogButton aria-label="Close">
+        <ChatLogButton aria-label="Close" onClick={onClose}>
           <XIcon />
         </ChatLogButton>
       </ChatLogBar>
@@ -134,6 +187,62 @@ function ChatLogPreview({
 export default function ChatLogPlayground() {
   return (
     <Playground
+      states={{
+        tab: {
+          type: "select",
+          prop: "value",
+          options: TABS,
+          default: "general",
+          note: "The open tab. Pick a tab under the log and this follows.",
+        },
+        mode: {
+          type: "select",
+          prop: "value",
+          of: "DropdownMenuRadioGroup",
+          options: MODES,
+          default: "Say",
+          note: "The chat mode: the tick in the mode menu, and the name over the field.",
+        },
+        menuOpen: {
+          type: "boolean",
+          prop: "open",
+          of: "DropdownMenu",
+          default: false,
+          note: "Shows the chat mode menu. The speech bubble button sets it too.",
+        },
+        draft: {
+          type: "text",
+          prop: "value",
+          of: "ChatLogField",
+          default: "",
+          note: "What is typed in the field.",
+        },
+        fieldDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "ChatLogField",
+          default: false,
+          note: "Dims the field and stops typing.",
+        },
+        menuDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "ChatLogChannelTrigger",
+          default: false,
+          note: "Dims the speech bubble button, so the mode can't change.",
+        },
+        tabDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "ChatLogTab",
+          default: false,
+          note: "Greys out the Event tab and keeps it from opening.",
+        },
+        hidden: {
+          ...hiddenState,
+          note: "Takes the log off the screen. Its round close button sets this.",
+        },
+      }}
       controls={{
         channel: { type: "select", options: CHANNELS, default: "npc" },
         sender: { type: "text", default: "Lyna" },
@@ -142,22 +251,17 @@ export default function ChatLogPlayground() {
           default: "Now, first things first: you will need uniforms.",
         },
         time: { type: "boolean", label: "Timestamp", default: true },
-        tab: {
-          type: "select",
-          label: "Open tab",
-          options: TABS,
-          default: "general",
-        },
-        mode: {
-          type: "select",
-          label: "Chat mode",
-          options: MODES,
-          default: "Say",
-        },
       }}
       stageClassName="min-h-96"
-      render={({ channel, sender, message, time, tab, mode }) => (
-        <ChatLogPreview key={`${tab}-${mode}`} tab={tab} mode={mode}>
+      render={({ channel, sender, message, time, ...log }, set) => (
+        <ChatLogPreview
+          {...log}
+          onTabChange={(tab) => set("tab", tab)}
+          onModeChange={(mode) => set("mode", mode)}
+          onMenuOpenChange={(open) => set("menuOpen", open)}
+          onDraftChange={(draft) => set("draft", draft)}
+          onClose={() => set("hidden", true)}
+        >
           <ChatLogMessage channel={channel}>
             {time ? <ChatLogTime>[16:05]</ChatLogTime> : null}
             {sender ? <ChatLogSender>{sender}: </ChatLogSender> : null}
@@ -165,13 +269,77 @@ export default function ChatLogPlayground() {
           </ChatLogMessage>
         </ChatLogPreview>
       )}
-      code={({ channel, sender, message, time, tab, mode }) =>
-        `<ChatLog defaultValue="${tab}">\n  <ChatLogPanel value="general">\n    <ChatLogMessage${attrs(
-          { channel },
-          { channel: "say" }
-        )}>${time ? "\n      <ChatLogTime>[16:05]</ChatLogTime>" : ""}${
-          sender ? `\n      <ChatLogSender>${sender}: </ChatLogSender>` : ""
-        }\n      ${message}\n    </ChatLogMessage>\n  </ChatLogPanel>\n  <ChatLogPanel value="battle">…</ChatLogPanel>\n  <ChatLogPanel value="event">…</ChatLogPanel>\n  <ChatLogInput>\n    <ChatLogChannel>${mode}</ChatLogChannel>\n    <DropdownMenu>\n      <ChatLogChannelTrigger />\n      <ChatLogChannelContent>\n        <DropdownMenuRadioGroup defaultValue="${mode}">\n          {modes.map((mode) => (\n            <ChatLogChannelItem key={mode} value={mode}>\n              {mode}\n            </ChatLogChannelItem>\n          ))}\n        </DropdownMenuRadioGroup>\n      </ChatLogChannelContent>\n    </DropdownMenu>\n    <ChatLogField />\n  </ChatLogInput>\n  <ChatLogBar>\n    <ChatLogTabs>\n      <ChatLogTab value="general">General</ChatLogTab>\n      <ChatLogTab value="battle">Battle</ChatLogTab>\n      <ChatLogTab value="event">Event</ChatLogTab>\n    </ChatLogTabs>\n    <ChatLogButton aria-label="Add tab">\n      <PlusIcon />\n    </ChatLogButton>\n    <ChatLogButton aria-label="Log window settings">\n      <SettingsIcon />\n    </ChatLogButton>\n    <ChatLogButton aria-label="Close">\n      <XIcon />\n    </ChatLogButton>\n  </ChatLogBar>\n</ChatLog>`
+      code={({
+        channel,
+        sender,
+        message,
+        time,
+        tab,
+        mode,
+        menuOpen,
+        draft,
+        fieldDisabled,
+        menuDisabled,
+        tabDisabled,
+        hidden,
+      }) =>
+        [
+          stateLine("tab", tab, "string | null").trimEnd(),
+          stateLine("mode", mode, "string | null").trimEnd(),
+          stateLine("open", menuOpen).trimEnd(),
+          stateLine("draft", draft).trimEnd(),
+          stateLine("hidden", hidden).trimEnd(),
+          "",
+          `const modes = ${JSON.stringify(MODES)}`,
+          "",
+          `<ChatLog${attrs(controlled("value", "onValueChange", "tab"))} hidden={hidden}>`,
+          '  <ChatLogPanel value="general">',
+          `    <ChatLogMessage${attrs({ channel }, { channel: "say" })}>`,
+          time ? "      <ChatLogTime>[16:05]</ChatLogTime>" : null,
+          sender
+            ? `      <ChatLogSender>${jsxText(sender)}: </ChatLogSender>`
+            : null,
+          `      ${jsxText(message)}`,
+          "    </ChatLogMessage>",
+          "  </ChatLogPanel>",
+          '  <ChatLogPanel value="battle">…</ChatLogPanel>',
+          '  <ChatLogPanel value="event">…</ChatLogPanel>',
+          "  <ChatLogInput>",
+          "    <ChatLogChannel>{mode}</ChatLogChannel>",
+          `    <DropdownMenu${attrs(controlled("open", "onOpenChange"))}>`,
+          `      <ChatLogChannelTrigger${attrs({ disabled: menuDisabled })} />`,
+          "      <ChatLogChannelContent>",
+          `        <DropdownMenuRadioGroup${attrs(controlled("value", "onValueChange", "mode"))}>`,
+          "          {modes.map((item) => (",
+          "            <ChatLogChannelItem key={item} value={item}>",
+          "              {item}",
+          "            </ChatLogChannelItem>",
+          "          ))}",
+          "        </DropdownMenuRadioGroup>",
+          "      </ChatLogChannelContent>",
+          "    </DropdownMenu>",
+          `    <ChatLogField${attrs({ ...controlled("value", "onValueChange", "draft"), disabled: fieldDisabled })} />`,
+          "  </ChatLogInput>",
+          "  <ChatLogBar>",
+          "    <ChatLogTabs>",
+          '      <ChatLogTab value="general">General</ChatLogTab>',
+          '      <ChatLogTab value="battle">Battle</ChatLogTab>',
+          `      <ChatLogTab${attrs({ value: "event", disabled: tabDisabled })}>Event</ChatLogTab>`,
+          "    </ChatLogTabs>",
+          '    <ChatLogButton aria-label="Add tab">',
+          "      <PlusIcon />",
+          "    </ChatLogButton>",
+          '    <ChatLogButton aria-label="Log window settings">',
+          "      <SettingsIcon />",
+          "    </ChatLogButton>",
+          '    <ChatLogButton aria-label="Close" onClick={() => setHidden(true)}>',
+          "      <XIcon />",
+          "    </ChatLogButton>",
+          "  </ChatLogBar>",
+          "</ChatLog>",
+        ]
+          .filter((line) => line !== null)
+          .join("\n")
       }
     />
   )

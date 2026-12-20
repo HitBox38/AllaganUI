@@ -12,7 +12,7 @@ import {
   SwordsIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import { Playground, attrs, hiddenState } from "@/app/_components/playground"
 import {
   ICON_TONES,
   IconTile,
@@ -52,6 +52,7 @@ const holder = (size: string, frame: boolean) =>
 export default function IconTilePlayground() {
   return (
     <Playground
+      states={{ hidden: hiddenState }}
       controls={{
         tone: { type: "select", options: TONES, default: "fire" },
         icon: {
@@ -62,13 +63,13 @@ export default function IconTilePlayground() {
         size: { type: "select", options: SIZES, default: "size-10" },
         frame: { type: "boolean", label: "Bevelled frame", default: true },
       }}
-      render={({ tone, icon, size, frame }) => (
-        <span className={holder(size, frame)}>
+      render={({ hidden, tone, icon, size, frame }) => (
+        <span hidden={hidden} className={holder(size, frame)}>
           <IconTile tone={tone} icon={ICONS[icon]} />
         </span>
       )}
-      code={({ tone, icon, size, frame }) =>
-        `<span className="${holder(size, frame)}">\n  <IconTile${attrs(
+      code={({ hidden, tone, icon, size, frame }) =>
+        `<span${attrs({ hidden })} className="${holder(size, frame)}">\n  <IconTile${attrs(
           { tone },
           { tone: "steel" }
         )} icon={${icon}} />\n</span>`

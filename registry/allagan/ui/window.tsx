@@ -243,7 +243,7 @@ function WindowClose({
 /* Keyboard focus keeps the ring-coloured glow and adds a solid 2px ring (3.4:1 or better against
    the title bar in every theme); in forced colours, where the glow is dropped, a Highlight outline. */
 const windowCloseClassName =
-  "-mr-1 inline-grid size-5 shrink-0 place-items-center rounded-sm opacity-90 outline-none transition-[filter,opacity] hover:opacity-100 motion-reduce:transition-none hover:drop-shadow-[0_0_3px_rgb(255_230_160/70%)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:drop-shadow-[0_0_3px_var(--ring)] motion-safe:active:translate-y-px forced-colors:focus-visible:outline-[Highlight]"
+  "-mr-1 inline-grid size-5 shrink-0 place-items-center rounded-sm opacity-90 outline-none transition-[filter,opacity] hover:opacity-100 motion-reduce:transition-none hover:drop-shadow-[0_0_3px_rgb(255_230_160/70%)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:drop-shadow-[0_0_3px_var(--ring)] motion-safe:active:translate-y-px data-disabled:opacity-40 data-disabled:hover:opacity-40 data-disabled:hover:drop-shadow-none data-disabled:active:translate-y-0 forced-colors:focus-visible:outline-[Highlight]"
 
 export {
   Window,

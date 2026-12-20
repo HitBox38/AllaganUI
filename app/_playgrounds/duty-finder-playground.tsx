@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import {
   FlameIcon,
   ShieldIcon,
@@ -10,7 +9,13 @@ import {
   WandIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import { Button } from "@/registry/allagan/ui/button"
 import {
   DutyFinder,
@@ -60,7 +65,10 @@ const ROULETTES = [
     count: 0,
     role: "tank",
   },
+  { value: "mentor", name: "Mentor", level: 100, count: "-", role: "tank" },
 ] as const
+
+const MENTOR = ROULETTES.length - 1
 
 /* A job per role; the reference's character is a Dark Knight. */
 const JOBS = {
@@ -97,22 +105,42 @@ type FinderProps = {
   itemLevel: number
   roulettes: number
   bonus: boolean
-  initial: number
+  selected: string[]
+  onSelectedChange: (selected: string[]) => void
+  current: boolean
+  locked: boolean
+  dutyDisabled: boolean
+  listDisabled: boolean
+  hidden: boolean
+  onClose: () => void
 }
 
-/* The window keeps its own ticks: up to five, as in game. Clear Selection empties them. */
+/* "leveling, trials" as the list's value, and back: duties in the list, each once, up to five. */
+const parseValue = (text: string, roulettes: number) =>
+  [...new Set(text.split(",").map((part) => part.trim()))]
+    .filter((part) =>
+      ROULETTES.slice(0, roulettes).some((duty) => duty.value === part)
+    )
+    .slice(0, 5)
+const formatValue = (value: string[]) => value.join(", ")
+
+/* Up to five ticks, as in game. Clear Selection empties them. */
 function RouletteFinder({
   job,
   level,
   itemLevel,
   roulettes,
   bonus,
-  initial,
+  selected,
+  onSelectedChange,
+  current,
+  locked,
+  dutyDisabled,
+  listDisabled,
+  hidden,
+  onClose,
 }: FinderProps) {
   const duties = ROULETTES.slice(0, roulettes)
-  const [selected, setSelected] = React.useState<string[]>(() =>
-    duties.slice(0, initial).map((duty) => duty.value)
-  )
   const {
     role,
     tone,
@@ -120,7 +148,7 @@ function RouletteFinder({
     mark: [RoleIcon],
   } = JOBS[job]
   return (
-    <DutyFinder>
+    <DutyFinder hidden={hidden} onClose={onClose}>
       <DutyFinderProfile
         level={level}
         itemLevel={itemLevel}
@@ -139,17 +167,21 @@ function RouletteFinder({
         aria-label="Duty Roulette"
         value={selected}
         onValueChange={(value) => {
-          if (value.length <= 5) setSelected(value)
+          if (value.length <= 5) onSelectedChange(value)
         }}
+        disabled={listDisabled}
       >
         <DutyFinderGroup>
           <DutyFinderGroupLabel>Duty Roulette</DutyFinderGroupLabel>
-          {duties.map((duty) => (
+          {duties.map((duty, index) => (
             <DutyFinderDuty
               key={duty.value}
               value={duty.value}
               level={duty.level}
               count={duty.count}
+              current={current && index === 0}
+              locked={locked && index === MENTOR}
+              disabled={dutyDisabled && index === 1}
               bonus={bonus ? <DutyFinderRoleBonus role={duty.role} /> : null}
             >
               {duty.name}
@@ -168,7 +200,7 @@ function RouletteFinder({
       <DutyFinderFooter>
         <Button
           disabled={selected.length === 0}
-          onClick={() => setSelected([])}
+          onClick={() => onSelectedChange([])}
           className="ml-auto min-w-[8.6875rem]"
         >
           Clear Selection
@@ -182,6 +214,44 @@ function RouletteFinder({
 export default function DutyFinderPlayground() {
   return (
     <Playground
+      states={{
+        value: {
+          type: "text",
+          of: "DutyFinderList",
+          default: "",
+          note: "The ticked duties, up to five, such as leveling, trials. Tick a duty and this follows.",
+        },
+        current: {
+          type: "boolean",
+          of: "DutyFinderDuty",
+          default: false,
+          note: "Keeps the warm band, which the game draws on the duty under your cursor, on the first duty. Use it for the one whose details you show.",
+        },
+        dutyDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DutyFinderDuty",
+          default: false,
+          note: "Dims the second duty and keeps it from being ticked. For a duty not unlocked yet, use locked.",
+        },
+        locked: {
+          type: "boolean",
+          of: "DutyFinderDuty",
+          default: true,
+          note: "Puts a padlock in place of Mentor's checkbox: it isn't unlocked yet.",
+        },
+        listDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DutyFinderList",
+          default: false,
+          note: "Dims every duty and keeps them all from being ticked.",
+        },
+        hidden: {
+          ...hiddenState,
+          note: "Takes the window off the screen. Its close cross sets this.",
+        },
+      }}
       controls={{
         job: {
           type: "select",
@@ -190,60 +260,73 @@ export default function DutyFinderPlayground() {
         },
         level: { type: "number", min: 1, max: 100, default: 100 },
         itemLevel: { type: "number", min: 1, max: 730, default: 726 },
-        roulettes: { type: "number", min: 1, max: 8, default: 8 },
-        selected: {
-          type: "number",
-          label: "Ticked at start",
-          min: 0,
-          max: 5,
-          default: 0,
-        },
+        roulettes: { type: "number", min: 1, max: 9, default: 9 },
         bonus: { type: "boolean", label: "Adventurer in Need", default: true },
       }}
       stageClassName="min-h-[38rem]"
-      render={({ job, level, itemLevel, roulettes, selected, bonus }) => (
+      render={({ value, ...values }, set) => (
         <RouletteFinder
-          key={`${roulettes}-${selected}`}
-          job={job}
-          level={level}
-          itemLevel={itemLevel}
-          roulettes={roulettes}
-          bonus={bonus}
-          initial={selected}
+          {...values}
+          selected={parseValue(value, values.roulettes)}
+          onSelectedChange={(selected) => set("value", formatValue(selected))}
+          onClose={() => set("hidden", true)}
         />
       )}
-      code={({ job, level, itemLevel, roulettes, selected, bonus }) => {
+      code={({
+        value,
+        current,
+        dutyDisabled,
+        locked,
+        listDisabled,
+        hidden,
+        job,
+        level,
+        itemLevel,
+        roulettes,
+        bonus,
+      }) => {
         const { role, tone, job: jobIcon, mark } = JOBS[job]
         const duties = ROULETTES.slice(0, roulettes)
-        const ticked = duties.slice(0, selected).map((duty) => duty.value)
-        const first = duties[0]
+        const ticked = parseValue(value, roulettes)
+        const row = (duty: (typeof ROULETTES)[number], state = {}) => [
+          `      <DutyFinderDuty${attrs({ value: duty.value, level: duty.level, count: duty.count, ...state })}${
+            bonus
+              ? `\n        bonus={<DutyFinderRoleBonus role="${duty.role}" />}\n      `
+              : ""
+          }>`,
+          `        ${duty.name}`,
+          "      </DutyFinderDuty>",
+        ]
         return [
-          "<DutyFinder>",
+          stateLine("selected", ticked, "string[]").trimEnd(),
+          stateLine("hidden", hidden).trimEnd(),
+          "",
+          "<DutyFinder hidden={hidden} onClose={() => setHidden(true)}>",
           `  <DutyFinderProfile${attrs({ level: String(level), itemLevel: String(itemLevel), job, role })}`,
           `    jobIcon={<${jobIcon[1]} />}`,
           `    roleIcon={<IconTile tone="${tone}" icon={<${mark[1]} />} />}`,
           "  />",
-          `  <DutyFinderList aria-label="Duty Roulette" defaultValue={${JSON.stringify(ticked)}}>`,
+          `  <DutyFinderList aria-label="Duty Roulette"${attrs({ ...controlled("value", "onValueChange", "selected"), disabled: listDisabled })}>`,
           "    <DutyFinderGroup>",
           "      <DutyFinderGroupLabel>Duty Roulette</DutyFinderGroupLabel>",
-          `      <DutyFinderDuty${attrs({ value: first.value, level: first.level, count: first.count })}${
-            bonus
-              ? `\n        bonus={<DutyFinderRoleBonus role="${first.role}" />}\n      `
-              : ""
-          }>`,
-          `        ${first.name}`,
-          "      </DutyFinderDuty>",
-          duties.length > 1
-            ? `      {/* …${duties.length - 1} more roulettes */}`
-            : null,
+          ...row(duties[0], { current }),
+          ...(dutyDisabled && duties[1]
+            ? row(duties[1], { disabled: true })
+            : []),
+          duties.length > 1 ? "      {/* …the other roulettes */}" : null,
+          ...(locked && duties[MENTOR]
+            ? row(duties[MENTOR], { locked: true })
+            : []),
           "    </DutyFinderGroup>",
           "  </DutyFinderList>",
           '  <DutyFinderStat label="Other Parties Recruiting">25</DutyFinderStat>',
-          `  <DutyFinderSelection label="${ticked.length}/5 Selected">`,
-          ...duties.slice(0, selected).map((duty) => `    <p>${duty.name}</p>`),
+          "  <DutyFinderSelection label={`${selected.length}/5 Selected`}>",
+          "    {selected.map((name) => (",
+          "      <p key={name}>{name}</p>",
+          "    ))}",
           "  </DutyFinderSelection>",
           "  <DutyFinderFooter>",
-          `    <Button${attrs({ disabled: ticked.length === 0 }, { disabled: false })}>Clear Selection</Button>`,
+          "    <Button disabled={selected.length === 0} onClick={() => setSelected([])}>Clear Selection</Button>",
           "    <Button>Join</Button>",
           "  </DutyFinderFooter>",
           "</DutyFinder>",

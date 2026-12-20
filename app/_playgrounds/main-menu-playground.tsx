@@ -1,6 +1,12 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  heldOpen,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -108,7 +114,7 @@ const MENUS: { name: MainMenuIconName; label: string; items: Entry[] }[] = [
   },
 ]
 
-const DISABLED = [
+const MENU_OPTIONS = [
   { value: "none", label: "None" },
   ...MENUS.map((menu) => ({ value: menu.name, label: menu.label })),
 ]
@@ -116,6 +122,37 @@ const DISABLED = [
 export default function MainMenuPlayground() {
   return (
     <Playground
+      states={{
+        openMenu: {
+          type: "select",
+          prop: "open",
+          of: "DropdownMenu",
+          options: MENU_OPTIONS,
+          default: "none",
+          note: "Opens a button's menu over the bar and lights the button. Click a button and this follows.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Greys every button out. Arrow keys still reach them, but none opens its menu.",
+        },
+        buttonDisabled: {
+          type: "select",
+          prop: "disabled",
+          of: "MainMenuButton",
+          options: MENU_OPTIONS,
+          default: "none",
+          note: "Greys out one button and keeps its menu shut.",
+        },
+        locked: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DropdownMenuItem",
+          default: true,
+          note: "Greys out the entries this character hasn't unlocked yet.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         size: {
           type: "select",
@@ -123,28 +160,42 @@ export default function MainMenuPlayground() {
           default: "default",
         },
         menus: { type: "number", min: 1, max: 7, default: 7 },
-        disabled: {
-          type: "select",
-          label: "Disabled menu",
-          options: DISABLED,
-          default: "none",
-        },
         shortcuts: { type: "boolean", default: true },
-        locked: {
-          type: "boolean",
-          label: "Grey out locked entries",
-          default: true,
-        },
       }}
       stageClassName="min-h-[30rem] items-end-safe"
-      render={({ size, menus, disabled, shortcuts, locked }) => (
-        <MainMenu>
+      render={(
+        {
+          openMenu,
+          disabled,
+          buttonDisabled,
+          locked,
+          hidden,
+          size,
+          menus,
+          shortcuts,
+        },
+        set
+      ) => (
+        <MainMenu disabled={disabled} hidden={hidden}>
           {MENUS.slice(0, menus).map((menu) => (
-            <DropdownMenu key={menu.name}>
+            <DropdownMenu
+              key={menu.name}
+              open={menu.name === openMenu && !hidden}
+              modal={false}
+              onOpenChange={(open, details) => {
+                if (heldOpen(open, details)) return
+                if (open) set("openMenu", menu.name)
+                /* Another button's menu may already have opened. */
+                else
+                  set("openMenu", (current) =>
+                    current === menu.name ? "none" : current
+                  )
+              }}
+            >
               <MainMenuButton
                 size={size}
                 aria-label={menu.label}
-                disabled={menu.name === disabled}
+                disabled={menu.name === buttonDisabled}
               >
                 <MainMenuIcon name={menu.name} />
               </MainMenuButton>
@@ -176,13 +227,36 @@ export default function MainMenuPlayground() {
           ))}
         </MainMenu>
       )}
-      code={({ size, menus, disabled, shortcuts, locked }) => {
-        const list = menus < MENUS.length ? `menus.slice(0, ${menus})` : "menus"
+      code={({
+        openMenu,
+        disabled,
+        buttonDisabled,
+        locked,
+        hidden,
+        size,
+        menus,
+        shortcuts,
+      }) => {
+        /* Two entries stand for each menu's list: a plain one and, where there is one, a locked one. */
+        const data = MENUS.slice(0, menus).map(({ name, label, items }) => {
+          const entries = [items[0], items.find((item) => item.locked)]
+            .filter((item) => item !== undefined)
+            .map(
+              (item) =>
+                `{ ${Object.entries(item)
+                  .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+                  .join(", ")} }`
+            )
+          return `  {\n    name: "${name}",\n    label: "${label}",\n    items: [${entries.join(", ")} /* … */],\n  },`
+        })
+        const preamble = `type Entry = { label: string; shortcut?: string; locked?: boolean }\n\nconst menus: { name: MainMenuIconName; label: string; items: Entry[] }[] = [\n${data.join("\n")}\n]\n\n`
         const button = attrs({ size }, { size: "default" })
-        const off = MENUS.slice(0, menus).some((menu) => menu.name === disabled)
-          ? ` disabled={menu.name === ${JSON.stringify(disabled)}}`
+        const off = MENUS.slice(0, menus).some(
+          (menu) => menu.name === buttonDisabled
+        )
+          ? ` disabled={menu.name === ${JSON.stringify(buttonDisabled)}}`
           : ""
-        return `<MainMenu>\n  {${list}.map((menu) => (\n    <DropdownMenu key={menu.name}>\n      <MainMenuButton${button} aria-label={menu.label}${off}>\n        <MainMenuIcon name={menu.name} />\n      </MainMenuButton>\n      <DropdownMenuContent side="top" align="start" sideOffset={19}>\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>{menu.label}</DropdownMenuLabel>\n          {menu.items.map((item) => (\n            <DropdownMenuItem key={item.label}${
+        return `${stateLine("openMenu", MENUS.slice(0, menus).some((menu) => menu.name === openMenu) ? openMenu : null, "string | null")}${preamble}<MainMenu${attrs({ disabled, hidden })}>\n  {menus.map((menu) => (\n    <DropdownMenu\n      key={menu.name}\n      open={menu.name === openMenu}\n      onOpenChange={(open) =>\n        setOpenMenu((current) =>\n          open ? menu.name : current === menu.name ? null : current\n        )\n      }\n    >\n      <MainMenuButton${button} aria-label={menu.label}${off}>\n        <MainMenuIcon name={menu.name} />\n      </MainMenuButton>\n      <DropdownMenuContent side="top" align="start" sideOffset={19}>\n        <DropdownMenuGroup>\n          <DropdownMenuLabel>{menu.label}</DropdownMenuLabel>\n          {menu.items.map((item) => (\n            <DropdownMenuItem key={item.label}${
           locked ? " disabled={item.locked}" : ""
         }>\n              {item.label}${
           shortcuts

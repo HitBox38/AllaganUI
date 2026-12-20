@@ -8,7 +8,14 @@ import {
   SwordsIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   Currency,
   CurrencyAmount,
@@ -64,6 +71,14 @@ const CATEGORIES = [
   badge?: string
 }[]
 
+const ICON_NAMES = {
+  common: "CoinsIcon",
+  battle: "SwordsIcon",
+  crafting: "AnvilIcon",
+  "allied-1": "PersonStandingIcon",
+  "allied-2": "PersonStandingIcon",
+}
+
 /* The three tomestones on neon-currency-window-uiguide-01, as stand-in tiles. */
 const STONES: IconTone[] = ["steel", "light", "fire"]
 
@@ -73,6 +88,26 @@ const amount = (value: number, cap: number) =>
 export default function CurrencyPlayground() {
   return (
     <Playground
+      states={{
+        value: {
+          type: "select",
+          options: CATEGORIES.map(({ value, label }) => ({ value, label })),
+          default: "battle",
+          note: "The open category: its icon gets the gold frame and its page shows. Pick an icon and this follows.",
+        },
+        categoryDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "CurrencyCategory",
+          default: false,
+          note: "Dims the last icon, Allied Societies 2, and keeps it from opening.",
+        },
+        hidden: {
+          ...hiddenState,
+          of: "Window",
+          note: "Takes the window off the screen. Its close cross sets this.",
+        },
+      }}
       controls={{
         total: {
           type: "number",
@@ -105,21 +140,33 @@ export default function CurrencyPlayground() {
         },
       }}
       stageClassName="min-h-[30rem]"
-      render={({ total, week, weekly, note, gil }) => (
+      render={(
+        { value, categoryDisabled, hidden, total, week, weekly, note, gil },
+        set
+      ) => (
         <div className="flex items-end gap-8">
-          <Window className="w-[34rem] shrink-0">
+          <Window hidden={hidden} className="w-[34rem] shrink-0">
             <WindowHeader>
               <WindowTitle className="text-[2.5rem]">Currency</WindowTitle>
-              <WindowClose className="size-8 [&_svg]:size-7" />
+              <WindowClose
+                className="size-8 [&_svg]:size-7"
+                onClick={() => set("hidden", true)}
+              />
             </WindowHeader>
             <WindowContent className="gap-0">
-              <Currency defaultValue="battle">
+              <Currency
+                value={value}
+                onValueChange={(next) =>
+                  set("value", (next ?? "battle") as typeof value)
+                }
+              >
                 <CurrencyCategories>
                   {CATEGORIES.map((item) => (
                     <CurrencyCategory
                       key={item.value}
                       value={item.value}
                       aria-label={item.label}
+                      disabled={categoryDisabled && item.value === "allied-2"}
                       badge={"badge" in item ? item.badge : undefined}
                     >
                       <IconTile tone={item.tone} icon={item.icon} />
@@ -165,17 +212,75 @@ export default function CurrencyPlayground() {
           <CurrencyGil>{gil.toLocaleString("en-US")}</CurrencyGil>
         </div>
       )}
-      code={({ total, week, weekly, note, gil }) =>
-        `<Currency defaultValue="battle">\n  <CurrencyCategories>\n    {categories.map((item) => (\n      <CurrencyCategory key={item.value} value={item.value} aria-label={item.label}>\n        <IconTile tone={item.tone} icon={item.icon} />\n      </CurrencyCategory>\n    ))}\n  </CurrencyCategories>\n  <CurrencyPanel value="battle">\n    <CurrencyHeading>Battle</CurrencyHeading>\n    <CurrencySection>\n      <CurrencySectionTitle>Allagan Tomestones</CurrencySectionTitle>${
+      code={({
+        value,
+        categoryDisabled,
+        hidden,
+        total,
+        week,
+        weekly,
+        note,
+        gil,
+      }) => {
+        const dimmed = categoryDisabled
+          ? '\n        disabled={item.value === "allied-2"}'
+          : ""
+        const currency = [
+          `<Currency${attrs(controlled("value", "onValueChange"))}>`,
+          "  <CurrencyCategories>",
+          "    {categories.map((item) => (",
+          `      <CurrencyCategory\n        key={item.value}\n        value={item.value}\n        aria-label={item.label}\n        badge={"badge" in item ? item.badge : undefined}${dimmed}\n      >`,
+          "        <IconTile tone={item.tone} icon={item.icon} />",
+          "      </CurrencyCategory>",
+          "    ))}",
+          "  </CurrencyCategories>",
+          '  <CurrencyPanel value="battle">',
+          "    <CurrencyHeading>Battle</CurrencyHeading>",
+          "    <CurrencySection>",
+          "      <CurrencySectionTitle>Allagan Tomestones</CurrencySectionTitle>",
           note
-            ? `\n      <CurrencySectionNote>${note}</CurrencySectionNote>`
-            : ""
-        }\n      <CurrencyItem>\n        <CurrencyItemIcon>\n          <IconTile${attrs({ tone: "fire" })} icon={GemIcon} />\n        </CurrencyItemIcon>\n        <CurrencyAmount label="Total">${amount(total, 2000)}</CurrencyAmount>${
+            ? `      <CurrencySectionNote>${jsxText(note)}</CurrencySectionNote>`
+            : null,
+          "      <CurrencyItem>",
+          "        <CurrencyItemIcon>",
+          `          <IconTile${attrs({ tone: "fire" })} icon={GemIcon} />`,
+          "        </CurrencyItemIcon>",
+          `        <CurrencyAmount label="Total">${amount(total, 2000)}</CurrencyAmount>`,
           weekly
-            ? `\n        <CurrencyAmount label="This Week">${amount(week, 450)}</CurrencyAmount>`
-            : ""
-        }\n      </CurrencyItem>\n    </CurrencySection>\n  </CurrencyPanel>\n</Currency>\n\n<CurrencyGil>${gil.toLocaleString("en-US")}</CurrencyGil>`
-      }
+            ? `        <CurrencyAmount label="This Week">${amount(week, 450)}</CurrencyAmount>`
+            : null,
+          "      </CurrencyItem>",
+          "    </CurrencySection>",
+          "  </CurrencyPanel>",
+          "</Currency>",
+        ]
+          .filter((line) => line !== null)
+          .join("\n")
+        return [
+          stateLine("value", value, "string | null").trimEnd(),
+          stateLine("hidden", hidden).trimEnd(),
+          "",
+          "const categories = [",
+          ...CATEGORIES.map(
+            (item) =>
+              `  { value: "${item.value}", label: "${item.label}", tone: "${item.tone}", icon: ${ICON_NAMES[item.value]}${"badge" in item ? `, badge: "${item.badge}"` : ""} },`
+          ),
+          "] as const",
+          "",
+          "<>",
+          "  <Window hidden={hidden}>",
+          "    <WindowHeader>",
+          "      <WindowTitle>Currency</WindowTitle>",
+          "      <WindowClose onClick={() => setHidden(true)} />",
+          "    </WindowHeader>",
+          "    <WindowContent>",
+          `      ${currency.replaceAll("\n", "\n      ")}`,
+          "    </WindowContent>",
+          "  </Window>",
+          `  <CurrencyGil>${gil.toLocaleString("en-US")}</CurrencyGil>`,
+          "</>",
+        ].join("\n")
+      }}
     />
   )
 }

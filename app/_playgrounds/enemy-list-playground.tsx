@@ -1,6 +1,11 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+} from "@/app/_components/playground"
 import {
   ENMITY_RANKS,
   EnemyList,
@@ -20,27 +25,63 @@ const RANKS = Object.entries(ENMITY_RANKS).map(([value, { label }]) => ({
 /* Enemies are lettered in the order you engaged them. */
 const letter = (index: number) => String.fromCharCode(65 + index)
 
+/* Each enemy ranks you on its own. The rank state drives the first; these are the rest. */
+const OTHER_RANKS: EnmityRank[] = [2, 4, 3, 4, 1, 4, 2]
+const rankOf = (index: number, first: string) =>
+  index === 0 ? (Number(first) as EnmityRank) : OTHER_RANKS[index - 1]
+
 export default function EnemyListPlayground() {
   return (
     <Playground
+      states={{
+        rank: {
+          type: "select",
+          of: "EnemyListItem",
+          options: RANKS,
+          default: "1",
+          note: "Your place on the enemy's enmity table: it colors the gem, and the top one turns square. Each enemy has its own, and this is the first row's.",
+        },
+        targeted: {
+          type: "boolean",
+          of: "EnemyListItem",
+          default: true,
+          note: "Lights a plate behind your current target, here the first row.",
+        },
+        hp: {
+          type: "number",
+          prop: "value",
+          of: "EnemyListHp",
+          min: 0,
+          max: 100,
+          default: 100,
+          note: "How full each HP bar is. A drop leaves a pale trail that drains away.",
+        },
+        cast: {
+          type: "number",
+          prop: "value",
+          of: "EnemyListCast",
+          min: 0,
+          max: 100,
+          default: 66,
+          note: "How far each enemy's cast has got.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         name: { type: "text", default: "Staff of Eldering" },
         count: { type: "number", label: "Enemies", min: 1, max: 8, default: 3 },
-        hp: { type: "number", label: "HP %", min: 0, max: 100, default: 100 },
-        rank: { type: "select", label: "Enmity", options: RANKS, default: "4" },
-        targeted: { type: "boolean", label: "Target the first", default: true },
         casting: {
           type: "boolean",
           label: "Casting Searing Chain",
           default: true,
         },
       }}
-      render={({ name, count, hp, rank, targeted, casting }) => (
-        <EnemyList aria-label="Enemy list">
+      render={({ rank, targeted, hp, cast, hidden, name, count, casting }) => (
+        <EnemyList aria-label="Enemy list" hidden={hidden}>
           {Array.from({ length: count }, (_, index) => (
             <EnemyListItem
               key={index}
-              rank={Number(rank) as EnmityRank}
+              rank={rankOf(index, rank)}
               targeted={targeted && index === 0}
             >
               <EnemyListEnmity />
@@ -50,24 +91,25 @@ export default function EnemyListPlayground() {
                 aria-label={`${name} ${letter(index)} HP`}
               />
               {casting ? (
-                <EnemyListCast value={66}>Searing Chain</EnemyListCast>
+                <EnemyListCast value={cast}>Searing Chain</EnemyListCast>
               ) : null}
             </EnemyListItem>
           ))}
         </EnemyList>
       )}
-      code={({ name, count, hp, rank, targeted, casting }) => {
-        const letters = Array.from({ length: count }, (_, index) =>
-          JSON.stringify(letter(index))
-        ).join(", ")
-        const props = attrs({ rank: Number(rank) }, { rank: 4 })
-        return `<EnemyList aria-label="Enemy list">\n  {[${letters}].map((marker${
+      code={({ rank, targeted, hp, cast, hidden, name, count, casting }) => {
+        const enemies = Array.from(
+          { length: count },
+          (_, index) =>
+            `  { marker: "${letter(index)}", rank: ${rankOf(index, rank)} },`
+        ).join("\n")
+        return `const enemies: { marker: string; rank: EnmityRank }[] = [\n${enemies}\n]\n\n<EnemyList aria-label="Enemy list"${attrs({ hidden })}>\n  {enemies.map(({ marker, rank }${
           targeted ? ", index" : ""
-        }) => (\n    <EnemyListItem key={marker}${props}${
+        }) => (\n    <EnemyListItem key={marker} rank={rank}${
           targeted ? " targeted={index === 0}" : ""
-        }>\n      <EnemyListEnmity />\n      <EnemyListName marker={marker}>${name}</EnemyListName>\n      <EnemyListHp value={${hp}} aria-label={\`${name} \${marker} HP\`} />${
+        }>\n      <EnemyListEnmity />\n      <EnemyListName marker={marker}>${jsxText(name)}</EnemyListName>\n      <EnemyListHp value={${hp}} aria-label={\`${name.replace(/[\\`]|\$\{/g, "\\$&")} \${marker} HP\`} />${
           casting
-            ? "\n      <EnemyListCast value={66}>Searing Chain</EnemyListCast>"
+            ? `\n      <EnemyListCast value={${cast}}>Searing Chain</EnemyListCast>`
             : ""
         }\n    </EnemyListItem>\n  ))}\n</EnemyList>`
       }}

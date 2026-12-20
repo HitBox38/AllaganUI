@@ -1,61 +1,84 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import { Textarea } from "@/registry/allagan/ui/textarea"
 
 export default function TextareaPlayground() {
   return (
     <Playground
+      states={{
+        value: {
+          type: "text",
+          default: "Nice to meet you.",
+          note: "The text in the box. Type in either one and the other follows.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Fades the box and takes it out of reach of the mouse and the keyboard.",
+        },
+        readOnly: {
+          type: "boolean",
+          default: false,
+          note: "Keeps the text selectable but stops typing.",
+        },
+        invalid: {
+          type: "boolean",
+          prop: "aria-invalid",
+          default: false,
+          note: "Rings the box in red and reports the mistake to screen readers.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
-        defaultValue: { type: "text", default: "Nice to meet you." },
         placeholder: { type: "text", default: "Comment" },
         rows: { type: "number", min: 1, max: 6, default: 2 },
-        disabled: { type: "boolean", default: false },
-        readOnly: { type: "boolean", default: false },
-        invalid: { type: "boolean", default: false },
       }}
-      render={({
-        defaultValue,
-        placeholder,
-        rows,
-        disabled,
-        readOnly,
-        invalid,
-      }) => (
+      render={(
+        { value, disabled, readOnly, invalid, hidden, placeholder, rows },
+        set
+      ) => (
         <Textarea
-          /* Remount so a new default value shows. */
-          key={defaultValue}
-          defaultValue={defaultValue}
+          value={value}
+          onValueChange={(next) => set("value", next)}
           placeholder={placeholder || undefined}
           rows={rows}
           disabled={disabled}
           readOnly={readOnly}
           aria-invalid={invalid || undefined}
+          hidden={hidden}
           aria-label="Comment"
           className="w-80"
         />
       )}
       code={({
-        defaultValue,
-        placeholder,
-        rows,
+        value,
         disabled,
         readOnly,
         invalid,
+        hidden,
+        placeholder,
+        rows,
       }) =>
-        `<Textarea${attrs(
+        `${stateLine("value", value)}<Textarea${attrs(
           {
-            defaultValue,
+            ...controlled("value", "onValueChange"),
             placeholder,
             rows,
             disabled,
             readOnly,
             "aria-invalid": invalid,
+            hidden,
             "aria-label": "Comment",
             className: "w-80",
           },
           {
-            defaultValue: "",
             placeholder: "",
             disabled: false,
             readOnly: false,

@@ -1,6 +1,12 @@
 "use client"
 
-import { Playground } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { Button } from "@/registry/allagan/ui/button"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
 import {
@@ -24,6 +30,19 @@ const SETTINGS = [
 export default function WindowPlayground() {
   return (
     <Playground
+      states={{
+        hidden: {
+          ...hiddenState,
+          note: "Takes the window off the screen. Its close cross sets this.",
+        },
+        closeDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "WindowClose",
+          default: false,
+          note: "Dims the close cross and ignores clicks on it.",
+        },
+      }}
       controls={{
         title: { type: "text", default: "Action Change Settings" },
         description: { type: "boolean", default: true },
@@ -31,8 +50,11 @@ export default function WindowPlayground() {
         close: { type: "boolean", label: "Close button", default: true },
         footer: { type: "boolean", default: true },
       }}
-      render={({ title, description, meta, close, footer }) => (
-        <Window className="w-[24.5rem]">
+      render={(
+        { hidden, closeDisabled, title, description, meta, close, footer },
+        set
+      ) => (
+        <Window hidden={hidden} className="w-[24.5rem]">
           <WindowHeader>
             <WindowTitle>{title}</WindowTitle>
             {meta ? (
@@ -45,7 +67,12 @@ export default function WindowPlayground() {
                 </span>
               </WindowMeta>
             ) : null}
-            {close ? <WindowClose /> : null}
+            {close ? (
+              <WindowClose
+                disabled={closeDisabled}
+                onClick={() => set("hidden", true)}
+              />
+            ) : null}
           </WindowHeader>
           <WindowContent className="gap-2">
             {description ? (
@@ -69,13 +96,23 @@ export default function WindowPlayground() {
           ) : null}
         </Window>
       )}
-      code={({ title, description, meta, close, footer }) => {
+      code={({
+        hidden,
+        closeDisabled,
+        title,
+        description,
+        meta,
+        close,
+        footer,
+      }) => {
         const header = [
-          `    <WindowTitle>${title}</WindowTitle>`,
+          `    <WindowTitle>${jsxText(title)}</WindowTitle>`,
           meta
             ? `    <WindowMeta className="items-center gap-1.5 pr-1">\n      <span className="font-xiv-numeric text-[0.75rem] tracking-wide xiv-outline">\n        LEVEL 100\n      </span>\n      <span className="xiv-heading text-xl leading-none text-xiv-gold xiv-outline">\n        Paladin\n      </span>\n    </WindowMeta>`
             : null,
-          close ? "    <WindowClose />" : null,
+          close
+            ? `    <WindowClose${attrs({ disabled: closeDisabled })} onClick={() => setHidden(true)} />`
+            : null,
         ]
         const content = [
           description
@@ -87,7 +124,7 @@ export default function WindowPlayground() {
           ),
         ]
         return [
-          `<Window className="w-[24.5rem]">`,
+          `${stateLine("hidden", hidden)}<Window hidden={hidden} className="w-[24.5rem]">`,
           "  <WindowHeader>",
           ...header.filter(Boolean),
           "  </WindowHeader>",

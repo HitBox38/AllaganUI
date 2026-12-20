@@ -623,7 +623,7 @@ function SidebarRail({ className, onClick, ...props }: SidebarRailProps) {
       className={withBase(
         cn(
           "absolute inset-y-0 z-20 hidden w-3 outline-none group-data-[side=left]/sidebar:-right-1.5 group-data-[side=right]/sidebar:-left-1.5 after:absolute after:inset-y-1 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-[background-color,box-shadow] after:duration-150 hover:after:bg-(--xiv-frame-hi) hover:after:shadow-[0_0_4px_var(--xiv-frame-hi)] motion-reduce:after:transition-none sm:flex",
-          "group-data-[side=left]/sidebar:cursor-w-resize group-data-[side=right]/sidebar:cursor-e-resize group-data-[side=left]/sidebar:group-data-[state=collapsed]/sidebar:cursor-e-resize group-data-[side=right]/sidebar:group-data-[state=collapsed]/sidebar:cursor-w-resize",
+          "group-data-[side=left]/sidebar:cursor-w-resize group-data-[side=right]/sidebar:cursor-e-resize group-[[data-side=left][data-state=collapsed]]/sidebar:cursor-e-resize group-[[data-side=right][data-state=collapsed]]/sidebar:cursor-w-resize",
           "group-data-[collapsible=offcanvas]/sidebar:hidden"
         ),
         className

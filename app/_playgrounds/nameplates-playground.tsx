@@ -1,6 +1,11 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+} from "@/app/_components/playground"
 import {
   NAMEPLATE_KINDS,
   Nameplate,
@@ -21,8 +26,24 @@ const MARKERS = ["none", "A", "B", "C"] as const
 export default function NameplatesPlayground() {
   return (
     <Playground
+      states={{
+        kind: {
+          type: "select",
+          options: KINDS,
+          default: "engaged",
+          note: "Who the name belongs to and whether they are fighting: it sets the color of the name.",
+        },
+        value: {
+          type: "number",
+          of: "NameplateHealth",
+          min: 0,
+          max: 100,
+          default: 72,
+          note: "How much HP the bar shows. Only an engaged enemy has the bar here.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
-        kind: { type: "select", options: KINDS, default: "engaged" },
         name: { type: "text", default: "Lost Lamb" },
         level: {
           type: "number",
@@ -39,16 +60,9 @@ export default function NameplatesPlayground() {
           default: "A",
         },
         title: { type: "text", default: "" },
-        hp: {
-          type: "number",
-          label: "HP % (engaged)",
-          min: 0,
-          max: 100,
-          default: 72,
-        },
       }}
-      render={({ kind, name, level, icon, marker, title, hp }) => (
-        <Nameplate kind={kind}>
+      render={({ kind, value, hidden, name, level, icon, marker, title }) => (
+        <Nameplate kind={kind} hidden={hidden}>
           <NameplateTitle>{title}</NameplateTitle>
           <NameplateRow>
             {icon === "none" ? null : <NameplateIcon icon={icon} />}
@@ -59,28 +73,28 @@ export default function NameplatesPlayground() {
             </NameplateMarker>
           </NameplateRow>
           {kind === "engaged" ? (
-            <NameplateHealth value={hp} aria-label={`${name} HP`} />
+            <NameplateHealth value={value} aria-label={`${name} HP`} />
           ) : null}
         </Nameplate>
       )}
-      code={({ kind, name, level, icon, marker, title, hp }) => {
+      code={({ kind, value, hidden, name, level, icon, marker, title }) => {
         const lines = [
-          title ? `  <NameplateTitle>${title}</NameplateTitle>` : null,
+          title ? `  <NameplateTitle>${jsxText(title)}</NameplateTitle>` : null,
           "  <NameplateRow>",
           icon === "none"
             ? null
             : `    <NameplateIcon${attrs({ icon }, { icon: "enemy" })} />`,
           level ? `    <NameplateLevel>${level}</NameplateLevel>` : null,
-          `    <NameplateName>${name}</NameplateName>`,
+          `    <NameplateName>${jsxText(name)}</NameplateName>`,
           marker === "none"
             ? null
             : `    <NameplateMarker>${marker}</NameplateMarker>`,
           "  </NameplateRow>",
           kind === "engaged"
-            ? `  <NameplateHealth${attrs({ value: hp, "aria-label": `${name} HP` })} />`
+            ? `  <NameplateHealth${attrs({ value, "aria-label": `${name} HP` })} />`
             : null,
         ].filter(Boolean)
-        return `<Nameplate${attrs({ kind }, { kind: "enemy" })}>\n${lines.join("\n")}\n</Nameplate>`
+        return `<Nameplate${attrs({ kind, hidden }, { kind: "enemy" })}>\n${lines.join("\n")}\n</Nameplate>`
       }}
     />
   )

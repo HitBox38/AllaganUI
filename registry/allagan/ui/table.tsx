@@ -10,11 +10,13 @@ import { cn } from "cn"
 function Table({
   className,
   striped = false,
+  hidden,
   ...props
 }: React.ComponentProps<"table"> & { striped?: boolean }) {
   return (
     <div
       data-slot="table-container"
+      hidden={hidden}
       className="relative w-full xiv-scrollbar overflow-x-auto outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight]"
     >
       <table
@@ -68,14 +70,23 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 }
 
 /*
- * data-state="selected" keeps the selection wash and its lettering, like the
- * chosen gear set. Forced colours drop the wash, so a selected or expanded
+ * `selected` keeps the selection wash and its lettering, like the chosen gear
+ * set, and marks the row as the current one for screen readers. It writes
+ * shadcn's data-state="selected", which still works on its own; where several
+ * rows can be chosen and a checkbox already says so, pass aria-current={false}.
+ * Forced colours drop the wash, so a selected or expanded
  * row is outlined in Highlight instead.
  */
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+function TableRow({
+  className,
+  selected = false,
+  ...props
+}: React.ComponentProps<"tr"> & { selected?: boolean }) {
   return (
     <tr
       data-slot="table-row"
+      data-state={selected ? "selected" : undefined}
+      aria-current={selected || undefined}
       className={cn(
         "[--xiv-row-wash:linear-gradient(to_right,transparent,var(--xiv-select)_0.625rem,color-mix(in_oklab,var(--xiv-select)_55%,transparent)_45%,transparent)]",
         "has-aria-expanded:bg-[image:var(--xiv-row-wash)] has-aria-expanded:text-xiv-selected-text data-[state=selected]:bg-[image:var(--xiv-row-wash)] data-[state=selected]:text-xiv-selected-text",

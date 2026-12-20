@@ -9,7 +9,7 @@ import {
   SwordIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import { Playground, attrs, hiddenState } from "@/app/_components/playground"
 import { ActionSlot } from "@/registry/allagan/ui/action-slot"
 import { IconTile, type IconTone } from "@/registry/allagan/ui/icon-tile"
 
@@ -23,7 +23,8 @@ type Action = {
   iconName: string
   recast: number
   cost?: number
-  charges?: number
+  /* Keeps more than one use ready: the charges state says how many. */
+  charges?: boolean
 }
 
 const ACTIONS = {
@@ -64,7 +65,7 @@ const ACTIONS = {
     icon: MoveRightIcon,
     iconName: "MoveRightIcon",
     recast: 30,
-    charges: 2,
+    charges: true,
   },
 } satisfies Record<string, Action>
 type ActionName = keyof typeof ACTIONS
@@ -76,14 +77,20 @@ function slotProps(
     size,
     keybind,
     cooldown,
+    charges,
     proc,
     unavailable,
+    disabled,
+    hidden,
   }: {
     size: "sm" | "default" | "lg"
     keybind: string
     cooldown: number
+    charges: number
     proc: boolean
     unavailable: boolean
+    disabled: boolean
+    hidden: boolean
   }
 ) {
   const action: Action = ACTIONS[name]
@@ -93,22 +100,57 @@ function slotProps(
     keybind: keybind || undefined,
     "aria-label": name,
     cost: action.cost,
-    charges: action.charges,
+    charges: action.charges ? charges : undefined,
     cooldown: sweep > 0 ? sweep : undefined,
     recast: sweep > 0 ? Math.ceil(sweep * action.recast) : undefined,
     proc,
-    unavailable,
+    unavailable: unavailable || (action.charges && charges === 0),
+    disabled,
+    hidden,
   }
 }
 
 export default function ActionSlotPlayground() {
   return (
     <Playground
+      states={{
+        cooldown: {
+          type: "number",
+          min: 0,
+          max: 1,
+          step: 0.05,
+          default: 0,
+          note: "The share of the recast still to run: the dark sweep and the seconds over it.",
+        },
+        charges: {
+          type: "number",
+          min: 0,
+          max: 2,
+          default: 2,
+          note: "The uses left of an action that stores them, here Intervene. With none left the slot is also unavailable.",
+        },
+        proc: {
+          type: "boolean",
+          default: false,
+          note: "The marching border of a combo or a proc that is ready.",
+        },
+        unavailable: {
+          type: "boolean",
+          default: false,
+          note: "The game's own dimming of an action you can't use now, such as out of range. It won't fire, but can still be focused.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Turns the slot off with a plain fade, and ignores clicks and the keyboard. For the game's look, use unavailable.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         action: {
           type: "select",
           options: Object.keys(ACTIONS) as ActionName[],
-          default: "Holy Spirit",
+          default: "Intervene",
         },
         size: {
           type: "select",
@@ -116,9 +158,6 @@ export default function ActionSlotPlayground() {
           default: "default",
         },
         keybind: { type: "text", default: "2" },
-        cooldown: { type: "number", min: 0, max: 1, step: 0.05, default: 0 },
-        proc: { type: "boolean", label: "Proc glow", default: false },
-        unavailable: { type: "boolean", default: false },
       }}
       render={({ action, ...values }) => {
         const { tone, icon } = ACTIONS[action]
@@ -132,8 +171,6 @@ export default function ActionSlotPlayground() {
         const { tone, iconName } = ACTIONS[action]
         return `<ActionSlot${attrs(slotProps(action, values), {
           size: "default",
-          proc: false,
-          unavailable: false,
         })}>\n  <IconTile${attrs({ tone }, { tone: "steel" })} icon={${iconName}} />\n</ActionSlot>`
       }}
     />

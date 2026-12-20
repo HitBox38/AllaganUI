@@ -173,6 +173,10 @@ function GearGlyph({ className, hub }: { className?: string; hub: number }) {
 const lobbyIconFocus =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid focus-visible:outline-xiv-lobby-line forced-colors:focus-visible:outline-[Highlight]"
 
+/* An icon button that can't be used now dims and stops lighting up. */
+const lobbyIconDisabled =
+  "data-disabled:pointer-events-none data-disabled:opacity-40"
+
 /*
  * The two-gear system settings button. In neon-context-menu-charselect-patch71-02 (pills 24px tall) the
  * large gear is 21px across, centred 21px right of the New Character pill and 3.5px above its middle; the
@@ -189,6 +193,7 @@ function CharacterSelectSettings({
       className={partClass(
         cn(
           "relative block size-9 shrink-0 rounded-full text-xiv-lobby-text [filter:drop-shadow(0_0_0.5px_rgb(155_213_242/90%))_drop-shadow(0_0_2px_rgb(40_120_222/90%))] hover:text-white hover:[filter:drop-shadow(0_0_1px_rgb(155_213_242))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))] focus-visible:[filter:drop-shadow(0_0_1px_rgb(155_213_242))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))]",
+          lobbyIconDisabled,
           lobbyIconFocus
         ),
         className
@@ -325,7 +330,7 @@ function CharacterSelectCharacter({
       data-current={selected ? "" : undefined}
       aria-current={selected ? "true" : undefined}
       className={partClass(
-        "group/character relative isolate flex w-full flex-col items-start rounded-[0.6rem] border border-transparent pt-1 pr-2.5 pb-1.5 pl-[1.1875rem] text-left transition-[border-color,box-shadow] duration-100 outline-none before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_at_30%_50%,rgb(40_170_190/22%),transparent_75%)] before:opacity-0 before:transition-opacity before:duration-100 hover:border-xiv-lobby-line/70 hover:shadow-[0_0_8px_1px_rgb(70_220_210/45%),inset_0_0_10px_rgb(70_220_210/25%)] hover:before:opacity-100 focus-visible:border-xiv-lobby-line focus-visible:shadow-[0_0_8px_color-mix(in_oklab,var(--xiv-lobby-glow)_60%,transparent)] motion-reduce:transition-none motion-reduce:before:transition-none forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[current]:border-[CanvasText]",
+        "group/character relative isolate flex w-full flex-col items-start rounded-[0.6rem] border border-transparent pt-1 pr-2.5 pb-1.5 pl-[1.1875rem] text-left transition-[border-color,box-shadow] duration-100 outline-none before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_at_30%_50%,rgb(40_170_190/22%),transparent_75%)] before:opacity-0 before:transition-opacity before:duration-100 hover:border-xiv-lobby-line/70 hover:shadow-[0_0_8px_1px_rgb(70_220_210/45%),inset_0_0_10px_rgb(70_220_210/25%)] hover:before:opacity-100 focus-visible:border-xiv-lobby-line focus-visible:shadow-[0_0_8px_color-mix(in_oklab,var(--xiv-lobby-glow)_60%,transparent)] motion-reduce:transition-none motion-reduce:before:transition-none forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[current]:border-[CanvasText] data-disabled:pointer-events-none data-disabled:opacity-45",
         className
       )}
       {...props}
@@ -380,6 +385,7 @@ function CharacterSelectIconButton({
       className={partClass(
         cn(
           "grid size-9 place-items-center rounded-full text-xiv-lobby-text [filter:drop-shadow(0_0_1px_var(--xiv-lobby-deep))_drop-shadow(0_0_1.5px_rgb(80_140_228/85%))] hover:[filter:drop-shadow(0_0_1px_var(--xiv-lobby-deep))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))] focus-visible:[filter:drop-shadow(0_0_1px_var(--xiv-lobby-deep))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))] [&_svg]:size-8",
+          lobbyIconDisabled,
           lobbyIconFocus
         ),
         className

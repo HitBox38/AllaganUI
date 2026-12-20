@@ -306,7 +306,7 @@ export default function HotbarDemo() {
           charges={
             slot.count != null ? <StackCount count={slot.count} /> : undefined
           }
-          chargesUnit={slot.count != null ? "held" : undefined}
+          chargesKind="items"
           aria-label={slotLabel(position, slot)}
           onClick={() =>
             announce(
@@ -455,7 +455,7 @@ export default function HotbarDemo() {
                         <StackCount count={slot.count} />
                       ) : undefined
                     }
-                    chargesUnit={slot.count != null ? "held" : undefined}
+                    chargesKind="items"
                     aria-label={slotLabel(position, slot)}
                     className="size-[3.4375rem] [--slot-label:0.75rem]"
                     onClick={() =>

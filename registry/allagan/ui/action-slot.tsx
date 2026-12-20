@@ -9,8 +9,9 @@ const actionSlotVariants = cva(
   /* Keyboard focus is the hotbar's ring: a solid 2px outline in the ring colour, lifted to at least
      L 0.84 so it reads on the dark stage, over a dark 2px band that carries it on a pale window.
      Forced colours drop the frame's fill and shadows: the slot keeps a solid edge, keyboard focus a
-     Highlight outline, and an unavailable action greys its glyph. */
-  "group/slot relative isolate inline-grid shrink-0 place-items-center overflow-visible rounded-[0.375rem] outline-none select-none focus-visible:shadow-[0_0_0_2px_rgb(0_0_0/80%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_max(l,0.84)_c_h)] focus-visible:outline-solid forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid",
+     Highlight outline, and an unavailable action greys its glyph. A disabled slot half fades; an
+     unavailable action has its own dimming and an empty well has nothing to fade. */
+  "group/slot relative isolate inline-grid shrink-0 place-items-center overflow-visible rounded-[0.375rem] outline-none select-none focus-visible:shadow-[0_0_0_2px_rgb(0_0_0/80%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_max(l,0.84)_c_h)] focus-visible:outline-solid forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid data-disabled:not-data-slot-empty:not-data-unavailable:opacity-50 forced-colors:data-disabled:border-[GrayText]",
   {
     variants: {
       // The keybind, cost and charges scale with the face.
@@ -56,8 +57,11 @@ type ActionSlotProps = Omit<
     /* Remaining charges, drawn bottom right. It is also read out in the slot's description:
        "2 charges". */
     charges?: React.ReactNode
-    /* What that number counts, for screen readers. Defaults to "charge" or "charges"; an item
-       stack can say "held" ("68 held"). */
+    /* What that number is: an action's charges, edged in orange as the game draws them, or how many
+       of an item you hold, edged in black. */
+    chargesKind?: "charges" | "items"
+    /* What that number counts, for screen readers. Defaults to "charge" or "charges", and to
+       "held" for items ("68 held"). */
     chargesUnit?: string
     /* Share of the recast still to go, from 0 to 1. */
     cooldown?: number
@@ -79,6 +83,7 @@ function ActionSlot({
   cost,
   costResource = "MP",
   charges,
+  chargesKind = "charges",
   chargesUnit,
   cooldown = 0,
   recast,
@@ -295,13 +300,23 @@ function ActionSlot({
       {showCharges ? (
         <span
           id={chargesId}
-          className="pointer-events-none absolute right-0.5 bottom-0 font-xiv-numeric text-(length:--slot-label) leading-none text-white xiv-hud-outline"
+          className={cn(
+            "pointer-events-none absolute right-0.5 bottom-0 font-xiv-numeric text-(length:--slot-label) leading-none text-white",
+            // The charges' edge in grok-job-gauge-samurai-01: a solid pixel of burnt orange, then a soft one.
+            chargesKind === "charges"
+              ? "[text-shadow:-1px_0_#b53a06,1px_0_#b53a06,0_-1px_#b53a06,0_1px_#b53a06,-1px_-1px_#b53a06,1px_-1px_#b53a06,-1px_1px_#b53a06,1px_1px_#b53a06,0_0_3px_#b53a06]"
+              : "xiv-hud-outline"
+          )}
         >
           {charges}
           <span className="sr-only">
             {" "}
             {chargesUnit ??
-              (charges === 1 || charges === "1" ? "charge" : "charges")}
+              (chargesKind === "items"
+                ? "held"
+                : charges === 1 || charges === "1"
+                  ? "charge"
+                  : "charges")}
           </span>
         </span>
       ) : null}

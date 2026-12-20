@@ -9,7 +9,13 @@ import {
   TreeDeciduous,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -51,9 +57,38 @@ const CATEGORIES = [
   { value: "other", label: "Other", icon: null, iconName: null },
 ] as const
 
+/* The State window's text as the array the prop takes: known items, and only one unless `multiple`. */
+function pressed(value: string, multiple: boolean) {
+  const names = value.split(",").map((name) => name.trim())
+  const known = CATEGORIES.map((category): string => category.value).filter(
+    (name) => names.includes(name)
+  )
+  return multiple ? known : known.slice(0, 1)
+}
+
 export default function ToggleGroupPlayground() {
   return (
     <Playground
+      states={{
+        value: {
+          type: "text",
+          default: "fates",
+          note: "The pressed items, washed in gold. The prop takes an array; here they are split by commas.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Greys every item and stops presses.",
+        },
+        lastDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "ToggleGroupItem",
+          default: false,
+          note: "Greys the last item alone.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         variant: {
           type: "select",
@@ -73,48 +108,59 @@ export default function ToggleGroupPlayground() {
         spacing: { type: "number", min: 0, max: 4, default: 0 },
         items: { type: "number", min: 2, max: CATEGORIES.length, default: 4 },
         multiple: { type: "boolean", default: false },
-        disabled: { type: "boolean", default: false },
       }}
-      render={({
-        variant,
-        size,
-        orientation,
-        spacing,
-        items,
-        multiple,
-        disabled,
-      }) => (
+      render={(
+        {
+          value: pressedItems,
+          disabled,
+          lastDisabled,
+          hidden,
+          variant,
+          size,
+          orientation,
+          spacing,
+          items,
+          multiple,
+        },
+        set
+      ) => (
         <ToggleGroup
-          /* Remount so the pressed item starts over when the mode changes. */
-          key={String(multiple)}
           variant={variant}
           size={size}
           orientation={orientation}
           spacing={spacing}
           multiple={multiple}
           disabled={disabled}
-          defaultValue={["fates"]}
+          value={pressed(pressedItems, multiple)}
+          onValueChange={(next) => set("value", next.join(", "))}
+          hidden={hidden}
           aria-label="Party Finder categories"
         >
-          {CATEGORIES.slice(0, items).map(({ value, label, icon: Icon }) => (
-            <ToggleGroupItem
-              key={value}
-              value={value}
-              aria-label={Icon ? label : undefined}
-            >
-              {Icon ? <Icon /> : label}
-            </ToggleGroupItem>
-          ))}
+          {CATEGORIES.slice(0, items).map(
+            ({ value, label, icon: Icon }, index) => (
+              <ToggleGroupItem
+                key={value}
+                value={value}
+                disabled={lastDisabled && index === items - 1}
+                aria-label={Icon ? label : undefined}
+              >
+                {Icon ? <Icon /> : label}
+              </ToggleGroupItem>
+            )
+          )}
         </ToggleGroup>
       )}
       code={({
+        value: pressedItems,
+        disabled,
+        lastDisabled,
+        hidden,
         variant,
         size,
         orientation,
         spacing,
         items,
         multiple,
-        disabled,
       }) => {
         const props = attrs(
           {
@@ -124,7 +170,8 @@ export default function ToggleGroupPlayground() {
             spacing,
             multiple,
             disabled,
-            defaultValue: ["fates"],
+            hidden,
+            ...controlled("value", "onValueChange"),
             "aria-label": "Party Finder categories",
           },
           {
@@ -137,13 +184,16 @@ export default function ToggleGroupPlayground() {
           }
         )
         const children = CATEGORIES.slice(0, items)
-          .map(({ value, label, iconName }) =>
-            iconName
-              ? `  <ToggleGroupItem value="${value}" aria-label="${label}">\n    <${iconName} />\n  </ToggleGroupItem>`
-              : `  <ToggleGroupItem value="${value}">${label}</ToggleGroupItem>`
-          )
+          .map(({ value, label, iconName }, index) => {
+            const props = attrs({
+              value,
+              disabled: lastDisabled && index === items - 1,
+              "aria-label": iconName ? label : undefined,
+            })
+            return `  <ToggleGroupItem${props}>${iconName ? `\n    <${iconName} />\n  ` : label}</ToggleGroupItem>`
+          })
           .join("\n")
-        return `<ToggleGroup${props}>\n${children}\n</ToggleGroup>`
+        return `${stateLine("value", pressed(pressedItems, multiple), "string[]")}<ToggleGroup${props}>\n${children}\n</ToggleGroup>`
       }}
     />
   )

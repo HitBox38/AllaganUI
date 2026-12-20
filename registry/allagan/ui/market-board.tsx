@@ -290,13 +290,17 @@ function MarketBoardTableBody({
   )
 }
 
+/* A listing. `selected` keeps the warm band the row under the pointer gets, and reads out as the current row. */
 function MarketBoardTableRow({
   className,
+  selected = false,
   ...props
-}: React.ComponentProps<"tr">) {
+}: React.ComponentProps<"tr"> & { selected?: boolean }) {
   return (
     <tr
       data-slot="market-board-table-row"
+      data-selected={selected ? "" : undefined}
+      aria-current={selected ? "true" : undefined}
       className={cn(
         "data-[selected]:bg-[linear-gradient(to_right,transparent,var(--xiv-select)_15%,var(--xiv-select)_85%,transparent)] forced-colors:data-[selected]:bg-[Highlight] forced-colors:data-[selected]:bg-none forced-colors:data-[selected]:text-[HighlightText] forced-colors:data-[selected]:forced-color-adjust-none forced-colors:data-[selected]:[&_*]:text-[HighlightText] [tbody>&]:hover:bg-[linear-gradient(to_right,transparent,var(--xiv-select)_15%,var(--xiv-select)_85%,transparent)]",
         className
@@ -492,7 +496,7 @@ function MarketBoardSearchInput({
   return (
     <InputPrimitive
       className={partClass(
-        "h-5 w-full rounded-[0.2rem] bg-(--input) px-1.5 text-[0.875rem] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_rgb(0_0_0/50%)] outline-none placeholder:text-xiv-placeholder focus:shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_var(--ring)] forced-colors:focus:outline-2 forced-colors:focus:outline-offset-1 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid",
+        "h-5 w-full rounded-[0.2rem] bg-(--input) px-1.5 text-[0.875rem] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_rgb(0_0_0/50%)] outline-none placeholder:text-xiv-placeholder focus:shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_var(--ring)] disabled:opacity-50 forced-colors:focus:outline-2 forced-colors:focus:outline-offset-1 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid",
         className
       )}
       {...props}
@@ -558,7 +562,7 @@ function MarketBoardCategory({
     <TogglePrimitive
       data-tone={tone}
       className={partClass(
-        "relative grid size-[1.375rem] place-items-center rounded-[0.2rem] text-[#3a2a10] shadow-[0_0_0_1px_rgb(0_0_0/70%),inset_0_1px_0_rgb(255_255_255/60%)] outline-none hover:brightness-110 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ring) focus-visible:outline-solid data-pressed:after:pointer-events-none data-pressed:after:absolute data-pressed:after:-inset-[3px] data-pressed:after:rounded-[0.3rem] data-pressed:after:shadow-[0_0_0_2px_#c89a4a,0_0_0_3px_#3a2606,0_0_5px_1px_rgb(255_210_120/50%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] [&_svg]:size-3.5",
+        "relative grid size-[1.375rem] place-items-center rounded-[0.2rem] text-[#3a2a10] shadow-[0_0_0_1px_rgb(0_0_0/70%),inset_0_1px_0_rgb(255_255_255/60%)] outline-none hover:brightness-110 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ring) focus-visible:outline-solid data-pressed:after:pointer-events-none data-pressed:after:absolute data-pressed:after:-inset-[3px] data-pressed:after:rounded-[0.3rem] data-pressed:after:shadow-[0_0_0_2px_#c89a4a,0_0_0_3px_#3a2606,0_0_5px_1px_rgb(255_210_120/50%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] data-disabled:before:pointer-events-none data-disabled:before:absolute data-disabled:before:inset-0 data-disabled:before:rounded-[inherit] data-disabled:before:bg-(--xiv-window-bottom) data-disabled:before:opacity-60 data-disabled:hover:brightness-100 forced-colors:data-disabled:border-[GrayText] [&_svg]:size-3.5 forced-colors:data-disabled:[&_svg]:text-[GrayText]",
         className
       )}
       style={(state) => ({

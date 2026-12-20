@@ -1,6 +1,12 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { Button } from "@/registry/allagan/ui/button"
 import {
   Sheet,
@@ -21,6 +27,20 @@ const ROW =
 export default function SheetPlayground() {
   return (
     <Playground
+      states={{
+        open: {
+          type: "boolean",
+          default: false,
+          note: "Shows the window at the edge of the screen. The trigger, the cross and Escape set it too.",
+        },
+        triggerDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "SheetTrigger",
+          default: false,
+          note: "Greys out the button that opens it.",
+        },
+      }}
       controls={{
         side: { type: "select", options: SIDES, default: "left" },
         title: { type: "text", default: "Portraits" },
@@ -32,9 +52,22 @@ export default function SheetPlayground() {
           default: true,
         },
       }}
-      render={({ side, title, description, footer, showCloseButton }) => (
-        <Sheet>
-          <SheetTrigger render={<Button />}>{title}</SheetTrigger>
+      render={(
+        {
+          open,
+          triggerDisabled,
+          side,
+          title,
+          description,
+          footer,
+          showCloseButton,
+        },
+        set
+      ) => (
+        <Sheet open={open} onOpenChange={(next) => set("open", next)}>
+          <SheetTrigger disabled={triggerDisabled} render={<Button />}>
+            {title}
+          </SheetTrigger>
           <SheetContent side={side} showCloseButton={showCloseButton}>
             <SheetHeader>
               <SheetTitle>{title}</SheetTitle>
@@ -57,18 +90,28 @@ export default function SheetPlayground() {
           </SheetContent>
         </Sheet>
       )}
-      code={({ side, title, description, footer, showCloseButton }) =>
+      code={({
+        open,
+        triggerDisabled,
+        side,
+        title,
+        description,
+        footer,
+        showCloseButton,
+      }) =>
         [
-          "<Sheet>",
-          `  <SheetTrigger render={<Button />}>${title}</SheetTrigger>`,
+          `${stateLine("open", open)}<Sheet${attrs(controlled("open", "onOpenChange"))}>`,
+          `  <SheetTrigger${attrs({ disabled: triggerDisabled })} render={<Button />}>${jsxText(title)}</SheetTrigger>`,
           `  <SheetContent${attrs(
             { side, showCloseButton },
             { side: "right", showCloseButton: true }
           )}>`,
           "    <SheetHeader>",
-          `      <SheetTitle>${title}</SheetTitle>`,
+          `      <SheetTitle>${jsxText(title)}</SheetTitle>`,
           ...(description
-            ? [`      <SheetDescription>${description}</SheetDescription>`]
+            ? [
+                `      <SheetDescription>${jsxText(description)}</SheetDescription>`,
+              ]
             : []),
           "    </SheetHeader>",
           '    <ul aria-label="Gear sets">',

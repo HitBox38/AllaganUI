@@ -19,7 +19,13 @@ import {
   UserIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import { IconTile, type IconTone } from "@/registry/allagan/ui/icon-tile"
 import {
   Sidebar,
@@ -46,6 +52,8 @@ const CATEGORIES: { label: string; icon: Glyph; iconName: string }[] = [
   { label: "Extras", icon: PlusIcon, iconName: "PlusIcon" },
 ]
 
+const LAST = CATEGORIES[CATEGORIES.length - 1].label
+
 type Entry = { name: string; tone: IconTone; icon: Glyph }
 
 /* The first entries of the Paladin's Actions page and the General page. */
@@ -70,6 +78,29 @@ const PAGES: Record<string, Entry[]> = {
 export default function SidebarPlayground() {
   return (
     <Playground
+      states={{
+        open: {
+          type: "boolean",
+          of: "SidebarProvider",
+          default: true,
+          note: "Shows the column or folds it away; collapsible says how far. The trigger button sets it too.",
+        },
+        active: {
+          type: "select",
+          prop: "isActive",
+          of: "SidebarMenuButton",
+          options: CATEGORIES.map(({ label }) => label),
+          default: "General",
+          note: "Lights the entry of the page you are on. Click an entry and this follows.",
+        },
+        disabled: {
+          type: "boolean",
+          of: "SidebarMenuButton",
+          default: false,
+          note: "Fades the last entry and ignores the mouse and the keyboard.",
+        },
+        hidden: { ...hiddenState, of: "SidebarProvider" },
+      }}
       controls={{
         variant: {
           type: "select",
@@ -79,9 +110,8 @@ export default function SidebarPlayground() {
         collapsible: {
           type: "select",
           options: ["none", "offcanvas", "icon"],
-          default: "none",
+          default: "offcanvas",
         },
-        open: { type: "boolean", label: "Expanded", default: true },
         side: { type: "select", options: ["left", "right"], default: "left" },
         size: {
           type: "select",
@@ -89,26 +119,23 @@ export default function SidebarPlayground() {
           options: ["default", "sm", "lg"],
           default: "default",
         },
-        active: {
-          type: "select",
-          label: "Active category",
-          options: CATEGORIES.map(({ label }) => label),
-          default: "General",
-        },
       }}
       stageClassName="min-h-[26rem]"
-      render={({ variant, collapsible, open, side, size, active }) => {
+      render={(
+        { open, active, disabled, hidden, variant, collapsible, side, size },
+        set
+      ) => {
         const icons = collapsible === "icon"
         const entries = PAGES[active] ?? []
         return (
-          <Window className="h-[22rem] w-[40rem]">
+          <Window className="h-[22rem] w-[40rem] has-[[data-slot=sidebar-wrapper][hidden]]:hidden">
             <WindowHeader>
               <WindowTitle>Actions &amp; Traits</WindowTitle>
             </WindowHeader>
-            {/* Keyed so the column starts open or folded as the control says; the trigger still toggles it. */}
             <SidebarProvider
-              key={String(open)}
-              defaultOpen={open}
+              open={open}
+              onOpenChange={(next) => set("open", next)}
+              hidden={hidden}
               className="min-h-0 flex-1"
               style={{ "--sidebar-width": "11.0625rem" } as React.CSSProperties}
             >
@@ -120,6 +147,8 @@ export default function SidebarPlayground() {
                         <SidebarMenuButton
                           size={size}
                           isActive={label === active}
+                          disabled={disabled && label === LAST}
+                          onClick={() => set("active", label)}
                           tooltip={icons ? label : undefined}
                         >
                           {icons ? <Icon /> : null}
@@ -162,16 +191,32 @@ export default function SidebarPlayground() {
           </Window>
         )
       }}
-      code={({ variant, collapsible, open, side, size, active }) => {
+      code={({
+        open,
+        active,
+        disabled,
+        hidden,
+        variant,
+        collapsible,
+        side,
+        size,
+      }) => {
         const icons = collapsible === "icon"
-        const provider = attrs({ defaultOpen: open }, { defaultOpen: true })
+        const provider = attrs({
+          ...controlled("open", "onOpenChange"),
+          hidden,
+        })
         const sidebar = attrs(
           { variant, collapsible, side },
           { variant: "sidebar", collapsible: "offcanvas", side: "left" }
         )
         const button = [
           size === "default" ? null : `size="${size}"`,
-          `isActive={category.label === ${JSON.stringify(active)}}`,
+          "isActive={category.label === active}",
+          disabled
+            ? `disabled={category.label === ${JSON.stringify(LAST)}}`
+            : null,
+          "onClick={() => setActive(category.label)}",
           icons ? "tooltip={category.label}" : null,
         ]
           .filter(Boolean)
@@ -185,7 +230,8 @@ export default function SidebarPlayground() {
 ${rows.join("\n")}
 ]
 
-<SidebarProvider${provider}>
+${stateLine("open", open).trimEnd()}
+${stateLine("active", active)}<SidebarProvider${provider}>
   <Sidebar${sidebar}>
     <SidebarContent>
       <SidebarMenu>
@@ -202,7 +248,7 @@ ${rows.join("\n")}
     </SidebarContent>
   </Sidebar>
   <SidebarInset>${collapsible === "none" ? "" : "\n    <SidebarTrigger />"}
-    {/* The ${active} page */}
+    {/* The page named by active */}
   </SidebarInset>
 </SidebarProvider>`
       }}

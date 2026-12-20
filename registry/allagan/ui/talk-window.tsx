@@ -263,7 +263,7 @@ function TalkWindowNext({
       data-talk-window-next=""
       className={partClass(
         /* While the line types out the triangle is hidden and still. */
-        "absolute right-5 bottom-3 grid size-5 place-items-center rounded-full outline-none group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:animate-none focus-visible:shadow-[0_0_6px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid motion-safe:animate-[xiv-bob_0.6s_ease-in-out_infinite] forced-colors:focus-visible:outline-[Highlight] motion-safe:group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:[&>*]:opacity-0",
+        "absolute right-5 bottom-3 grid size-5 place-items-center rounded-full outline-none group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:animate-none focus-visible:shadow-[0_0_6px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid motion-safe:animate-[xiv-bob_0.6s_ease-in-out_infinite] forced-colors:focus-visible:outline-[Highlight] data-disabled:animate-none! data-disabled:opacity-40 motion-safe:group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:[&>*]:opacity-0",
         className
       )}
       onClick={(event, details) => {

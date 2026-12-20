@@ -18,7 +18,7 @@ import {
   ZapIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import { Playground, attrs, hiddenState } from "@/app/_components/playground"
 import type { IconTone } from "@/registry/allagan/ui/icon-tile"
 import {
   StatusEffect,
@@ -138,6 +138,21 @@ const BUFFS: Effect[] = [
 export default function StatusEffectsPlayground() {
   return (
     <Playground
+      states={{
+        dispellable: {
+          type: "boolean",
+          of: "StatusEffect",
+          default: true,
+          note: "Lights a pale blue bar over an effect that Esuna can remove, here the debuffs from Silence on.",
+        },
+        expiring: {
+          type: "boolean",
+          of: "StatusEffect",
+          default: false,
+          note: "Blinks the icon's edge white when an effect is about to wear off, here the first one.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         kind: {
           type: "select",
@@ -147,20 +162,27 @@ export default function StatusEffectsPlayground() {
         count: { type: "number", label: "Effects", min: 1, max: 7, default: 7 },
         timers: { type: "boolean", label: "Time left", default: false },
         stacks: { type: "boolean", label: "Stacks on first", default: false },
-        expiring: { type: "boolean", label: "First expiring", default: false },
       }}
       stageClassName="min-h-48"
-      render={({ kind, count, timers, stacks, expiring }) => {
+      render={({
+        dispellable,
+        expiring,
+        hidden,
+        kind,
+        count,
+        timers,
+        stacks,
+      }) => {
         const effects = (kind === "debuff" ? DEBUFFS : BUFFS).slice(0, count)
         return (
           // Drawn half again as large as the HUD's, to show the detail.
           <div className="origin-center scale-150">
-            <StatusEffects aria-label="Status effects">
+            <StatusEffects aria-label="Status effects" hidden={hidden}>
               {effects.map((effect, index) => (
                 <StatusEffect
                   key={effect.name}
                   kind={kind}
-                  dispellable={effect.dispellable}
+                  dispellable={dispellable && effect.dispellable}
                   expiring={expiring && index === 0}
                   aria-label={effect.name}
                 >
@@ -178,14 +200,22 @@ export default function StatusEffectsPlayground() {
           </div>
         )
       }}
-      code={({ kind, count, timers, stacks, expiring }) => {
+      code={({
+        dispellable,
+        expiring,
+        hidden,
+        kind,
+        count,
+        timers,
+        stacks,
+      }) => {
         const effects = (kind === "debuff" ? DEBUFFS : BUFFS).slice(0, count)
         const rows = effects.map((effect) => {
           const fields = [
             `name: ${JSON.stringify(effect.name)}`,
             `icon: <${effect.iconName} />`,
             effect.tone ? `tone: ${JSON.stringify(effect.tone)}` : null,
-            effect.dispellable ? "dispellable: true" : null,
+            dispellable && effect.dispellable ? "dispellable: true" : null,
             timers && effect.timer
               ? `timer: ${JSON.stringify(effect.timer)}`
               : null,
@@ -193,9 +223,10 @@ export default function StatusEffectsPlayground() {
           return `  { ${fields.join(", ")} },`
         })
         const props = attrs({ kind }, { kind: "buff" })
-        const dispel = effects.some((effect) => effect.dispellable)
-          ? "\n      dispellable={effect.dispellable}"
-          : ""
+        const dispel =
+          dispellable && effects.some((effect) => effect.dispellable)
+            ? "\n      dispellable={effect.dispellable}"
+            : ""
         const expire = expiring ? "\n      expiring={index === 0}" : ""
         const icon = effects.some((effect) => effect.tone)
           ? "<StatusEffectIcon icon={effect.icon} tone={effect.tone}"
@@ -207,11 +238,19 @@ export default function StatusEffectsPlayground() {
           ? "\n      {effect.timer ? (\n        <StatusEffectTimer>{effect.timer}</StatusEffectTimer>\n      ) : null}"
           : ""
         const params = expiring || stacks ? "(effect, index)" : "(effect)"
-        return `const effects = [
+        return `type Effect = {
+  name: string
+  icon: React.ReactElement
+  tone?: IconTone
+  dispellable?: boolean
+  timer?: string
+}
+
+const effects: Effect[] = [
 ${rows.join("\n")}
 ]
 
-<StatusEffects aria-label="Status effects">
+<StatusEffects aria-label="Status effects"${attrs({ hidden })}>
   {effects.map(${params} => (
     <StatusEffect
       key={effect.name}${props ? "\n     " + props : ""}${dispel}${expire}

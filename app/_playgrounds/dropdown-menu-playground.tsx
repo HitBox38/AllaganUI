@@ -1,14 +1,22 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  heldOpen,
+  stateLine,
+} from "@/app/_components/playground"
 import { MAIN_MENU } from "@/registry/allagan/examples/menubar-demo"
 import { Button } from "@/registry/allagan/ui/button"
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/registry/allagan/ui/dropdown-menu"
@@ -41,18 +49,72 @@ function entries(menu: string, locked: boolean) {
 export default function DropdownMenuPlayground() {
   return (
     <Playground
+      states={{
+        open: {
+          type: "boolean",
+          default: false,
+          note: "Shows the list. The trigger, a chosen row and Escape set it too.",
+        },
+        triggerDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DropdownMenuTrigger",
+          default: false,
+          note: "Greys out the button that opens it.",
+        },
+        locked: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DropdownMenuItem",
+          default: true,
+          note: "Greys out the commands this character hasn't unlocked. The keyboard still reaches them, but they won't run.",
+        },
+        checked: {
+          type: "boolean",
+          of: "DropdownMenuCheckboxItem",
+          default: true,
+          note: "The box in the list's last row, here showing the shortcuts. Choose the row and this follows.",
+        },
+        checkedDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DropdownMenuCheckboxItem",
+          default: false,
+          note: "Greys out that row and keeps its box as it is.",
+        },
+      }}
       controls={{
         menu: { type: "select", options: MENUS, default: "Character" },
         side: { type: "select", options: SIDES, default: "bottom" },
         align: { type: "select", options: ALIGNS, default: "start" },
         sideOffset: { type: "number", min: 0, max: 24, default: 4 },
         label: { type: "boolean", label: "Show label", default: true },
-        shortcuts: { type: "boolean", label: "Show shortcuts", default: true },
-        locked: { type: "boolean", label: "Grey out locked", default: true },
       }}
-      render={({ menu, side, align, sideOffset, label, shortcuts, locked }) => (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button />}>{menu}</DropdownMenuTrigger>
+      render={(
+        {
+          open,
+          triggerDisabled,
+          locked,
+          checked,
+          checkedDisabled,
+          menu,
+          side,
+          align,
+          sideOffset,
+          label,
+        },
+        set
+      ) => (
+        <DropdownMenu
+          open={open}
+          modal={false}
+          onOpenChange={(next, details) => {
+            if (!heldOpen(next, details)) set("open", next)
+          }}
+        >
+          <DropdownMenuTrigger disabled={triggerDisabled} render={<Button />}>
+            {menu}
+          </DropdownMenuTrigger>
           <DropdownMenuContent
             side={side}
             align={align}
@@ -64,19 +126,38 @@ export default function DropdownMenuPlayground() {
               {entries(menu, locked).map((item) => (
                 <DropdownMenuItem key={item.label} disabled={item.disabled}>
                   {item.label}
-                  {shortcuts && item.shortcut ? (
+                  {checked && item.shortcut ? (
                     <DropdownMenuShortcut>{item.shortcut}</DropdownMenuShortcut>
                   ) : null}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuCheckboxItem
+              checked={checked}
+              onCheckedChange={(next) => set("checked", next)}
+              disabled={checkedDisabled}
+            >
+              Display Shortcuts
+            </DropdownMenuCheckboxItem>
           </DropdownMenuContent>
         </DropdownMenu>
       )}
-      code={({ menu, side, align, sideOffset, label, shortcuts, locked }) =>
+      code={({
+        open,
+        triggerDisabled,
+        locked,
+        checked,
+        checkedDisabled,
+        menu,
+        side,
+        align,
+        sideOffset,
+        label,
+      }) =>
         [
-          "<DropdownMenu>",
-          `  <DropdownMenuTrigger render={<Button />}>${menu}</DropdownMenuTrigger>`,
+          `${stateLine("open", open).trimEnd()}\n${stateLine("checked", checked)}<DropdownMenu${attrs(controlled("open", "onOpenChange"))}>`,
+          `  <DropdownMenuTrigger${attrs({ disabled: triggerDisabled })} render={<Button />}>${menu}</DropdownMenuTrigger>`,
           `  <DropdownMenuContent${attrs(
             { side, align, sideOffset },
             { side: "bottom", align: "start", sideOffset: 4 }
@@ -86,15 +167,17 @@ export default function DropdownMenuPlayground() {
             ? [`      <DropdownMenuLabel>${menu}</DropdownMenuLabel>`]
             : []),
           ...entries(menu, locked).map((item) => {
-            const open = `      <DropdownMenuItem${attrs(
+            const row = `      <DropdownMenuItem${attrs(
               { disabled: item.disabled },
               { disabled: false }
             )}>`
-            return shortcuts && item.shortcut
-              ? `${open}\n        ${item.label}\n        <DropdownMenuShortcut>${item.shortcut}</DropdownMenuShortcut>\n      </DropdownMenuItem>`
-              : `${open}${item.label}</DropdownMenuItem>`
+            return item.shortcut
+              ? `${row}\n        ${item.label}\n        {checked ? <DropdownMenuShortcut>${item.shortcut}</DropdownMenuShortcut> : null}\n      </DropdownMenuItem>`
+              : `${row}${item.label}</DropdownMenuItem>`
           }),
           "    </DropdownMenuGroup>",
+          "    <DropdownMenuSeparator />",
+          `    <DropdownMenuCheckboxItem${attrs({ ...controlled("checked", "onCheckedChange"), disabled: checkedDisabled })}>Display Shortcuts</DropdownMenuCheckboxItem>`,
           "  </DropdownMenuContent>",
           "</DropdownMenu>",
         ].join("\n")

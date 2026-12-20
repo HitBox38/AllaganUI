@@ -2,7 +2,14 @@
 
 import { FunnelIcon } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  heldOpen,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { Button } from "@/registry/allagan/ui/button"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
 import {
@@ -28,6 +35,27 @@ const ALIGNS = ["start", "center", "end"] as const
 export default function PopoverPlayground() {
   return (
     <Playground
+      states={{
+        open: {
+          type: "boolean",
+          default: false,
+          note: "Shows the panel. The trigger, both footer buttons, a click outside and Escape set it too.",
+        },
+        triggerDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "PopoverTrigger",
+          default: false,
+          note: "Greys out the button that opens it.",
+        },
+        closeDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "PopoverClose",
+          default: false,
+          note: "Greys out Apply, as when nothing has changed.",
+        },
+      }}
       controls={{
         side: { type: "select", options: SIDES, default: "bottom" },
         align: { type: "select", options: ALIGNS, default: "start" },
@@ -37,17 +65,31 @@ export default function PopoverPlayground() {
         filters: { type: "number", min: 0, max: FILTERS.length, default: 3 },
         footer: { type: "boolean", label: "Apply and Cancel", default: true },
       }}
-      render={({
-        side,
-        align,
-        sideOffset,
-        title,
-        description,
-        filters,
-        footer,
-      }) => (
-        <Popover>
-          <PopoverTrigger render={<Button size="icon" aria-label={title} />}>
+      render={(
+        {
+          open,
+          triggerDisabled,
+          closeDisabled,
+          side,
+          align,
+          sideOffset,
+          title,
+          description,
+          filters,
+          footer,
+        },
+        set
+      ) => (
+        <Popover
+          open={open}
+          onOpenChange={(next, details) => {
+            if (!heldOpen(next, details)) set("open", next)
+          }}
+        >
+          <PopoverTrigger
+            disabled={triggerDisabled}
+            render={<Button size="icon" aria-label={title} />}
+          >
             <FunnelIcon />
           </PopoverTrigger>
           <PopoverContent
@@ -77,7 +119,10 @@ export default function PopoverPlayground() {
             ) : null}
             {footer ? (
               <div className="flex justify-center gap-x-4 pt-3">
-                <PopoverClose render={<Button className="min-w-36" />}>
+                <PopoverClose
+                  disabled={closeDisabled}
+                  render={<Button className="min-w-36" />}
+                >
                   Apply
                 </PopoverClose>
                 <PopoverClose render={<Button className="min-w-36" />}>
@@ -89,6 +134,9 @@ export default function PopoverPlayground() {
         </Popover>
       )}
       code={({
+        open,
+        triggerDisabled,
+        closeDisabled,
         side,
         align,
         sideOffset,
@@ -98,8 +146,8 @@ export default function PopoverPlayground() {
         footer,
       }) =>
         [
-          "<Popover>",
-          `  <PopoverTrigger render={<Button size="icon" aria-label=${JSON.stringify(title)} />}>`,
+          `${stateLine("open", open)}<Popover${attrs(controlled("open", "onOpenChange"))}>`,
+          `  <PopoverTrigger${attrs({ disabled: triggerDisabled })} render={<Button size="icon"${attrs({ "aria-label": title })} />}>`,
           "    <FunnelIcon />",
           "  </PopoverTrigger>",
           `  <PopoverContent${attrs(
@@ -107,9 +155,11 @@ export default function PopoverPlayground() {
             { side: "bottom", align: "start", sideOffset: 4 }
           )}>`,
           "    <PopoverHeader>",
-          `      <PopoverTitle>${title}</PopoverTitle>`,
+          `      <PopoverTitle>${jsxText(title)}</PopoverTitle>`,
           ...(description
-            ? [`      <PopoverDescription>${description}</PopoverDescription>`]
+            ? [
+                `      <PopoverDescription>${jsxText(description)}</PopoverDescription>`,
+              ]
             : []),
           "    </PopoverHeader>",
           ...FILTERS.slice(0, filters).flatMap((filter) => [
@@ -120,7 +170,7 @@ export default function PopoverPlayground() {
           ]),
           ...(footer
             ? [
-                "    <PopoverClose render={<Button />}>Apply</PopoverClose>",
+                `    <PopoverClose${attrs({ disabled: closeDisabled })} render={<Button />}>Apply</PopoverClose>`,
                 "    <PopoverClose render={<Button />}>Cancel</PopoverClose>",
               ]
             : []),
