@@ -1,0 +1,8 @@
+{
+  "name": "AllaganUI",
+  "short_name": "AllaganUI",
+  "icons": [
+    { "src": "/allagan-ui-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/allagan-ui.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

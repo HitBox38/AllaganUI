@@ -7,6 +7,7 @@ import { MenuIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { siteHeading, siteLink } from "@/app/_components/site-link"
+import { SiteIcon } from "@/app/_components/theme-color"
 import { ThemePicker } from "@/app/_components/theme-picker"
 import { Button } from "@/registry/allagan/ui/button"
 import {
@@ -96,9 +97,14 @@ function SiteHeader() {
         aria-current={path === "/" ? "page" : undefined}
         translate="no"
         onClick={toTop("/")}
-        className={cn(siteLink, siteHeading, "text-[1.375rem] font-semibold")}
+        className={cn(
+          siteLink,
+          siteHeading,
+          "gap-2 text-[1.375rem] font-semibold"
+        )}
       >
-        AllaganUI
+        <SiteIcon />
+        <span className="max-[400px]:sr-only">AllaganUI</span>
       </Link>
       <nav
         aria-label="Site"
