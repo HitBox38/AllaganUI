@@ -1,7 +1,9 @@
 "use client"
 
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 
+import { themeIcon } from "@/app/_components/theme-icon"
 import { useXivTheme, type XivTheme } from "@/app/_components/xiv-theme"
 
 /* `--site-ground` for each theme, as in site.css. */
@@ -21,8 +23,30 @@ function ThemeColor() {
   const [value] = useXivTheme()
   const night = usePathname() === "/aetheryte"
   return (
-    <meta name="theme-color" content={night ? "#0a0e0c" : GROUNDS[value]} />
+    <>
+      <meta name="theme-color" content={night ? "#0a0e0c" : GROUNDS[value]} />
+      <link
+        rel="icon"
+        type="image/svg+xml"
+        sizes="any"
+        href={themeIcon(value, GROUNDS[value])}
+      />
+    </>
   )
 }
 
-export { ThemeColor }
+function SiteIcon() {
+  const [value] = useXivTheme()
+  return (
+    <Image
+      src={themeIcon(value, GROUNDS[value])}
+      alt=""
+      width={32}
+      height={32}
+      unoptimized
+      className="size-7 shrink-0 sm:size-8"
+    />
+  )
+}
+
+export { SiteIcon, ThemeColor }

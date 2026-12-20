@@ -1,4 +1,4 @@
-# AllaganUI
+# <img src="public/allagan-ui.png" width="36" height="36" align="absmiddle" alt=""> AllaganUI
 
 A shadcn registry that recreates the Final Fantasy XIV interface in CSS and SVG: window frames, pill buttons, menus, gauges, hotbars, the party list, the minimap, banners and the rest of the HUD. Every component is built on Vercel's UI SDK (`@ui-sdk/react`), keeps shadcn's part names (`DialogContent`, `SelectItem`, …) and works in all eight in-game UI themes.
 
