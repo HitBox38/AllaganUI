@@ -1,6 +1,12 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   Tabs,
   TabsContent,
@@ -15,11 +21,40 @@ const panelText = (tab: string) =>
     ? "Hotbar Display Settings"
     : "This page isn't part of this example."
 
+/* The open tab, or the first when the list is too short to show it. */
+const openTab = (value: string, shown: string[]) =>
+  shown.some((tab) => tab.toLowerCase() === value) ? value : "display"
+
 const PANEL = "pt-1 text-xiv-label xiv-outline"
 
 export default function TabsPlayground() {
   return (
     <Playground
+      framed
+      states={{
+        value: {
+          type: "select",
+          options: TABS.map((tab) => ({
+            value: tab.toLowerCase(),
+            label: tab,
+          })),
+          default: "display",
+          note: "The open tab and the page below it. Open another and this follows.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Dims the tabs and keeps the open page where it is.",
+        },
+        lastDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "TabsTrigger",
+          default: false,
+          note: "Dims the last tab alone. It can be focused but won't open.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         variant: {
           type: "select",
@@ -32,17 +67,18 @@ export default function TabsPlayground() {
           default: "horizontal",
         },
         tabs: { type: "number", min: 2, max: 4, default: 4 },
-        disableLast: {
-          type: "boolean",
-          label: "Disable last tab",
-          default: false,
-        },
       }}
-      render={({ variant, orientation, tabs, disableLast }) => {
+      render={(
+        { value, disabled, lastDisabled, hidden, variant, orientation, tabs },
+        set
+      ) => {
         const shown = TABS.slice(0, tabs)
         return (
           <Tabs
-            defaultValue="display"
+            value={openTab(value, shown)}
+            onValueChange={(next) => next && set("value", next)}
+            disabled={disabled}
+            hidden={hidden}
             orientation={orientation}
             className="w-[28rem]"
           >
@@ -51,7 +87,7 @@ export default function TabsPlayground() {
                 <TabsTrigger
                   key={tab}
                   value={tab.toLowerCase()}
-                  disabled={disableLast && index === shown.length - 1}
+                  disabled={lastDisabled && index === shown.length - 1}
                 >
                   {tab}
                 </TabsTrigger>
@@ -69,14 +105,22 @@ export default function TabsPlayground() {
           </Tabs>
         )
       }}
-      code={({ variant, orientation, tabs, disableLast }) => {
+      code={({
+        value,
+        disabled,
+        lastDisabled,
+        hidden,
+        variant,
+        orientation,
+        tabs,
+      }) => {
         const shown = TABS.slice(0, tabs)
         const triggers = shown.map(
           (tab, index) =>
             `    <TabsTrigger${attrs(
               {
                 value: tab.toLowerCase(),
-                disabled: disableLast && index === shown.length - 1,
+                disabled: lastDisabled && index === shown.length - 1,
               },
               { disabled: false }
             )}>${tab}</TabsTrigger>`
@@ -86,9 +130,11 @@ export default function TabsPlayground() {
             `  <TabsContent value="${tab.toLowerCase()}" className="${PANEL}">\n    ${panelText(tab)}\n  </TabsContent>`
         )
         return [
-          `<Tabs${attrs(
+          `${stateLine("value", openTab(value, shown), "string | null")}<Tabs${attrs(
             {
-              defaultValue: "display",
+              ...controlled("value", "onValueChange"),
+              disabled,
+              hidden,
               orientation,
               className: "w-[28rem]",
             },

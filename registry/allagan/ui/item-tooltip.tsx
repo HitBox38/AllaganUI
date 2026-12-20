@@ -373,10 +373,11 @@ function ItemTooltipItemLevel({
   )
 }
 
-/* Classes and level that can equip it: green when you meet them, red when you don't. */
+/* Classes and level that can equip it: green when you meet them, red (and read out) when you don't. */
 function ItemTooltipRequirement({
   className,
   unmet = false,
+  children,
   ...props
 }: React.ComponentProps<"p"> & { unmet?: boolean }) {
   return (
@@ -388,7 +389,10 @@ function ItemTooltipRequirement({
         className
       )}
       {...props}
-    />
+    >
+      {children}
+      {unmet ? <span className="sr-only"> (not met)</span> : null}
+    </p>
   )
 }
 

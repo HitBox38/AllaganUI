@@ -63,7 +63,7 @@ The theme also provides gameplay colors that look the same in every theme (`--xi
 - **Controls** (shadcn equivalents): button, checkbox, tabs, select, radio-group, context-menu, dropdown-menu, dialog, alert-dialog, sheet, popover, hover-card, tooltip, card, separator, scroll-area, toast, input, number-field, textarea, slider, toggle-group, kbd, spinner, switch, progress, sidebar, table, pagination, accordion, menubar, badge, avatar.
 - **HUD and windows:** hotbar, party-list, target-bar, cast-bar, parameter-bars, status-effects, limit-break, enemy-list, main-menu, chat-log, minimap, server-info, currency, duty-list, exp-bar, banners, flytext, nameplates, item-tooltip, inventory, character-window, duty-finder, market-board, talk-window, crafting, title-screen.
 
-Each item's page at `/components/<name>` shows its demo, which recreates a reference screenshot with that screenshot's real text, and the install command.
+Each item's page at `/components/<name>` shows its demo, which recreates a reference screenshot with that screenshot's real text, a playground whose State window drives every state prop (open, checked, disabled, hidden and so on), and the install command.
 
 ## Development
 

@@ -1,6 +1,6 @@
 "use client"
 
-import * as React from "react"
+import type * as React from "react"
 import {
   GemIcon,
   LayersIcon,
@@ -11,7 +11,13 @@ import {
   SparklesIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   CraftingMaterialsList,
   CraftingMaterialsListItem,
@@ -67,31 +73,47 @@ const art = (icon: React.ReactElement, tint: string) => (
 
 type ListProps = {
   surface: "translucent" | "solid"
-  initialQuantity: number
-  initialLocked: boolean
   materials: number
   crystals: boolean
+  quantity: number
+  carried: number
+  onQuantityChange: (quantity: number) => void
+  quantityDisabled: boolean
+  quantityReadOnly: boolean
+  locked: boolean
+  onLockedChange: (locked: boolean) => void
+  lockDisabled: boolean
+  hidden: boolean
+  onClose: () => void
 }
 
-/* The window keeps its own quantity and lock, so the stepper and padlock work; the controls set where they start. */
+/* The quantity and the lock are handed in: the stepper and the padlock report back, and the rows follow the count. */
 function RawMaterialsList({
   surface,
-  initialQuantity,
-  initialLocked,
   materials,
   crystals,
+  quantity,
+  carried,
+  onQuantityChange,
+  quantityDisabled,
+  quantityReadOnly,
+  locked,
+  onLockedChange,
+  lockDisabled,
+  hidden,
+  onClose,
 }: ListProps) {
-  const [quantity, setQuantity] = React.useState(initialQuantity)
-  const [locked, setLocked] = React.useState(initialLocked)
   return (
     <CraftingMaterialsList
       surface={surface}
       locked={locked}
-      onClose={() => {}}
+      hidden={hidden}
+      onClose={onClose}
       actions={
         <CraftingMaterialsListLock
           pressed={locked}
-          onPressedChange={setLocked}
+          onPressedChange={(next) => onLockedChange(next === true)}
+          disabled={lockDisabled}
         />
       }
     >
@@ -101,7 +123,9 @@ function RawMaterialsList({
           <CraftingMaterialsListQuantity
             item={RECIPE}
             value={quantity}
-            onValueChange={(value) => setQuantity(value ?? 1)}
+            onValueChange={(value) => onQuantityChange(value ?? 1)}
+            disabled={quantityDisabled}
+            readOnly={quantityReadOnly}
             min={1}
             max={99}
           />
@@ -110,12 +134,12 @@ function RawMaterialsList({
         {RECIPE}
       </CraftingMaterialsListItemHeader>
       <CraftingMaterialsListSection title="Materials">
-        {MATERIALS.slice(0, materials).map((material) => (
+        {MATERIALS.slice(0, materials).map((material, index) => (
           <CraftingMaterialsListItem
             key={material.name}
             amount={material.amount * quantity}
             icon={art(material.icon, material.tint)}
-            carried={{ nq: 0, hq: 0 }}
+            carried={{ nq: index === 0 ? carried : 0, hq: 0 }}
             stored={{ nq: 0, hq: 0 }}
           >
             {material.name}
@@ -144,50 +168,109 @@ function RawMaterialsList({
 export default function CraftingPlayground() {
   return (
     <Playground
+      states={{
+        locked: {
+          type: "boolean",
+          default: false,
+          note: "Keeps the window open: the padlock turns gold and the close cross dims. The padlock sets it.",
+        },
+        quantity: {
+          type: "number",
+          prop: "value",
+          of: "CraftingMaterialsListQuantity",
+          min: 1,
+          max: 99,
+          default: 1,
+          note: "How many to make. Every amount below is multiplied by it.",
+        },
+        carried: {
+          type: "number",
+          of: "CraftingMaterialsListItem",
+          min: 0,
+          max: 99,
+          default: 0,
+          note: "How many you hold, here of the Cloud Mica. The counts are grey while you have none.",
+        },
+        quantityDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "CraftingMaterialsListQuantity",
+          default: false,
+          note: "Dims the count and its buttons, and ignores clicks and typing. The fade is ours, not the game's.",
+        },
+        quantityReadOnly: {
+          type: "boolean",
+          prop: "readOnly",
+          of: "CraftingMaterialsListQuantity",
+          default: false,
+          note: "The count can be focused and copied but not changed.",
+        },
+        lockDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "CraftingMaterialsListLock",
+          default: false,
+          note: "Dims the padlock and ignores clicks on it. The fade is ours, not the game's.",
+        },
+        hidden: {
+          ...hiddenState,
+          note: "Takes the window off the screen. Its close cross sets this, unless the window is locked.",
+        },
+      }}
       controls={{
         surface: {
           type: "select",
           options: ["translucent", "solid"],
           default: "translucent",
         },
-        quantity: { type: "number", min: 1, max: 99, default: 1 },
         materials: { type: "number", min: 1, max: 7, default: 7 },
         crystals: { type: "boolean", default: true },
-        locked: { type: "boolean", label: "Locked open", default: false },
       }}
       stageClassName="min-h-[42rem]"
-      render={({ surface, quantity, materials, crystals, locked }) => (
+      render={(values, set) => (
         <RawMaterialsList
-          key={`${quantity}-${locked}`}
-          surface={surface}
-          initialQuantity={quantity}
-          initialLocked={locked}
-          materials={materials}
-          crystals={crystals}
+          {...values}
+          onQuantityChange={(quantity) => set("quantity", quantity)}
+          onLockedChange={(locked) => set("locked", locked)}
+          onClose={() => set("hidden", true)}
         />
       )}
-      code={({ surface, quantity, materials, crystals, locked }) => {
+      code={({
+        locked,
+        quantity,
+        carried,
+        quantityDisabled,
+        quantityReadOnly,
+        lockDisabled,
+        hidden,
+        surface,
+        materials,
+        crystals,
+      }) => {
         const first = MATERIALS[0]
         const crystal = CRYSTALS[0]
         return [
-          `<CraftingMaterialsList${attrs(
-            { surface, locked },
-            { surface: "translucent", locked: false }
-          )}`,
-          "  onClose={() => setOpen(false)}",
-          `  actions={<CraftingMaterialsListLock${locked ? " pressed" : ""} />}`,
+          stateLine("locked", locked).trimEnd(),
+          stateLine("quantity", quantity, "number | null").trimEnd(),
+          stateLine("hidden", hidden).trimEnd(),
+          "",
+          `<CraftingMaterialsList${attrs({ surface }, { surface: "translucent" })}`,
+          "  locked={locked}",
+          "  hidden={hidden}",
+          "  onClose={() => setHidden(true)}",
+          `  actions={<CraftingMaterialsListLock${attrs({ ...controlled("pressed", "onPressedChange", "locked"), disabled: lockDisabled })} />}`,
           ">",
           "  <CraftingMaterialsListItemHeader",
           '    icon={<IconTile icon={<ShieldIcon />} tone="plate" />}',
-          `    quantity={<CraftingMaterialsListQuantity item="${RECIPE}" defaultValue={${quantity}} min={1} max={99} />}`,
+          `    quantity={<CraftingMaterialsListQuantity item="${RECIPE}"${attrs({ ...controlled("value", "onValueChange", "quantity"), disabled: quantityDisabled, readOnly: quantityReadOnly })} min={1} max={99} />}`,
           "  >",
           `    ${RECIPE}`,
           "  </CraftingMaterialsListItemHeader>",
           '  <CraftingMaterialsListSection title="Materials">',
           "    <CraftingMaterialsListItem",
-          `      amount={${first.amount * quantity}}`,
+          `      amount={${first.amount} * (quantity ?? 1)}`,
           '      icon={<IconTile icon={<GemIcon />} tone="plate" />}',
-          "      carried={{ nq: 0, hq: 0 }}",
+          `      carried={{ nq: ${carried}, hq: 0 }}`,
           "      stored={{ nq: 0, hq: 0 }}",
           "    >",
           `      ${first.name}`,
@@ -198,7 +281,7 @@ export default function CraftingPlayground() {
             ? [
                 '  <CraftingMaterialsListSection title="Crystals">',
                 "    <CraftingMaterialsListItem",
-                `      amount={${crystal.amount * quantity}}`,
+                `      amount={${crystal.amount} * (quantity ?? 1)}`,
                 '      icon={<IconTile icon={<GemIcon />} tone="plate" />}',
                 `      carried={{ nq: ${crystal.carried} }}`,
                 "      stored={{ nq: 0 }}",

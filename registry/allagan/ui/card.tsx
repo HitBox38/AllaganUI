@@ -8,18 +8,35 @@ import { cn } from "cn"
 function Card({
   className,
   size = "default",
+  locked = false,
+  lockedLabel = "Locked",
+  children,
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> & {
+  size?: "default" | "sm"
+  /* Not learned or unlocked yet: the icon beside the text dims, as in Actions & Traits. With no icon, or in forced colours, the title gets a padlock. */
+  locked?: boolean
+  /* What screen readers hear on a locked card. */
+  lockedLabel?: string
+}) {
   return (
     <div
       data-slot="card"
       data-size={size}
+      data-locked={locked ? "" : undefined}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden xiv-panel py-(--card-spacing) text-sm text-xiv-panel-text [--card-spacing:--spacing(3)] has-data-[slot=card-footer]:pb-0 data-[size=sm]:[--card-spacing:--spacing(1.5)]",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden xiv-panel py-(--card-spacing) text-sm text-xiv-panel-text [--card-lock:none] [--card-spacing:--spacing(3)] has-data-[slot=card-footer]:pb-0 data-[size=sm]:[--card-spacing:--spacing(1.5)] forced-colors:data-locked:[--card-lock:inline] not-forced-colors:data-locked:[&>:not([data-slot^=card-])]:brightness-[0.72] not-forced-colors:data-locked:[&>:not([data-slot^=card-])]:saturate-[0.3] [&[data-locked]:not(:has(>:not([data-slot^=card-])))]:[--card-lock:inline]",
         className
       )}
       {...props}
-    />
+    >
+      {children}
+      {locked && lockedLabel ? (
+        <span data-slot="card-locked-label" className="sr-only">
+          {lockedLabel}
+        </span>
+      ) : null}
+    </div>
   )
 }
 
@@ -36,7 +53,11 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
@@ -45,7 +66,30 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
         className
       )}
       {...props}
-    />
+    >
+      {/* The padlock of a locked card that has no icon to dim, or whose dimming forced colours drop. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 12 14"
+        className="mr-1 [display:var(--card-lock,none)] size-[0.8em] align-[-0.05em]"
+      >
+        <path
+          d="M3.5 6.5V4a2.5 2.5 0 0 1 5 0v2.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        />
+        <rect
+          x="1"
+          y="6"
+          width="10"
+          height="7.5"
+          rx="1.2"
+          fill="currentColor"
+        />
+      </svg>
+      {children}
+    </div>
   )
 }
 

@@ -24,7 +24,7 @@ function withBase<State>(
 }
 
 const avatarVariants = cva(
-  "group/avatar relative isolate flex shrink-0 bg-black shadow-[0_0_0_1px_rgb(0_0_0/75%),0_1px_3px_rgb(0_0_0/55%)] select-none after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-frame-hi)_70%,transparent),inset_0_1px_0_1px_rgb(255_255_255/10%)]",
+  "group/avatar relative isolate flex shrink-0 bg-black shadow-[0_0_0_1px_rgb(0_0_0/75%),0_1px_3px_rgb(0_0_0/55%)] select-none after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-frame-hi)_70%,transparent),inset_0_1px_0_1px_rgb(255_255_255/10%)] forced-colors:data-offline:text-[GrayText] forced-colors:data-offline:after:border-2 forced-colors:data-offline:after:border-dashed forced-colors:data-offline:after:border-[GrayText] data-offline:[&>:not([data-slot=avatar-badge])]:brightness-[0.6] data-offline:[&>:not([data-slot=avatar-badge])]:grayscale forced-colors:data-offline:[&>:not([data-slot=avatar-badge])]:filter-none",
   {
     variants: {
       shape: {
@@ -68,18 +68,35 @@ function Avatar({
   className,
   size = "default",
   shape = "square",
+  offline = false,
+  offlineLabel = "Offline",
+  children,
   ...props
 }: React.ComponentProps<typeof AvatarRoot> & {
   size?: "default" | "sm" | "lg"
   shape?: "square" | "round" | "portrait"
+  /* Logged out: the picture turns grey and dim, and any badge keeps its colour. */
+  offline?: boolean
+  /* What screen readers hear on an offline avatar. */
+  offlineLabel?: string
 }) {
   return (
     <AvatarRoot
       data-size={size}
       data-shape={shape}
+      data-offline={offline ? "" : undefined}
       className={withBase(avatarVariants({ shape, size }), className)}
       {...props}
-    />
+    >
+      {(state) => (
+        <>
+          {typeof children === "function" ? children(state) : children}
+          {offline && offlineLabel ? (
+            <span className="sr-only">, {offlineLabel}</span>
+          ) : null}
+        </>
+      )}
+    </AvatarRoot>
   )
 }
 
@@ -106,7 +123,7 @@ function AvatarFallback({
   return (
     <AvatarFallbackPrimitive
       className={withBase(
-        "flex size-full items-center justify-center overflow-hidden rounded-[inherit] bg-[linear-gradient(to_bottom,var(--xiv-inset-from),var(--xiv-inset-to))] font-xiv-title text-sm text-xiv-message xiv-outline group-data-[size=lg]/avatar:text-base group-data-[size=sm]/avatar:text-xs",
+        "flex size-full items-center justify-center overflow-hidden rounded-[inherit] bg-[linear-gradient(to_bottom,var(--xiv-inset-from),var(--xiv-inset-to))] font-xiv-title text-sm text-xiv-message xiv-outline group-data-[size=lg]/avatar:text-base group-data-[size=sm]/avatar:text-xs forced-colors:group-data-offline/avatar:text-[GrayText]",
         className
       )}
       {...props}

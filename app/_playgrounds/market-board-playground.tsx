@@ -7,7 +7,13 @@ import {
   ScaleIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
 import { IconTile } from "@/registry/allagan/ui/icon-tile"
 import { HighQualityIcon } from "@/registry/allagan/ui/item-tooltip"
@@ -38,6 +44,25 @@ const unitPrice = (price: number, index: number) =>
 export default function MarketBoardPlayground() {
   return (
     <Playground
+      states={{
+        selected: {
+          type: "boolean",
+          of: "MarketBoardTableRow",
+          default: false,
+          note: "Keeps the warm band on the first listing, as if the pointer were over it.",
+        },
+        iconDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "MarketBoardIconButton",
+          default: false,
+          note: "Fades the History and Filter buttons and ignores clicks on them. In the game they stay lit.",
+        },
+        hidden: {
+          ...hiddenState,
+          note: "Takes the window off the screen. Its close cross sets this.",
+        },
+      }}
       controls={{
         item: { type: "text", default: "Bone Hora" },
         listings: { type: "number", min: 1, max: 8, default: 1 },
@@ -59,11 +84,25 @@ export default function MarketBoardPlayground() {
         },
       }}
       stageClassName="min-h-[30rem]"
-      render={({ item, listings, price, quantity, hq, wallet }) => (
+      render={(
+        {
+          selected,
+          iconDisabled,
+          hidden,
+          item,
+          listings,
+          price,
+          quantity,
+          hq,
+          wallet,
+        },
+        set
+      ) => (
         <MarketBoard
           title="Search Results"
           actions={<MarketBoardGil>{gil(wallet)}</MarketBoardGil>}
-          onClose={() => {}}
+          hidden={hidden}
+          onClose={() => set("hidden", true)}
           className="h-[26rem] w-[46.5rem]"
         >
           <MarketBoardContent>
@@ -111,10 +150,16 @@ export default function MarketBoardPlayground() {
                   </MarketBoardTableHead>
                   <MarketBoardTableHead>
                     <span className="flex justify-end gap-[0.5625rem]">
-                      <MarketBoardIconButton aria-label="History">
+                      <MarketBoardIconButton
+                        aria-label="History"
+                        disabled={iconDisabled}
+                      >
                         <NotebookTextIcon />
                       </MarketBoardIconButton>
-                      <MarketBoardIconButton aria-label="Filter">
+                      <MarketBoardIconButton
+                        aria-label="Filter"
+                        disabled={iconDisabled}
+                      >
                         <FilterIcon />
                       </MarketBoardIconButton>
                     </span>
@@ -125,7 +170,10 @@ export default function MarketBoardPlayground() {
                 {Array.from({ length: listings }, (_, index) => {
                   const unit = unitPrice(price, index)
                   return (
-                    <MarketBoardTableRow key={index}>
+                    <MarketBoardTableRow
+                      key={index}
+                      selected={selected && index === 0}
+                    >
                       <MarketBoardTableCell className="text-center">
                         {hq ? <HighQualityIcon label="HQ" /> : null}
                       </MarketBoardTableCell>
@@ -173,28 +221,45 @@ export default function MarketBoardPlayground() {
           </MarketBoardFooter>
         </MarketBoard>
       )}
-      code={({ item, listings, price, quantity, hq, wallet }) => {
+      code={({
+        selected,
+        iconDisabled,
+        hidden,
+        item,
+        listings,
+        price,
+        quantity,
+        hq,
+        wallet,
+      }) => {
         const unit = unitPrice(price, 0)
         return [
-          "<MarketBoard",
+          `${stateLine("hidden", hidden)}<MarketBoard`,
           '  title="Search Results"',
           `  actions={<MarketBoardGil>${gil(wallet)}</MarketBoardGil>}`,
-          "  onClose={() => setOpen(false)}",
+          "  hidden={hidden}",
+          "  onClose={() => setHidden(true)}",
           ">",
           "  <MarketBoardContent>",
           `    <MarketBoardItemHeader icon={<IconTile icon={<LassoIcon />} />}>`,
-          `      ${item}`,
+          `      ${jsxText(item)}`,
           "    </MarketBoardItemHeader>",
           "    <MarketBoardTable>",
           "      <MarketBoardTableHeader>",
           "        <MarketBoardTableRow>",
           '          <MarketBoardTableHead className="text-center">HQ</MarketBoardTableHead>',
           "          <MarketBoardTableHead>Materia</MarketBoardTableHead>",
-          "          {/* Price, Qty., Total, Retainer, History and Filter */}",
+          "          {/* Price, Qty., Total, Retainer */}",
+          "          <MarketBoardTableHead>",
+          `            <MarketBoardIconButton aria-label="History"${attrs({ disabled: iconDisabled })}>`,
+          "              <NotebookTextIcon />",
+          "            </MarketBoardIconButton>",
+          "            {/* Filter */}",
+          "          </MarketBoardTableHead>",
           "        </MarketBoardTableRow>",
           "      </MarketBoardTableHeader>",
           "      <MarketBoardTableBody>",
-          "        <MarketBoardTableRow>",
+          `        <MarketBoardTableRow${attrs({ selected })}>`,
           hq
             ? '          <MarketBoardTableCell className="text-center">\n            <HighQualityIcon label="HQ" />\n          </MarketBoardTableCell>'
             : "          <MarketBoardTableCell />",

@@ -2,7 +2,13 @@
 
 import type * as React from "react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   Minimap,
   MinimapArea,
@@ -26,19 +32,42 @@ const PINS = [
   { x: 86, y: 38, tone: "complete" },
   { x: 62, y: 70, tone: "quest" },
 ] as const
+const PINS_SOURCE = `const pins = [
+${PINS.map(({ x, y, tone }) => `  { x: ${x}, y: ${y}, tone: "${tone}" },`).join("\n")}
+] as const
+
+`
 
 export default function MinimapPlayground() {
   return (
     <Playground
-      controls={{
-        zoom: { type: "number", min: 1, max: 3, step: 0.5, default: 1 },
+      states={{
+        zoom: {
+          type: "number",
+          min: 1,
+          max: 3,
+          step: 0.5,
+          default: 1,
+          note: "How close the map is. The + and - buttons set it too, and stop working at either end.",
+        },
         heading: {
           type: "number",
-          label: "Heading (°)",
+          of: "MinimapPlayer",
           min: -180,
           max: 180,
           default: -38,
+          note: "Which way the player's arrow and view cone point, in degrees.",
         },
+        settingsDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "MinimapSettings",
+          default: false,
+          note: "Dims the cog and ignores clicks. The zoom buttons take the same prop.",
+        },
+        hidden: hiddenState,
+      }}
+      controls={{
         rotate: {
           type: "boolean",
           label: "Rotate with camera",
@@ -56,11 +85,14 @@ export default function MinimapPlayground() {
         area: { type: "boolean", label: "Quest area", default: false },
       }}
       stageClassName="min-h-80"
-      render={({ zoom, heading, rotate, size, pins, area }) => (
-        /* Remounted when the zoom control changes, so its buttons still work. */
+      render={(
+        { zoom, heading, settingsDisabled, hidden, rotate, size, pins, area },
+        set
+      ) => (
         <Minimap
-          key={zoom}
-          defaultZoom={zoom}
+          zoom={zoom}
+          onZoomChange={(next) => set("zoom", next)}
+          hidden={hidden}
           style={{ "--minimap-size": `${size}rem` } as React.CSSProperties}
         >
           <MinimapMap rotation={rotate ? -heading : 0}>
@@ -83,24 +115,31 @@ export default function MinimapPlayground() {
               <MinimapZoomIn />
               <MinimapZoomOut />
             </MinimapZoom>
-            <MinimapSettings />
+            <MinimapSettings disabled={settingsDisabled} />
           </MinimapControls>
           <MinimapCoordinates x={12.6} y={13.2} />
         </Minimap>
       )}
-      code={({ zoom, heading, rotate, size, pins, area }) => {
-        const root = attrs(
-          {
-            defaultZoom: zoom,
-            className: size === 11 ? undefined : `[--minimap-size:${size}rem]`,
-          },
-          { defaultZoom: 1 }
-        )
+      code={({
+        zoom,
+        heading,
+        settingsDisabled,
+        hidden,
+        rotate,
+        size,
+        pins,
+        area,
+      }) => {
+        const root = attrs({
+          ...controlled("zoom", "onZoomChange"),
+          hidden,
+          className: size === 11 ? undefined : `[--minimap-size:${size}rem]`,
+        })
         const map = attrs(
           { rotation: rotate ? -heading : undefined },
           { rotation: 0 }
         )
-        return `<Minimap${root}>\n  <MinimapMap${map}>\n    <MinimapTerrain />${
+        return `${stateLine("zoom", zoom)}${pins ? PINS_SOURCE : ""}<Minimap${root}>\n  <MinimapMap${map}>\n    <MinimapTerrain />${
           area ? "\n    <MinimapArea x={30} y={66} radius={14} />" : ""
         }\n    <MinimapMarker x={51} y={50}>\n      <MinimapPlayer${attrs(
           { heading },
@@ -109,7 +148,7 @@ export default function MinimapPlayground() {
           pins
             ? "\n    {pins.map((pin) => (\n      <MinimapMarker key={pin.tone} x={pin.x} y={pin.y}>\n        <MinimapPin tone={pin.tone} />\n      </MinimapMarker>\n    ))}"
             : ""
-        }\n  </MinimapMap>\n  <MinimapControls>\n    <MinimapWeather aria-label="Clear Skies" role="img" />\n    <MinimapZoom>\n      <MinimapZoomIn />\n      <MinimapZoomOut />\n    </MinimapZoom>\n    <MinimapSettings />\n  </MinimapControls>\n  <MinimapCoordinates x={12.6} y={13.2} />\n</Minimap>`
+        }\n  </MinimapMap>\n  <MinimapControls>\n    <MinimapWeather aria-label="Clear Skies" role="img" />\n    <MinimapZoom>\n      <MinimapZoomIn />\n      <MinimapZoomOut />\n    </MinimapZoom>\n    <MinimapSettings${attrs({ disabled: settingsDisabled })} />\n  </MinimapControls>\n  <MinimapCoordinates x={12.6} y={13.2} />\n</Minimap>`
       }}
     />
   )

@@ -290,13 +290,17 @@ function MarketBoardTableBody({
   )
 }
 
+/* A listing. `selected` keeps the warm band the row under the pointer gets, and reads out as the current row. */
 function MarketBoardTableRow({
   className,
+  selected = false,
   ...props
-}: React.ComponentProps<"tr">) {
+}: React.ComponentProps<"tr"> & { selected?: boolean }) {
   return (
     <tr
       data-slot="market-board-table-row"
+      data-selected={selected ? "" : undefined}
+      aria-current={selected ? "true" : undefined}
       className={cn(
         "data-[selected]:bg-[linear-gradient(to_right,transparent,var(--xiv-select)_15%,var(--xiv-select)_85%,transparent)] forced-colors:data-[selected]:bg-[Highlight] forced-colors:data-[selected]:bg-none forced-colors:data-[selected]:text-[HighlightText] forced-colors:data-[selected]:forced-color-adjust-none forced-colors:data-[selected]:[&_*]:text-[HighlightText] [tbody>&]:hover:bg-[linear-gradient(to_right,transparent,var(--xiv-select)_15%,var(--xiv-select)_85%,transparent)]",
         className

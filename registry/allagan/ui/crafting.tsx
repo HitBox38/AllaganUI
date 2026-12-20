@@ -1288,7 +1288,13 @@ const ownedText = (label: string, owned?: Owned) =>
     ? `${label}: ${String(hasContent(owned.nq) ? owned.nq : 0)}${hasContent(owned.hq) ? `, HQ ${String(owned.hq)}` : ""}.`
     : null
 
-/* A row: the amount needed, icon and name, then what you carry (top) and what your retainers hold (bottom). */
+/* Whether every count shown is 0: the counts turn grey, as beside the Cloud Mica in both windows. */
+const holdsNone = (carried?: Owned, stored?: Owned) =>
+  [carried?.nq, carried?.hq, stored?.nq, stored?.hq]
+    .filter((count) => hasContent(count))
+    .every((count) => Number(count) === 0)
+
+/* A row: the amount needed, icon and name, then what you carry (top) and what your retainers hold (bottom). The counts dim while you hold none. */
 function CraftingMaterialsListItem({
   className,
   icon,
@@ -1306,6 +1312,7 @@ function CraftingMaterialsListItem({
   return (
     <li
       data-slot="crafting-materials-list-item"
+      data-missing={holdsNone(carried, stored) ? "" : undefined}
       className={cn(
         "group/item grid h-10 grid-cols-[5.9375rem_1.9375rem_minmax(0,1fr)_1rem_2.8125rem_5.3125rem] items-center text-[0.8125rem] leading-4 tabular-nums",
         className
@@ -1326,14 +1333,14 @@ function CraftingMaterialsListItem({
       </ClippedName>
       <span
         aria-hidden="true"
-        className="flex flex-col items-center gap-1.5 text-xiv-label"
+        className="flex flex-col items-center gap-1.5 text-xiv-label group-data-missing/item:text-xiv-text-dim"
       >
         <BagGlyph />
         <BagGlyph />
       </span>
       <span
         aria-hidden="true"
-        className="flex flex-col items-end text-xiv-message xiv-outline"
+        className="flex flex-col items-end text-xiv-message xiv-outline group-data-missing/item:text-xiv-text-dim"
       >
         <span>
           {carried ? (hasContent(carried.nq) ? carried.nq : 0) : null}
@@ -1342,7 +1349,7 @@ function CraftingMaterialsListItem({
       </span>
       <span
         aria-hidden="true"
-        className="flex flex-col pl-1 text-xiv-message xiv-outline"
+        className="flex flex-col pl-1 text-xiv-message xiv-outline group-data-missing/item:text-xiv-text-dim"
       >
         <span>
           {hasContent(carried?.hq) ? (
@@ -1647,10 +1654,7 @@ function CraftingRecipeTreeNode({
   children,
   ...props
 }: CraftingRecipeTreeNodeProps) {
-  const counts = [carried?.nq, carried?.hq, stored?.nq, stored?.hq].filter(
-    (count) => hasContent(count)
-  )
-  const missing = counts.every((count) => Number(count) === 0)
+  const missing = holdsNone(carried, stored)
   const row = (owned?: Owned) =>
     owned ? (
       <span className="grid grid-cols-[0.8125rem_2rem_auto] items-center pl-0.5">
@@ -1704,7 +1708,7 @@ function CraftingRecipeTreeNode({
             </ClippedName>
             <span
               aria-hidden="true"
-              className="flex flex-col text-xiv-message xiv-outline group-data-[missing]/node:text-xiv-label group-data-disabled/node:text-xiv-disabled-text! group-data-disabled/node:[text-shadow:none]"
+              className="flex flex-col text-xiv-message xiv-outline group-data-[missing]/node:text-xiv-text-dim group-data-disabled/node:text-xiv-disabled-text! group-data-disabled/node:[text-shadow:none]"
             >
               {row(carried)}
               {row(stored)}

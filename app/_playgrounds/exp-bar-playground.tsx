@@ -1,6 +1,11 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+} from "@/app/_components/playground"
 import {
   ExpBar,
   ExpBarJob,
@@ -15,23 +20,31 @@ const MAX = 1940
 export default function ExpBarPlayground() {
   return (
     <Playground
-      controls={{
-        job: { type: "text", default: "LNC" },
-        level: { type: "number", min: 1, max: 100, default: 6 },
+      states={{
         value: {
           type: "number",
-          label: "EXP",
           min: 0,
           max: MAX,
           step: 10,
           default: 500,
+          note: "The EXP earned so far. A gain lights up the stretch it fills.",
         },
-        rested: { type: "boolean", label: "Resting (moon)", default: true },
-        capped: { type: "boolean", label: "Level cap", default: false },
+        capped: {
+          type: "boolean",
+          default: false,
+          note: "At the level cap the bar stays empty and reads EXP -/-. It takes the place of value and max.",
+        },
+        hidden: hiddenState,
       }}
-      render={({ job, level, value, rested, capped }) => (
+      controls={{
+        job: { type: "text", default: "LNC" },
+        level: { type: "number", min: 1, max: 100, default: 6 },
+        rested: { type: "boolean", label: "Resting (moon)", default: true },
+      }}
+      render={({ value, capped, hidden, job, level, rested }) => (
         <ExpBar
           {...(capped ? { capped: true as const } : { value, max: MAX })}
+          hidden={hidden}
           className="w-[35rem]"
         >
           <ExpBarJob>{job}</ExpBarJob>
@@ -40,11 +53,10 @@ export default function ExpBarPlayground() {
           {rested ? <ExpBarRested /> : null}
         </ExpBar>
       )}
-      code={({ job, level, value, rested, capped }) =>
+      code={({ value, capped, hidden, job, level, rested }) =>
         `<ExpBar${attrs(
-          capped ? { capped } : { value, max: MAX },
-          {}
-        )} className="w-[35rem]">\n  <ExpBarJob>${job}</ExpBarJob>\n  <ExpBarLevel>${level}</ExpBarLevel>\n  <ExpBarValue />${
+          capped ? { capped, hidden } : { value, max: MAX, hidden }
+        )} className="w-[35rem]">\n  <ExpBarJob>${jsxText(job)}</ExpBarJob>\n  <ExpBarLevel>${level}</ExpBarLevel>\n  <ExpBarValue />${
           rested ? "\n  <ExpBarRested />" : ""
         }\n</ExpBar>`
       }

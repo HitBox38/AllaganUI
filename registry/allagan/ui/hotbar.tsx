@@ -63,6 +63,7 @@ type HotbarProps = React.ComponentProps<typeof Toolbar> & {
 /*
  * One hotbar: the number with its cycle arrows, the slot grid and the lock.
  * Wide layouts run left to right; tall ones (3x4, 2x6, 1x12) stack top to bottom.
+ * `disabled` fades every control on it and ignores presses; arrow keys still reach them.
  */
 function Hotbar({
   layout = "12x1",

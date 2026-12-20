@@ -19,20 +19,29 @@ function withBase<State>(
 const tabShape =
   "[--tab-shape:polygon(0.625rem_0,calc(100%-0.625rem)_0,100%_50%,calc(100%-0.625rem)_100%,0.625rem_100%,0_50%)]"
 
+/* The root's `disabled`, which the SDK's tabs have only one by one. */
+const TabsDisabledContext = React.createContext(false)
+
+/* `disabled` stops every tab from being opened: they dim but keep focus, and the open page stays.
+   Give it a `value` or `defaultValue`: with every tab off, none opens by itself. */
 function Tabs({
   className,
   orientation = "horizontal",
+  disabled = false,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Tabs>) {
+}: React.ComponentProps<typeof TabsPrimitive.Tabs> & { disabled?: boolean }) {
   return (
-    <TabsPrimitive.Tabs
-      orientation={orientation}
-      className={withBase(
-        "group/tabs flex gap-2 data-horizontal:flex-col",
-        className
-      )}
-      {...props}
-    />
+    <TabsDisabledContext.Provider value={disabled}>
+      <TabsPrimitive.Tabs
+        orientation={orientation}
+        data-disabled={disabled ? "" : undefined}
+        className={withBase(
+          "group/tabs flex gap-2 data-horizontal:flex-col",
+          className
+        )}
+        {...props}
+      />
+    </TabsDisabledContext.Provider>
   )
 }
 
@@ -81,10 +90,13 @@ function TabsList({
 function TabsTrigger({
   className,
   children,
+  disabled = false,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.TabsTab>) {
+  const allDisabled = React.useContext(TabsDisabledContext)
   return (
     <TabsPrimitive.TabsTab
+      disabled={disabled || allDisabled}
       className={withBase(
         cn(
           tabShape,

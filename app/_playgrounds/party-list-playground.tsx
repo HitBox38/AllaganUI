@@ -7,12 +7,13 @@ import {
   FlameIcon,
   MusicIcon,
   ShieldIcon,
+  SparklesIcon,
   SwordIcon,
   WandIcon,
   ZapIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import { Playground, attrs, hiddenState } from "@/app/_components/playground"
 import {
   PartyList,
   PartyListHp,
@@ -21,9 +22,15 @@ import {
   PartyListMembers,
   PartyListMp,
   PartyListName,
+  PartyListStatus,
   PartyListTitle,
   type PartyRole,
 } from "@/registry/allagan/ui/party-list"
+import {
+  StatusEffect,
+  StatusEffectIcon,
+  StatusEffects,
+} from "@/registry/allagan/ui/status-effects"
 
 type Member = {
   name: string
@@ -107,23 +114,68 @@ function titleFor(size: number) {
 export default function PartyListPlayground() {
   return (
     <Playground
+      states={{
+        hp: {
+          type: "number",
+          prop: "value",
+          of: "PartyListHp",
+          min: 0,
+          max: 100,
+          default: 100,
+          note: "Each member's HP, set here as a percentage of max. A hit leaves a pale trail that drains away.",
+        },
+        mp: {
+          type: "number",
+          prop: "value",
+          of: "PartyListMp",
+          min: 0,
+          max: 100,
+          default: 100,
+          note: "The same for MP.",
+        },
+        self: {
+          type: "boolean",
+          of: "PartyListMember",
+          default: true,
+          note: "Turns the number box gold on your own row, here the first.",
+        },
+        leader: {
+          type: "boolean",
+          of: "PartyListMember",
+          default: true,
+          note: "Draws the leader's mark on a member's job icon: yours, or the second member's when this is off.",
+        },
+        outOfRange: {
+          type: "boolean",
+          of: "PartyListMember",
+          default: false,
+          note: "Dims a member who is too far away or in another zone, here the last one.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         size: { type: "number", label: "Members", min: 1, max: 8, default: 4 },
         level: { type: "number", min: 1, max: 100, default: 50 },
-        hp: { type: "number", label: "HP %", min: 0, max: 100, default: 100 },
-        mp: { type: "number", label: "MP %", min: 0, max: 100, default: 100 },
-        leader: { type: "boolean", label: "You lead", default: true },
-        outOfRange: {
-          type: "boolean",
-          label: "Last member out of range",
-          default: false,
-        },
+        effects: { type: "boolean", label: "Status effects", default: false },
       }}
       stageClassName="min-h-[36rem]"
-      render={({ size, level, hp, mp, leader, outOfRange }) => {
+      render={({
+        hp,
+        mp,
+        self,
+        leader,
+        outOfRange,
+        hidden,
+        size,
+        level,
+        effects,
+      }) => {
         const members = MEMBERS.slice(0, size)
         return (
-          <PartyList aria-labelledby="party-list-playground-title">
+          <PartyList
+            aria-labelledby="party-list-playground-title"
+            hidden={hidden}
+          >
             <PartyListTitle id="party-list-playground-title">
               {titleFor(size)}
             </PartyListTitle>
@@ -133,7 +185,7 @@ export default function PartyListPlayground() {
                   key={member.name}
                   number={index + 1}
                   role={member.role}
-                  self={index === 0}
+                  self={self && index === 0}
                   leader={leader ? index === 0 : index === 1}
                   outOfRange={outOfRange && size > 1 && index === size - 1}
                 >
@@ -144,13 +196,35 @@ export default function PartyListPlayground() {
                     max={member.hp}
                   />
                   <PartyListMp value={mp * 100} max={10000} />
+                  {effects ? (
+                    <PartyListStatus>
+                      <StatusEffects aria-label="Status effects">
+                        <StatusEffect aria-label="Protect">
+                          <StatusEffectIcon icon={<ShieldIcon />} />
+                        </StatusEffect>
+                        <StatusEffect aria-label="Regen">
+                          <StatusEffectIcon icon={<SparklesIcon />} />
+                        </StatusEffect>
+                      </StatusEffects>
+                    </PartyListStatus>
+                  ) : null}
                 </PartyListMember>
               ))}
             </PartyListMembers>
           </PartyList>
         )
       }}
-      code={({ size, level, hp, mp, leader, outOfRange }) => {
+      code={({
+        hp,
+        mp,
+        self,
+        leader,
+        outOfRange,
+        hidden,
+        size,
+        level,
+        effects,
+      }) => {
         const rows = MEMBERS.slice(0, size).map(
           (member) =>
             `  { name: ${JSON.stringify(member.name)}, role: ${JSON.stringify(member.role)}, icon: <${member.iconName} />, hp: ${Math.round((member.hp * hp) / 100)}, maxHp: ${member.hp} },`
@@ -162,23 +236,36 @@ export default function PartyListPlayground() {
             : ""
         return `const members = [
 ${rows.join("\n")}
-]
+] as const
 
-<PartyList aria-labelledby="party-title">
+<PartyList aria-labelledby="party-title"${attrs({ hidden })}>
   <PartyListTitle id="party-title">${titleFor(size)}</PartyListTitle>
   <PartyListMembers>
     {members.map((member, index) => (
       <PartyListMember
         key={member.name}
         number={index + 1}
-        role={member.role}
-        self={index === 0}
+        role={member.role}${self ? "\n        self={index === 0}" : ""}
         leader={${lead}}${away}
       >
         <PartyListJob icon={member.icon} />
         <PartyListName${attrs({ level })}>{member.name}</PartyListName>
         <PartyListHp value={member.hp} max={member.maxHp} />
-        <PartyListMp value={${mp * 100}} max={10000} />
+        <PartyListMp value={${mp * 100}} max={10000} />${
+          effects
+            ? `
+        <PartyListStatus>
+          <StatusEffects aria-label="Status effects">
+            <StatusEffect aria-label="Protect">
+              <StatusEffectIcon icon={<ShieldIcon />} />
+            </StatusEffect>
+            <StatusEffect aria-label="Regen">
+              <StatusEffectIcon icon={<SparklesIcon />} />
+            </StatusEffect>
+          </StatusEffects>
+        </PartyListStatus>`
+            : ""
+        }
       </PartyListMember>
     ))}
   </PartyListMembers>

@@ -2,7 +2,14 @@
 
 import { ShirtIcon, SwordsIcon } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  heldOpen,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { ActionSlot } from "@/registry/allagan/ui/action-slot"
 import { Button } from "@/registry/allagan/ui/button"
 import { IconTile } from "@/registry/allagan/ui/icon-tile"
@@ -27,6 +34,18 @@ function LimitBreakArt() {
 export default function TooltipPlayground() {
   return (
     <Playground
+      states={{
+        open: {
+          type: "boolean",
+          default: false,
+          note: "Shows the tooltip. Resting the pointer or keyboard focus on the icon sets it too.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Stops the tooltip from opening. The icon keeps working.",
+        },
+      }}
       controls={{
         variant: {
           type: "select",
@@ -39,8 +58,18 @@ export default function TooltipPlayground() {
         delay: { type: "number", min: 0, max: 1000, step: 50, default: 0 },
         label: { type: "text", default: "Gear Set List" },
       }}
-      render={({ variant, side, align, sideOffset, delay, label }) => (
-        <Tooltip delay={delay}>
+      render={(
+        { open, disabled, variant, side, align, sideOffset, delay, label },
+        set
+      ) => (
+        <Tooltip
+          open={open}
+          onOpenChange={(next, details) => {
+            if (!heldOpen(next, details)) set("open", next)
+          }}
+          disabled={disabled}
+          delay={delay}
+        >
           {variant === "label" ? (
             <TooltipTrigger render={<Button size="icon" aria-label={label} />}>
               <ShirtIcon />
@@ -76,7 +105,16 @@ export default function TooltipPlayground() {
           </TooltipContent>
         </Tooltip>
       )}
-      code={({ variant, side, align, sideOffset, delay, label }) => {
+      code={({
+        open,
+        disabled,
+        variant,
+        side,
+        align,
+        sideOffset,
+        delay,
+        label,
+      }) => {
         const content = `  <TooltipContent${attrs(
           { variant, side, align, sideOffset },
           { variant: "label", side: "top", align: "center", sideOffset: 6 }
@@ -84,11 +122,11 @@ export default function TooltipPlayground() {
         const lines =
           variant === "label"
             ? [
-                `  <TooltipTrigger render={<Button size="icon" aria-label=${JSON.stringify(label)} />}>`,
+                `  <TooltipTrigger render={<Button size="icon"${attrs({ "aria-label": label })} />}>`,
                 "    <ShirtIcon />",
                 "  </TooltipTrigger>",
                 content,
-                `    ${label}`,
+                `    ${jsxText(label)}`,
                 "  </TooltipContent>",
               ]
             : [
@@ -102,7 +140,7 @@ export default function TooltipPlayground() {
                 "  </TooltipContent>",
               ]
         return [
-          `<Tooltip${attrs({ delay }, { delay: 0 })}>`,
+          `${stateLine("open", open)}<Tooltip${attrs({ ...controlled("open", "onOpenChange"), disabled, delay }, { delay: 0 })}>`,
           ...lines,
           "</Tooltip>",
         ].join("\n")

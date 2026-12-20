@@ -1,8 +1,12 @@
 "use client"
 
-import * as React from "react"
-
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   Pagination,
   PaginationContent,
@@ -25,8 +29,6 @@ const SIZES = [
   "icon-lg",
 ] as const
 
-type Size = (typeof SIZES)[number]
-
 /* The Party Finder lists ten listings a page and counts them as "1-10". */
 const PER_PAGE = 10
 
@@ -34,62 +36,24 @@ function range(page: number) {
   return `${(page - 1) * PER_PAGE + 1}-${page * PER_PAGE}`
 }
 
-/* A small component so the current page can change, and the count follow it. */
-function Preview({
-  pageCount,
-  defaultPage,
-  numbers,
-  count,
-  size,
-  disabled,
-}: {
-  pageCount: number
-  defaultPage: number
-  numbers: boolean
-  count: boolean
-  size: Size
-  disabled: boolean
-}) {
-  const [page, setPage] = React.useState(Math.min(defaultPage, pageCount))
-  return (
-    <Pagination
-      pageCount={pageCount}
-      page={page}
-      onPageChange={setPage}
-      disabled={disabled}
-      className="w-auto"
-    >
-      <PaginationContent>
-        {({ items }) => (
-          <>
-            <PaginationItem>
-              <PaginationPrevious size={size} />
-            </PaginationItem>
-            {numbers
-              ? items.map((item) => (
-                  <PaginationItem key={item}>
-                    {typeof item === "number" ? (
-                      <PaginationLink page={item} size={size} />
-                    ) : (
-                      <PaginationEllipsis />
-                    )}
-                  </PaginationItem>
-                ))
-              : null}
-            <PaginationItem>
-              <PaginationNext size={size} />
-            </PaginationItem>
-          </>
-        )}
-      </PaginationContent>
-      {count ? <PaginationCount>{range(page)}</PaginationCount> : null}
-    </Pagination>
-  )
-}
-
 export default function PaginationPlayground() {
   return (
     <Playground
+      states={{
+        page: {
+          type: "number",
+          min: 1,
+          max: 20,
+          default: 1,
+          note: "The page you are on. The arrows and page numbers set it, and an arrow dims at its end.",
+        },
+        disabled: {
+          type: "boolean",
+          default: false,
+          note: "Dims the arrows and page numbers and stops them paging.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         pageCount: {
           type: "number",
@@ -98,33 +62,59 @@ export default function PaginationPlayground() {
           max: 20,
           default: 15,
         },
-        defaultPage: {
-          type: "number",
-          label: "Starting page",
-          min: 1,
-          max: 20,
-          default: 1,
-        },
         numbers: { type: "boolean", label: "Page numbers", default: false },
         count: { type: "boolean", label: "Listing count", default: true },
         size: { type: "select", options: SIZES, default: "icon" },
-        disabled: { type: "boolean", default: false },
       }}
-      render={(values) => (
-        <Preview
-          key={`${values.pageCount}-${values.defaultPage}`}
-          {...values}
-        />
-      )}
-      code={({ pageCount, defaultPage, numbers, count, size, disabled }) => {
-        const root = attrs(
-          {
-            pageCount,
-            defaultPage: Math.min(defaultPage, pageCount),
-            disabled,
-          },
-          { defaultPage: 1, disabled: false }
+      render={(
+        { page, disabled, hidden, pageCount, numbers, count, size },
+        set
+      ) => {
+        const current = Math.min(page, pageCount)
+        return (
+          <Pagination
+            pageCount={pageCount}
+            page={current}
+            onPageChange={(next) => set("page", next)}
+            disabled={disabled}
+            hidden={hidden}
+            className="w-auto"
+          >
+            <PaginationContent>
+              {({ items }) => (
+                <>
+                  <PaginationItem>
+                    <PaginationPrevious size={size} />
+                  </PaginationItem>
+                  {numbers
+                    ? items.map((item) => (
+                        <PaginationItem key={item}>
+                          {typeof item === "number" ? (
+                            <PaginationLink page={item} size={size} />
+                          ) : (
+                            <PaginationEllipsis />
+                          )}
+                        </PaginationItem>
+                      ))
+                    : null}
+                  <PaginationItem>
+                    <PaginationNext size={size} />
+                  </PaginationItem>
+                </>
+              )}
+            </PaginationContent>
+            {count ? <PaginationCount>{range(current)}</PaginationCount> : null}
+          </Pagination>
         )
+      }}
+      code={({ page, disabled, hidden, pageCount, numbers, count, size }) => {
+        const state = stateLine("page", Math.min(page, pageCount))
+        const root = attrs({
+          pageCount,
+          ...controlled("page", "onPageChange"),
+          disabled,
+          hidden,
+        })
         const sized = attrs({ size }, { size: "icon" })
         const pages = `
         {items.map((item) => (
@@ -137,10 +127,10 @@ export default function PaginationPlayground() {
           </PaginationItem>
         ))}`
         const tally = count
-          ? `\n  <PaginationCount>${range(Math.min(defaultPage, pageCount))}</PaginationCount>`
+          ? `\n  <PaginationCount>\n    {(page - 1) * ${PER_PAGE} + 1}-{page * ${PER_PAGE}}\n  </PaginationCount>`
           : ""
         if (!numbers)
-          return `<Pagination${root}>
+          return `${state}<Pagination${root}>
   <PaginationContent>
     <PaginationItem>
       <PaginationPrevious${sized} />
@@ -150,7 +140,7 @@ export default function PaginationPlayground() {
     </PaginationItem>
   </PaginationContent>${tally}
 </Pagination>`
-        return `<Pagination${root}>
+        return `${state}<Pagination${root}>
   <PaginationContent>
     {({ items }) => (
       <>

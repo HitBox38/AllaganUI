@@ -1,6 +1,12 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  controlled,
+  jsxText,
+  stateLine,
+} from "@/app/_components/playground"
 import { Button } from "@/registry/allagan/ui/button"
 import {
   Dialog,
@@ -25,6 +31,27 @@ const FOOTERS = [
 export default function DialogPlayground() {
   return (
     <Playground
+      states={{
+        open: {
+          type: "boolean",
+          default: false,
+          note: "Shows the window over the page. The trigger, the cross and Escape set it too.",
+        },
+        triggerDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DialogTrigger",
+          default: false,
+          note: "Greys out the button that opens it.",
+        },
+        actionDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "DialogClose",
+          default: false,
+          note: "Greys out the last footer button: there is no backup to restore.",
+        },
+      }}
       controls={{
         variant: {
           type: "select",
@@ -44,11 +71,26 @@ export default function DialogPlayground() {
           default: true,
         },
       }}
-      render={({ variant, title, description, footer, showCloseButton }) => {
+      render={(
+        {
+          open,
+          triggerDisabled,
+          actionDisabled,
+          variant,
+          title,
+          description,
+          footer,
+          showCloseButton,
+        },
+        set
+      ) => {
         const button = variant === "lobby" ? "lobby" : "default"
         return (
-          <Dialog>
-            <DialogTrigger render={<Button variant={button} />}>
+          <Dialog open={open} onOpenChange={(next) => set("open", next)}>
+            <DialogTrigger
+              disabled={triggerDisabled}
+              render={<Button variant={button} />}
+            >
               {title}
             </DialogTrigger>
             <DialogContent variant={variant} showCloseButton={showCloseButton}>
@@ -63,6 +105,7 @@ export default function DialogPlayground() {
                   {ACTIONS.map((action) => (
                     <DialogClose
                       key={action}
+                      disabled={actionDisabled && action === ACTIONS.at(-1)}
                       render={<Button variant={button} />}
                     >
                       {action}
@@ -76,21 +119,32 @@ export default function DialogPlayground() {
           </Dialog>
         )
       }}
-      code={({ variant, title, description, footer, showCloseButton }) => {
+      code={({
+        open,
+        triggerDisabled,
+        actionDisabled,
+        variant,
+        title,
+        description,
+        footer,
+        showCloseButton,
+      }) => {
         const button = attrs({
           variant: variant === "lobby" ? "lobby" : undefined,
         })
         return [
-          "<Dialog>",
-          `  <DialogTrigger render={<Button${button} />}>${title}</DialogTrigger>`,
+          `${stateLine("open", open)}<Dialog${attrs(controlled("open", "onOpenChange"))}>`,
+          `  <DialogTrigger${attrs({ disabled: triggerDisabled })} render={<Button${button} />}>${jsxText(title)}</DialogTrigger>`,
           `  <DialogContent${attrs(
             { variant, showCloseButton },
             { variant: "default", showCloseButton: true }
           )}>`,
           "    <DialogHeader>",
-          `      <DialogTitle>${title}</DialogTitle>`,
+          `      <DialogTitle>${jsxText(title)}</DialogTitle>`,
           ...(description
-            ? [`      <DialogDescription>${description}</DialogDescription>`]
+            ? [
+                `      <DialogDescription>${jsxText(description)}</DialogDescription>`,
+              ]
             : []),
           "    </DialogHeader>",
           ...(footer === "actions"
@@ -98,7 +152,7 @@ export default function DialogPlayground() {
                 "    <DialogFooter>",
                 ...ACTIONS.map(
                   (action) =>
-                    `      <DialogClose render={<Button${button} />}>${action}</DialogClose>`
+                    `      <DialogClose${attrs({ disabled: actionDisabled && action === ACTIONS.at(-1) })} render={<Button${button} />}>${action}</DialogClose>`
                 ),
                 "    </DialogFooter>",
               ]

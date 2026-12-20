@@ -572,7 +572,7 @@ type InventorySlotProps = React.ComponentProps<
 > & {
   /* Stack size, drawn bottom right in white with a dark edge, as over item art in every theme. */
   count?: React.ReactNode
-  /* High quality: the HQ swirl at the top right, on an occupied slot. */
+  /* High quality: a golden light over the top of the item's art, on an occupied slot. */
   hq?: boolean
 }
 
@@ -601,6 +601,7 @@ function InventorySlot({
     return entry
   }
   const values = React.useContext(InventorySlotValues)
+  const hqId = React.useId()
   const { value } = props
   /*
    * Records the slot's value against its element and passes the element on to the caller's
@@ -633,13 +634,25 @@ function InventorySlot({
       ref={composedRef}
       /* The slot's element, marked empty from the same resolved content its children draw. A caller's `render` still decides the element. */
       render={(rendered, state) => {
+        const { empty } = resolve(state)
+        /* A description, since an aria-label on the slot would hide the mark's own text. It joins any the slot or its element has. */
+        const describe = (own: unknown) =>
+          [own, hq && !empty ? hqId : undefined].filter(Boolean).join(" ") ||
+          undefined
         const marked = {
           ...rendered,
-          "data-empty": resolve(state).empty ? "" : undefined,
+          "data-empty": empty ? "" : undefined,
+          "aria-describedby": describe(rendered["aria-describedby"]),
         }
         if (typeof render === "function") return render(marked, state)
-        if (React.isValidElement<Record<string, unknown>>(render))
-          return React.cloneElement(render, mergeProps(marked, render.props))
+        if (React.isValidElement<Record<string, unknown>>(render)) {
+          const merged = mergeProps(marked, render.props)
+          const own = render.props["aria-describedby"]
+          return React.cloneElement(
+            render,
+            own ? { ...merged, "aria-describedby": describe(own) } : merged
+          )
+        }
         return <div {...marked} />
       }}
       className={withBase(
@@ -656,6 +669,7 @@ function InventorySlot({
           "data-[selected]:after:absolute data-[selected]:after:-inset-[3px] data-[selected]:after:rounded-[0.55rem] data-[selected]:after:shadow-[0_0_0_2px_#efe6b8,0_0_7px_2px_rgb(255_236_160/65%),inset_0_0_4px_rgb(255_236_160/55%)]",
           /* Forced colours drop the glow and the recess: the chosen slot gets a solid frame, the cursor a Highlight outline, and every slot its edge. */
           "forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/inventory-grid:data-highlighted:outline-[Highlight] forced-colors:data-[selected]:after:border-2 forced-colors:data-[selected]:after:border-solid forced-colors:data-[selected]:after:border-[Highlight]",
+          /* An item you can't use here, such as one that can't be traded, greys out. */
           "data-disabled:pointer-events-none data-disabled:opacity-45 data-disabled:saturate-0 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 forced-colors:data-disabled:data-[selected]:after:border-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText]"
         ),
         className
@@ -669,13 +683,21 @@ function InventorySlot({
           <>
             <span className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] border border-black/85 bg-[#1b1b1b] shadow-[0_1px_2px_rgb(0_0_0/70%)] [&>img]:size-full [&>img]:object-cover">
               {content}
+              {hq ? (
+                // The light on a high-quality item in grok-inventory-items-02: a pale yellow glow at the
+                // left, a white one at the top, a spark below them, and gold fading out by mid-height.
+                <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,#ffffa8_5%,transparent_17%),radial-gradient(26%_16%_at_47%_1%,#fff_35%,transparent),radial-gradient(circle_at_24%_46%,rgb(255_255_240/90%)_2%,transparent_13%),radial-gradient(circle_at_4%_36%,rgb(235_165_145/55%),transparent_26%),linear-gradient(to_bottom,rgb(240_228_165/85%),rgb(222_182_105/62%)_24%,transparent_48%)]" />
+              ) : null}
               <span className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(to_bottom,rgb(255_255_255/30%),transparent_38%,transparent_70%,rgb(0_0_0/30%))] shadow-[inset_0_0_0_1px_rgb(255_255_255/18%)]" />
             </span>
             {hq ? (
-              <HighQualityIcon
-                label="High quality"
-                className="absolute top-0.5 right-0.5 h-3 w-2.5 text-white drop-shadow-[0_0_1px_#000]"
-              />
+              <>
+                <span id={hqId} hidden>
+                  High quality
+                </span>
+                {/* Forced colours drop the light, so the game's HQ swirl stands in for it. */}
+                <HighQualityIcon className="absolute top-0.5 right-0.5 hidden h-3 w-2.5 forced-colors:block" />
+              </>
             ) : null}
             {hasContent(count) ? (
               <span className="pointer-events-none absolute -right-0.5 -bottom-1 font-xiv-numeric text-[0.6875rem] leading-none text-white xiv-hud-outline">

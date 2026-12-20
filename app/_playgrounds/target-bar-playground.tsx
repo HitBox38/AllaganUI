@@ -1,6 +1,11 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  jsxText,
+} from "@/app/_components/playground"
 import {
   TargetBar,
   TargetBarArrow,
@@ -23,20 +28,34 @@ const MARKERS = [
 export default function TargetBarPlayground() {
   return (
     <Playground
+      states={{
+        hp: {
+          type: "number",
+          prop: "value",
+          of: "TargetBarHp",
+          min: 0,
+          max: 100,
+          step: 0.1,
+          default: 77,
+          note: "The target's HP left. A hit leaves a brighter trail that drains away.",
+        },
+        targetHp: {
+          type: "number",
+          prop: "value",
+          of: "TargetBarHp",
+          min: 0,
+          max: 100,
+          default: 42,
+          note: "The HP left of the target's own target, in the bar past the arrow.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         name: { type: "text", default: "Black Eft" },
         tone: {
           type: "select",
           options: ["enemy", "player"],
           default: "enemy",
-        },
-        hp: {
-          type: "number",
-          label: "HP %",
-          min: 0,
-          max: 100,
-          step: 0.1,
-          default: 77,
         },
         readout: {
           type: "select",
@@ -49,8 +68,17 @@ export default function TargetBarPlayground() {
         marker: { type: "select", options: MARKERS, default: "A" },
         targetOfTarget: { type: "boolean", default: true },
       }}
-      render={({ name, tone, hp, readout, marker, targetOfTarget }) => (
-        <TargetBar aria-label="Target">
+      render={({
+        hp,
+        targetHp,
+        hidden,
+        name,
+        tone,
+        readout,
+        marker,
+        targetOfTarget,
+      }) => (
+        <TargetBar aria-label="Target" hidden={hidden}>
           <TargetBarTarget tone={tone}>
             <TargetBarHeader>
               {readout === "level" ? (
@@ -74,13 +102,22 @@ export default function TargetBarPlayground() {
                 <TargetBarHeader>
                   <TargetBarName>Square Enix</TargetBarName>
                 </TargetBarHeader>
-                <TargetBarHp value={42} />
+                <TargetBarHp value={targetHp} />
               </TargetBarTarget>
             </>
           ) : null}
         </TargetBar>
       )}
-      code={({ name, tone, hp: raw, readout, marker, targetOfTarget }) => {
+      code={({
+        hp: raw,
+        targetHp,
+        hidden,
+        name,
+        tone,
+        readout,
+        marker,
+        targetOfTarget,
+      }) => {
         const hp = Number(raw.toFixed(1))
         const readoutLine =
           readout === "level"
@@ -96,14 +133,14 @@ export default function TargetBarPlayground() {
     <TargetBarHeader>
       <TargetBarName>Square Enix</TargetBarName>
     </TargetBarHeader>
-    <TargetBarHp value={42} />
+    <TargetBarHp value={${targetHp}} />
   </TargetBarTarget>`
           : ""
-        return `<TargetBar aria-label="Target">
+        return `<TargetBar aria-label="Target"${attrs({ hidden })}>
   <TargetBarTarget${attrs({ tone }, { tone: "enemy" })}>
     <TargetBarHeader>
       ${readoutLine}${markerLine}
-      <TargetBarName>${name}</TargetBarName>
+      <TargetBarName>${jsxText(name)}</TargetBarName>
     </TargetBarHeader>
     <TargetBarHp value={${hp}} />
   </TargetBarTarget>${tot}

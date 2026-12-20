@@ -1,6 +1,6 @@
 "use client"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import { Playground, attrs, hiddenState } from "@/app/_components/playground"
 import {
   Table,
   TableBody,
@@ -67,34 +67,40 @@ const LISTINGS = [
   { duty: "The Striking Tree (Extreme)", ilvl: "None", comment: "" },
 ]
 
+/* The rows on screen at first, so picking one always shows. */
 const SELECTABLE = [
   { value: "", label: "None" },
-  ...LISTINGS.map(({ duty }) => ({ value: duty, label: duty })),
+  ...LISTINGS.slice(0, 5).map(({ duty }) => ({ value: duty, label: duty })),
 ]
 
 export default function TablePlayground() {
   return (
     <Playground
+      states={{
+        selected: {
+          type: "select",
+          of: "TableRow",
+          options: SELECTABLE,
+          default: "",
+          note: "Lays the gold wash behind the row picked here and marks it as the current one.",
+        },
+        hidden: hiddenState,
+      }}
       controls={{
         rows: { type: "number", min: 1, max: 10, default: 5 },
         striped: { type: "boolean", default: true },
         header: { type: "boolean", label: "Column headings", default: true },
-        selected: {
-          type: "select",
-          label: "Selected row",
-          options: SELECTABLE,
-          default: "",
-        },
       }}
       stageClassName="min-h-[26rem]"
-      render={({ rows, striped, header, selected }) => (
-        <Window className="w-[44rem]">
+      render={({ selected, hidden, rows, striped, header }) => (
+        <Window className="w-[44rem] has-[[data-slot=table-container][hidden]]:hidden">
           <WindowHeader>
             <WindowTitle>Party Finder</WindowTitle>
           </WindowHeader>
           <WindowContent className="pb-3">
             <Table
               striped={striped}
+              hidden={hidden}
               aria-label="Listings"
               className="table-fixed"
             >
@@ -113,9 +119,7 @@ export default function TablePlayground() {
                 {LISTINGS.slice(0, rows).map((listing) => (
                   <TableRow
                     key={listing.duty}
-                    data-state={
-                      listing.duty === selected ? "selected" : undefined
-                    }
+                    selected={listing.duty === selected}
                   >
                     <TableCell className="truncate text-xiv-text-strong">
                       {listing.duty}
@@ -133,7 +137,7 @@ export default function TablePlayground() {
           </WindowContent>
         </Window>
       )}
-      code={({ rows, striped, header, selected }) => {
+      code={({ selected, hidden, rows, striped, header }) => {
         const listings = LISTINGS.slice(0, rows).map(
           ({ duty, ilvl, comment }) =>
             `  { duty: ${JSON.stringify(duty)}, ilvl: ${JSON.stringify(ilvl)}, comment: ${JSON.stringify(comment)} },`
@@ -148,17 +152,19 @@ export default function TablePlayground() {
     </TableRow>
   </TableHeader>`
           : ""
-        const row = selected
+        const row = LISTINGS.slice(0, rows).some(
+          ({ duty }) => duty === selected
+        )
           ? `<TableRow
         key={listing.duty}
-        data-state={listing.duty === ${JSON.stringify(selected)} ? "selected" : undefined}
+        selected={listing.duty === ${JSON.stringify(selected)}}
       >`
           : "<TableRow key={listing.duty}>"
         return `const listings = [
 ${listings.join("\n")}
 ]
 
-<Table${attrs({ striped }, { striped: false })} aria-label="Listings">${head}
+<Table${attrs({ striped, hidden })} aria-label="Listings">${head}
   <TableBody>
     {listings.map((listing) => (
       ${row}

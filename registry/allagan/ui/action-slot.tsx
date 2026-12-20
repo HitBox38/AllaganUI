@@ -57,8 +57,11 @@ type ActionSlotProps = Omit<
     /* Remaining charges, drawn bottom right. It is also read out in the slot's description:
        "2 charges". */
     charges?: React.ReactNode
-    /* What that number counts, for screen readers. Defaults to "charge" or "charges"; an item
-       stack can say "held" ("68 held"). */
+    /* What that number is: an action's charges, edged in orange as the game draws them, or how many
+       of an item you hold, edged in black. */
+    chargesKind?: "charges" | "items"
+    /* What that number counts, for screen readers. Defaults to "charge" or "charges", and to
+       "held" for items ("68 held"). */
     chargesUnit?: string
     /* Share of the recast still to go, from 0 to 1. */
     cooldown?: number
@@ -80,6 +83,7 @@ function ActionSlot({
   cost,
   costResource = "MP",
   charges,
+  chargesKind = "charges",
   chargesUnit,
   cooldown = 0,
   recast,
@@ -297,13 +301,22 @@ function ActionSlot({
       {showCharges ? (
         <span
           id={chargesId}
-          className="pointer-events-none absolute right-0.5 bottom-0 font-xiv-numeric text-(length:--slot-label) leading-none text-white xiv-hud-outline group-data-unavailable/slot:opacity-100 group-data-disabled/slot:opacity-45 forced-colors:group-data-disabled/slot:opacity-100"
+          className={cn(
+            "pointer-events-none absolute right-0.5 bottom-0 font-xiv-numeric text-(length:--slot-label) leading-none text-white group-data-unavailable/slot:opacity-100 group-data-disabled/slot:opacity-45 forced-colors:group-data-disabled/slot:opacity-100",
+            chargesKind === "charges"
+              ? "[text-shadow:-1px_0_#b53a06,1px_0_#b53a06,0_-1px_#b53a06,0_1px_#b53a06,-1px_-1px_#b53a06,1px_-1px_#b53a06,-1px_1px_#b53a06,1px_1px_#b53a06,0_0_3px_#b53a06]"
+              : "xiv-hud-outline"
+          )}
         >
           {charges}
           <span className="sr-only">
             {" "}
             {chargesUnit ??
-              (charges === 1 || charges === "1" ? "charge" : "charges")}
+              (chargesKind === "items"
+                ? "held"
+                : charges === 1 || charges === "1"
+                  ? "charge"
+                  : "charges")}
           </span>
         </span>
       ) : null}

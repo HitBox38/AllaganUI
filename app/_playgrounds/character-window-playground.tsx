@@ -17,7 +17,12 @@ import {
   WatchIcon,
 } from "lucide-react"
 
-import { Playground, attrs } from "@/app/_components/playground"
+import {
+  Playground,
+  attrs,
+  hiddenState,
+  stateLine,
+} from "@/app/_components/playground"
 import {
   CharacterAttribute,
   CharacterAttributes,
@@ -80,6 +85,34 @@ function Gear({
 export default function CharacterWindowPlayground() {
   return (
     <Playground
+      states={{
+        condition: {
+          type: "number",
+          of: "CharacterEquipmentSlot",
+          min: 0,
+          max: 1,
+          step: 0.05,
+          default: 1,
+          note: "How far the blue wear bar beside each piece of gear is filled.",
+        },
+        slotDisabled: {
+          type: "boolean",
+          prop: "disabled",
+          of: "CharacterEquipmentSlot",
+          default: false,
+          note: "Dims the gear slots and ignores clicks on them, with a plain fade the game doesn't have.",
+        },
+        highlight: {
+          type: "boolean",
+          of: "CharacterAttribute",
+          default: true,
+          note: "Turns the name of a boosted stat pink, here Intelligence.",
+        },
+        hidden: {
+          ...hiddenState,
+          note: "Takes the window off the screen. Its close cross sets this.",
+        },
+      }}
       controls={{
         name: { type: "text", default: "Warrior Light" },
         job: {
@@ -90,24 +123,29 @@ export default function CharacterWindowPlayground() {
         },
         level: { type: "number", min: 1, max: 100, default: 15 },
         itemLevel: { type: "number", min: 1, max: 730, default: 12 },
-        condition: {
-          type: "number",
-          label: "Gear condition %",
-          min: 0,
-          max: 100,
-          default: 100,
-        },
-        boosted: {
-          type: "boolean",
-          label: "Highlight Intelligence",
-          default: true,
-        },
       }}
       stageClassName="min-h-[34rem]"
-      render={({ name, job, level, itemLevel, condition, boosted }) => {
+      render={(
+        {
+          condition,
+          slotDisabled,
+          highlight,
+          hidden,
+          name,
+          job,
+          level,
+          itemLevel,
+        },
+        set
+      ) => {
         const { crest: Crest, weapon } = CLASSES[job]
         return (
-          <CharacterWindow name={name} className="w-[46rem]" onClose={() => {}}>
+          <CharacterWindow
+            name={name}
+            hidden={hidden}
+            className="w-[46rem]"
+            onClose={() => set("hidden", true)}
+          >
             <CharacterProfile className="px-3">
               <div className="flex min-w-0 flex-col">
                 <CharacterParameters className="grid-cols-1 pr-[2.375rem]">
@@ -122,7 +160,7 @@ export default function CharacterWindowPlayground() {
                   <CharacterAttribute
                     label="Intelligence"
                     value="25"
-                    highlight={boosted}
+                    highlight={highlight}
                   />
                   <CharacterAttribute label="Mind" value="43" />
                   <CharacterAttributesHeading>
@@ -137,7 +175,11 @@ export default function CharacterWindowPlayground() {
                   level={level}
                   icon={<Crest />}
                   weapon={
-                    <CharacterEquipmentSlot dot={false} aria-label="Main Hand">
+                    <CharacterEquipmentSlot
+                      dot={false}
+                      disabled={slotDisabled}
+                      aria-label="Main Hand"
+                    >
                       <Gear icon={weapon} />
                     </CharacterEquipmentSlot>
                   }
@@ -150,7 +192,8 @@ export default function CharacterWindowPlayground() {
                       <CharacterEquipmentSlot
                         key={gear.label}
                         aria-label={gear.label}
-                        condition={condition / 100}
+                        condition={condition}
+                        disabled={slotDisabled}
                       >
                         <Gear icon={gear.icon} />
                       </CharacterEquipmentSlot>
@@ -165,7 +208,8 @@ export default function CharacterWindowPlayground() {
                         key={gear.label}
                         side="right"
                         aria-label={gear.label}
-                        condition={condition / 100}
+                        condition={condition}
+                        disabled={slotDisabled}
                       >
                         <Gear icon={gear.icon} />
                       </CharacterEquipmentSlot>
@@ -174,6 +218,7 @@ export default function CharacterWindowPlayground() {
                       side="right"
                       aria-label="Soul Crystal"
                       condition={null}
+                      disabled={slotDisabled}
                     />
                   </CharacterEquipmentColumn>
                 </CharacterEquipment>
@@ -182,18 +227,33 @@ export default function CharacterWindowPlayground() {
           </CharacterWindow>
         )
       }}
-      code={({ name, job, level, itemLevel, condition, boosted }) => {
+      code={({
+        condition,
+        slotDisabled,
+        highlight,
+        hidden,
+        name,
+        job,
+        level,
+        itemLevel,
+      }) => {
         const { crestName } = CLASSES[job]
-        const slot = attrs({ condition: condition / 100 }, { condition: 1 })
+        const slot = attrs(
+          {
+            condition: Math.round(condition * 100) / 100,
+            disabled: slotDisabled,
+          },
+          { condition: 1 }
+        )
         return [
-          `<CharacterWindow${attrs({ name })} onClose={() => setOpen(false)}>`,
+          `${stateLine("hidden", hidden)}<CharacterWindow${attrs({ name })} hidden={hidden} onClose={() => setHidden(true)}>`,
           "  <CharacterProfile>",
           "    <div>",
           "      <CharacterParameters>",
           '        <CharacterParameter label="MP" tone="mp" value="10000" max="10000" />',
           "      </CharacterParameters>",
           "      <CharacterAttributes>",
-          `        <CharacterAttribute label="Intelligence" value="25"${boosted ? " highlight" : ""} />`,
+          `        <CharacterAttribute label="Intelligence" value="25"${highlight ? " highlight" : ""} />`,
           '        <CharacterAttribute label="Mind" value="43" />',
           "        <CharacterAttributesHeading>Defensive Properties</CharacterAttributesHeading>",
           '        <CharacterAttribute label="Defense" value="173" />',
@@ -201,7 +261,7 @@ export default function CharacterWindowPlayground() {
           "      </CharacterAttributes>",
           "    </div>",
           "    <div>",
-          `      <CharacterClass level={${level}} icon={<${crestName} />} weapon={<CharacterEquipmentSlot dot={false}>…</CharacterEquipmentSlot>}>`,
+          `      <CharacterClass level={${level}} icon={<${crestName} />} weapon={<CharacterEquipmentSlot dot={false} aria-label="Main Hand"${attrs({ disabled: slotDisabled })}>…</CharacterEquipmentSlot>}>`,
           `        ${job}`,
           "      </CharacterClass>",
           "      <CharacterEquipment>",
@@ -217,7 +277,7 @@ export default function CharacterWindowPlayground() {
           "            <IconTile icon={ShieldIcon} />",
           "          </CharacterEquipmentSlot>",
           "          {/* Earrings, Bracelets */}",
-          '          <CharacterEquipmentSlot side="right" aria-label="Soul Crystal" condition={null} />',
+          `          <CharacterEquipmentSlot side="right" aria-label="Soul Crystal" condition={null}${attrs({ disabled: slotDisabled })} />`,
           "        </CharacterEquipmentColumn>",
           "      </CharacterEquipment>",
           "    </div>",
