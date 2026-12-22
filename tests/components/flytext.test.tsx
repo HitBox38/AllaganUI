@@ -1,0 +1,177 @@
+import { expect, test, vi } from "vitest"
+
+import {
+  Flytext,
+  FlytextDamageType,
+  FlytextIcon,
+  FlytextLabel,
+  FlytextNote,
+  FlytextUnit,
+  FlytextValue,
+  type FlytextKind,
+} from "@/registry/allagan/ui/flytext"
+import { renderXiv } from "@/tests/support/render"
+
+test.each([
+  ["damage-dealt", "Damage dealt: "],
+  ["damage-taken", "Damage received: "],
+  ["heal", "HP recovered: "],
+  ["mp", "MP recovered: "],
+  ["exp", "Experience earned: "],
+  ["item", "Item found: "],
+  ["buff", "Enhancing effect applied: "],
+  ["debuff", "Detrimental effect applied: "],
+  ["progress", "Synthesis progress increased: "],
+  /* Dodge and Miss say what happened themselves. */
+  ["status", ""],
+  [undefined, "Damage dealt: "],
+  ["toString", "Damage dealt: "],
+])("%s text is read as “%s”, then its value", async (kind, spoken) => {
+  const { container } = await renderXiv(
+    <Flytext kind={kind as FlytextKind}>
+      <FlytextValue>417</FlytextValue>
+    </Flytext>
+  )
+  expect(container.textContent).toBe(`${spoken}417`)
+})
+
+test("kindLabel says the kind in your own words, or not at all", async () => {
+  const text = (kindLabel: string) => (
+    <Flytext kind="heal" kindLabel={kindLabel}>
+      <FlytextValue>30</FlytextValue>
+    </Flytext>
+  )
+  const screen = await renderXiv(text("Soin"))
+  expect(screen.container.textContent).toBe("Soin: 30")
+  await screen.rerender(text(""))
+  expect(screen.container.textContent).toBe("30")
+})
+
+test("each part of a line is read in order, its art left out", async () => {
+  const { container } = await renderXiv(
+    <Flytext kind="exp">
+      <FlytextDamageType />
+      <FlytextLabel>Fast Blade</FlytextLabel>
+      <FlytextValue>84</FlytextValue>
+      <FlytextUnit>EXP</FlytextUnit>
+      <FlytextNote>(+49%)</FlytextNote>
+    </Flytext>
+  )
+  expect(container.textContent).toBe("Experience earned: Fast Blade84EXP(+49%)")
+  expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true")
+})
+
+test.each([
+  ["a plain hit", {}, "417"],
+  ["a critical hit", { critical: true }, "417! (critical hit)"],
+  ["a direct hit", { directHit: true }, "417!! (direct hit)"],
+  ["both", { critical: true, directHit: true }, "417!! (direct hit)"],
+])("%s reads its marks", async (_, props, text) => {
+  const { container } = await renderXiv(
+    <FlytextValue {...props}>417</FlytextValue>
+  )
+  expect(container.textContent).toBe(text)
+})
+
+test("a critical or direct hit is set larger than a plain one", async () => {
+  const screen = await renderXiv(
+    <>
+      <FlytextValue>Plain</FlytextValue>
+      <FlytextValue critical>Critical</FlytextValue>
+      <FlytextValue directHit>Direct</FlytextValue>
+    </>
+  )
+  const size = (text: RegExp) =>
+    parseFloat(getComputedStyle(screen.getByText(text).element()).fontSize)
+  expect(size(/^Critical!/)).toBeGreaterThan(size(/^Plain$/))
+  expect(size(/^Direct!!/)).toBe(size(/^Critical!/))
+})
+
+test("digits are set one by one, from a number or a string, and words aren't", async () => {
+  const value = (content: React.ReactNode) => (
+    <FlytextValue>{content}</FlytextValue>
+  )
+  const screen = await renderXiv(value(0))
+  const digits = () =>
+    [...screen.container.querySelectorAll("[data-slot=flytext-value] > span")]
+      .map((digit) => digit.textContent)
+      .join(" ")
+  expect(digits()).toBe("0")
+  await screen.rerender(value(3140))
+  expect(digits()).toBe("3 1 4 0")
+  await screen.rerender(value("+1,205"))
+  expect(digits()).toBe("1 2 0 5")
+  expect(screen.container.textContent).toBe("+1,205")
+  await screen.rerender(value("Dodge"))
+  expect(digits()).toBe("")
+  expect(screen.container.textContent).toBe("Dodge")
+  await screen.rerender(value(<em>Miss</em>))
+  await expect.element(screen.getByRole("emphasis")).toHaveTextContent("Miss")
+})
+
+test("a flying text ends its life with animationend, also where motion is reduced", async () => {
+  const onAnimationEnd = vi.fn()
+  const screen = await renderXiv(
+    <Flytext animated="fly" onAnimationEnd={() => onAnimationEnd()}>
+      <FlytextValue>417</FlytextValue>
+    </Flytext>
+  )
+  const [life] = screen.container
+    .querySelector("[data-slot=flytext]")!
+    .getAnimations()
+  expect(life.effect!.getTiming().duration).toBe(1400)
+  expect(onAnimationEnd).not.toHaveBeenCalled()
+  life.finish()
+  await expect.poll(() => onAnimationEnd.mock.calls.length).toBe(1)
+})
+
+test.each([undefined, false, true, "pop"] as const)(
+  "with animated %s the text holds still where motion is reduced",
+  async (animated) => {
+    const { container } = await renderXiv(
+      <Flytext animated={animated}>Miss</Flytext>
+    )
+    const text = container.querySelector("[data-slot=flytext]")!
+    expect(text).toBeVisible()
+    expect(text.getAnimations()).toEqual([])
+  }
+)
+
+test("an icon draws its rank, 0 too, but doesn't say it", async () => {
+  const icon = (rank?: React.ReactNode) => (
+    <FlytextIcon rank={rank}>
+      <span role="img" aria-label="Raptor Form" />
+    </FlytextIcon>
+  )
+  const screen = await renderXiv(icon("II"))
+  await expect
+    .element(screen.getByRole("img", { name: "Raptor Form" }))
+    .toBeInTheDocument()
+  await expect
+    .element(screen.getByText("II"))
+    .toHaveAttribute("aria-hidden", "true")
+  await screen.rerender(icon(0))
+  await expect.element(screen.getByText("0")).toBeVisible()
+  for (const blank of [undefined, null, false, "", ["", null]]) {
+    await screen.rerender(icon(blank))
+    expect(
+      screen.container.querySelector("[data-slot=flytext-icon-rank]")
+    ).toBeNull()
+  }
+})
+
+test("physical and magical hits have marks of their own, physical by default", async () => {
+  const { container } = await renderXiv(
+    <>
+      <FlytextDamageType />
+      <FlytextDamageType type="physical" />
+      <FlytextDamageType type="magical" />
+    </>
+  )
+  const [unset, physical, magical] = Array.from(
+    container.querySelectorAll("svg"),
+    (mark) => mark.innerHTML
+  )
+  expect(unset).toBe(physical)
+  expect(magical).not.toBe(physical)
+})
