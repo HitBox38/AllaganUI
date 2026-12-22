@@ -53,6 +53,27 @@ pnpm lint
 pnpm build
 ```
 
+## Testing
+
+| Layer     | Files                                                                             | Command                            |
+| --------- | --------------------------------------------------------------------------------- | ---------------------------------- |
+| Unit      | `tests/unit/*.test.ts`                                                            | `pnpm test:unit`                   |
+| Component | `tests/components/<name>.test.tsx`, `tests/demos/`, `tests/theme.test.tsx`        | `pnpm test:components [file]`      |
+| Site      | `tests/e2e/*.spec.ts`                                                             | `pnpm build`, then `pnpm test:e2e` |
+| Consumer  | `tests/consumer/`: installs the registry into a separate app, builds and opens it | `pnpm test:consumer`               |
+
+Component tests run in Chromium. Before writing one, read `node_modules/@ui-sdk/core/skills/ui-sdk/references/testing.md` and the examples `checkbox` (control), `dialog` (popup) and `cast-bar` (HUD). `CONTRIBUTING.md` lists what to test; follow these rules too:
+
+- Coverage gate: every item needs `tests/components/<name>.test.tsx` with at least one plain `test` or `it`. `.skip`, `.todo`, `.only`, `skipIf` and `runIf` fail the gate.
+- Render with `renderXiv` from `tests/support/render.tsx`. The setup file fails a test that logs an error or warning.
+- Locate by role and name, then text. Use `data-slot` only for a part without a role. Find portalled parts through `page`, not the render container. Await every interaction and `expect.element`.
+- No mocks of UI SDK or registry files, no snapshots, no sleeps, no conditions around assertions. Assert a class name only when the class is the behavior.
+- Test `className`, `ref` and other props only on parts that render a DOM element. Roots such as `Dialog` and `Select` don't.
+- Prove the tests: make at least two breaks in the item's source, one at a time, and see a test fail for each. Restore the source after. In a checkout shared with other agents, do this in your own worktree.
+- A bug you find but aren't asked to fix gets a passing test of today's behavior, named `known bug: …`, with the reason. Don't use `test.fails`, although UI SDK's guide suggests it. Report the bug.
+- `tests/demos/known-issues.ts` must match axe's findings exactly. Never add an entry only to make a test pass: fix the cause or give the reason.
+- After changing anything in `registry/`, run `pnpm registry:build` and commit the result. CI fails on stale generated files.
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders

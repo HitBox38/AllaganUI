@@ -72,9 +72,14 @@ pnpm dev              # docs site
 pnpm registry:build   # registry.json, app/_registry/entries.ts, then shadcn build into public/r
 pnpm typecheck
 pnpm lint
+pnpm test             # unit and component tests
 pnpm build
 ```
 
 Sources live in `registry/allagan/`: `ui/` (one file per item), `items/` (metadata), `examples/` (demos) and `theme/allagan.css`. `registry.json` and `app/_registry/entries.ts` are generated. `research/ui-reference/` holds the reference screenshots and `INDEX.md`, which describes each one; they are reference material and never ship. See `AGENTS.md` for the authoring rules.
+
+## Contributing
+
+`CONTRIBUTING.md` covers set-up, adding a component and writing its tests. To report a vulnerability, see `SECURITY.md`.
 
 Final Fantasy XIV is a trademark of Square Enix. This project is not affiliated with or endorsed by Square Enix.
