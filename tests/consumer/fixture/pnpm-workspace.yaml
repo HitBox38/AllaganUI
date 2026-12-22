@@ -1,0 +1,8 @@
+packages: []
+
+allowBuilds:
+  sharp: true
+  msw: false
+
+minimumReleaseAgeExclude:
+  - lucide-react@1.93.0

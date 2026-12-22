@@ -13,6 +13,7 @@ const ALIASES: Record<string, string> = {
   avatar: "profile picture photo",
   badge: "tag chip pill label",
   banners: "announcement zone name level up",
+  button: "press click cta",
   card: "panel box",
   "cast-bar": "casting interrupt",
   "character-window": "equipment paper doll stats",
@@ -37,6 +38,7 @@ const ALIASES: Record<string, string> = {
   "item-tooltip": "gear stats compare",
   kbd: "keyboard shortcut",
   "limit-break": "lb ultimate",
+  "main-menu": "navigation micro menu system",
   "market-board": "auction house shop trade",
   menubar: "navigation",
   minimap: "compass area",
@@ -66,6 +68,7 @@ const ALIASES: Record<string, string> = {
   "title-screen": "login lobby",
   toast: "notification snackbar alert",
   "toggle-group": "segmented control button group",
+  tooltip: "hint help hover",
   window: "frame panel container",
 }
 
