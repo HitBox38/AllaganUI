@@ -349,12 +349,7 @@ test("a disabled page rendered on a span is a button that can't be pressed", asy
   expect(onKey.mock.calls).toEqual([["x"]])
 })
 
-/*
- * The source says a disabled part stays focusable, "so focus never drops to the page when a step
- * reaches its end", and stays a button. An arrow on an anchor of your own loses its href and gets
- * neither a role nor a tab stop.
- */
-test("known bug: at its end an arrow rendered on your own link drops focus", async () => {
+test("at its end an arrow rendered on your own link stays a link and keeps focus", async () => {
   await renderXiv(
     <Pagination pageCount={2}>
       <PaginationNext render={<a href="#more" />} />
@@ -366,8 +361,8 @@ test("known bug: at its end an arrow rendered on your own link drops focus", asy
   await userEvent.keyboard("{Enter}")
   await expect.element(next).toHaveAttribute("aria-disabled", "true")
   await expect.element(next).not.toHaveAttribute("href")
-  await expect.element(next).not.toHaveAttribute("role")
-  await expect.element(document.body).toHaveFocus()
+  await expect.element(next).toHaveRole("link")
+  await expect.element(next).toHaveFocus()
 })
 
 test("a plain link keeps its href whatever it is rendered on, and without one is a button", async () => {

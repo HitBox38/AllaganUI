@@ -111,13 +111,14 @@ function Button({
   pending = false,
   style,
   render,
+  onClick,
   children,
   ...props
 }: ButtonProps) {
   const base = buttonVariants({ variant, size })
   /* The SDK's state covers only a Promise it waits on itself; yours goes into what your functions get. */
   const seen = (state: ButtonState): ButtonState =>
-    pending ? { ...state, pending: true, disabled: !!props.disabled } : state
+    pending ? { ...state, pending: true } : state
   return (
     <ButtonPrimitive
       data-variant={variant}
@@ -136,12 +137,12 @@ function Button({
           : render
       }
       {...props}
+      /* A press while pending does nothing: no handler, no submit, no link followed. */
+      onClick={pending ? (event) => event.preventDefault() : onClick}
       {...(pending && {
-        /* The SDK refuses presses on a disabled button, so it is told it is one; the dimmed look leaves pending ones out. */
-        disabled: true,
-        focusableWhenDisabled: props.disabled
-          ? props.focusableWhenDisabled
-          : true,
+        /* It says it is disabled, but the SDK isn't told so: its state keeps to `disabled` and a fieldset's. */
+        "aria-disabled": true,
+        "data-disabled": "",
         "data-pending": "",
         "aria-busy": true,
       })}

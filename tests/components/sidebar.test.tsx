@@ -388,16 +388,20 @@ test.each(["left", "right"] as const)(
   }
 )
 
-/*
- * The source gives the sheet a width of 16rem (SIDEBAR_WIDTH_MOBILE), but Sheet's own width for its
- * side is more specific, so the column takes three quarters of the screen instead.
- */
-test("known bug: the sheet ignores the sidebar's width for narrow screens", async () => {
-  await page.viewport(600, 900)
-  await renderXiv(<Actions />)
-  await trigger.click()
-  await expect.element(sheet).toHaveStyle({ width: "450px" })
-})
+test.each(["left", "right"] as const)(
+  "on narrow screens the sheet on the %s is 16rem wide",
+  async (side) => {
+    await page.viewport(600, 900)
+    await renderXiv(
+      <SidebarProvider>
+        <Sidebar side={side}>Jobs</Sidebar>
+        <SidebarTrigger />
+      </SidebarProvider>
+    )
+    await trigger.click()
+    await expect.element(sheet).toHaveStyle({ width: "256px" })
+  }
+)
 
 test("columns without an id get one each, which the trigger names", async () => {
   await renderXiv(
@@ -596,26 +600,31 @@ test("folded to icons, entries keep their names and lose their extras", async ()
   expect(columnWidth()).toBeLessThan(wide)
 })
 
-/*
- * The source shows a text entry's tooltip "only once a collapsed column hides their text". A column
- * that can't fold keeps its text, but goes by the provider's state, so its entries repeat themselves.
- */
-test("known bug: folding one column gives tooltips to the entries of a fixed one", async () => {
+test("folding one column gives no tooltips to the entries of a fixed one", async () => {
+  const entry = (name: string) => (
+    <SidebarMenuButton tooltip={name}>
+      <span>{name}</span>
+    </SidebarMenuButton>
+  )
   await renderXiv(
     <SidebarProvider defaultOpen={false}>
-      <Sidebar />
-      <Sidebar collapsible="none">
-        <SidebarMenuButton tooltip="Role">
-          <span>Role</span>
-        </SidebarMenuButton>
-      </Sidebar>
+      <Sidebar collapsible="icon">{entry("Gear")}</Sidebar>
+      <Sidebar collapsible="none">{entry("Role")}</Sidebar>
     </SidebarProvider>
   )
-  await expect.element(role.getByText("Role")).toBeVisible()
+  await role.hover()
+  /* The folded column's tooltip has had longer than the fixed one's to appear. */
+  await page.getByRole("button", { name: "Gear" }).hover()
+  await expect
+    .element(page.getByRole("tooltip", { name: "Gear" }))
+    .toBeVisible()
   await role.hover()
   await expect
+    .element(page.getByRole("tooltip", { name: "Gear" }))
+    .not.toBeInTheDocument()
+  await expect
     .element(page.getByRole("tooltip", { name: "Role" }))
-    .toBeVisible()
+    .not.toBeInTheDocument()
 })
 
 test("showOnHover hides an entry's action until the entry is pointed at or focused", async () => {

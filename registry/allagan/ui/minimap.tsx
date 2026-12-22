@@ -1310,7 +1310,7 @@ function AreaMapZoom({
         disabled={value >= high}
         focusableWhenDisabled
         className={areaMapStepperClassName}
-        onClick={() => onZoomChange(round(Math.min(high, value + increment)))}
+        onClick={() => onZoomChange(Math.min(high, round(value + increment)))}
       >
         <svg viewBox="0 0 12 12" aria-hidden="true">
           <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="2" />
@@ -1331,7 +1331,7 @@ function AreaMapZoom({
         disabled={value <= low}
         focusableWhenDisabled
         className={areaMapStepperClassName}
-        onClick={() => onZoomChange(round(Math.max(low, value - increment)))}
+        onClick={() => onZoomChange(Math.max(low, round(value - increment)))}
       >
         <svg viewBox="0 0 12 12" aria-hidden="true">
           <path d="M1 6h10" stroke="currentColor" strokeWidth="2" />
