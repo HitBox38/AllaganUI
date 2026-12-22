@@ -55,7 +55,10 @@ async function hydrated(element: Locator) {
 async function visit(page: Page, path: string) {
   const response = await page.goto(path)
   expect(response?.status()).toBe(200)
-  await hydrated(page.locator("#content"))
+  /* While a streamed page replaces its loading screen, both are in the document. */
+  const content = page.locator("#content")
+  await expect(content).toHaveCount(1)
+  await hydrated(content)
 }
 
 async function chooseTheme(page: Page, label: string) {

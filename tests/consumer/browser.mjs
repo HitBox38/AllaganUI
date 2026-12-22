@@ -197,9 +197,10 @@ export async function checkInBrowser(url, { theme, fonts, count }) {
 
     for (const { font, title } of fonts) {
       const faces = await page.evaluate(async (variable) => {
-        const family = getComputedStyle(
-          document.documentElement
-        ).getPropertyValue(variable)
+        // The first family only: next/font's fallback after it is a local Arial, which Linux may not have.
+        const family = getComputedStyle(document.documentElement)
+          .getPropertyValue(variable)
+          .split(",")[0]
         return family ? (await document.fonts.load(`16px ${family}`)).length : 0
       }, font.variable)
       assert.ok(faces > 0, `${title} (${font.variable}) isn't loaded`)
