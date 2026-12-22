@@ -85,7 +85,7 @@ function DropdownMenuLabel({
 }) {
   return (
     <MenuPrimitive.MenuGroupLabel
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(
         "mb-1 flex items-center px-1.5 pt-0.5 pb-1 text-[0.9375rem] text-xiv-menu-label shadow-[0_1px_0_var(--xiv-rule-dark),0_2px_0_color-mix(in_oklab,var(--xiv-rule-dark),var(--xiv-rule-light)_30%),0_3px_0_var(--xiv-rule-light)] xiv-outline data-inset:pl-7",
         className
@@ -106,7 +106,7 @@ function DropdownMenuItem({
 }) {
   return (
     <MenuPrimitive.MenuItem
-      data-inset={inset}
+      data-inset={inset || undefined}
       data-variant={variant}
       className={withBase(menuItemClassName, className)}
       {...props}
@@ -130,7 +130,7 @@ function DropdownMenuSubTrigger({
 }) {
   return (
     <MenuPrimitive.MenuSubTrigger
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(
         cn(menuItemClassName, "data-open:text-xiv-text-strong"),
         className
@@ -186,7 +186,7 @@ function DropdownMenuCheckboxItem({
   return (
     <MenuPrimitive.MenuCheckboxItem
       value={value ?? id}
-      data-inset={inset}
+      data-inset={inset || undefined}
       checked={checked}
       className={withBase(cn(menuItemClassName, "pl-7"), className)}
       {...props}
@@ -220,7 +220,7 @@ function DropdownMenuRadioItem({
 }) {
   return (
     <MenuPrimitive.MenuRadioItem
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(cn(menuItemClassName, "pl-7"), className)}
       {...props}
     >

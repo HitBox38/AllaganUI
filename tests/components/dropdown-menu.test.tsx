@@ -433,13 +433,13 @@ test("inset lines a row and a label up with the checkbox rows", async () => {
   expect(indent(item("Currency"))).not.toBe(compact)
 })
 
-/* data-inset="false" still matches the data-inset: classes, so a row given a condition is always indented. */
-test("known bug: inset={false} indents a row", async () => {
+test("inset={false} leaves a row where it is", async () => {
   await renderXiv(
     <Character root={{ defaultOpen: true }}>
       <DropdownMenuItem inset>Inventory</DropdownMenuItem>
       <DropdownMenuItem inset={false}>Currency</DropdownMenuItem>
+      <DropdownMenuItem>Plain</DropdownMenuItem>
     </Character>
   )
-  expect(indent(item("Currency"))).toBe(indent(item("Inventory")))
+  expect(indent(item("Currency"))).toBe(indent(item("Plain")))
 })

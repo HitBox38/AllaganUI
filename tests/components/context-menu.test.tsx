@@ -421,13 +421,13 @@ test("inset lines a row and a label up with the checkbox rows", async () => {
   expect(indent(item("Follow"))).not.toBe(title)
 })
 
-/* data-inset="false" still matches the data-inset: classes, so a row given a condition is always indented. */
-test("known bug: inset={false} indents a row", async () => {
+test("inset={false} leaves a row where it is", async () => {
   await renderXiv(
     <Player defaultOpen>
       <ContextMenuItem inset>Emote</ContextMenuItem>
       <ContextMenuItem inset={false}>Follow</ContextMenuItem>
+      <ContextMenuItem>Plain</ContextMenuItem>
     </Player>
   )
-  expect(indent(item("Follow"))).toBe(indent(item("Emote")))
+  expect(indent(item("Follow"))).toBe(indent(item("Plain")))
 })

@@ -28,10 +28,11 @@ const brightText = "text-xiv-message"
 const surfaceClassName =
   "relative isolate flex w-[26rem] max-w-full flex-col gap-1 rounded-[0.5rem] bg-[linear-gradient(to_bottom,var(--xiv-window-top),var(--xiv-window-bottom)_5rem)] px-(--item-pad) pt-3 pb-3.5 [--item-pad:0.75rem] text-[0.9375rem] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-text)_24%,transparent),0_0_0_1px_rgb(0_0_0/80%),0_6px_18px_rgb(0_0_0/55%)] forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]"
 
-function ItemTooltip(
-  props: React.ComponentProps<typeof TooltipPrimitive.Tooltip>
-) {
-  return <TooltipPrimitive.Tooltip delay={150} {...props} />
+function ItemTooltip({
+  delay = 150,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Tooltip>) {
+  return <TooltipPrimitive.Tooltip delay={delay} {...props} />
 }
 
 function ItemTooltipTrigger(

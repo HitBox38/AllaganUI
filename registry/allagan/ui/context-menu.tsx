@@ -90,7 +90,7 @@ function ContextMenuLabel({
 }) {
   return (
     <MenuPrimitive.MenuGroupLabel
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(
         "mb-0.5 flex items-center px-1.5 pt-0.5 pb-1 text-[0.9375rem] text-xiv-menu-label shadow-[0_1px_0_var(--xiv-rule-dark),0_2px_0_var(--xiv-rule-light)] xiv-outline data-inset:pl-7",
         className
@@ -111,7 +111,7 @@ function ContextMenuItem({
 }) {
   return (
     <MenuPrimitive.MenuItem
-      data-inset={inset}
+      data-inset={inset || undefined}
       data-variant={variant}
       className={withBase(menuItemClassName, className)}
       {...props}
@@ -135,7 +135,7 @@ function ContextMenuSubTrigger({
 }) {
   return (
     <MenuPrimitive.MenuSubTrigger
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(
         cn(menuItemClassName, "data-open:text-xiv-text-strong"),
         className
@@ -191,7 +191,7 @@ function ContextMenuCheckboxItem({
   return (
     <MenuPrimitive.MenuCheckboxItem
       value={value ?? id}
-      data-inset={inset}
+      data-inset={inset || undefined}
       checked={checked}
       className={withBase(cn(menuItemClassName, "pl-7"), className)}
       {...props}
@@ -225,7 +225,7 @@ function ContextMenuRadioItem({
 }) {
   return (
     <MenuPrimitive.MenuRadioItem
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(cn(menuItemClassName, "pl-7"), className)}
       {...props}
     >

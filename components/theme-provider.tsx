@@ -3,6 +3,8 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
+import { chooseXivTheme } from "@/app/_components/xiv-theme"
+
 function ThemeProvider({
   children,
   ...props
@@ -55,7 +57,7 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      chooseXivTheme(resolvedTheme === "dark" ? "light" : "dark", setTheme)
     }
 
     window.addEventListener("keydown", onKeyDown)

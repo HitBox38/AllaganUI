@@ -110,13 +110,8 @@ test("the card opens after a delay of your own", async () => {
   expect(await waitFor({ delay: 1000 })).toBe(1000)
 })
 
-/*
- * The default is set before the caller's props are spread over it, so an undefined delay, as a
- * wrapper with an optional prop passes, erases it and UI SDK's 0.6 seconds apply. Tooltip and
- * HoverCard keep their defaults.
- */
-test("known bug: a delay of undefined waits 0.6 seconds, not 0.15", async () => {
-  expect(await waitFor({ delay: undefined })).toBe(600)
+test("a delay of undefined keeps the default", async () => {
+  expect(await waitFor({ delay: undefined })).toBe(150)
 })
 
 test("focus opens it, and Escape closes it without moving focus", async () => {
