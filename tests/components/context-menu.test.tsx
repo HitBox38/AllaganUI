@@ -138,22 +138,37 @@ test("a disabled command can be reached with the keyboard but doesn't run", asyn
   expect(onClick).not.toHaveBeenCalled()
 })
 
-/* A disabled command must not run. shadcn's rows take no pointer events while disabled; these do,
-   and UI SDK only stops its own selection, not a click handler. */
-test("known bug: a mouse click still runs a disabled command's onClick", async () => {
+test("a mouse click on a disabled row of any kind runs nothing", async () => {
   const onClick = vi.fn()
+  const row = { disabled: true, onClick: () => onClick() }
   await renderXiv(
     <Player>
-      <ContextMenuItem disabled onClick={() => onClick()}>
-        Trade
+      <ContextMenuItem {...row}>Trade</ContextMenuItem>
+      <ContextMenuItem {...row} render={<a href="#moved" />}>
+        Lodestone
       </ContextMenuItem>
+      <ContextMenuCheckboxItem {...row}>Title</ContextMenuCheckboxItem>
+      <ContextMenuRadioGroup>
+        <ContextMenuRadioItem {...row} value="near">
+          Near
+        </ContextMenuRadioItem>
+      </ContextMenuRadioGroup>
+      <ContextMenuSub>
+        <ContextMenuSubTrigger {...row}>Invite</ContextMenuSubTrigger>
+        <ContextMenuSubContent>
+          <ContextMenuItem>Party</ContextMenuItem>
+        </ContextMenuSubContent>
+      </ContextMenuSub>
     </Player>
   )
   await player.click({ button: "right" })
   /* force: the browser clicks, though Vitest sees the row is disabled. */
-  await item("Trade").click({ force: true })
+  for (const name of ["Trade", "Lodestone", "Title", "Near", "Invite"])
+    await menu.getByText(name).click({ force: true })
   await expect.element(menu).toBeVisible()
-  expect(onClick).toHaveBeenCalledTimes(1)
+  await expect.element(item("Party")).not.toBeInTheDocument()
+  expect(onClick).not.toHaveBeenCalled()
+  expect(location.hash).toBe("")
 })
 
 test("a checkbox row toggles without closing the menu, and draws its mark", async () => {
