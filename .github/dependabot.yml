@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # A pinned beta: any release can break, so it gets a pull request of its own.
+      # Its version is also in the registry files and the consumer fixture: on that branch, run
+      # `pnpm registry:build` and update tests/consumer/fixture and its lockfile.
+      ui-sdk:
+        patterns: ["@ui-sdk/*"]
+      minor-and-patch:
+        patterns: ["*"]
+        exclude-patterns: ["@ui-sdk/*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]

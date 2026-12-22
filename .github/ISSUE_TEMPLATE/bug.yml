@@ -1,0 +1,29 @@
+name: Bug
+description: Something looks wrong, breaks or doesn't install.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Its name in the registry, or "docs site" or "install".
+      placeholder: hotbar
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens
+      description: What you did, what you saw and what you expected. Add a screenshot if it's visual.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows it
+      render: tsx
+  - type: input
+    id: setup
+    attributes:
+      label: Theme, browser and versions
+      placeholder: Classic FF, Chrome 161, Next.js 16.5, React 19.3
