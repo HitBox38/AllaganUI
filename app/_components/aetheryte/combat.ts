@@ -257,7 +257,12 @@ function hit(
       downAt: current.now,
       dot: null,
       exp: (next.exp + exp) % 1940,
-      fly: withFly(next.fly, { id: nextId++, kind: "exp", amount: exp, lane: 4 }),
+      fly: withFly(next.fly, {
+        id: nextId++,
+        kind: "exp",
+        amount: exp,
+        lane: 4,
+      }),
       log: withLog(
         next.log,
         say("action", ["You defeat the striking dummy."]),
