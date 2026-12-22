@@ -73,7 +73,9 @@ function AetheryteLoadingScreen({
   className,
 }: AetheryteLoadingScreenProps) {
   const pct =
-    progress === null ? null : Math.min(100, Math.max(0, Math.round(progress * 100)))
+    progress === null
+      ? null
+      : Math.min(100, Math.max(0, Math.round(progress * 100)))
   return (
     <div
       role="status"
@@ -122,17 +124,9 @@ function AetheryteLoadingScreen({
           Preparing the twilight shore &amp; 3D arena
         </p>
         <div data-ui="" className="dark mt-8 w-full max-w-xs text-left">
-          <Progress
-            tone="gp"
-            max={100}
-            value={pct}
-            className="gap-y-2"
-          >
+          <Progress tone="gp" max={100} value={pct} className="gap-y-2">
             <ProgressLabel className="flex items-center gap-2 text-[0.875rem] font-medium text-[#e6cc98]">
-              <Spinner
-                aria-hidden="true"
-                className="size-3.5 text-[#96d8ff]"
-              />
+              <Spinner aria-hidden="true" className="size-3.5 text-[#96d8ff]" />
               <span>{stage}</span>
             </ProgressLabel>
             {pct !== null ? (

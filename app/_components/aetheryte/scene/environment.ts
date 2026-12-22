@@ -171,11 +171,14 @@ export function* environment(
   scene: T.Scene,
   camera: T.PerspectiveCamera,
   dusk: Dusk
-): Generator<SceneStage, {
-  resize(width: number, height: number): void
-  reflect: ReturnType<typeof lake>["reflect"]
-  dispose: ReturnType<typeof lake>["dispose"]
-}> {
+): Generator<
+  SceneStage,
+  {
+    resize(width: number, height: number): void
+    reflect: ReturnType<typeof lake>["reflect"]
+    dispose: ReturnType<typeof lake>["dispose"]
+  }
+> {
   const near = new T.Group()
   scene.add(near)
   firmament(scene, dusk)

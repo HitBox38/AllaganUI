@@ -1,0 +1,18 @@
+name: Component request
+description: Ask for a part of the game's interface that isn't here yet.
+labels: [enhancement]
+body:
+  - type: input
+    id: element
+    attributes:
+      label: What it's called in the game
+      placeholder: Gathering Log
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Where it appears and what it does
+      description: Add a screenshot if you have one.
+    validations:
+      required: true

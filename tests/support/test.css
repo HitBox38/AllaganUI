@@ -1,0 +1,13 @@
+/* The fonts next/font sets on the site, from the packages the registry gives consumers. */
+:root {
+  --font-mulish: "Mulish Variable";
+  --font-pathway-gothic-one: "Pathway Gothic One";
+  --font-cinzel: "Cinzel Variable";
+  --font-krona-one: "Krona One";
+  --font-michroma: "Michroma";
+}
+
+/* Set while the theme changes, so colours are final at once. */
+[data-test-still] * {
+  transition: none !important;
+}

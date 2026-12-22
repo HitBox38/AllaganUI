@@ -5,3 +5,9 @@ node_modules/
 coverage/
 pnpm-lock.yaml
 .pnpm-store/
+public/r/
+registry.json
+research/
+# stock shadcn components, kept as they came
+components/ui/
+tests/consumer/fixture/
