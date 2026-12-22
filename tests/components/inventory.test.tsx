@@ -1,11 +1,14 @@
 import * as React from "react"
+import { createListboxController } from "@ui-sdk/react/listbox"
 import { expect, onTestFinished, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 
 import {
   Inventory,
   InventoryCategory,
+  InventoryEmpty,
   InventoryGrid,
+  InventoryItemLabel,
   InventoryPanel,
   InventorySection,
   InventorySlot,
@@ -15,18 +18,20 @@ import {
 } from "@/registry/allagan/ui/inventory"
 import { renderXiv } from "@/tests/support/render"
 
-/* Nine slots, three to a row, named and valued by their number. */
-const bag = (...locked: number[]) => ({
-  "aria-label": "Bag",
-  columns: 3,
-  children: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((number) => (
+const slots = (count: number, locked: number[] = []) =>
+  Array.from({ length: count }, (_, index) => index + 1).map((number) => (
     <InventorySlot
       key={number}
       value={String(number)}
       aria-label={`Slot ${number}`}
       disabled={locked.includes(number)}
     />
-  )),
+  ))
+/* Nine slots, three to a row, named and valued by their number. */
+const bag = (...locked: number[]) => ({
+  "aria-label": "Bag",
+  columns: 3,
+  children: slots(9, locked),
 })
 
 const slot = (number: number) =>
@@ -75,6 +80,9 @@ test("the bag tabs switch pages by click and arrow key, and a locked one stays s
   await expect
     .element(screen.getByRole("tabpanel", { name: "1" }))
     .toHaveTextContent("Potions")
+  const width = (name: string) =>
+    screen.getByRole("tab", { name }).element().getBoundingClientRect().width
+  expect(width("Currency")).toBeGreaterThan(width("2"))
   await screen.getByRole("tab", { name: "2" }).click()
   await expect
     .element(screen.getByRole("tabpanel", { name: "2" }))
@@ -106,12 +114,11 @@ test("a gear category shows its item count, also 0, and nothing for an empty one
       </InventoryTabsList>
     </InventoryTabs>
   )
-  const tabs = screen.getByRole("tab")
-  await expect.element(tabs.nth(0)).toHaveTextContent("Body12")
-  await expect.element(tabs.nth(1)).toHaveTextContent("Head0")
-  await tabs.nth(1).click()
-  await expect.element(tabs.nth(1)).toHaveTextContent("Open head0")
-  expect(tabs.nth(2).element().childElementCount).toBe(0)
+  const tab = (name: string) => screen.getByRole("tab", { name })
+  await expect.element(tab("Body 12")).toBeVisible()
+  await expect.element(tab("Legs")).toBeVisible()
+  await tab("Head 0").click()
+  await expect.element(tab("Open head 0")).toBeVisible()
 })
 
 test("a section has a heading only when it has a title", async () => {
@@ -154,13 +161,14 @@ test("Up and Down pass over a slot that can't be used", async () => {
 })
 
 test.each([
+  [undefined, 5],
   [4, 4],
   [2.7, 2],
   [0, 1],
   [-3, 1],
   [NaN, 5],
 ])(
-  "%d columns draw %d a row, and Down moves as far",
+  "%s columns draw %d a row, and Down moves as far",
   async (columns, count) => {
     const screen = await renderXiv(
       <InventoryGrid {...bag()} columns={columns} defaultValue="1" />
@@ -176,20 +184,32 @@ test.each([
   }
 )
 
-test("with Ctrl or manual activation Down only moves, and Space chooses", async () => {
-  const screen = await renderXiv(<InventoryGrid {...bag()} defaultValue="1" />)
-  await userEvent.tab()
-  await userEvent.keyboard("{Control>}{ArrowDown}{/Control}")
-  await expect.element(slot(4)).toHaveFocus()
-  expect(chosen()).toEqual([1])
+test.each(["Control", "Meta"])(
+  "with %s Up and Down only move",
+  async (modifier) => {
+    await renderXiv(<InventoryGrid {...bag()} defaultValue="1" />)
+    await userEvent.tab()
+    await userEvent.keyboard(`{${modifier}>}{ArrowDown}{ArrowDown}{ArrowUp}`)
+    await expect.element(slot(4)).toHaveFocus()
+    await userEvent.keyboard(`{/${modifier}}`)
+    expect(chosen()).toEqual([1])
+  }
+)
 
-  await screen.rerender(<InventoryGrid {...bag()} activation="manual" />)
-  await userEvent.keyboard("{ArrowDown}")
-  await expect.element(slot(7)).toHaveFocus()
-  expect(chosen()).toEqual([1])
-  await userEvent.keyboard(" ")
-  await expect.poll(chosen).toEqual([7])
-})
+test.each([" ", "{Enter}"])(
+  "with manual activation Down only moves, and '%s' chooses",
+  async (key) => {
+    await renderXiv(
+      <InventoryGrid {...bag()} activation="manual" defaultValue="1" />
+    )
+    await userEvent.tab()
+    await userEvent.keyboard("{ArrowDown}")
+    await expect.element(slot(4)).toHaveFocus()
+    expect(chosen()).toEqual([1])
+    await userEvent.keyboard(key)
+    await expect.poll(chosen).toEqual([4])
+  }
+)
 
 test("with virtualFocus the grid keeps focus and points at the slot", async () => {
   const screen = await renderXiv(
@@ -258,24 +278,210 @@ test.each([
   expect(onValueChange, "one change per key").toHaveBeenCalledTimes(2)
 })
 
-test("in a right-to-left page Shift and Left go forward", async () => {
-  await renderXiv(<InventoryGrid {...bag()} multiple dir="rtl" />)
-  await slot(5).click()
-  await userEvent.keyboard("{Shift>}{ArrowLeft}{/Shift}")
-  await expect.poll(chosen).toEqual([5, 6])
+test.each([
+  ["PageDown", 12, [12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24]],
+  ["PageUp", 14, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14]],
+])(
+  "Shift and %s take ten slots that can be used, or as many as there are",
+  async (key, from, range) => {
+    await renderXiv(
+      <InventoryGrid aria-label="Bag" multiple>
+        {slots(25, [13, 22])}
+      </InventoryGrid>
+    )
+    await slot(from).click()
+    await userEvent.keyboard(`{Shift>}{${key}}{/Shift}`)
+    await expect.poll(chosen).toEqual(range)
+  }
+)
+
+test.each([
+  ["ArrowRight", 9],
+  ["ArrowDown", 8],
+  ["ArrowLeft", 1],
+  ["ArrowUp", 2],
+])("Shift and %s don't go past the end from slot %d", async (key, from) => {
+  await renderXiv(<InventoryGrid {...bag()} multiple />)
+  await slot(from).click()
+  await userEvent.keyboard(`{Shift>}{${key}}{/Shift}`)
+  await expect.element(slot(from)).toHaveFocus()
+  expect(chosen()).toEqual([from])
 })
 
-test("ranges skip locked slots, replace each other and keep earlier choices", async () => {
-  await renderXiv(<InventoryGrid {...bag(6)} multiple />)
-  await slot(1).click()
-  await slot(5).click()
+test("in a grid for one choice Shift and Down just move", async () => {
+  await renderXiv(<InventoryGrid {...bag()} defaultValue="2" />)
+  await userEvent.tab()
   await userEvent.keyboard("{Shift>}{ArrowDown}{/Shift}")
-  await expect.poll(chosen).toEqual([1, 5, 7, 8])
+  await expect.poll(chosen).toEqual([5])
+})
+
+test("Alt and Down are left to the browser, and a vertical grid to the list", async () => {
+  const screen = await renderXiv(<InventoryGrid {...bag()} defaultValue="1" />)
+  await userEvent.tab()
+  await userEvent.keyboard("{Alt>}{ArrowDown}{/Alt}")
+  expect(chosen()).toEqual([1])
+  await screen.rerender(<InventoryGrid {...bag()} orientation="vertical" />)
+  await userEvent.keyboard("{ArrowDown}")
+  await expect.poll(chosen).toEqual([2])
+})
+
+test("without a slot chosen before it, a range starts at the cursor and keeps the choice", async () => {
+  await renderXiv(<InventoryGrid {...bag()} multiple defaultValue={["9"]} />)
+  await userEvent.tab()
+  await userEvent.keyboard("{Home}{Shift>}{ArrowRight}{/Shift}")
+  await expect.poll(chosen).toEqual([1, 2, 9])
+})
+
+test("a slot taken off starts the next range, unless it was the last one chosen", async () => {
+  await renderXiv(<InventoryGrid {...bag()} multiple />)
+  await slot(2).click()
+  await slot(5).click()
+  await slot(5).click()
+  await expect.poll(chosen).toEqual([2])
+  await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}")
+  await expect.poll(chosen).toEqual([2, 5, 6])
+  for (const number of [2, 6, 5]) await slot(number).click()
+  await expect.poll(chosen).toEqual([])
+  await userEvent.keyboard("{ArrowRight}{Shift>}{ArrowRight}{/Shift}")
+  await expect.poll(chosen).toEqual([6, 7])
+})
+
+test("a Shift press between two slots chooses nothing", async () => {
+  const screen = await renderXiv(
+    <InventoryGrid {...bag()} multiple defaultValue={["5"]} />
+  )
+  await screen
+    .getByRole("listbox", { name: "Bag" })
+    .click({ modifiers: ["Shift"], position: { x: 44, y: 20 } })
+  expect(chosen()).toEqual([5])
+})
+
+test("a press the page has handled selects no range, and Shift and Tab leave the grid", async () => {
+  const screen = await renderXiv(
+    <>
+      <button>Sort</button>
+      <InventoryGrid
+        {...bag()}
+        multiple
+        defaultValue={["5"]}
+        onClickCapture={(event) => event.preventDefault()}
+      />
+    </>
+  )
+  await slot(8).click({ modifiers: ["Shift"] })
+  expect(chosen()).toEqual([5])
+  slot(5).element().focus()
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}")
+  await expect
+    .element(screen.getByRole("button", { name: "Sort" }))
+    .toHaveFocus()
+  expect(chosen()).toEqual([5])
+})
+
+test("a range that changes nothing isn't reported", async () => {
+  const onValueChange = vi.fn()
+  await renderXiv(
+    <InventoryGrid {...bag()} multiple onValueChange={() => onValueChange()} />
+  )
+  await slot(5).click()
+  await userEvent.keyboard("{Shift>} {/Shift}")
+  expect(chosen()).toEqual([5])
+  expect(onValueChange).toHaveBeenCalledTimes(1)
+})
+
+test("choosing everything keeps the start of the next range", async () => {
+  await renderXiv(<InventoryGrid {...bag()} multiple />)
+  await slot(3).click()
+  await userEvent.keyboard("{Control>}a{/Control}")
+  await expect.poll(chosen).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+  await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}")
+  await expect.poll(chosen).toEqual([3, 4])
+})
+
+test("a choice you cancel isn't made, and the next one starts at the same slot", async () => {
+  await renderXiv(
+    <InventoryGrid
+      {...bag()}
+      multiple
+      onValueChange={(value, details) => {
+        if (value.includes("9")) details.cancel()
+      }}
+    />
+  )
+  await slot(5).click()
+  await userEvent.keyboard("{Shift>}{End}{/Shift}")
+  await expect.element(slot(9)).toHaveFocus()
+  expect(chosen()).toEqual([5])
+  await slot(9).click()
+  expect(chosen()).toEqual([5])
   await userEvent.keyboard("{Shift>}{Home}{/Shift}")
   await expect.poll(chosen).toEqual([1, 2, 3, 4, 5])
-  await userEvent.keyboard("{ArrowDown}{Shift>} {/Shift}")
-  await expect.poll(chosen).toEqual([1, 4, 5])
 })
+
+test("a controller of your own sees and sets the choice, also for ranges", async () => {
+  const controller = createListboxController<string, true>()
+  await renderXiv(<InventoryGrid {...bag()} multiple controller={controller} />)
+  await slot(4).click()
+  await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}")
+  await expect.poll(() => controller.getValue()).toEqual(["4", "5"])
+  controller.setValue(["2"])
+  await expect.poll(chosen).toEqual([2])
+})
+
+test("className and style, plain or a function, and ref reach the grid, which keeps its columns", async () => {
+  const ref = React.createRef<HTMLDivElement>()
+  const screen = await renderXiv(
+    <InventoryGrid
+      {...bag()}
+      ref={ref}
+      className="mine"
+      style={{ opacity: 0.5 }}
+    />
+  )
+  const grid = screen.getByRole("listbox", { name: "Bag" })
+  const across = () =>
+    slot(3).element().getBoundingClientRect().top ===
+    slot(1).element().getBoundingClientRect().top
+  await expect.element(grid).toHaveClass("mine")
+  await expect.element(grid).toHaveStyle({ opacity: "0.5" })
+  expect(ref.current).toBe(grid.element())
+  expect(across()).toBe(true)
+  await screen.rerender(
+    <InventoryGrid
+      {...bag()}
+      className={({ disabled }) => (disabled ? "off" : "on")}
+      style={({ disabled }) => ({ opacity: disabled ? 0.2 : 0.7 })}
+    />
+  )
+  await expect.element(grid).toHaveClass("on")
+  await expect.element(grid).toHaveStyle({ opacity: "0.7" })
+  expect(across()).toBe(true)
+})
+
+test.each([
+  ["ArrowLeft", "forward", [5, 6]],
+  ["ArrowRight", "back", [4, 5]],
+])("in a right-to-left page Shift and %s go %s", async (key, _, range) => {
+  await renderXiv(<InventoryGrid {...bag()} multiple dir="rtl" />)
+  await slot(5).click()
+  await userEvent.keyboard(`{Shift>}{${key}}{/Shift}`)
+  await expect.poll(chosen).toEqual(range)
+})
+
+test.each([" ", "{Enter}"])(
+  "ranges, also with Shift and '%s', skip locked slots, replace each other and keep earlier choices",
+  async (key) => {
+    await renderXiv(<InventoryGrid {...bag(6)} multiple />)
+    await slot(1).click()
+    await slot(5).click()
+    await userEvent.keyboard("{Shift>}{ArrowDown}{/Shift}")
+    await expect.poll(chosen).toEqual([1, 5, 7, 8])
+    await userEvent.keyboard("{Shift>}{Home}{/Shift}")
+    await expect.poll(chosen).toEqual([1, 2, 3, 4, 5])
+    await userEvent.keyboard(`{ArrowDown}{Shift>}${key}{/Shift}`)
+    await expect.poll(chosen).toEqual([1, 4, 5])
+  }
+)
 
 /*
  * The grid reports the press as `list-navigation`, a reason UI SDK keeps for keys. In development that
@@ -303,17 +509,26 @@ test("known bug: a Shift press selects a range, but UI SDK warns about it", asyn
   ])
 })
 
-test("with automatic activation a range replaces the choice, unless Ctrl is held", async () => {
-  await renderXiv(<InventoryGrid {...bag()} multiple activation="automatic" />)
-  await slot(1).click()
-  await slot(5).click({ modifiers: ["ControlOrMeta"] })
-  await userEvent.keyboard("{Control>}{Shift>}{ArrowRight}{/Shift}{/Control}")
-  await expect.poll(chosen).toEqual([1, 5, 6])
-  await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}")
-  await expect.poll(chosen).toEqual([5, 6, 7])
-  await userEvent.keyboard("{ArrowUp}")
-  await expect.poll(chosen).toEqual([4])
-})
+test.each(["Control", "Meta"])(
+  "with automatic activation a range replaces the choice, unless %s is held",
+  async (modifier) => {
+    await renderXiv(
+      <InventoryGrid {...bag()} multiple activation="automatic" />
+    )
+    await slot(1).click()
+    await slot(5).click({ modifiers: ["ControlOrMeta"] })
+    await userEvent.keyboard(
+      `{${modifier}>}{Shift>}{ArrowRight}{/Shift}{/${modifier}}`
+    )
+    await expect.poll(chosen).toEqual([1, 5, 6])
+    await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}")
+    await expect.poll(chosen).toEqual([5, 6, 7])
+    await userEvent.keyboard("{ArrowUp}")
+    await expect.poll(chosen).toEqual([4])
+    await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}")
+    await expect.poll(chosen).toEqual([4, 5])
+  }
+)
 
 test("a selection set from outside starts the next range afresh", async () => {
   function Controlled() {
@@ -333,6 +548,8 @@ test("a selection set from outside starts the next range afresh", async () => {
   const screen = await renderXiv(<Controlled />)
   await slot(2).click()
   await expect.poll(chosen).toEqual([2])
+  await userEvent.keyboard("{Shift>}{End}{Home}{/Shift}")
+  await expect.poll(chosen).toEqual([1, 2])
   await screen.getByRole("button", { name: "Clear" }).click()
   await expect.poll(chosen).toEqual([])
   slot(5).element().focus()
@@ -364,6 +581,19 @@ test.each<[string, React.ComponentProps<typeof InventorySlot>["children"]]>([
   await expect.element(option).not.toHaveAttribute("aria-describedby")
 })
 
+test("a plain filled slot isn't high quality and has no count", async () => {
+  const screen = await renderXiv(
+    one(
+      <InventorySlot value="1" aria-label="Ether" count="">
+        <i>art</i>
+      </InventorySlot>
+    )
+  )
+  const option = screen.getByRole("option", { name: "Ether" })
+  expect(option.element().textContent).toBe("art")
+  await expect.element(option).toHaveAccessibleDescription("")
+})
+
 test("a filled slot shows its count, and says it is high quality after its own description", async () => {
   const screen = await renderXiv(
     <>
@@ -390,18 +620,52 @@ test("a filled slot shows its count, and says it is high quality after its own d
   await expect.element(option.getByText("chosen")).toBeVisible()
 })
 
-test.each<[string, React.ComponentProps<typeof InventorySlot>["render"]]>([
-  ["an element", <article key="" title="Mine" aria-describedby="note" />],
-  ["a function", (props) => <article {...(props as object)} title="Mine" />],
+test("a high quality item has a light over its art", async () => {
+  await renderXiv(
+    <InventoryGrid aria-label="Bag">
+      <InventorySlot value="1" aria-label="Slot 1">
+        Ether
+      </InventorySlot>
+      <InventorySlot value="2" aria-label="Slot 2" hq>
+        Ether
+      </InventorySlot>
+    </InventoryGrid>
+  )
+  const lights = (number: number) =>
+    [...slot(number).element().querySelectorAll("*")]
+      .map((part) => getComputedStyle(part).backgroundImage)
+      .filter((image) => image.includes("radial-gradient"))
+  expect(lights(1)).toHaveLength(0)
+  expect(lights(2)).toHaveLength(1)
+})
+
+type SlotProps = React.ComponentProps<typeof InventorySlot>
+
+test.each<[string, Omit<SlotProps, "value">, string]>([
+  [
+    "an element",
+    { render: <article title="Mine" aria-describedby="note" /> },
+    "Bound High quality",
+  ],
+  [
+    "an element without a description",
+    { render: <article title="Mine" />, "aria-describedby": "note" },
+    "Bound High quality",
+  ],
+  [
+    "a function",
+    { render: (props) => <article {...(props as object)} title="Mine" /> },
+    "High quality",
+  ],
 ])(
   "a slot rendered as %s stays an option and gives out its ref",
-  async (_, render) => {
+  async (_, props, description) => {
     const ref = React.createRef<HTMLDivElement>()
     const screen = await renderXiv(
       <>
         <p id="note">Bound</p>
         {one(
-          <InventorySlot ref={ref} value="1" render={render} hq>
+          <InventorySlot {...props} ref={ref} value="1" hq>
             Ether
           </InventorySlot>
         )}
@@ -409,10 +673,42 @@ test.each<[string, React.ComponentProps<typeof InventorySlot>["render"]]>([
     )
     const option = screen.getByRole("option")
     await expect.element(option).toHaveAttribute("title", "Mine")
-    await expect.element(option).toHaveAccessibleDescription(/High quality$/)
+    await expect.element(option).toHaveAccessibleDescription(description)
     expect(option.element().tagName).toBe("ARTICLE")
     expect(ref.current).toBe(option.element())
     await screen.unmount()
     expect(ref.current).toBeNull()
   }
 )
+
+test("an empty page says so, and a label names the slot under the cursor", async () => {
+  const screen = await renderXiv(
+    <>
+      <InventoryEmpty className="mine">No crystals.</InventoryEmpty>
+      <InventoryItemLabel className="mine">Ether</InventoryItemLabel>
+    </>
+  )
+  for (const text of ["No crystals.", "Ether"]) {
+    await expect.element(screen.getByText(text)).toBeVisible()
+    await expect.element(screen.getByText(text)).toHaveClass("mine")
+  }
+})
+
+test("a slot runs your ref function, and its clean-up when it goes", async () => {
+  const calls: unknown[] = []
+  const elements = (ref: React.Ref<HTMLDivElement>) =>
+    one(<InventorySlot value="1" ref={ref} />)
+  const screen = await renderXiv(
+    elements((element) => {
+      calls.push(element)
+    })
+  )
+  const option = screen.getByRole("option").element()
+  expect(calls.at(-1)).toBe(option)
+  const cleanUp = vi.fn()
+  await screen.rerender(elements(() => cleanUp))
+  expect(calls.at(-1)).toBeNull()
+  cleanUp.mockClear()
+  await screen.unmount()
+  expect(cleanUp).toHaveBeenCalledTimes(1)
+})

@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest"
-import { page, userEvent } from "vitest/browser"
+import { page, userEvent, type Locator } from "vitest/browser"
 
 import {
   DutyFinder,
@@ -29,6 +29,7 @@ import {
 } from "@/registry/allagan/ui/duty-finder"
 import { renderXiv } from "@/tests/support/render"
 
+const box = (part: Locator) => part.element().getBoundingClientRect()
 const duty = (name: string | RegExp) => page.getByRole("option", { name })
 const chosen = () =>
   page
@@ -52,18 +53,27 @@ test("the window is titled Duty Finder and has a cross only when it can close", 
 })
 
 test("the profile reads level, item level, job and role", async () => {
-  const { container } = await renderXiv(
+  const profile = (icon: React.ReactNode) => (
     <DutyFinderProfile
       level={100}
       itemLevel={0}
       job="Dark Knight"
-      jobIcon={<i>DRK</i>}
+      jobIcon={icon}
       role="Tank"
+      roleIcon={<i title="Shield" />}
     />
   )
-  expect(
-    [...container.firstElementChild!.children].map((part) => part.textContent)
-  ).toEqual(["Level 100", "Item Level 0", "DRKDark Knight", "Role:Tank"])
+  const { rerender } = await renderXiv(profile("DRK"))
+  for (const text of ["Level 100", "Item Level 0", "Dark Knight", "Tank"])
+    await expect.element(page.getByText(text, { exact: true })).toBeVisible()
+  await expect.element(page.getByText("DRK")).toBeVisible()
+  await expect.element(page.getByText(/^Role:/)).toBeVisible()
+  await expect.element(page.getByTitle("Shield")).toBeInTheDocument()
+
+  const left = () => box(page.getByText("Dark Knight")).left
+  const besideIcon = left()
+  await rerender(profile(""))
+  expect(left(), "no empty frame").toBeLessThan(besideIcon)
 })
 
 function Categories() {
@@ -101,8 +111,7 @@ test("the duty type and category tabs switch pages by click and arrow key", asyn
     .element(page.getByRole("tabpanel", { name: "Trials" }))
     .toHaveTextContent("Garuda")
   await expect.element(category("Trials")).toHaveTextContent("open 0")
-  expect(category("Raids").element().textContent, "no badge").toBe("R")
-  expect(category("Raids").element().childElementCount).toBe(1)
+  await expect.element(category("Raids")).toHaveTextContent("R")
   await category("Trials").click()
   await userEvent.keyboard("{ArrowRight}")
   await expect
@@ -185,10 +194,8 @@ test("a locked duty says so and shows a padlock, and like a greyed one can't be 
   await renderXiv(<Roulettes onValueChange={onValueChange} />)
   const mentor = duty(/^Mentor ?, locked$/)
   await expect.element(mentor).toHaveAttribute("aria-disabled", "true")
-  await expect.element(mentor).toHaveAttribute("data-locked")
   expect(mentor.element().querySelector("svg")).not.toBeNull()
   await expect.element(duty("Trials")).toHaveAttribute("aria-disabled", "true")
-  await expect.element(duty("Trials")).not.toHaveAttribute("data-locked")
   expect(duty("Trials").element().querySelector("svg")).toBeNull()
   await mentor.click({ force: true })
   await duty("Trials").click({ force: true })
@@ -221,18 +228,27 @@ test.each([
       <DutyFinderDuty value="expert" level={100} count={count}>
         Expert
       </DutyFinderDuty>
+      <DutyFinderDuty value="leveling" count={8}>
+        Leveling
+      </DutyFinderDuty>
     </DutyFinderList>
   )
-  await expect
-    .element(page.getByRole("option"))
-    .toHaveTextContent(`ExpertLv. 100${count}`)
-  const box = page.getByText(String(count), { exact: true }).element()
-  expect(box.hasAttribute("data-zero")).toBe(none)
+  await expect.element(duty(/^Expert/).getByText("Lv. 100")).toBeVisible()
+  const ink = (text: string) =>
+    getComputedStyle(page.getByText(text, { exact: true }).element()).color
+  expect(ink(String(count)) !== ink("8")).toBe(none)
 })
 
 test("a duty without level or count shows neither, and keeps its bonus and its band", async () => {
   await renderXiv(
     <DutyFinderList aria-label="Duties">
+      <DutyFinderDuty
+        value="leveling"
+        count={1}
+        bonus={<DutyFinderRoleBonus role="healer" />}
+      >
+        Leveling
+      </DutyFinderDuty>
       <DutyFinderDuty
         value="expert"
         level=""
@@ -246,21 +262,57 @@ test("a duty without level or count shows neither, and keeps its bonus and its b
   )
   const expert = duty(/Adventurer in Need \(Tank\)$/)
   await expect.element(expert).toHaveTextContent("Expert")
-  await expect.element(expert).toHaveAttribute("data-current")
+  /* The current duty keeps the band another gets under the pointer. */
+  await expect.element(expert).not.toHaveStyle({ backgroundImage: "none" })
+  await expect
+    .element(duty(/Leveling/))
+    .toHaveStyle({ backgroundImage: "none" })
+  /* With no count there is no empty box: the bonus moves up to the edge. */
+  const right = (role: string) =>
+    page
+      .getByRole("img", { name: `Adventurer in Need (${role})` })
+      .element()
+      .getBoundingClientRect().right
+  expect(right("Tank")).toBeGreaterThan(right("Healer"))
   await expert.click()
   await expect.element(expert).toHaveTextContent("Expert!")
 })
 
+/* A point only this role's mark reaches: the shield's shoulder, the cross's arm, the arrow's tail. */
+const MARKS = { shield: [4.5, 4.5], cross: [13.5, 8], arrow: [3.3, 12.7] }
+
 test.each([
-  ["tank", "Tank"],
-  ["healer", "Healer"],
-  ["dps", "DPS"],
-] as const)("the %s bonus is an image named %s in need", async (role, name) => {
-  await renderXiv(<DutyFinderRoleBonus role={role} />)
-  await expect
-    .element(page.getByRole("img"))
-    .toHaveAccessibleName(`Adventurer in Need (${name})`)
-})
+  ["tank", "Tank", "blue", "shield"],
+  ["healer", "Healer", "green", "cross"],
+  ["dps", "DPS", "red", "arrow"],
+] as const)(
+  "the %s bonus is an image named %s in need, a %s tile with a %s",
+  async (role, name, color, mark) => {
+    await renderXiv(<DutyFinderRoleBonus role={role} />)
+    const image = page.getByRole("img")
+    await expect
+      .element(image)
+      .toHaveAccessibleName(`Adventurer in Need (${name})`)
+
+    const { backgroundImage } = getComputedStyle(image.element())
+    const [red, green, blue] = backgroundImage.match(/\d+/g)!.map(Number)
+    const tones = { red, green, blue }
+    expect(tones[color]).toBe(Math.max(red, green, blue))
+
+    const paths = [
+      ...image.element().querySelector("svg")!.querySelectorAll("path"),
+    ]
+    const drawn = Object.entries(MARKS).filter(([, [x, y]]) => {
+      const point = new DOMPoint(x, y)
+      return paths.some((path) =>
+        path.getAttribute("fill") === "none"
+          ? path.isPointInStroke(point)
+          : path.isPointInFill(point)
+      )
+    })
+    expect(drawn.map(([shape]) => shape)).toEqual([mark])
+  }
+)
 
 test("the selection is a group named by its label, or by a fuller name that replaces it", async () => {
   const picks = (label?: string) => (
@@ -271,6 +323,9 @@ test("the selection is a group named by its label, or by a fuller name that repl
   const { rerender } = await renderXiv(picks())
   const group = page.getByRole("group")
   await expect.element(group).toHaveAccessibleName("1/5 Selected")
+  await expect
+    .element(page.getByText("1/5 Selected"))
+    .not.toHaveAttribute("aria-hidden")
   await rerender(picks("Duties selected, 1 of 5"))
   await expect.element(group).toHaveAccessibleName("Duties selected, 1 of 5")
   await expect
@@ -279,40 +334,58 @@ test("the selection is a group named by its label, or by a fuller name that repl
 })
 
 test("the settings bar lights the languages you search in, E unless told", async () => {
-  const lit = (container: HTMLElement) =>
-    [...container.querySelectorAll("[data-active]")].map(
-      (letter) => letter.textContent
-    )
-  const { container, rerender } = await renderXiv(<DutyFinderSettings />)
-  expect(container.textContent).toBe("LanguageJEDF")
-  expect(lit(container)).toEqual(["E"])
+  const color = (text: string) =>
+    getComputedStyle(page.getByText(text, { exact: true }).element()).color
+  /* A lit letter is as bright as the word before it. */
+  const lit = (...letters: string[]) =>
+    letters.filter((letter) => color(letter) === color("Language"))
+  const { rerender } = await renderXiv(
+    <DutyFinderSettings>
+      <b>Settings</b>
+    </DutyFinderSettings>
+  )
+  expect(lit("J", "E", "D", "F")).toEqual(["E"])
+  await expect.element(page.getByText("Settings")).toBeVisible()
   await rerender(
     <DutyFinderSettings languages={["J", "E", "K"]} active={["K", "J"]} />
   )
-  expect(container.textContent).toBe("LanguageJEK")
-  expect(lit(container)).toEqual(["J", "K"])
+  expect(lit("J", "E", "K")).toEqual(["J", "K"])
+  await expect
+    .element(page.getByText("D", { exact: true }))
+    .not.toBeInTheDocument()
 })
 
 test("the round buttons and the stat keep what you give them", async () => {
   const onClick = vi.fn()
-  const { container } = await renderXiv(
+  await renderXiv(
     <>
-      <DutyFinderIconButton aria-label="Refresh" onClick={() => onClick()} />
+      <DutyFinderIconButton
+        aria-label="Refresh"
+        className="mine"
+        onClick={() => onClick()}
+      />
       <DutyFinderIconButton
         aria-label="Help"
+        className={({ disabled }) => (disabled ? "is-off" : "is-on")}
         disabled
         onClick={() => onClick()}
       />
       <DutyFinderStat label="Other Parties Recruiting">{0}</DutyFinderStat>
     </>
   )
-  await page.getByRole("button", { name: "Refresh" }).click()
-  await page.getByRole("button", { name: "Help" }).click({ force: true })
+  const refresh = page.getByRole("button", { name: "Refresh" })
+  const help = page.getByRole("button", { name: "Help" })
+  await refresh.click()
+  await help.click({ force: true })
+  await expect.element(refresh).toHaveClass("mine")
+  await expect.element(help).toHaveClass("is-off")
   expect(onClick).toHaveBeenCalledTimes(1)
-  expect(container).toHaveTextContent("Other Parties Recruiting0")
+  await expect.element(page.getByText("Other Parties Recruiting")).toBeVisible()
+  await expect.element(page.getByText("0", { exact: true })).toBeVisible()
 })
 
 test.each([
+  [undefined, 0],
   [0, 0],
   [1, 1],
   [2.9, 2],
@@ -320,7 +393,7 @@ test.each([
   [7, 3],
   [-1, 0],
   [NaN, 0],
-])("a difficulty of %d shows %d stars", async (stars, count) => {
+])("a difficulty of %s shows %d stars", async (stars, count) => {
   const { container } = await renderXiv(
     <DutyFinderDetailBanner stars={stars}>Banner</DutyFinderDetailBanner>
   )
@@ -339,24 +412,42 @@ test("the detail card names the duty and leaves out what it lacks", async () => 
   const card = (level?: React.ReactNode, amount?: React.ReactNode) => (
     <DutyFinderDetail aria-label="Details">
       <DutyFinderDetailClose onClick={() => onClose()} />
-      <DutyFinderDetailHeader level={level} emblem={amount}>
+      <DutyFinderDetailHeader
+        title="Header"
+        level={level}
+        emblem={amount === "" ? "" : <i title="Emblem" />}
+      >
         Expert
       </DutyFinderDetailHeader>
-      <DutyFinderDetailHeading icon={amount}>Reward</DutyFinderDetailHeading>
-      <DutyFinderRewardItem icon={<i title="gil" />}>
+      <DutyFinderDetailHeading icon={amount === "" ? "" : <i title="Bag" />}>
+        <span>Reward</span>
+      </DutyFinderDetailHeading>
+      <DutyFinderRewardItem title="Amount" icon={<i title="Gil" />}>
         {amount}
       </DutyFinderRewardItem>
     </DutyFinderDetail>
   )
   const { rerender } = await renderXiv(card(100, 0))
   const details = page.getByRole("region", { name: "Details" })
-  await expect.element(details).toHaveTextContent("0Lv. 100Expert0Reward0")
+  await expect.element(details.getByText("Lv. 100")).toBeVisible()
+  await expect.element(details.getByText("0", { exact: true })).toBeVisible()
+  await expect.element(details.getByTitle("Emblem")).toBeInTheDocument()
+  await expect.element(details.getByTitle("Bag")).toBeInTheDocument()
   await expect
     .element(page.getByRole("heading", { name: "Expert", level: 3 }))
     .toBeVisible()
+  /* The emblem's ring, the icon's disc and the box of the amount go with them. */
+  const ring = () => details.getByTitle("Header").element().querySelector("svg")
+  const reward = () => box(details.getByText("Reward")).left
+  const amountWidth = () => box(details.getByTitle("Amount")).width
+  const before = { reward: reward(), amount: amountWidth() }
+  expect(ring()).not.toBeNull()
   await rerender(card("", ""))
-  expect(details.element().textContent).toBe("ExpertReward")
-  await expect.element(page.getByTitle("gil")).toBeInTheDocument()
+  await expect.element(details.getByText(/Lv\./)).not.toBeInTheDocument()
+  expect(ring()).toBeNull()
+  expect(reward()).toBeLessThan(before.reward)
+  expect(amountWidth()).toBeLessThan(before.amount)
+  await expect.element(details.getByTitle("Gil")).toBeInTheDocument()
   await page.getByRole("button", { name: "Close" }).click()
   expect(onClose).toHaveBeenCalledTimes(1)
 })

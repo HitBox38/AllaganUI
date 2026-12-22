@@ -30,10 +30,11 @@ test("enemies are a list, each row with its gem, letter, name, HP and cast", asy
     .getByRole("list", { name: "Enemies" })
     .getByRole("listitem")
   await expect.element(rows).toHaveLength(2)
+  for (const row of [0, 1])
+    await expect.element(rows.nth(row)).not.toHaveAttribute("aria-current")
   const first = rows.nth(0)
-  await expect
-    .element(first)
-    .toHaveTextContent("AStaff of ElderingSearing Chain")
+  for (const text of ["A", "Staff of Eldering", "Searing Chain"])
+    await expect.element(first.getByText(text, { exact: true })).toBeVisible()
   await expect
     .element(first.getByRole("img", { name: "Top enmity" }))
     .toBeVisible()
@@ -43,7 +44,6 @@ test("enemies are a list, each row with its gem, letter, name, HP and cast", asy
   await expect
     .element(first.getByRole("meter", { name: "Searing Chain", exact: true }))
     .toHaveAttribute("aria-valuenow", "30")
-  await expect.element(first.getByText("Searing Chain")).toBeVisible()
 })
 
 test.each([
@@ -111,10 +111,15 @@ test("the targeted row is the current one and says so, and moving the target mov
   const [scylla, behemoth] = [0, 1].map((row) =>
     screen.getByRole("listitem").nth(row)
   )
+  /* The plate behind the targeted row is its only decoration. */
+  const plate = (row: typeof scylla) =>
+    row.element().querySelector("[aria-hidden]")
   await expect.element(scylla).toHaveAttribute("aria-current", "true")
   await expect.element(scylla).toHaveTextContent("Scylla, Current target")
+  expect(plate(scylla)).toBeVisible()
   await expect.element(behemoth).not.toHaveAttribute("aria-current")
   await expect.element(behemoth).toHaveTextContent("Behemoth")
+  expect(plate(behemoth)).toBeNull()
 
   await screen.rerender(list(1, "Cible actuelle"))
   await expect.element(scylla).not.toHaveAttribute("aria-current")
@@ -159,6 +164,8 @@ test("a cast without an action's name is named Cast and draws no label", async (
     await screen.rerender(cast(blank))
     await expect.element(meter).toHaveAccessibleName("Cast")
     expect(meter.element().textContent).toBe("")
+    /* No dark plate either, which the label brings with it. */
+    expect(meter.element().querySelector("[data-slot=meter-label]")).toBeNull()
   }
   await screen.rerender(cast(undefined, "Unknown action"))
   await expect.element(meter).toHaveAccessibleName("Unknown action")
@@ -202,12 +209,11 @@ test("className on a bar can be a function of its state", async () => {
     <>
       <EnemyListHp value={5} className={({ percent }) => `at-${percent}`} />
       <EnemyListCast value={50} className={({ percent }) => `at-${percent}`} />
+      <EnemyListHp aria-label="Adds" value={5} className="mine" />
     </>
   )
-  await expect
-    .element(screen.getByRole("meter", { name: "HP" }))
-    .toHaveClass("at-5", "row-start-2")
-  await expect
-    .element(screen.getByRole("meter", { name: "Cast" }))
-    .toHaveClass("at-50", "row-start-2")
+  const bar = (name: string) => screen.getByRole("meter", { name })
+  await expect.element(bar("HP")).toHaveClass("at-5")
+  await expect.element(bar("Cast")).toHaveClass("at-50")
+  await expect.element(bar("Adds")).toHaveClass("mine")
 })

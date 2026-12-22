@@ -14,7 +14,7 @@ import {
 import { filled } from "@/tests/support/gauge"
 import { renderXiv } from "@/tests/support/render"
 
-test("a nameplate reads level, name, letter and title, over its HP", async () => {
+test("a nameplate shows level, name, letter and title, over its HP", async () => {
   const screen = await renderXiv(
     <Nameplate kind="engaged">
       <NameplateRow>
@@ -27,7 +27,8 @@ test("a nameplate reads level, name, letter and title, over its HP", async () =>
       <NameplateHealth value={72} />
     </Nameplate>
   )
-  expect(screen.container.textContent).toBe("Lv3Lost LambA«Damp Toe»")
+  for (const text of ["Lv3", "Lost Lamb", "A", "«Damp Toe»"])
+    await expect.element(screen.getByText(text, { exact: true })).toBeVisible()
   await expect
     .element(screen.getByRole("meter", { name: "HP" }))
     .toHaveAttribute("aria-valuenow", "72")
@@ -100,18 +101,34 @@ test("two enemy marks each paint with a gradient of their own", async () => {
   ).toEqual(ids.map((id) => `url(#${id})`))
 })
 
-test("an empty level, title or letter draws nothing, and 0 counts as one", async () => {
-  const parts = (content: React.ReactNode) => (
+test("the sprout is drawn as something else than the enemy mark", async () => {
+  const { container } = await renderXiv(
     <>
-      <NameplateLevel>{content}</NameplateLevel>
-      <NameplateTitle>{content}</NameplateTitle>
-      <NameplateMarker>{content}</NameplateMarker>
+      <NameplateIcon icon="enemy" />
+      <NameplateIcon />
+      <NameplateIcon icon="sprout" />
     </>
   )
-  const screen = await renderXiv(parts(0))
-  expect(screen.container.textContent).toBe("Lv0«0»0")
+  const [enemy, unset, sprout] = Array.from(
+    container.querySelectorAll("svg"),
+    (mark) =>
+      Array.from(mark.querySelectorAll("path"), (path) =>
+        path.getAttribute("d")
+      )
+  )
+  expect(unset).toEqual(enemy)
+  expect(sprout).not.toEqual(enemy)
+})
+
+test.each([
+  ["level", NameplateLevel, "Lv0"],
+  ["title", NameplateTitle, "«0»"],
+  ["letter", NameplateMarker, "0"],
+])("an empty %s draws nothing, and 0 counts as one", async (_, Part, drawn) => {
+  const screen = await renderXiv(<Part>{0}</Part>)
+  expect(screen.container.textContent).toBe(drawn)
   for (const blank of [undefined, null, false, "", ["", null]]) {
-    await screen.rerender(parts(blank))
+    await screen.rerender(<Part>{blank}</Part>)
     expect(screen.container).toBeEmptyDOMElement()
   }
 })
@@ -140,5 +157,8 @@ test("className on the HP bar can be a function of its state", async () => {
   const screen = await renderXiv(
     <NameplateHealth value={5} className={({ percent }) => `at-${percent}`} />
   )
-  await expect.element(screen.getByRole("meter")).toHaveClass("at-5", "mt-1")
+  const meter = screen.getByRole("meter")
+  await expect.element(meter).toHaveClass("at-5")
+  await screen.rerender(<NameplateHealth value={5} className="mine" />)
+  await expect.element(meter).toHaveClass("mine")
 })

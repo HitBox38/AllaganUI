@@ -22,10 +22,11 @@ import { renderXiv } from "@/tests/support/render"
 
 type Props = Partial<React.ComponentProps<typeof ContextMenu>> & {
   trigger?: Partial<React.ComponentProps<typeof ContextMenuTrigger>>
+  content?: Partial<React.ComponentProps<typeof ContextMenuContent>>
 }
 
 /* A character to right-click, with a menu of the given rows. */
-function Player({ children, trigger, ...props }: Props) {
+function Player({ children, trigger, content, ...props }: Props) {
   return (
     <ContextMenu {...props}>
       <ContextMenuTrigger
@@ -37,7 +38,7 @@ function Player({ children, trigger, ...props }: Props) {
       >
         Square Enix
       </ContextMenuTrigger>
-      <ContextMenuContent aria-label="Commands">
+      <ContextMenuContent aria-label="Commands" {...content}>
         {(children as React.ReactNode) ?? (
           <>
             <ContextMenuItem>Examine</ContextMenuItem>
@@ -251,6 +252,12 @@ test("Right opens a submenu, Left and Escape go back, and a choice closes both",
     await userEvent.keyboard("{ArrowRight}")
     await expect.element(item("Attack")).toHaveFocus()
     await expect.element(mark).toHaveAttribute("aria-expanded", "true")
+    /* Its first row stands level with the row that opened it. */
+    const [row, list] = [mark, page.getByRole("menu", { name: "Mark" })].map(
+      (part) => part.element().getBoundingClientRect()
+    )
+    expect(list.left - row.right).toBeCloseTo(2, 0)
+    expect(list.top - row.top).toBeCloseTo(-6, 0)
     await userEvent.keyboard(back)
     await expect.element(item("Attack")).not.toBeInTheDocument()
     await expect.element(mark).toHaveFocus()
@@ -321,17 +328,81 @@ test("rows take content from their state and keep their own mark", async () => {
   expect(item("Less").element().querySelector("svg")).toBeVisible()
 })
 
-test("inset lines a row up with the checkbox rows", async () => {
+test("a destructive command stands out in red", async () => {
   await renderXiv(
     <Player defaultOpen>
-      <ContextMenuCheckboxItem>Title</ContextMenuCheckboxItem>
-      <ContextMenuItem inset>Emote</ContextMenuItem>
-      <ContextMenuItem>Follow</ContextMenuItem>
+      <ContextMenuItem>Examine</ContextMenuItem>
+      <ContextMenuItem variant="default">Trade</ContextMenuItem>
+      <ContextMenuItem variant="destructive">Kick</ContextMenuItem>
     </Player>
   )
-  const indent = (row: Locator) => getComputedStyle(row.element()).paddingLeft
+  const color = (name: string) => getComputedStyle(item(name).element()).color
+  expect(color("Trade")).toBe(color("Examine"))
+  expect(color("Kick")).not.toBe(color("Examine"))
+})
+
+test("className, plain or from the state, and other props reach every part", async () => {
+  const part = (name: string) => ({
+    "data-testid": name,
+    className: () => name,
+  })
+  await renderXiv(
+    <Player defaultOpen trigger={{ className: "area" }} content={part("list")}>
+      <ContextMenuGroup {...part("group")}>
+        <ContextMenuLabel {...part("label")}>Social</ContextMenuLabel>
+        <ContextMenuItem {...part("item")}>
+          <ContextMenuShortcut data-testid="shortcut" className="shortcut">
+            [T]
+          </ContextMenuShortcut>
+        </ContextMenuItem>
+      </ContextMenuGroup>
+      <ContextMenuSeparator {...part("line")} />
+      <ContextMenuCheckboxItem {...part("checkbox")} />
+      <ContextMenuRadioGroup {...part("radios")}>
+        <ContextMenuRadioItem value="attack" {...part("radio")} />
+      </ContextMenuRadioGroup>
+      <ContextMenuSub defaultOpen>
+        <ContextMenuSubTrigger {...part("row")}>Mark</ContextMenuSubTrigger>
+        <ContextMenuSubContent {...part("submenu")} />
+      </ContextMenuSub>
+    </Player>
+  )
+  await expect.element(player).toHaveClass("area")
+  for (const name of [
+    "list",
+    "group",
+    "label",
+    "item",
+    "shortcut",
+    "line",
+    "checkbox",
+    "radios",
+    "radio",
+    "row",
+    "submenu",
+  ])
+    await expect.element(page.getByTestId(name)).toHaveClass(name)
+})
+
+const indent = (row: Locator) => getComputedStyle(row.element()).paddingLeft
+
+test("inset lines a row and a label up with the checkbox rows", async () => {
+  await renderXiv(
+    <Player defaultOpen>
+      <ContextMenuGroup>
+        <ContextMenuLabel inset>Social</ContextMenuLabel>
+        <ContextMenuCheckboxItem>Title</ContextMenuCheckboxItem>
+        <ContextMenuItem inset>Emote</ContextMenuItem>
+        <ContextMenuItem>Follow</ContextMenuItem>
+      </ContextMenuGroup>
+      <ContextMenuSub>
+        <ContextMenuSubTrigger inset>Mark</ContextMenuSubTrigger>
+      </ContextMenuSub>
+    </Player>
+  )
   const title = indent(page.getByRole("menuitemcheckbox"))
-  expect(indent(item("Emote"))).toBe(title)
+  for (const row of [page.getByText("Social"), item("Emote"), item("Mark")])
+    expect(indent(row)).toBe(title)
   expect(indent(item("Follow"))).not.toBe(title)
 })
 
@@ -343,6 +414,5 @@ test("known bug: inset={false} indents a row", async () => {
       <ContextMenuItem inset={false}>Follow</ContextMenuItem>
     </Player>
   )
-  const indent = (row: Locator) => getComputedStyle(row.element()).paddingLeft
   expect(indent(item("Follow"))).toBe(indent(item("Emote")))
 })

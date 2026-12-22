@@ -1,5 +1,12 @@
+import {
+  CircleCheckIcon,
+  InfoIcon,
+  Loader2Icon,
+  OctagonXIcon,
+  TriangleAlertIcon,
+} from "lucide-react"
 import * as React from "react"
-import { beforeEach, expect, test, vi } from "vitest"
+import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 
 import {
@@ -27,6 +34,9 @@ const top = (name: string) => notice(name).element().getBoundingClientRect().top
 beforeEach(() =>
   userEvent.hover(document.documentElement, { position: { x: 1, y: 1 } })
 )
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 /* A Toaster of its own, so notices don't leak into the next test. */
 async function renderToaster(props?: React.ComponentProps<typeof Toaster>) {
@@ -52,30 +62,49 @@ test("toast() shows a notice named and described by its text, beside the page", 
   await expect.element(notice(NOTICE)).not.toBeInTheDocument()
 })
 
-test("a notice leaves by itself once its time is up", async () => {
+test("a notice stays for its duration, then leaves by itself", async () => {
   const onDismiss = vi.fn()
   const toaster = await renderToaster()
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] })
   toaster(NOTICE, {
     duration: 200,
     onDismiss: ({ reason }) => onDismiss(reason),
   })
-  await expect.element(notice(NOTICE)).toBeVisible()
-  await expect.element(notice(NOTICE)).not.toBeInTheDocument()
+  /* Vitest moves a faked clock while it waits, so it shows by the next frame without waiting. */
+  await new Promise(requestAnimationFrame)
+  vi.advanceTimersByTime(199)
+  expect(notice(NOTICE).element()).toBeVisible()
+  expect(onDismiss).not.toHaveBeenCalled()
+  vi.advanceTimersByTime(1)
   expect(onDismiss.mock.calls).toEqual([["timeout"]])
+  await expect.element(notice(NOTICE)).not.toBeInTheDocument()
 })
 
 const icon = (name: string) =>
   notice(name).element().querySelector("[data-slot=toast-icon] svg")
 
-test("each type has an icon of its own, which screen readers skip", async () => {
-  const toaster = await renderToaster({ maxVisible: 9 })
-  const types = ["success", "info", "warning", "error", "loading"] as const
-  for (const type of types) toaster(type, { ...STAYS, type })
-  await expect.element(notice("loading")).toBeVisible()
-  const icons = types.map((type) => icon(type)!)
-  expect(new Set(icons.map((svg) => svg.innerHTML)).size).toBe(types.length)
-  for (const svg of icons) expect(svg).toHaveAttribute("aria-hidden", "true")
-})
+const ICONS = {
+  success: CircleCheckIcon,
+  info: InfoIcon,
+  warning: TriangleAlertIcon,
+  error: OctagonXIcon,
+  loading: Loader2Icon,
+}
+
+test.each(Object.entries(ICONS))(
+  "a notice of the type %s has that type's icon, which screen readers skip",
+  async (type, Icon) => {
+    const toaster = await renderToaster({
+      children: <Icon data-testid="wanted" />,
+    })
+    toaster(NOTICE, { ...STAYS, type: type as keyof typeof ICONS })
+    await expect.element(notice(NOTICE)).toBeVisible()
+    expect(icon(NOTICE)!.innerHTML).toBe(
+      page.getByTestId("wanted").element().innerHTML
+    )
+    expect(icon(NOTICE)).toHaveAttribute("aria-hidden", "true")
+  }
+)
 
 test.each(["default", "quest", "__proto__", "toString"])(
   "the type %j has no icon",
@@ -174,8 +203,10 @@ test.each([
   await expect
     .poll(() => Math.sign(top("Older") - top("Newer")))
     .toBe(direction)
-  /* The stack hangs from its own half of the screen. */
+  /* The stack hangs in its own half of the screen, clear of the edge. */
   expect(Math.sign(innerHeight / 2 - top("Newer"))).toBe(direction)
+  const { bottom } = notice("Newer").element().getBoundingClientRect()
+  expect(Math.min(top("Newer"), innerHeight - bottom)).toBeGreaterThan(50)
 })
 
 test.each([
@@ -263,10 +294,10 @@ test("className as a string or a function, and ref reach the parts", async () =>
     </ToastRegion>
   )
   toaster.error(NOTICE, { ...STAYS, action: { label: "Retry" } })
-  await expect.element(notice(NOTICE)).toHaveClass("is-error", "group/toast")
-  await expect.element(region).toHaveClass("mine", "fixed")
+  await expect.element(notice(NOTICE)).toHaveClass("is-error")
+  await expect.element(region).toHaveClass("mine")
   await expect
     .element(notice(NOTICE).getByRole("button", { name: "Retry" }))
-    .toHaveClass("mine", "shrink-0")
+    .toHaveClass("mine")
   expect(ref.current).toBe(notice(NOTICE).element())
 })

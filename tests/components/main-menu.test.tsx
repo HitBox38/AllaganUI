@@ -133,27 +133,68 @@ test.each<[string, Props]>([
   await expect.element(menu("Duty")).not.toBeInTheDocument()
 })
 
-test("each of the seven emblems is its own drawing, hidden from screen readers", async () => {
-  const names: MainMenuIconName[] = [
-    "character",
-    "duty",
-    "logs",
-    "travel",
-    "party",
-    "social",
-    "system",
-  ]
+type Point = [x: number, y: number]
+
+/* A point each emblem paints and one it leaves clear, on its 24 by 24 grid. No other emblem does both. */
+const PICTURES: Record<MainMenuIconName, [painted: Point, clear: Point]> = {
+  character: [
+    [3, 14],
+    [20, 10],
+  ],
+  duty: [
+    [9, 19],
+    [4, 11],
+  ],
+  logs: [
+    [21.6, 11.6],
+    [2, 2],
+  ],
+  travel: [
+    [18, 4.4],
+    [2, 2],
+  ],
+  party: [
+    [6.8, 20],
+    [2, 2],
+  ],
+  social: [
+    [7, 5],
+    [6, 18],
+  ],
+  system: [
+    [21.2, 7.6],
+    [2, 2],
+  ],
+}
+
+test("each of the seven emblems is its own picture, hidden from screen readers", async () => {
+  const names = Object.keys(PICTURES) as MainMenuIconName[]
   const screen = await renderXiv(
-    names.map((name) => <MainMenuIcon key={name} name={name} />)
+    names.map((name) => (
+      <MainMenuIcon
+        key={name}
+        name={name}
+        data-testid={name}
+        style={{ width: 120, height: 120, pointerEvents: "auto" }}
+      />
+    ))
   )
-  const icons = [...screen.container.querySelectorAll("svg")]
-  const drawings = icons.map((icon) => icon.querySelector("g")!.innerHTML)
-  expect(drawings).not.toContain("")
-  expect(new Set(drawings).size).toBe(7)
-  expect(icons.map((icon) => icon.ariaHidden)).toEqual(names.map(() => "true"))
+  const drawn = names.map((name) => {
+    const icon = screen.getByTestId(name)
+    expect(icon.element().ariaHidden).toBe("true")
+    const { left, top } = icon.element().getBoundingClientRect()
+    const paints = ([x, y]: Point) => {
+      const hit = document.elementFromPoint(left + x * 5, top + y * 5)
+      return hit !== icon.element() && icon.element().contains(hit)
+    }
+    return names.filter(
+      (other) => paints(PICTURES[other][0]) && !paints(PICTURES[other][1])
+    )
+  })
+  expect(drawn).toEqual(names.map((name) => [name]))
 })
 
-test("two emblems on a page each keep their own gold", async () => {
+test("two emblems on a page each paint with their own gold", async () => {
   const screen = await renderXiv(
     <>
       <MainMenuIcon name="duty" />
@@ -161,11 +202,32 @@ test("two emblems on a page each keep their own gold", async () => {
     </>
   )
   const golds = [...screen.container.querySelectorAll("svg")].map((icon) => {
-    const id = icon.querySelector("linearGradient")!.id
-    expect(icon.querySelector("g")).toHaveAttribute("fill", `url(#${id})`)
-    return id
+    const own = [...icon.querySelectorAll("[id]")].map(({ id }) => id)
+    const used = icon.innerHTML.matchAll(/url\(#([^)]+)\)/g)
+    expect(new Set(own)).toEqual(new Set([...used].map(([, id]) => id)))
+    return own
   })
-  expect(new Set(golds).size).toBe(2)
+  expect(golds[0]).not.toEqual(golds[1])
+})
+
+test("a button comes in three sizes, the middle one by default", async () => {
+  await renderXiv(
+    <MainMenu>
+      {([undefined, "sm", "default", "lg"] as const).map((size) => (
+        <DropdownMenu key={size ?? "none"}>
+          <MainMenuButton aria-label={size ?? "none"} size={size} />
+        </DropdownMenu>
+      ))}
+    </MainMenu>
+  )
+  const width = (name: string) =>
+    page
+      .getByRole("button", { name, exact: true })
+      .element()
+      .getBoundingClientRect().width
+  expect(width("none")).toBe(width("default"))
+  expect(width("sm")).toBeLessThan(width("default"))
+  expect(width("lg")).toBeGreaterThan(width("default"))
 })
 
 test("className as a string or a function reaches the row and its buttons", async () => {
@@ -178,6 +240,6 @@ test("className as a string or a function reaches the row and its buttons", asyn
       }}
     />
   )
-  await expect.element(page.getByRole("toolbar")).toHaveClass("row", "flex")
-  await expect.element(button("Duty")).toHaveClass("is-off", "inline-grid")
+  await expect.element(page.getByRole("toolbar")).toHaveClass("row")
+  await expect.element(button("Duty")).toHaveClass("is-off")
 })

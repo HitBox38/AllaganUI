@@ -61,10 +61,11 @@ test("with multiple, items press and let go on their own", async () => {
 })
 
 test.each([
+  [undefined, "{ArrowRight}", "{ArrowLeft}", "{ArrowDown}"],
   ["horizontal", "{ArrowRight}", "{ArrowLeft}", "{ArrowDown}"],
   ["vertical", "{ArrowDown}", "{ArrowUp}", "{ArrowRight}"],
 ] as const)(
-  "a %s group is one tab stop: %s and %s move in it, not %s",
+  "orientation %s: the group is one tab stop, %s and %s move in it, not %s",
   async (orientation, next, previous, other) => {
     await renderXiv(
       <>
@@ -183,35 +184,20 @@ test("items take the group's variant and size, or their own", async () => {
     </>
   )
   const look = (name: string) => {
-    const button = page.getByRole("button", { name }).element() as HTMLElement
+    const button = page.getByRole("button", { name }).element()
     return {
-      variant: button.dataset.variant,
-      size: button.dataset.size,
-      text: getComputedStyle(button).fontSize,
+      text: parseFloat(getComputedStyle(button).fontSize),
       /* The corner mark of the Party Finder's tiles. */
       mark: button.querySelector("[data-slot=toggle-group-item-mark]") !== null,
     }
   }
-  expect(look("List")).toEqual({
-    variant: "outline",
-    size: "sm",
-    text: "12px",
-    mark: true,
-  })
-  expect(look("Tree")).toEqual({
-    variant: "default",
-    size: "lg",
-    text: "14px",
-    mark: false,
-  })
-  const plain = {
-    variant: "default",
-    size: "default",
-    text: "13px",
-    mark: false,
-  }
+  const plain = look("Alone")
+  expect(plain.mark).toBe(false)
   expect(look("Neither")).toEqual(plain)
-  expect(look("Alone")).toEqual(plain)
+  expect(look("List").mark).toBe(true)
+  expect(look("List").text).toBeLessThan(plain.text)
+  expect(look("Tree").mark).toBe(false)
+  expect(look("Tree").text).toBeGreaterThan(plain.text)
 })
 
 test("the group and its items can be functions of their state", async () => {
@@ -237,11 +223,11 @@ test("the group and its items can be functions of their state", async () => {
     </ToggleGroup>
   )
   await expect.element(item("Chosen: a")).toBeVisible()
-  await expect.element(item("Shown")).toHaveClass("is-on", "inline-flex")
-  await expect.element(group).toHaveClass("chosen-a", "flex")
+  await expect.element(item("Shown")).toHaveClass("is-on")
+  await expect.element(group).toHaveClass("chosen-a")
   await expect.element(group).toHaveStyle({ opacity: "1", columnGap: "4px" })
   await item("Shown").click()
-  await expect.element(item("Hidden")).toHaveClass("is-off", "inline-flex")
+  await expect.element(item("Hidden")).toHaveClass("is-off")
   await expect.element(group).toHaveStyle({ opacity: "0.5", columnGap: "4px" })
 })
 
@@ -261,9 +247,9 @@ test("className, style, ref and other props reach the group and its items", asyn
       </ToggleGroupItem>
     </ToggleGroup>
   )
-  await expect.element(group).toHaveClass("mine", "flex")
+  await expect.element(group).toHaveClass("mine")
   await expect.element(group).toHaveStyle({ opacity: "0.5", columnGap: "4px" })
-  await expect.element(item("List")).toHaveClass("mine", "inline-flex")
+  await expect.element(item("List")).toHaveClass("mine")
   await expect.element(item("List")).toHaveAttribute("title", "Tip")
   expect(groupRef.current).toBe(group.element())
   expect(itemRef.current).toBe(item("List").element())

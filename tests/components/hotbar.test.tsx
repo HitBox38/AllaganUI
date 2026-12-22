@@ -12,6 +12,7 @@ import {
   Hotbar,
   HotbarCycle,
   HotbarLock,
+  HotbarNumber,
   HotbarSlot,
   HotbarSlots,
   type HotbarLayout,
@@ -139,7 +140,8 @@ test("a disabled bar still takes the arrows, and ignores every press", async () 
   expect(onCycle).not.toHaveBeenCalled()
 })
 
-test.each<[string, number, number, "horizontal" | "vertical"]>([
+test.each<[string | undefined, number, number, "horizontal" | "vertical"]>([
+  [undefined, 12, 1, "horizontal"],
   ["12x1", 12, 1, "horizontal"],
   ["6x2", 6, 2, "horizontal"],
   ["4x3", 4, 3, "horizontal"],
@@ -175,6 +177,35 @@ test.each<[string, number, number, "horizontal" | "vertical"]>([
   }
 )
 
+/* Whether a drawing paints a point, given as a share of its width and height. */
+function paints(drawing: Element, x: number, y: number) {
+  const { left, top, width, height } = drawing.getBoundingClientRect()
+  const hit = document.elementFromPoint(left + width * x, top + height * y)
+  return hit !== drawing && drawing.contains(hit)
+}
+
+test("an arrow points up over the number, and one points down under it", async () => {
+  await renderXiv(<Bar onCycle={() => {}} />)
+  const [up, number, down] = [
+    button("Cycle hotbar up"),
+    page.getByText("10", { exact: true }),
+    button("Cycle hotbar down"),
+  ].map((part) => part.element())
+  const top = (part: Element) => part.getBoundingClientRect().top
+  expect(top(up)).toBeLessThan(top(number))
+  expect(top(number)).toBeLessThan(top(down))
+  /* An arrow is open at the middle of the side it points away from. */
+  const open = (part: Element) => {
+    const drawing = part.querySelector("svg")!
+    return {
+      top: !paints(drawing, 0.5, 0.05),
+      bottom: !paints(drawing, 0.5, 0.95),
+    }
+  }
+  expect(open(up)).toEqual({ top: false, bottom: true })
+  expect(open(down)).toEqual({ top: true, bottom: false })
+})
+
 test("the cycle arrows say which way, and are off without onCycle", async () => {
   const onCycle = vi.fn()
   const screen = await renderXiv(<Bar onCycle={onCycle} />)
@@ -199,9 +230,19 @@ test("the padlock locks by click or key, tells you, and takes your own name", as
     </Hotbar>
   )
   const lock = button("Lock hotbar")
+  /* The shackle's top is always there; open, its left leg stands clear of the body. */
+  const shackle = () => {
+    const drawing = lock.element().querySelector("svg")!
+    return {
+      top: paints(drawing, 0.5, 0.6 / 18),
+      leg: paints(drawing, 3.4 / 14, 6 / 18),
+    }
+  }
   await expect.element(lock).toHaveAttribute("aria-pressed", "false")
+  expect(shackle()).toEqual({ top: true, leg: false })
   await lock.click()
   await expect.element(lock).toHaveAttribute("aria-pressed", "true")
+  expect(shackle()).toEqual({ top: true, leg: true })
   await userEvent.keyboard(" ")
   await expect.element(lock).toHaveAttribute("aria-pressed", "false")
   await userEvent.keyboard("{Enter}")
@@ -215,26 +256,98 @@ test("the padlock locks by click or key, tells you, and takes your own name", as
     .toHaveAttribute("aria-pressed", "true")
 })
 
-test("keyboard focus brings a slot that is partly out of sight fully into view", async () => {
-  const onFocus = vi.fn()
-  const screen = await renderXiv(
-    <div className="w-[4.5rem] overflow-x-auto" data-testid="pan">
-      <Hotbar aria-label="Bar" onFocus={() => onFocus()}>
-        <HotbarSlots className="pt-0">
-          <HotbarSlot aria-label="One" />
-          <HotbarSlot aria-label="Two" />
-        </HotbarSlots>
-      </Hotbar>
-    </div>
+test.each([
+  ["hotbar", Hotbar, HotbarSlot],
+  [
+    "cross hotbar",
+    CrossHotbar,
+    (props: React.ComponentProps<typeof HotbarSlot>) => (
+      <CrossHotbarSlot position="up" className="relative left-0" {...props} />
+    ),
+  ],
+])(
+  "on a %s keyboard focus brings a slot fully into view, and pointer focus moves nothing",
+  async (_, Root, Slot) => {
+    const onFocus = vi.fn()
+    const screen = await renderXiv(
+      <div className="w-[4.5rem] overflow-x-auto" data-testid="pan">
+        <Root aria-label="Bar" onFocus={() => onFocus()}>
+          <div className="flex gap-1">
+            <Slot aria-label="One" />
+            <Slot aria-label="Two" />
+          </div>
+        </Root>
+      </div>
+    )
+    const pan = screen.getByTestId("pan").element()
+    const two = button("Two").element()
+    const hidden = () =>
+      two.getBoundingClientRect().right - pan.getBoundingClientRect().right
+    await button("One").click()
+    two.focus({ preventScroll: true })
+    await expect.element(button("Two")).toHaveFocus()
+    expect(pan.scrollLeft).toBe(0)
+    expect(hidden()).toBeGreaterThan(1)
+
+    await userEvent.keyboard("{ArrowLeft}")
+    await expect.element(button("One")).toHaveFocus()
+    await walk([["{ArrowRight}", "Two"]])
+    await expect.poll(hidden).toBeLessThanOrEqual(0.5)
+    expect(onFocus).toHaveBeenCalledTimes(4)
+  }
+)
+
+test("a slot is large unless you say otherwise", async () => {
+  await renderXiv(
+    <Hotbar aria-label="Bar">
+      <HotbarSlot aria-label="Plain" />
+      <HotbarSlot aria-label="Large" size="lg" />
+      <HotbarSlot aria-label="Small" size="sm" />
+    </Hotbar>
   )
-  const pan = screen.getByTestId("pan").element()
-  await userEvent.tab()
-  await walk([["{ArrowRight}", "Two"]])
-  const right = (element: Element) => element.getBoundingClientRect().right
-  await expect
-    .poll(() => right(button("Two").element()) - right(pan))
-    .toBeLessThanOrEqual(0.5)
-  expect(onFocus).toHaveBeenCalledTimes(2)
+  const width = (name: string) =>
+    button(name).element().getBoundingClientRect().width
+  expect(width("Plain")).toBe(width("Large"))
+  expect(width("Small")).toBeLessThan(width("Large"))
+})
+
+test("className and other props reach every part of both bars", async () => {
+  const part = (name: string) => ({ "data-testid": name, className: name })
+  await renderXiv(
+    <>
+      <Hotbar aria-label="Bar">
+        <HotbarCycle {...part("cycle")}>1</HotbarCycle>
+        <HotbarNumber {...part("number")}>2</HotbarNumber>
+        <HotbarSlots {...part("slots")}>
+          <HotbarSlot {...part("slot")} />
+        </HotbarSlots>
+        <HotbarLock {...part("lock")} />
+      </Hotbar>
+      <CrossHotbar aria-label="Cross" {...part("cross")}>
+        <CrossHotbarSide label="L2" {...part("side")}>
+          <CrossHotbarCluster {...part("cluster")}>
+            <CrossHotbarSlot position="up" {...part("cross-slot")} />
+          </CrossHotbarCluster>
+        </CrossHotbarSide>
+        <CrossHotbarDivider {...part("divider")} />
+        <CrossHotbarSet set={2} {...part("set")} />
+      </CrossHotbar>
+    </>
+  )
+  for (const name of [
+    "cycle",
+    "number",
+    "slots",
+    "slot",
+    "lock",
+    "cross",
+    "side",
+    "cluster",
+    "cross-slot",
+    "divider",
+    "set",
+  ])
+    await expect.element(page.getByTestId(name)).toHaveClass(name)
 })
 
 test("your own className and style join the bar's, as values or functions of its state", async () => {
@@ -250,10 +363,10 @@ test("your own className and style join the bar's, as values or functions of its
     </>
   )
   const a = page.getByRole("toolbar", { name: "A" })
-  await expect.element(a).toHaveClass("mine", "inline-flex")
+  await expect.element(a).toHaveClass("mine")
   await expect.element(a).toHaveStyle({ opacity: "0.5" })
   const b = page.getByRole("toolbar", { name: "B" })
-  await expect.element(b).toHaveClass("is-off", "inline-flex")
+  await expect.element(b).toHaveClass("is-off")
   await expect.element(b).toHaveStyle({ opacity: "0.25" })
 })
 
@@ -302,6 +415,10 @@ test("arrows cross both halves of a cross hotbar, past what is off", async () =>
   await renderXiv(<Cross use={use} />)
   const half = page.getByRole("group", { name: "L2 half" })
   await expect.element(half.getByText("L2")).toBeVisible()
+  /* The half's own name says it already. */
+  await expect
+    .element(half.getByText("L2"))
+    .toHaveAttribute("aria-hidden", "true")
   await userEvent.tab()
   await expect.element(button("L2 up")).toHaveFocus()
   await walk([
@@ -332,16 +449,28 @@ test("a half's slots can be a function of its state", async () => {
 })
 
 test.each<
-  [string, Partial<React.ComponentProps<typeof CrossHotbarSet>>, string, number]
+  [string, Partial<React.ComponentProps<typeof CrossHotbarSet>>, string, string]
 >([
-  ["Set and R1 unless told", {}, "Set2R1", 2],
-  ["your own words", { children: "Kreuz", button: "RB" }, "Kreuz2RB", 2],
-  ["a button called 0", { button: 0 }, "Set20", 2],
-  ["no button", { button: null }, "Set2", 1],
-  ["a blank button", { button: ["", false] }, "Set2", 1],
-])("the set number shows %s", async (_, props, text, boxes) => {
-  const { container } = await renderXiv(<CrossHotbarSet set={2} {...props} />)
-  expect(container.textContent).toBe(text)
-  /* The pill is a box of its own, so a blank one has to go with its text. */
-  expect(container.querySelectorAll("[data-slot] > span")).toHaveLength(boxes)
+  ["Set and R1 unless told", {}, "Set", "R1"],
+  ["your own words", { children: "Kreuz", button: "RB" }, "Kreuz", "RB"],
+  ["a button called 0", { button: 0 }, "Set", "0"],
+])("the set number shows %s", async (_, props, label, pill) => {
+  const screen = await renderXiv(<CrossHotbarSet set={2} {...props} />)
+  for (const text of [label, "2", pill])
+    await expect.element(screen.getByText(text, { exact: true })).toBeVisible()
+})
+
+test.each<[string, React.ReactNode]>([
+  ["no button", null],
+  ["a blank button", ["", false]],
+])("the set number with %s draws no pill", async (_, blank) => {
+  const set = (pill?: React.ReactNode) => (
+    <CrossHotbarSet set={2} button={pill} />
+  )
+  const { container, rerender } = await renderXiv(set())
+  /* The pill is for the eye only. */
+  const pill = () => container.querySelector("[aria-hidden=true]")
+  expect(pill()).toBeVisible()
+  await rerender(set(blank))
+  expect(pill()).toBeNull()
 })

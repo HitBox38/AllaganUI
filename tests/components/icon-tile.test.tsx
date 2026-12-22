@@ -124,8 +124,8 @@ test("style, className, ref and other props reach the tile", async () => {
     </>
   )
   const fire = screen.getByRole("img", { name: "Fire" })
-  await expect.element(fire).toHaveClass("size-10", "inline-grid")
-  await expect.element(fire).not.toHaveClass("size-full")
+  await expect.element(fire).toHaveClass("size-10")
+  await expect.element(fire).toHaveStyle({ width: "40px", height: "40px" })
   await expect.element(fire).toHaveStyle({ opacity: "0.5" })
   expect(ref.current).toBe(fire.element())
   expect(paint(fire.element())).toContain("linear-gradient")

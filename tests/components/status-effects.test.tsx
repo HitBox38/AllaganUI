@@ -75,14 +75,14 @@ test("your own description comes before the dispellable one, in your own words",
 })
 
 test("an effect about to wear off has a white edge, steady where motion is reduced", async () => {
-  const effect = (expiring: boolean) => (
+  const effect = (expiring?: boolean) => (
     <StatusEffects>
       <StatusEffect expiring={expiring}>
         <StatusEffectIcon />
       </StatusEffect>
     </StatusEffects>
   )
-  const screen = await renderXiv(effect(false))
+  const screen = await renderXiv(effect())
   const edge = () =>
     getComputedStyle(screen.container.querySelector("li svg")!).opacity
   expect(edge()).toBe("0")
@@ -104,14 +104,20 @@ test("an icon takes its effect's shape: a buff unless told, a debuff on red what
     const item = screen.getByRole("listitem", { name, exact: true }).element()
     const shield = item.querySelector("[data-slot=status-effect-icon]")!
     const tile = item.querySelector("[data-slot=icon-tile]")!
+    const edge = item.querySelector("polygon")!
     return {
       shape: getComputedStyle(shield).clipPath,
       art: getComputedStyle(tile).backgroundImage,
+      edge: edge.getAttribute("points")!,
     }
   }
   /* A buff's shield peaks in the middle of its top edge, a debuff's at its foot. */
   expect(drawn("Buff").shape).toContain("50% 0")
   expect(drawn("Debuff").shape).toContain("50% 100%")
+  /* The edge that flashes follows the same outline. */
+  const corners = (points: string) => points.match(/[\d.]+/g)
+  for (const { shape, edge } of [drawn("Buff"), drawn("Debuff")])
+    expect(corners(edge)).toEqual(corners(shape))
   const red = "rgb(182, 85, 85)"
   expect(drawn("Debuff").art).toContain(red)
   expect(drawn("Buff").art).not.toContain(red)
@@ -124,7 +130,7 @@ test("the art can be an icon element, an icon component, your own, or both toget
         <StatusEffectIcon icon={<ShieldIcon />} />
       </StatusEffect>
       <StatusEffect aria-label="Component">
-        <StatusEffectIcon icon={ShieldIcon} />
+        <StatusEffectIcon icon={ShieldIcon} tone="steel" />
       </StatusEffect>
       <StatusEffect aria-label="Own">
         <StatusEffectIcon>VI</StatusEffectIcon>
@@ -138,6 +144,15 @@ test("the art can be an icon element, an icon component, your own, or both toget
     const item = screen.getByRole("listitem", { name }).element()
     return [item.querySelectorAll(".lucide-shield").length, item.textContent]
   }
+  /* An icon without a tone is steel. */
+  const tile = (name: string) =>
+    getComputedStyle(
+      screen
+        .getByRole("listitem", { name })
+        .element()
+        .querySelector("[data-slot=icon-tile]")!
+    ).backgroundImage
+  expect(tile("Element")).toBe(tile("Component"))
   expect(art("Element")).toEqual([1, ""])
   expect(art("Component")).toEqual([1, ""])
   expect(art("Own")).toEqual([0, "VI"])

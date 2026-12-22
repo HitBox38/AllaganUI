@@ -181,7 +181,7 @@ test("className as a string or a function, ref and other props reach the tooltip
       content={{ ref, className: "mine", title: "Tip" }}
     />
   )
-  await expect.element(tooltip).toHaveClass("mine", "xiv-motion-popup")
+  await expect.element(tooltip).toHaveClass("mine")
   await expect.element(tooltip).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(tooltip.element())
   await screen.rerender(
@@ -190,5 +190,7 @@ test("className as a string or a function, ref and other props reach the tooltip
       content={{ className: ({ open }) => (open ? "is-open" : "is-shut") }}
     />
   )
-  await expect.element(tooltip).toHaveClass("is-open", "xiv-motion-popup")
+  await expect.element(tooltip).toHaveClass("is-open")
+  /* It is still drawn as the label. */
+  await expect.element(tooltip).toHaveStyle({ color: "rgb(255, 255, 255)" })
 })

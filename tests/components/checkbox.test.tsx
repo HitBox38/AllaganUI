@@ -63,11 +63,15 @@ test("a disabled box can't be ticked or focused", async () => {
 
 const fill = (box: Element) => box.querySelector("[data-checkbox-fill]")
 
-test.each<[string, React.ReactNode]>([
+type Content = React.ComponentProps<typeof Checkbox>["children"]
+
+test.each<[string, Content]>([
   ["nothing", undefined],
   ["false", false],
   ["an empty string", ""],
   ["an empty fragment", <></>],
+  ["a function that returns nothing", () => null],
+  ["a function that returns an empty fragment", () => <></>],
 ])(
   "a ticked box given %s as content keeps its gold fill",
   async (_, content) => {
@@ -86,6 +90,9 @@ test("content of its own, plain or from the state, replaces the fill", async () 
       <Checkbox aria-label="Zero" defaultChecked>
         {0}
       </Checkbox>
+      <Checkbox aria-label="Drawing" defaultChecked>
+        <svg />
+      </Checkbox>
       <Checkbox aria-label="State">
         {({ checked }) => (checked ? "on" : "off")}
       </Checkbox>
@@ -94,6 +101,9 @@ test("content of its own, plain or from the state, replaces the fill", async () 
   const zero = screen.getByRole("checkbox", { name: "Zero" })
   await expect.element(zero).toHaveTextContent("0")
   expect(fill(zero.element())).toBeNull()
+  const drawing = screen.getByRole("checkbox", { name: "Drawing" }).element()
+  expect(drawing.querySelector("svg")).not.toBeNull()
+  expect(fill(drawing)).toBeNull()
 
   const state = screen.getByRole("checkbox", { name: "State" })
   await expect.element(state).toHaveTextContent("off")
@@ -114,10 +124,10 @@ test("className as a string or a function, ref and other props reach the box", a
     </>
   )
   const box = screen.getByRole("checkbox", { name: "A" })
-  await expect.element(box).toHaveClass("mine", "inline-grid")
+  await expect.element(box).toHaveClass("mine")
   await expect.element(box).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(box.element())
   await expect
     .element(screen.getByRole("checkbox", { name: "B" }))
-    .toHaveClass("is-on", "inline-grid")
+    .toHaveClass("is-on")
 })

@@ -268,9 +268,12 @@ test("a submenu opens beside its row, and Left goes back to it", async () => {
   await userEvent.keyboard("{ArrowRight}")
   await expect.element(item("Gladiator")).toHaveFocus()
   const submenu = page.getByRole("menu", { name: "Gear Sets" })
-  expect(submenu.element().getBoundingClientRect().left).toBeGreaterThan(
-    row.element().getBoundingClientRect().right
+  /* Its first row stands level with the row that opened it. */
+  const [parent, list] = [row, submenu].map((part) =>
+    part.element().getBoundingClientRect()
   )
+  expect(list.left - parent.right).toBeCloseTo(2, 0)
+  expect(list.top - parent.top).toBeCloseTo(-6, 0)
   await userEvent.keyboard("{ArrowLeft}")
   await expect.element(submenu).not.toBeInTheDocument()
   await expect.element(row).toHaveFocus()
@@ -337,6 +340,61 @@ test("rows take content from their state and keep their own mark", async () => {
   ).toBeVisible()
 })
 
+test("a destructive command stands out in red", async () => {
+  await renderXiv(
+    <Character root={{ defaultOpen: true }}>
+      <DropdownMenuItem>Currency</DropdownMenuItem>
+      <DropdownMenuItem variant="default">Inventory</DropdownMenuItem>
+      <DropdownMenuItem variant="destructive">Discard</DropdownMenuItem>
+    </Character>
+  )
+  const color = (name: string) => getComputedStyle(item(name).element()).color
+  expect(color("Inventory")).toBe(color("Currency"))
+  expect(color("Discard")).not.toBe(color("Currency"))
+})
+
+test("className, plain or from the state, and other props reach every part", async () => {
+  const part = (name: string) => ({
+    "data-testid": name,
+    className: () => name,
+  })
+  await renderXiv(
+    <Character root={{ defaultOpen: true }} content={part("list")}>
+      <DropdownMenuGroup {...part("group")}>
+        <DropdownMenuLabel {...part("label")}>Gear</DropdownMenuLabel>
+        <DropdownMenuItem {...part("item")}>
+          <DropdownMenuShortcut data-testid="shortcut" className="shortcut">
+            [B]
+          </DropdownMenuShortcut>
+        </DropdownMenuItem>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator {...part("line")} />
+      <DropdownMenuCheckboxItem {...part("checkbox")} />
+      <DropdownMenuRadioGroup {...part("radios")}>
+        <DropdownMenuRadioItem value="name" {...part("radio")} />
+      </DropdownMenuRadioGroup>
+      <DropdownMenuSub defaultOpen>
+        <DropdownMenuSubTrigger {...part("row")}>Sets</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent {...part("submenu")} />
+      </DropdownMenuSub>
+    </Character>
+  )
+  for (const name of [
+    "list",
+    "group",
+    "label",
+    "item",
+    "shortcut",
+    "line",
+    "checkbox",
+    "radios",
+    "radio",
+    "row",
+    "submenu",
+  ])
+    await expect.element(page.getByTestId(name)).toHaveClass(name)
+})
+
 const indent = (row: Locator) => getComputedStyle(row.element()).paddingLeft
 
 test("inset lines a row and a label up with the checkbox rows", async () => {
@@ -348,11 +406,15 @@ test("inset lines a row and a label up with the checkbox rows", async () => {
         <DropdownMenuItem inset>Inventory</DropdownMenuItem>
         <DropdownMenuItem>Currency</DropdownMenuItem>
       </DropdownMenuGroup>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger inset>Gear Sets</DropdownMenuSubTrigger>
+      </DropdownMenuSub>
     </Character>
   )
   const compact = indent(page.getByRole("menuitemcheckbox"))
   expect(indent(page.getByText("Gear"))).toBe(compact)
   expect(indent(item("Inventory"))).toBe(compact)
+  expect(indent(item("Gear Sets"))).toBe(compact)
   expect(indent(item("Currency"))).not.toBe(compact)
 })
 

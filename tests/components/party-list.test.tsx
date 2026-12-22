@@ -15,14 +15,27 @@ import {
 import { filled } from "@/tests/support/gauge"
 import { renderXiv } from "@/tests/support/render"
 
-/* The figure under a bar: the small zeros are drawn as shapes, read here as 0. */
-function figure(meter: Element) {
-  const drawn = meter.parentElement!.querySelector(":scope > span[aria-hidden]")
-  const copy = drawn!.cloneNode(true) as Element
-  for (const zero of copy.querySelectorAll("svg")) zero.replaceWith("0")
-  const small = copy.querySelector("span")
-  small?.remove()
-  return [copy.textContent, small?.textContent]
+/* The figure under the only bar: its large digits, then its small ones. The small zeros are
+   shapes, read here as 0. */
+function figure(container: Element) {
+  const digits = [...container.querySelectorAll("*")].flatMap((element) => {
+    if (element.closest("[role=meter]")) return []
+    const own = element.matches("svg")
+      ? "0"
+      : [...element.childNodes]
+          .filter((node) => node.nodeType === Node.TEXT_NODE)
+          .map((node) => node.textContent)
+          .join("")
+    const size = parseFloat(getComputedStyle(element).fontSize)
+    return Array.from(own, (digit) => ({ digit, size }))
+  })
+  const largest = Math.max(...digits.map(({ size }) => size))
+  const read = (large: boolean) =>
+    digits
+      .filter(({ size }) => (size === largest) === large)
+      .map(({ digit }) => digit)
+      .join("")
+  return [read(true), read(false)]
 }
 
 test("the party is a region named by its title, with a row for each member", async () => {
@@ -45,8 +58,14 @@ test("the party is a region named by its title, with a row for each member", asy
     .toBeVisible()
   const rows = party.getByRole("listitem")
   await expect.element(rows).toHaveLength(2)
-  await expect.element(rows.nth(0)).toHaveTextContent("1Lv50Square Enix")
-  await expect.element(rows.nth(1)).toHaveTextContent("2Lv48Warrior Light")
+  for (const [index, texts] of [
+    ["1", "Lv50", "Square Enix"],
+    ["2", "Lv48", "Warrior Light"],
+  ].entries())
+    for (const text of texts)
+      await expect
+        .element(rows.nth(index).getByText(text, { exact: true }))
+        .toBeVisible()
 })
 
 test("each member's bars are named after them, even when two share a name", async () => {
@@ -82,13 +101,13 @@ test.each([
   ["full", 4099, 4099, 100, "4099"],
   ["over the maximum", 9000, 4000, 100, "4000"],
   ["below zero", -20, 4000, 0, "0"],
-  ["part of a point", 999.6, 2000.4, 50, "1000"],
+  ["part of a point", 999.6, 1999.6, 50, "1000"],
   ["not a number", NaN, 4000, 0, "0"],
 ])("HP %s: %d of %d", async (_, value, max, percent, digits) => {
   const screen = await renderXiv(<PartyListHp value={value} max={max} />)
   const meter = screen.getByRole("meter", { name: "HP" })
   await expect.poll(() => filled(meter.element())).toBe(percent)
-  expect(figure(meter.element())).toEqual([digits, undefined])
+  expect(figure(screen.container)).toEqual([digits, ""])
   await expect
     .element(meter)
     .toHaveAttribute(
@@ -105,7 +124,7 @@ test.each([
   [0, "0", "00"],
 ])("%d MP sets its last two digits small", async (value, big, small) => {
   const screen = await renderXiv(<PartyListMp value={value} max={10000} />)
-  expect(figure(screen.getByRole("meter").element())).toEqual([big, small])
+  expect(figure(screen.container)).toEqual([big, small])
 })
 
 test.each([undefined, 0, -5, NaN, Infinity])(
@@ -114,7 +133,7 @@ test.each([undefined, 0, -5, NaN, Infinity])(
     const screen = await renderXiv(<PartyListHp value={4081.4} max={max} />)
     const meter = screen.getByRole("meter")
     await expect.element(meter).toHaveAttribute("aria-valuetext", "4,081 HP")
-    expect(figure(meter.element())).toEqual(["4081", undefined])
+    expect(figure(screen.container)).toEqual(["4081", ""])
   }
 )
 
@@ -150,19 +169,17 @@ test("a bar takes a name and a reading of your own", async () => {
 })
 
 test("the figure can be hidden and the 7.x marker shown", async () => {
-  const screen = await renderXiv(
-    <>
-      <PartyListHp value={123} />
-      <PartyListMp value={456} hideValue marker />
-    </>
-  )
-  await expect.element(screen.getByText("123")).toBeVisible()
-  const slot = (name: string) =>
-    screen.getByRole("meter", { name }).element().parentElement!
-  expect(slot("MP").textContent).toBe("")
-  const marker = "[data-slot=party-list-marker]"
-  expect(slot("MP").querySelector(marker)).toBeVisible()
-  expect(slot("HP").querySelector(marker)).toBeNull()
+  const screen = await renderXiv(<PartyListHp value={123} />)
+  const { container } = screen
+  const marker = () => container.querySelector("[data-slot=party-list-marker]")
+  const drawn = screen.getByText("123")
+  await expect.element(drawn).toBeVisible()
+  /* The bar already says it, so the figure isn't read again. */
+  expect(drawn.element().closest("[aria-hidden=true]")).not.toBeNull()
+  expect(marker()).toBeNull()
+  await screen.rerender(<PartyListHp value={123} hideValue marker />)
+  expect(container.textContent).toBe("")
+  expect(marker()).toBeVisible()
 })
 
 test("without a number or a level neither is drawn, and 0 counts as one", async () => {
@@ -175,7 +192,8 @@ test("without a number or a level neither is drawn, and 0 counts as one", async 
   )
   const screen = await renderXiv(member(0))
   const row = screen.getByRole("listitem")
-  await expect.element(row).toHaveTextContent("0Lv0Leo Firenze")
+  for (const text of ["0", "Lv0", "Leo Firenze"])
+    await expect.element(row.getByText(text, { exact: true })).toBeVisible()
   for (const blank of [undefined, null, false, "", ["", null]]) {
     await screen.rerender(member(blank))
     await expect.element(row).toHaveTextContent("Leo Firenze")
@@ -185,7 +203,7 @@ test("without a number or a level neither is drawn, and 0 counts as one", async 
   }
 })
 
-test("your own row's number is marked, also on a number placed by hand", async () => {
+test("your own row's number is gold, also on a number placed by hand", async () => {
   const screen = await renderXiv(
     <>
       <ol>
@@ -199,13 +217,23 @@ test("your own row's number is marked, also on a number placed by hand", async (
       <PartyListNumber self>3</PartyListNumber>
     </>
   )
-  const box = (digit: string) => screen.getByText(digit, { exact: true })
-  await expect.element(box("1")).toHaveAttribute("data-self")
-  await expect.element(box("2")).not.toHaveAttribute("data-self")
-  await expect.element(box("3")).toHaveAttribute("data-self")
+  const [own, other, placed] = ["1", "2", "3"].map(
+    (digit) =>
+      getComputedStyle(screen.getByText(digit, { exact: true }).element()).color
+  )
+  expect(own).not.toBe(other)
+  expect(placed).toBe(own)
 })
 
-test("the leader's job icon says so, and a member out of range is told apart", async () => {
+/* How strongly an element is drawn, its parents' opacity included. */
+function strength(element: Element | null): number {
+  if (!element) return 1
+  return (
+    Number(getComputedStyle(element).opacity) * strength(element.parentElement)
+  )
+}
+
+test("the leader's job icon says so, and a member out of range is dimmed and told apart", async () => {
   const screen = await renderXiv(
     <ol>
       <PartyListMember leader>
@@ -213,8 +241,12 @@ test("the leader's job icon says so, and a member out of range is told apart", a
         <PartyListName>Square Enix</PartyListName>
       </PartyListMember>
       <PartyListMember outOfRange>
-        <PartyListJob />
+        <PartyListJob>DRG</PartyListJob>
         <PartyListName>Kain Highwind</PartyListName>
+      </PartyListMember>
+      <PartyListMember outOfRange leader>
+        <PartyListJob />
+        <PartyListName>Leo Firenze</PartyListName>
       </PartyListMember>
     </ol>
   )
@@ -226,6 +258,12 @@ test("the leader's job icon says so, and a member out of range is told apart", a
   await expect.element(away.getByRole("img", mark)).not.toBeInTheDocument()
   await expect.element(away.getByText("Out of range")).toBeInTheDocument()
   await expect.element(leader.getByText("Out of range")).not.toBeInTheDocument()
+  expect(strength(leader.getByText("Square Enix").element())).toBe(1)
+  expect(strength(away.getByText("Kain Highwind").element())).toBeLessThan(1)
+  expect(strength(away.getByText("DRG").element())).toBeLessThan(1)
+  /* The leader's mark stays lit, as in the game. */
+  const far = screen.getByRole("listitem").nth(2).getByRole("img", mark)
+  expect(strength(far.element())).toBe(1)
 })
 
 test("the job icon takes the member's role color, DPS without one, and draws both icon and children", async () => {

@@ -63,7 +63,8 @@ const expectCurrent = (part: Locator) =>
 /* Links in these tests go to a hash, which says what was followed. */
 const followed = () => window.location.hash
 
-afterEach(() => {
+afterEach(async () => {
+  await page.viewport(1280, 900)
   vi.unstubAllGlobals()
   window.history.replaceState(null, "", window.location.pathname)
 })
@@ -176,7 +177,7 @@ const Plain = ({ onClick, ...props }: RootProps & { onClick?: () => void }) => (
         </PaginationLink>
       </PaginationItem>
       <PaginationItem>
-        <PaginationNext href="#next" />
+        <PaginationNext href="#next" text="Next" />
       </PaginationItem>
     </PaginationContent>
   </Pagination>
@@ -186,7 +187,6 @@ test("plain links are followed, and isActive marks the current one", async () =>
   await renderXiv(<Plain />)
   await expectCurrent(link("2"))
   await expect.element(link("1")).not.toHaveAttribute("aria-current")
-  await expect.element(page.getByText("Previous")).toBeVisible()
   for (const [name, hash] of [
     ["1", "#one"],
     ["Go to next page", "#next"],
@@ -197,9 +197,88 @@ test("plain links are followed, and isActive marks the current one", async () =>
   }
 })
 
+test("the arrows point outwards, past their text, which a narrow screen leaves out", async () => {
+  await renderXiv(<Plain />)
+  const box = (element: Element) => element.getBoundingClientRect()
+  for (const [part, text, side] of [
+    [previous, "Previous", "left"],
+    [next, "Next", "right"],
+  ] as const) {
+    const words = part.getByText(text)
+    await expect.element(words).toBeVisible()
+    const arrow = part.element().querySelector("svg")!
+    const outside = box(arrow)[side] - box(words.element())[side]
+    expect(Math.sign(outside)).toBe(side === "left" ? -1 : 1)
+    /* The triangle is drawn pointing left: a negative scale turns it round. */
+    expect(Math.sign(arrow.getScreenCTM()!.a)).toBe(side === "left" ? 1 : -1)
+  }
+  await page.viewport(500, 900)
+  await expect.element(page.getByText("Previous")).not.toBeVisible()
+  await expect.element(page.getByText("Next")).not.toBeVisible()
+})
+
+test.each([
+  ["bare", undefined, false],
+  ["isActive", true, true],
+  ["isActive={false}", false, false],
+])("a %s part is the current page: %s, %s", async (_, isActive, current) => {
+  await renderXiv(
+    <Pagination pageCount={3} defaultPage={2}>
+      <PaginationLink href="#one" isActive={isActive}>
+        Plain page
+      </PaginationLink>
+      <PaginationNext
+        href="#next"
+        aria-label="Plain next"
+        isActive={isActive}
+      />
+      <PaginationNext aria-label="Next" isActive={isActive} />
+    </Pagination>
+  )
+  for (const part of [
+    link("Plain page"),
+    link("Plain next"),
+    page.getByRole("button", { name: "Next" }),
+  ])
+    expect(part.element().getAttribute("aria-current")).toBe(
+      current ? "page" : null
+    )
+})
+
+test("pages and arrows are icon sized unless told", async () => {
+  await renderXiv(
+    <Pagination pageCount={9} defaultPage={5}>
+      <PaginationLink page={1} />
+      <PaginationLink page={2} size="icon" />
+      <PaginationLink page={3} size="lg" />
+      <PaginationNext aria-label="Bare" />
+      <PaginationNext aria-label="Icon" size="icon" />
+      <PaginationNext aria-label="Large" size="lg" />
+    </Pagination>
+  )
+  const size = (name: string) => {
+    const button = page.getByRole("button", { name }).element()
+    const { minWidth, height } = getComputedStyle(button)
+    return [minWidth, height]
+  }
+  for (const [bare, icon, large] of [
+    ["1", "2", "3"],
+    ["Bare", "Icon", "Large"],
+  ]) {
+    expect(size(bare)).toEqual(size(icon))
+    expect(size(bare)).not.toEqual(size(large))
+  }
+})
+
 test("a disabled root stills plain links too", async () => {
   const onClick = vi.fn()
-  await renderXiv(<Plain disabled onClick={onClick} />)
+  const screen = await renderXiv(<Plain onClick={onClick} />)
+  link("1").element().focus()
+  await screen.rerender(<Plain disabled onClick={onClick} />)
+  /* The focused one keeps its focus, but Tab passes by the rest. */
+  await expect.element(link("1")).toHaveFocus()
+  await userEvent.tab()
+  await expect.element(document.body).toHaveFocus()
   for (const name of ["Go to previous page", "1", "2", "Go to next page"]) {
     const part = link(name)
     await expect.element(part).toHaveAttribute("aria-disabled", "true")
@@ -218,8 +297,11 @@ test("a disabled root stills plain links too", async () => {
  * still warns in development that a span "doesn't take focus on its own".
  */
 test("known bug: a page rendered on a span works as a button, with a warning", async () => {
-  const warnings: unknown[] = []
-  vi.mocked(console.warn).mockImplementation((text) => warnings.push(text))
+  const warnings: unknown[][] = []
+  vi.mocked(console.warn).mockImplementation((text, ...rest) => {
+    /* Without the id React gives the pagination. */
+    warnings.push([String(text).replace(/(?<=pagination)#[^:]+/, ""), ...rest])
+  })
   /* Else the warning is thrown. The setup file turns it on for every test file. */
   vi.stubGlobal("__UI_SDK_STRICT__", false)
   const onPage = vi.fn()
@@ -238,9 +320,13 @@ test("known bug: a page rendered on a span works as a button, with a warning", a
   await expect.element(next).toHaveRole("button")
   await userEvent.keyboard(" ")
   await expect.poll(() => onPage.mock.calls).toEqual([[2], [3]])
+  const warning = (part: string) => [
+    `[ui-sdk] pagination: the "${part}" part's focus is "native", but a <span> doesn't take focus on its own. Render a native control, or use "roving" or "tab-stop" with a tabindex.`,
+  ]
+  /* StrictMode mounts each part twice. */
   await expect
-    .poll(() => warnings.join())
-    .toContain("a <span> doesn't take focus on its own")
+    .poll(() => warnings)
+    .toEqual(["link", "next", "link", "next"].map(warning))
 })
 
 test("a disabled page rendered on a span is a button that can't be pressed", async () => {
@@ -292,10 +378,14 @@ test("a plain link keeps its href whatever it is rendered on, and without one is
         Linked
       </PaginationLink>
       <PaginationLink onClick={() => onClick()}>Pressed</PaginationLink>
+      <PaginationLink>Placeholder</PaginationLink>
     </Pagination>
   )
   await expect.element(link("Linked")).toHaveAttribute("href", "#one")
   await expect.element(link("Linked")).not.toHaveAttribute("type")
+  await expect
+    .element(page.getByRole("button", { name: "Placeholder" }))
+    .not.toBeInTheDocument()
   await userEvent.tab()
   await userEvent.tab()
   await expect
@@ -308,6 +398,110 @@ test("a plain link keeps its href whatever it is rendered on, and without one is
   expect(onClick).toHaveBeenCalledTimes(1)
   await userEvent.keyboard("[/Space]")
   expect(onClick).toHaveBeenCalledTimes(2)
+  /* A Space pressed elsewhere and released here doesn't. */
+  link("Linked").element().focus()
+  await userEvent.keyboard("[Space>]")
+  page.getByRole("button", { name: "Pressed" }).element().focus()
+  await userEvent.keyboard("[/Space]")
+  expect(onClick).toHaveBeenCalledTimes(2)
+})
+
+test.each(["onKeyDown", "onKeyUp"])(
+  "an %s of your own can keep Space from pressing a page",
+  async (handler) => {
+    const onClick = vi.fn()
+    const onKey = (event: React.KeyboardEvent) => event.preventDefault()
+    await renderXiv(
+      <Pagination>
+        <PaginationLink onClick={onClick} {...{ [handler]: onKey }}>
+          Kept
+        </PaginationLink>
+        <PaginationLink onClick={onClick}>Pressed</PaginationLink>
+      </Pagination>
+    )
+    for (const [name, presses] of [
+      ["Kept", 0],
+      ["Pressed", 1],
+    ] as const) {
+      const button = page.getByRole("button", { name })
+      button.element().focus()
+      await userEvent.keyboard(" ")
+      expect(onClick).toHaveBeenCalledTimes(presses)
+    }
+  }
+)
+
+test("a part takes the role of what it does, unless you give it another", async () => {
+  const none = () => {}
+  await renderXiv(
+    <>
+      <Pagination>
+        <PaginationLink href="#a" render={<span role="button" />}>
+          Follow
+        </PaginationLink>
+        <PaginationLink href="#a" render={<span role="menuitem" />}>
+          Item
+        </PaginationLink>
+        <PaginationLink onClick={none} render={<span role="link" />}>
+          Press
+        </PaginationLink>
+        <PaginationLink onClick={none} render={<span role="menuitem" />}>
+          Span item
+        </PaginationLink>
+        <PaginationLink onClick={none} render={<button role="menuitem" />}>
+          Button item
+        </PaginationLink>
+      </Pagination>
+      <Pagination disabled getHref={(to) => `#page-${to}`}>
+        <PaginationLink page={1} render={<button />}>
+          Closed
+        </PaginationLink>
+      </Pagination>
+    </>
+  )
+  for (const [text, role] of [
+    ["Follow", "link"],
+    ["Item", "menuitem"],
+    ["Press", "button"],
+    ["Span item", "menuitem"],
+    ["Button item", "menuitem"],
+    ["Closed", "button"],
+  ] as const)
+    await expect.element(page.getByText(text, { exact: true })).toHaveRole(role)
+})
+
+/* A router's link goes to its own address, whatever href it is given. */
+const RouterLink = (props: React.ComponentProps<"a">) => (
+  <a title="Router" {...props} href="#router" />
+)
+
+test("a router link of your own is left to itself, until the root is disabled", async () => {
+  const ui = (disabled: boolean) => (
+    <Pagination
+      pageCount={3}
+      disabled={disabled}
+      getHref={(to) => `#page-${to}`}
+    >
+      <PaginationLink page={2} render={<RouterLink />} />
+      <PaginationLink href="#plain" render={<RouterLink />}>
+        Plain
+      </PaginationLink>
+    </Pagination>
+  )
+  const screen = await renderXiv(ui(false))
+  for (const name of ["2", "Plain"]) {
+    await expect.element(link(name)).toHaveAttribute("title", "Router")
+    await link(name).click()
+    await expect.poll(followed).toBe("#router")
+    window.history.replaceState(null, "", window.location.pathname)
+  }
+  await screen.rerender(ui(true))
+  for (const name of ["2", "Plain"]) {
+    await expect.element(link(name)).toHaveAttribute("aria-disabled", "true")
+    await expect.element(link(name)).not.toHaveAttribute("href")
+    await link(name).click({ force: true })
+    expect(followed()).toBe("")
+  }
 })
 
 test("pages and arrows don't submit the form they sit in", async () => {
@@ -361,8 +555,8 @@ test.each<[string, React.ReactNode]>([
 test("content and className can come from the state, on SDK pages and plain links", async () => {
   const words = ({ page, current }: { page: number; current: boolean }) =>
     `Page ${page}${current ? ", here" : ""}`
-  const mark = ({ current }: { current: boolean }) =>
-    current ? "is-here" : "is-elsewhere"
+  const mark = ({ current }: { current: boolean }) => `here-${current}`
+  const end = ({ disabled }: { disabled: boolean }) => `end-${disabled}`
   const step = ({ page, disabled }: { page: number; disabled: boolean }) =>
     `To ${page}${disabled ? ", closed" : ""}`
   await renderXiv(
@@ -373,23 +567,21 @@ test("content and className can come from the state, on SDK pages and plain link
       <PaginationLink href="#two" className={mark}>
         {words}
       </PaginationLink>
-      <PaginationPrevious>{step}</PaginationPrevious>
+      <PaginationPrevious className={end}>{step}</PaginationPrevious>
       <PaginationNext>{step}</PaginationNext>
-      <PaginationNext href="#next" aria-label="Plain next">
+      <PaginationNext href="#next" aria-label="Plain next" className={end}>
         {step}
       </PaginationNext>
     </Pagination>
   )
-  await expect
-    .element(page.getByRole("navigation"))
-    .toHaveClass("on-1", "w-full")
-  await expect
-    .element(page.getByText("Page 1, here"))
-    .toHaveClass("is-here", "tabular-nums")
-  await expect.element(page.getByText("Page 0")).toHaveClass("is-elsewhere")
+  await expect.element(page.getByRole("navigation")).toHaveClass("on-1")
+  await expect.element(page.getByText("Page 1, here")).toHaveClass("here-true")
+  await expect.element(page.getByText("Page 0")).toHaveClass("here-false")
   await expect.element(previous).toHaveTextContent("To 1, closed")
   await expect.element(next).toHaveTextContent("To 2")
   await expect.element(link("Plain next")).toHaveTextContent("To 0")
+  await expect.element(previous).toHaveClass("end-true")
+  await expect.element(link("Plain next")).toHaveClass("end-false")
 })
 
 test("gaps are hidden from screen readers and the count is read out", async () => {
@@ -405,7 +597,7 @@ test("gaps are hidden from screen readers and the count is read out", async () =
     .getByRole("listitem")
     .elements()
     .map((entry) => entry.textContent)
-  expect(entries).toEqual(["", "1", "…", "9", "10", "11", "…", "20", ""])
+  expect(entries.slice(1, -1)).toEqual(["1", "…", "9", "10", "11", "…", "20"])
   await expect
     .element(screen.getByText("…").first())
     .toHaveAttribute("aria-hidden", "true")

@@ -167,6 +167,81 @@ test.each([
   expect(elapsed(screen.getByRole("button").element())).toBe(angle)
 })
 
+test.each([
+  ["just used", 1, []],
+  ["a third gone", 0.67, [45]],
+  ["two thirds gone", 0.33, [45, 135, 225]],
+])(
+  "the recast clock's bright slice, %s: cooldown %d",
+  async (_, cooldown, quarters) => {
+    const screen = await renderXiv(slot({ cooldown, children: "Icon" }))
+    const slice = screen.container.querySelector("path")!
+    const { x, y, width, height } = slice.ownerSVGElement!.viewBox.baseVal
+    /* Whether the slice covers a point, given its angle from 12 o'clock and its share of the way to the edge. */
+    const covers = (angle: number, reach: number) => {
+      const radians = (angle * Math.PI) / 180
+      return slice.isPointInFill(
+        new DOMPoint(
+          x + (width / 2) * (1 + reach * Math.sin(radians)),
+          y + (height / 2) * (1 - reach * Math.cos(radians))
+        )
+      )
+    }
+    const angles = [45, 135, 225, 315]
+    expect(angles.filter((angle) => covers(angle, 0.1))).toEqual(quarters)
+    expect(angles.filter((angle) => covers(angle, 0.85))).toEqual(quarters)
+    expect(angles.filter((angle) => covers(angle, 1))).toEqual([])
+  }
+)
+
+test("only an action that is ready to combo has the marching ring", async () => {
+  const ui = (proc?: boolean) => slot({ proc, children: "Icon" })
+  const screen = await renderXiv(ui())
+  const ring = () => screen.getByRole("button").element().querySelector("svg")
+  expect(ring()).toBeNull()
+  await screen.rerender(ui(true))
+  expect(ring()).toBeVisible()
+  await screen.rerender(ui(false))
+  expect(ring()).toBeNull()
+})
+
+test("an unavailable icon and a disabled one each look their own way", async () => {
+  const screen = await renderXiv(
+    <>
+      {slot({ children: "Ready" })}
+      {slot({ children: "Unavailable", unavailable: true })}
+      {slot({ children: "Disabled", disabled: true })}
+    </>
+  )
+  const [ready, unavailable, disabled] = [
+    "Ready",
+    "Unavailable",
+    "Disabled",
+  ].map(
+    (art) =>
+      getComputedStyle(screen.getByText(art, { exact: true }).element()).filter
+  )
+  expect(ready).toBe("none")
+  expect(unavailable).not.toBe(ready)
+  expect(disabled).not.toBe(ready)
+  expect(unavailable).not.toBe(disabled)
+})
+
+test("a number of charges is edged as charges unless it counts items", async () => {
+  const screen = await renderXiv(
+    <>
+      {slot({ charges: "2" })}
+      {slot({ charges: "3", chargesKind: "charges" })}
+      {slot({ charges: "68", chargesKind: "items" })}
+    </>
+  )
+  const [plain, charges, items] = ["2 charges", "3 charges", "68 held"].map(
+    (text) => getComputedStyle(screen.getByText(text).element()).textShadow
+  )
+  expect(plain).toBe(charges)
+  expect(plain).not.toBe(items)
+})
+
 test("a use flashes the icon white, unless the action is still recasting or the slot is empty", async () => {
   const onClick = vi.fn()
   const screen = await renderXiv(
@@ -177,6 +252,7 @@ test("a use flashes the icon white, unless the action is still recasting or the 
         "aria-label": "Stopped",
         onClick: (event) => event.preventDefault(),
       })}
+      {slot({ "aria-label": "Unknown recast", cooldown: NaN, onClick })}
       {slot({ "aria-label": "Ready", onClick })}
     </>
   )
@@ -191,10 +267,16 @@ test("a use flashes the icon white, unless the action is still recasting or the 
           )
   })
   observer.observe(screen.container, { childList: true, subtree: true })
-  for (const name of ["Recasting", "Empty", "Stopped", "Ready"])
+  for (const name of [
+    "Recasting",
+    "Empty",
+    "Stopped",
+    "Unknown recast",
+    "Ready",
+  ])
     await screen.getByRole("button", { name }).click()
-  await expect.poll(() => flashed).toEqual(["Ready"])
-  expect(onClick).toHaveBeenCalledTimes(3)
+  await expect.poll(() => flashed).toEqual(["Unknown recast", "Ready"])
+  expect(onClick).toHaveBeenCalledTimes(4)
   await expect
     .poll(() => screen.container.querySelector("[class*=xiv-flash]"))
     .toBeNull()
@@ -241,13 +323,70 @@ test.each([
   await expect.element(button).not.toHaveAttribute("data-held")
 })
 
-test("a right-click doesn't dip the icon", async () => {
-  const screen = await renderXiv(slot())
+const key = (init: KeyboardEventInit) =>
+  new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init })
+
+const stop = (event: React.SyntheticEvent) => event.preventDefault()
+
+test.each<[string, Event, Partial<React.ComponentProps<typeof ActionSlot>>]>([
+  ["a right-click", pointer("pointerdown", 2), {}],
+  ["another key", key({ key: "a" }), {}],
+  ["a key held since before", key({ key: "Enter", repeat: true }), {}],
+  ["a press you stop", pointer("pointerdown"), { onPointerDown: stop }],
+  ["a key you stop", key({ key: "Enter" }), { onKeyDown: stop }],
+  ["a press on an empty slot", pointer("pointerdown"), { children: null }],
+  ["a key on an empty slot", key({ key: "Enter" }), { children: null }],
+])("%s doesn't dip the icon", async (_, event, props) => {
+  const screen = await renderXiv(slot(props))
   const button = screen.getByRole("button")
-  button.element().dispatchEvent(pointer("pointerdown", 2))
+  button.element().dispatchEvent(event)
   await screen.rerender(slot({ keybind: "1" }))
   await expect.element(button).toHaveAccessibleDescription("Key 1")
   await expect.element(button).not.toHaveAttribute("data-held")
+})
+
+test("letting go of another key leaves the icon down", async () => {
+  const screen = await renderXiv(slot())
+  const button = screen.getByRole("button")
+  await userEvent.tab()
+  await userEvent.keyboard("{Enter>}{a}")
+  await screen.rerender(slot({ keybind: "1" }))
+  await expect.element(button).toHaveAccessibleDescription("Key 1")
+  await expect.element(button).toHaveAttribute("data-held")
+  await userEvent.keyboard("{/Enter}")
+  await expect.element(button).not.toHaveAttribute("data-held")
+})
+
+test("your own press handlers run beside the slot's", async () => {
+  const calls: string[] = []
+  const log = (event: React.SyntheticEvent) => calls.push(event.type)
+  const screen = await renderXiv(
+    slot({
+      onPointerDown: log,
+      onPointerUp: log,
+      onPointerLeave: log,
+      onPointerCancel: log,
+      onKeyDown: log,
+      onKeyUp: log,
+      onBlur: log,
+    })
+  )
+  const button = screen.getByRole("button").element()
+  button.focus()
+  await userEvent.keyboard("{Enter}")
+  button.blur()
+  for (const type of ["pointerdown", "pointerup", "pointercancel"])
+    button.dispatchEvent(pointer(type))
+  button.dispatchEvent(pointer("pointerout"))
+  expect(calls).toEqual([
+    "keydown",
+    "keyup",
+    "blur",
+    "pointerdown",
+    "pointerup",
+    "pointercancel",
+    "pointerleave",
+  ])
 })
 
 test("a slot disabled mid-press comes back released", async () => {
@@ -290,10 +429,10 @@ test("className as a string or a function, ref and other props reach the button"
     </>
   )
   const button = screen.getByRole("button", { name: "Fast Blade" })
-  await expect.element(button).toHaveClass("mine", "inline-grid")
+  await expect.element(button).toHaveClass("mine")
   await expect.element(button).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(button.element())
   await expect
     .element(screen.getByRole("button", { name: "Off" }))
-    .toHaveClass("is-off", "inline-grid")
+    .toHaveClass("is-off")
 })

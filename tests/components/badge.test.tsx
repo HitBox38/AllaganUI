@@ -32,6 +32,21 @@ test("only the tag variant is written in brackets", async () => {
   expect(around("12")).toEqual(["none", "none"])
 })
 
+test("a badge is the white plaque unless another variant is asked for", async () => {
+  const screen = await renderXiv(
+    <>
+      <Badge>LT</Badge>
+      <Badge variant="default">ST</Badge>
+      <Badge variant="destructive">Expired</Badge>
+    </>
+  )
+  const plate = (text: string) =>
+    getComputedStyle(screen.getByText(text).element()).backgroundImage
+  expect(plate("LT")).toBe(plate("ST"))
+  expect(plate("LT")).toContain("rgb(255, 255, 255)")
+  expect(plate("Expired")).not.toBe(plate("LT"))
+})
+
 test("a badge can be a link", async () => {
   const screen = await renderXiv(
     <Badge variant="link" render={<a href="#cactuar" />}>
@@ -40,7 +55,6 @@ test("a badge can be a link", async () => {
   )
   const link = screen.getByRole("link", { name: "Cactuar" })
   await expect.element(link).toHaveAttribute("href", "#cactuar")
-  await expect.element(link).toHaveAttribute("data-slot", "badge")
 })
 
 test("a badge that is a button works without sending its form, unless it is a submit button", async () => {

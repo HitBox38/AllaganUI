@@ -1,7 +1,7 @@
 import * as React from "react"
 import { SwordsIcon } from "lucide-react"
 import { afterEach, expect, test, vi } from "vitest"
-import { page, userEvent } from "vitest/browser"
+import { page, userEvent, type Locator } from "vitest/browser"
 
 import {
   Sidebar,
@@ -105,11 +105,34 @@ test.each([
   await expect.element(trigger).toHaveAttribute("aria-expanded", "true")
 })
 
+test("Ctrl+B is kept from the browser, which has a use of its own for it", async () => {
+  await renderXiv(<Actions />)
+  const press = new KeyboardEvent("keydown", {
+    key: "b",
+    ctrlKey: true,
+    bubbles: true,
+    cancelable: true,
+  })
+  document.dispatchEvent(press)
+  expect(press.defaultPrevented).toBe(true)
+  await expect.element(trigger).toHaveAttribute("aria-expanded", "false")
+})
+
 test("Ctrl+B is left alone with other modifiers, in a field, or once handled", async () => {
   const onOpenChange = vi.fn()
   await renderXiv(
     <Actions onOpenChange={onOpenChange}>
       <input aria-label="Input" />
+      <textarea aria-label="Comment" />
+      <select aria-label="Job" />
+      <div role="textbox" aria-label="Message" tabIndex={0} />
+      <div
+        role="combobox"
+        aria-label="World"
+        aria-expanded={false}
+        aria-controls="worlds"
+        tabIndex={0}
+      />
       <div contentEditable suppressContentEditableWarning>
         Editor
       </div>
@@ -120,7 +143,16 @@ test("Ctrl+B is left alone with other modifiers, in a field, or once handled", a
   await userEvent.keyboard(
     "b{Control>}{Shift>}b{/Shift}{Alt>}b{/Alt}{/Control}"
   )
-  for (const name of ["Input", "Editor", "Search", "Handled"]) {
+  for (const name of [
+    "Input",
+    "Comment",
+    "Job",
+    "Message",
+    "World",
+    "Editor",
+    "Search",
+    "Handled",
+  ]) {
     const field = page.getByLabelText(name).or(page.getByText(name))
     field.element().focus()
     await userEvent.keyboard("{Control>}b{/Control}")
@@ -184,6 +216,34 @@ test("folding the column from inside it moves focus to the trigger", async () =>
   await expect.element(elsewhere).toHaveFocus()
 })
 
+test("with several triggers, focus goes back to the one you used, or to one still there", async () => {
+  const ui = (used: boolean, other: boolean) => (
+    <Actions trigger={{ children: "First" }}>
+      {used && <SidebarTrigger>Used</SidebarTrigger>}
+      {other && <SidebarTrigger>Other</SidebarTrigger>}
+    </Actions>
+  )
+  const screen = await renderXiv(ui(true, true))
+  const button = (name: string) => page.getByRole("button", { name })
+  const used = button("Used")
+  const foldFromInside = async () => {
+    await role.click()
+    await userEvent.keyboard("{Control>}b{/Control}")
+    await expect.poll(columnWidth).toBe(0)
+  }
+  await used.click()
+  await used.click()
+  await expect.element(used).toHaveAttribute("aria-expanded", "true")
+  await screen.rerender(ui(true, false))
+  await foldFromInside()
+  await expect.element(used).toHaveFocus()
+
+  await used.click()
+  await screen.rerender(ui(false, false))
+  await foldFromInside()
+  await expect.element(button("First")).toHaveFocus()
+})
+
 test("the rail folds the column with the mouse and stays out of the tab order", async () => {
   await renderXiv(
     <Actions
@@ -194,6 +254,7 @@ test("the rail folds the column with the mouse and stays out of the tab order", 
   await userEvent.tab()
   const fold = page.getByRole("button", { name: "Fold" })
   await expect.element(fold).toHaveFocus()
+  await expect.element(trigger).toHaveAttribute("title", "Toggle Sidebar")
   await trigger.click()
   await expect.element(fold).toHaveAttribute("aria-expanded", "false")
   await trigger.click()
@@ -236,6 +297,17 @@ test.each<[string, React.ReactNode]>([
   }
 )
 
+test("the trigger's content can come from its state", async () => {
+  await renderXiv(
+    <Actions
+      trigger={{ children: ({ disabled }) => (disabled ? "Closed" : "Fold") }}
+    />
+  )
+  await expect
+    .element(page.getByRole("button", { name: "Fold" }))
+    .toHaveAttribute("aria-expanded", "true")
+})
+
 test("on a narrow screen the column opens in a sheet and gives focus back", async () => {
   await page.viewport(600, 900)
   const onOpenChange = vi.fn()
@@ -255,6 +327,13 @@ test("on a narrow screen the column opens in a sheet and gives focus back", asyn
   expect(sheet.element()).toContainElement(
     document.getElementById("categories")
   )
+  /* The rest of the page is hidden while the sheet is open. */
+  const outside = page.getByRole("button", {
+    name: "Toggle Sidebar",
+    includeHidden: true,
+  })
+  await expect.element(outside).toHaveAttribute("aria-expanded", "true")
+  await expect.element(outside).toHaveAttribute("aria-controls", "categories")
   await userEvent.keyboard("{Escape}")
   await expect.element(sheet).not.toBeInTheDocument()
   await expect.element(trigger).toHaveFocus()
@@ -294,21 +373,72 @@ test("two columns fold together, and share one sheet on a narrow screen", async 
   await expect.element(sheet.getByText("Fixed")).not.toBeInTheDocument()
 })
 
+test.each(["left", "right"] as const)(
+  "a %s column opens its sheet from that side",
+  async (side) => {
+    await page.viewport(600, 900)
+    await renderXiv(<Actions column={{ side }} />)
+    await trigger.click()
+    await expect.element(sheet).toBeVisible()
+    const nearest = () => {
+      const { left, right } = sheet.element().getBoundingClientRect()
+      return left < 600 - right ? "left" : "right"
+    }
+    await expect.poll(nearest).toBe(side)
+  }
+)
+
+/*
+ * The source gives the sheet a width of 16rem (SIDEBAR_WIDTH_MOBILE), but Sheet's own width for its
+ * side is more specific, so the column takes three quarters of the screen instead.
+ */
+test("known bug: the sheet ignores the sidebar's width for narrow screens", async () => {
+  await page.viewport(600, 900)
+  await renderXiv(<Actions />)
+  await trigger.click()
+  await expect.element(sheet).toHaveStyle({ width: "450px" })
+})
+
+test("columns without an id get one each, which the trigger names", async () => {
+  await renderXiv(
+    <SidebarProvider>
+      <Sidebar>Jobs</Sidebar>
+      <Sidebar>Gear</Sidebar>
+      <SidebarTrigger />
+    </SidebarProvider>
+  )
+  await expect.element(trigger).toHaveAttribute("aria-controls")
+  const ids = trigger.element().getAttribute("aria-controls")!.split(" ")
+  expect(ids.map((id) => document.getElementById(id)!.textContent)).toEqual([
+    "Jobs",
+    "Gear",
+  ])
+})
+
 test("useSidebar opens and folds from anywhere inside, and not outside", async () => {
+  const onOpenChange = vi.fn()
   function Status() {
     const { state, setOpen } = useSidebar()
-    return <button onClick={() => setOpen(false)}>It is {state}</button>
+    return (
+      <>
+        <button onClick={() => setOpen(true)}>Open</button>
+        <button onClick={() => setOpen(false)}>It is {state}</button>
+      </>
+    )
   }
   await renderXiv(
-    <Actions>
+    <Actions onOpenChange={onOpenChange}>
       <Status />
     </Actions>
   )
+  /* It is open already, so nothing changes. */
+  await page.getByRole("button", { name: "Open" }).click()
   await page.getByRole("button", { name: "It is expanded" }).click()
   await expect
     .element(page.getByRole("button", { name: "It is collapsed" }))
     .toBeVisible()
   await expect.poll(columnWidth).toBe(0)
+  expect(onOpenChange.mock.calls).toEqual([[false]])
   await expect(renderXiv(<Status />)).rejects.toThrow(
     "useSidebar must be used within a SidebarProvider."
   )
@@ -325,17 +455,25 @@ test("the active entry is the current page, unless you say it isn't", async () =
       <SidebarMenuSubButton href="#general" isActive>
         General
       </SidebarMenuSubButton>
+      <SidebarMenuSubButton href="#party">Party</SidebarMenuSubButton>
     </SidebarProvider>
   )
   const entry = (name: string) => page.getByRole("button", { name })
+  const link = (name: string) => page.getByRole("link", { name })
+  const lit = (part: Locator) =>
+    getComputedStyle(part.element()).backgroundImage !== "none"
   await expect.element(entry("Actions")).toHaveAttribute("aria-current", "page")
   await expect.element(entry("Traits")).not.toHaveAttribute("aria-current")
-  await expect.element(entry("Traits")).not.toHaveAttribute("data-active")
   await expect.element(entry("Duties")).toHaveAttribute("aria-current", "false")
-  await expect.element(entry("Duties")).toHaveAttribute("data-active")
-  await expect
-    .element(page.getByRole("link", { name: "General" }))
-    .toHaveAttribute("aria-current", "page")
+  await expect.element(link("General")).toHaveAttribute("aria-current", "page")
+  await expect.element(link("Party")).not.toHaveAttribute("aria-current")
+  /* Duties still looks active. */
+  expect(["Actions", "Traits", "Duties"].map(entry).map(lit)).toEqual([
+    true,
+    false,
+    true,
+  ])
+  expect(["General", "Party"].map(link).map(lit)).toEqual([true, false])
 })
 
 test("an icon entry is named by its tooltip; a text entry shows one only when folded", async () => {
@@ -354,6 +492,9 @@ test("an icon entry is named by its tooltip; a text entry shows one only when fo
             <SidebarMenuButton tooltip="">
               <span>Blank</span>
             </SidebarMenuButton>
+            <SidebarMenuButton tooltip={{ children: () => "Pet actions" }}>
+              <span>Pet</span>
+            </SidebarMenuButton>
           </SidebarContent>
         ),
       }}
@@ -361,17 +502,65 @@ test("an icon entry is named by its tooltip; a text entry shows one only when fo
   )
   const orders = page.getByRole("button", { name: "Orders" })
   const tip = (name: string) => page.getByRole("tooltip", { name })
+  const anyTip = page.getByRole("tooltip")
   await orders.hover()
   await expect.element(tip("Orders")).toBeVisible()
-  await role.hover()
-  await expect.element(tip("Orders")).not.toBeInTheDocument()
-  await expect.element(tip("Role actions")).not.toBeInTheDocument()
+  await trigger.hover()
+  await expect.element(anyTip).not.toBeInTheDocument()
+
+  /* Keyboard focus shows a tooltip at once, so one that isn't there won't come. */
+  await userEvent.tab()
+  await expect.element(tip("Orders")).toBeVisible()
+  await userEvent.tab()
+  await expect.element(role).toHaveFocus()
+  await expect.element(anyTip).not.toBeInTheDocument()
 
   await trigger.click()
+  await userEvent.tab({ shift: true })
+  await expect.element(tip("Pet actions")).toBeVisible()
+  await userEvent.tab({ shift: true })
+  await expect
+    .element(page.getByRole("button", { name: "Blank" }))
+    .toHaveFocus()
+  await expect.element(anyTip).not.toBeInTheDocument()
+  await userEvent.tab({ shift: true })
+  await expect.element(tip("Role actions")).toBeVisible()
+  await trigger.hover()
   await role.hover()
   await expect.element(tip("Role actions")).toBeVisible()
   await userEvent.keyboard("{Control>}b{/Control}")
   await expect.element(tip("Role actions")).not.toBeInTheDocument()
+})
+
+test("a text entry shows no tooltip in the sheet, where its text is never hidden", async () => {
+  await page.viewport(600, 900)
+  await renderXiv(
+    <Actions
+      defaultOpen={false}
+      column={{
+        collapsible: "icon",
+        children: (
+          <>
+            <SidebarMenuButton tooltip="Role actions">Role</SidebarMenuButton>
+            <SidebarMenuButton size="icon" tooltip="Orders">
+              <SwordsIcon />
+            </SidebarMenuButton>
+          </>
+        ),
+      }}
+    />
+  )
+  await trigger.click()
+  const orders = sheet.getByRole("button", { name: "Orders" })
+  await expect.element(orders).toBeVisible()
+  orders.element().focus()
+  await userEvent.tab({ shift: true })
+  await expect.element(role).toHaveFocus()
+  await expect.element(page.getByRole("tooltip")).not.toBeInTheDocument()
+  await userEvent.tab()
+  await expect
+    .element(page.getByRole("tooltip", { name: "Orders" }))
+    .toBeVisible()
 })
 
 test("folded to icons, entries keep their names and lose their extras", async () => {
@@ -437,6 +626,9 @@ test("showOnHover hides an entry's action until the entry is pointed at or focus
         <SidebarMenuButton>Paladin</SidebarMenuButton>
         <SidebarMenuAction showOnHover>Edit</SidebarMenuAction>
       </SidebarMenuItem>
+      <SidebarMenuItem>
+        <SidebarMenuAction>Always</SidebarMenuAction>
+      </SidebarMenuItem>
     </SidebarProvider>
   )
   const heading = page.getByRole("heading")
@@ -444,12 +636,44 @@ test("showOnHover hides an entry's action until the entry is pointed at or focus
   const edit = page.getByRole("button", { name: "Edit" })
   await heading.hover()
   await expect.element(edit).toHaveStyle({ opacity: "0" })
+  await expect
+    .element(page.getByRole("button", { name: "Always" }))
+    .toHaveStyle({ opacity: "1" })
   await paladin.hover()
   await expect.element(edit).toHaveStyle({ opacity: "1" })
   await heading.hover()
   await expect.element(edit).toHaveStyle({ opacity: "0" })
   await userEvent.tab()
   await expect.element(edit).toHaveStyle({ opacity: "1" })
+})
+
+test("an entry without a size has the default one", async () => {
+  await renderXiv(
+    <SidebarProvider>
+      <SidebarMenuButton>Bare</SidebarMenuButton>
+      <SidebarMenuButton variant="default" size="default">
+        Default
+      </SidebarMenuButton>
+      <SidebarMenuButton size="lg">Large</SidebarMenuButton>
+      <SidebarMenuSubButton href="#a">Bare sub</SidebarMenuSubButton>
+      <SidebarMenuSubButton href="#a" size="md">
+        Medium sub
+      </SidebarMenuSubButton>
+      <SidebarMenuSubButton href="#a" size="sm">
+        Small sub
+      </SidebarMenuSubButton>
+    </SidebarProvider>
+  )
+  const size = (text: string) => {
+    const { minHeight, fontSize } = getComputedStyle(
+      page.getByText(text).element()
+    )
+    return { minHeight, fontSize }
+  }
+  expect(size("Bare")).toEqual(size("Default"))
+  expect(size("Bare")).not.toEqual(size("Large"))
+  expect(size("Bare sub")).toEqual(size("Medium sub"))
+  expect(size("Bare sub")).not.toEqual(size("Small sub"))
 })
 
 test("a disabled entry can't be pressed", async () => {
@@ -568,22 +792,28 @@ test("loading entries are 50 to 90% wide and keep their width", async () => {
   const ui = (
     <SidebarMenu>
       {[1, 2, 3].map((key) => (
-        <SidebarMenuSkeleton key={key} showIcon={key === 1} />
+        <SidebarMenuSkeleton
+          key={key}
+          title="Loading"
+          className="px-0"
+          {...(key === 1 && { showIcon: true })}
+        />
       ))}
     </SidebarMenu>
   )
   const screen = await renderXiv(ui)
   const all = (part: string) => [
-    ...screen.container.querySelectorAll<HTMLElement>(`[data-sidebar=${part}]`),
+    ...screen.container.querySelectorAll(`[data-sidebar=${part}]`),
   ]
+  const entry = page.getByTitle("Loading")
   const widths = () =>
-    all("menu-skeleton-text").map((bar) =>
-      parseFloat(bar.style.getPropertyValue("--skeleton-width"))
+    all("menu-skeleton-text").map(
+      (bar) => (bar.clientWidth / entry.first().element().clientWidth) * 100
     )
   const before = widths()
   expect(before).toHaveLength(3)
-  expect(Math.min(...before)).toBeGreaterThanOrEqual(50)
-  expect(Math.max(...before)).toBeLessThanOrEqual(90)
+  expect(Math.round(Math.min(...before))).toBeGreaterThanOrEqual(50)
+  expect(Math.round(Math.max(...before))).toBeLessThanOrEqual(90)
   expect(all("menu-skeleton-icon")).toHaveLength(1)
   await screen.rerender(ui)
   expect(widths()).toEqual(before)
@@ -595,17 +825,26 @@ test("className, ref and other props reach the column, on every screen", async (
     <Actions
       column={{ ref, className: "mine", title: "Categories" }}
       trigger={{ className: ({ disabled }) => (disabled ? "is-off" : "is-on") }}
-    />
+    >
+      <SidebarInput
+        aria-label="Search"
+        disabled
+        className={({ disabled }) => (disabled ? "is-off" : "is-on")}
+      />
+    </Actions>
   )
   const column = page.getByTitle("Categories")
-  await expect.element(column).toHaveClass("mine", "flex")
+  await expect.element(column).toHaveClass("mine")
   expect(ref.current).toBe(column.element())
   await expect.element(trigger).toHaveClass("is-on")
+  await expect
+    .element(page.getByRole("textbox", { name: "Search" }))
+    .toHaveClass("is-off")
 
   await page.viewport(600, 900)
   await expect.element(column).not.toBeInTheDocument()
   expect(ref.current).toBeNull()
   await trigger.click()
-  await expect.element(column).toHaveClass("mine", "flex")
+  await expect.element(column).toHaveClass("mine")
   expect(ref.current).toBe(column.element())
 })

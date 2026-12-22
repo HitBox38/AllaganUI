@@ -73,6 +73,27 @@ test.each<[string, () => Promise<void>]>([
   expect(onOpenChange.mock.calls).toEqual([[true], [false]])
 })
 
+/* The shade has no role, so its slot finds it. */
+const shade = () =>
+  document.querySelector<HTMLElement>("[data-slot=dialog-backdrop]")
+
+test("the whole screen behind it is shaded while it is open", async () => {
+  await renderXiv(<Portraits />)
+  expect(shade()).toBeNull()
+  await trigger.click()
+  await expect.element(sheet).toBeVisible()
+  expect(shade()).toBeVisible()
+  const { left, top, width, height } = shade()!.getBoundingClientRect()
+  expect([left, top, width, height]).toEqual([0, 0, innerWidth, innerHeight])
+  await expect.poll(() => getComputedStyle(shade()!).opacity).toBe("1")
+  expect(getComputedStyle(shade()!).backgroundColor).not.toMatch(
+    /transparent|[,/] 0\)$/
+  )
+  await userEvent.keyboard("{Escape}")
+  await expect.element(sheet).not.toBeInTheDocument()
+  await expect.poll(shade).toBeNull()
+})
+
 /* Which edges of the screen the window is parked against, a small margin away. */
 function edges(element: Element) {
   const { top, right, bottom, left } = element.getBoundingClientRect()
@@ -105,6 +126,7 @@ test("Tab stays inside the window", async () => {
   await expect.element(button("Edit")).toHaveFocus()
   await userEvent.tab()
   await expect.element(button("Close")).toHaveFocus()
+  expect(button("Close").element().querySelector("svg")).toBeVisible()
   await userEvent.tab()
   await expect.element(button("Edit")).toHaveFocus()
 })
@@ -157,9 +179,9 @@ test("className as a string or a function, and ref reach the window", async () =
       </SheetContent>
     </Sheet>
   )
-  await expect.element(sheet).toHaveClass("is-open", "xiv-window")
-  await expect
-    .element(sheet.getByRole("heading"))
-    .toHaveClass("mine", "xiv-title")
+  await expect.element(sheet).toHaveClass("is-open")
+  /* It is still drawn as the window. */
+  await expect.element(sheet).not.toHaveStyle({ backgroundImage: "none" })
+  await expect.element(sheet.getByRole("heading")).toHaveClass("mine")
   expect(ref.current).toBe(sheet.element())
 })

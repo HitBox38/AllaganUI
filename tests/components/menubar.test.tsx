@@ -338,6 +338,96 @@ test("going up a long gamepad list scrolls it so the cursor stays below the band
   expect(menu("Travel").element().scrollTop).toBe(9 * 29 - 58)
 })
 
+test("going down a long gamepad list leaves it still while the cursor is in sight", async () => {
+  await renderXiv(
+    <OneMenu variant="gamepad" sideOffset={wrapped}>
+      {rows(40)}
+    </OneMenu>
+  )
+  await userEvent.tab()
+  await userEvent.keyboard("{Enter}")
+  await expect.poll(() => depth(0)).toBe(58)
+  await userEvent.keyboard("{ArrowDown>5/}")
+  await expect.element(item("Row 5")).toHaveFocus()
+  expect(depth(5)).toBe(58 + 5 * 29)
+})
+
+test("a bar looks like the default one unless it is a gamepad's", async () => {
+  await renderXiv(
+    (["none", "default", "gamepad"] as const).map((name) => (
+      <Menubar
+        key={name}
+        aria-label={name}
+        variant={name === "none" ? undefined : name}
+      >
+        <MenubarMenu>
+          <MenubarTrigger>{`${name} pill`}</MenubarTrigger>
+        </MenubarMenu>
+      </Menubar>
+    ))
+  )
+  const face = (name: string) =>
+    getComputedStyle(
+      page.getByRole("menuitem", { name: `${name} pill` }).element()
+    ).backgroundImage
+  expect(face("none")).toBe(face("default"))
+  expect(face("none")).not.toBe(face("gamepad"))
+})
+
+test("inset, destructive, className and other props reach the rows", async () => {
+  const part = (name: string) => ({
+    "data-testid": name,
+    className: () => name,
+  })
+  await renderXiv(
+    <OneMenu>
+      <MenubarGroup {...part("group")}>
+        <MenubarLabel inset {...part("label")}>
+          Aetherytes
+        </MenubarLabel>
+        <MenubarItem>Map</MenubarItem>
+        <MenubarItem inset variant="destructive" {...part("item")}>
+          <MenubarShortcut data-testid="shortcut" className="shortcut">
+            [M]
+          </MenubarShortcut>
+        </MenubarItem>
+      </MenubarGroup>
+      <MenubarSeparator {...part("line")} />
+      <MenubarCheckboxItem {...part("checkbox")} />
+      <MenubarRadioGroup {...part("radios")}>
+        <MenubarRadioItem value="name" {...part("radio")} />
+      </MenubarRadioGroup>
+      <MenubarSub defaultOpen>
+        <MenubarSubTrigger inset {...part("row")}>
+          Teleport
+        </MenubarSubTrigger>
+        <MenubarSubContent {...part("submenu")} />
+      </MenubarSub>
+    </OneMenu>
+  )
+  await pill("Travel").click()
+  for (const name of [
+    "group",
+    "label",
+    "item",
+    "shortcut",
+    "line",
+    "checkbox",
+    "radios",
+    "radio",
+    "row",
+    "submenu",
+  ])
+    await expect.element(page.getByTestId(name)).toHaveClass(name)
+  const style = (name: string) =>
+    getComputedStyle(page.getByTestId(name).element())
+  const plain = getComputedStyle(item("Map").element())
+  for (const name of ["label", "item", "row"])
+    expect(style(name).paddingLeft).toBe(style("checkbox").paddingLeft)
+  expect(plain.paddingLeft).not.toBe(style("checkbox").paddingLeft)
+  expect(style("item").color).not.toBe(plain.color)
+})
+
 test("the pointer, or the default look, leaves the list where it is", async () => {
   const screen = await renderXiv(
     <OneMenu variant="gamepad" sideOffset={wrapped}>
@@ -366,7 +456,7 @@ test("a list's own ref, style and className work beside the ones it sets", async
   )
   await pill("Travel").click()
   const list = menu("Travel")
-  await expect.element(list).toHaveClass("mine", "xiv-menu")
+  await expect.element(list).toHaveClass("mine")
   await expect.element(list).toHaveStyle({ opacity: "0.9" })
   expect(ref.current).toBe(list.element())
 
@@ -380,7 +470,7 @@ test("a list's own ref, style and className work beside the ones it sets", async
       <MenubarItem>Return</MenubarItem>
     </OneMenu>
   )
-  await expect.element(list).toHaveClass("is-open", "xiv-menu")
+  await expect.element(list).toHaveClass("is-open")
   await expect.element(list).toHaveStyle({ opacity: "0.8" })
   expect(ref.current).toBeNull()
   expect(

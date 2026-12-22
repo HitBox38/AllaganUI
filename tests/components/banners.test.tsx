@@ -1,5 +1,6 @@
 import * as React from "react"
-import { expect, test, vi } from "vitest"
+import { afterEach, expect, test, vi } from "vitest"
+import { cdp } from "vitest/browser"
 
 import {
   Banner,
@@ -9,6 +10,19 @@ import {
   BannerTitle,
 } from "@/registry/allagan/ui/banners"
 import { renderXiv } from "@/tests/support/render"
+
+/* The harness asks for reduced motion; this lets a test allow it. */
+const allowMotion = (allowed = true) =>
+  cdp().send("Emulation.setEmulatedMedia", {
+    features: [
+      {
+        name: "prefers-reduced-motion",
+        value: allowed ? "no-preference" : "reduce",
+      },
+    ],
+  })
+
+afterEach(() => allowMotion(false))
 
 test.each(["location", "quest"] as const)(
   "a %s banner is a status whose layered title is read once",
@@ -164,4 +178,39 @@ test("two emblems share no ids, so neither paints with the other's gradients", a
     ([, id]) => id
   )
   expect(new Set(used)).toEqual(new Set(ids))
+})
+
+test("a quest banner is set in capitals, a location's, the default, as written", async () => {
+  const screen = await renderXiv(
+    <>
+      {([undefined, "location", "quest"] as const).map((variant) => (
+        <Banner key={String(variant)} variant={variant}>
+          <BannerTitle>{`Title ${variant}`}</BannerTitle>
+        </Banner>
+      ))}
+    </>
+  )
+  const drawn = ["undefined", "location", "quest"].map(
+    (variant) =>
+      getComputedStyle(
+        screen.getByRole("heading", { name: `Title ${variant}` }).element()
+      ).textTransform
+  )
+  expect(drawn).toEqual(["none", "none", "uppercase"])
+})
+
+test("where motion is allowed a glint crosses the title, not the subtitle", async () => {
+  await allowMotion()
+  const screen = await renderXiv(
+    <Banner>
+      {/* Held at its start, however long the test takes. */}
+      <style>{`h2 *, p * { animation-play-state: paused !important }`}</style>
+      <BannerSubtitle data-testid="subtitle">La Noscea</BannerSubtitle>
+      <BannerTitle data-testid="title">Sastasha</BannerTitle>
+    </Banner>
+  )
+  const glints = (line: string) =>
+    screen.getByTestId(line).element().getAnimations({ subtree: true })
+  expect(glints("title")).not.toEqual([])
+  expect(glints("subtitle")).toEqual([])
 })

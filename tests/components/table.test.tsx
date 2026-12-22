@@ -46,12 +46,17 @@ test("it is a real table, named by its caption, with a head, a body and a foot",
   const screen = await renderXiv(list())
   const table = screen.getByRole("table", { name: "Party Members" })
   expect(table.getByText("Home World").element().tagName).toBe("TH")
+  await expect
+    .element(table.getByRole("cell", { name: "Cactuar" }))
+    .toBeVisible()
   const { tHead, tBodies, tFoot } = table.element() as HTMLTableElement
-  expect([tHead, tBodies[0], tFoot].map((part) => part!.textContent)).toEqual([
-    "NameHome World",
-    "Kain HighwindCactuarRydia MistJenova",
-    "Total2",
-  ])
+  for (const [part, name] of [
+    [tHead, "Name Home World"],
+    [tBodies[0], "Kain Highwind Cactuar"],
+    [tBodies[0], "Rydia Mist Jenova"],
+    [tFoot, "Total 2"],
+  ] as const)
+    expect(part).toContainElement(table.getByRole("row", { name }).element())
 })
 
 test("every other row is shaded only when the table is striped", async () => {
@@ -107,19 +112,20 @@ test("a table wider than its place scrolls with the keyboard", async () => {
   const screen = await renderXiv(
     <div style={{ width: 120 }}>{list({ className: "w-[600px]" })}</div>
   )
-  const scroller = screen.getByRole("table").element().parentElement!
   await userEvent.tab()
-  await expect.element(scroller).toHaveFocus()
+  const scroller = document.activeElement!
+  expect(scroller).not.toBe(document.body)
+  expect(scroller).toContainElement(screen.getByRole("table").element())
   await userEvent.keyboard("{ArrowRight}")
   await expect.poll(() => scroller.scrollLeft).toBeGreaterThan(0)
 })
 
-test("hidden takes its scroller away too, and other props reach the table", async () => {
+test("hidden takes it away, and other props reach the table", async () => {
   const ref = React.createRef<HTMLTableElement>()
   const screen = await renderXiv(list({ ref, id: "party", hidden: true }))
   const table = ref.current!
   expect(table.id).toBe("party")
-  await expect.element(table.parentElement).not.toBeVisible()
+  await expect.element(table).not.toBeVisible()
   await screen.rerender(list({ ref, id: "party" }))
-  await expect.element(table.parentElement).toBeVisible()
+  await expect.element(table).toBeVisible()
 })

@@ -108,15 +108,15 @@ test("it is the window's field unless the chat line is asked for", async () => {
   const screen = await renderXiv(
     <>
       <Input aria-label="Term" />
+      <Input aria-label="Window field" variant="default" />
       <Input aria-label="Chat input" variant="chat" />
     </>
   )
-  await expect
-    .element(screen.getByRole("textbox", { name: "Term" }))
-    .toHaveAttribute("data-variant", "default")
-  await expect
-    .element(screen.getByRole("textbox", { name: "Chat input" }))
-    .toHaveAttribute("data-variant", "chat")
+  const floor = (name: string) =>
+    getComputedStyle(screen.getByRole("textbox", { name }).element())
+      .backgroundColor
+  expect(floor("Term")).toBe(floor("Window field"))
+  expect(floor("Chat input")).not.toBe(floor("Term"))
 })
 
 test("className as a string or a function, ref and other props reach the field", async () => {
@@ -132,11 +132,11 @@ test("className as a string or a function, ref and other props reach the field",
     </>
   )
   const field = screen.getByRole("textbox", { name: "A" })
-  await expect.element(field).toHaveClass("w-64", "min-w-0")
-  await expect.element(field).not.toHaveClass("w-full")
+  await expect.element(field).toHaveClass("w-64")
+  await expect.element(field).toHaveStyle({ width: "256px" })
   await expect.element(field).toHaveAttribute("maxlength", "31")
   expect(ref.current).toBe(field.element())
   await expect
     .element(screen.getByRole("textbox", { name: "B" }))
-    .toHaveClass("is-off", "min-w-0")
+    .toHaveClass("is-off")
 })

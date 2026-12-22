@@ -35,6 +35,9 @@ async function renderLevel(props: React.ComponentProps<typeof NumberField>) {
   }
 }
 
+/* The field takes focus back a frame after a press. */
+const nextFrame = () => new Promise(requestAnimationFrame)
+
 test("the + and − buttons step the value and report each step", async () => {
   const onValueChange = vi.fn()
   const { field, increase, decrease } = await renderLevel({
@@ -115,8 +118,6 @@ test("focus stays on a button short of the limit, and where the app moves it at 
   )
   const field = screen.getByLabelText("Level")
   const increase = screen.getByRole("button", { name: "Increase" })
-  /* The field takes focus back a frame after the press. */
-  const nextFrame = () => new Promise(requestAnimationFrame)
 
   increase.element().focus()
   await userEvent.keyboard("{Enter}")
@@ -130,7 +131,7 @@ test("focus stays on a button short of the limit, and where the app moves it at 
   await expect.element(screen.getByLabelText("Next")).toHaveFocus()
 })
 
-test("dragging the label sideways changes the value", async () => {
+test("dragging the label sideways changes the value and leaves focus alone", async () => {
   const reasons = new Set<string>()
   const { screen, field } = await renderLevel({
     defaultValue: 50,
@@ -141,6 +142,8 @@ test("dragging the label sideways changes the value", async () => {
     .poll(() => Number((field.element() as HTMLInputElement).value))
     .toBeGreaterThan(50)
   expect([...reasons]).toEqual(["scrub"])
+  await nextFrame()
+  await expect.element(document.body).toHaveFocus()
 })
 
 test("a controlled field shows its prop, whatever is pressed", async () => {
@@ -183,11 +186,13 @@ test.each<
       <NumberFieldDecrement>{content}</NumberFieldDecrement>
     </NumberField>
   )
-  const bars = (name: string) =>
-    screen.getByRole("button", { name }).element().querySelectorAll("svg rect")
-      .length
-  /* A plus is two bars, a minus one. */
-  expect([bars("Increase"), bars("Decrease")]).toEqual([2, 1])
+  /* A plus is as tall as it is wide, a minus is flat. */
+  const glyph = (name: string) => {
+    const button = screen.getByRole("button", { name }).element()
+    const { width, height } = button.querySelector("svg")!.getBBox()
+    return height === width ? "plus" : height < width / 2 ? "minus" : "neither"
+  }
+  expect([glyph("Increase"), glyph("Decrease")]).toEqual(["plus", "minus"])
 })
 
 test("content and names of your own, plain or from the state, replace the defaults", async () => {

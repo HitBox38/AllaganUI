@@ -1,7 +1,19 @@
-import { expect, test } from "vitest"
+import { afterEach, expect, test } from "vitest"
+import { cdp } from "vitest/browser"
 
 import { LimitBreak, LimitBreakLabel } from "@/registry/allagan/ui/limit-break"
 import { renderXiv } from "@/tests/support/render"
+
+/* The harness asks for reduced motion and no forced colours; a test can ask for either. */
+const prefer = ({ motion = "reduce", colours = "none" } = {}) =>
+  cdp().send("Emulation.setEmulatedMedia", {
+    features: [
+      { name: "prefers-reduced-motion", value: motion },
+      { name: "forced-colors", value: colours },
+    ],
+  })
+
+afterEach(() => prefer())
 
 type Props = React.ComponentProps<typeof LimitBreak>
 
@@ -73,15 +85,39 @@ test("a bar turns gold, and the gauge ready, only when it is quite full", async 
   )
   const screen = await renderXiv(gauge(0.999))
   const meter = screen.getByRole("meter")
-  const full = () => meter.element().querySelectorAll("[data-full]").length
+  const paint = () =>
+    [...meter.element().querySelectorAll("[style*=width]")].map(
+      (fill) => getComputedStyle(fill).background
+    )
   await expect
     .element(meter)
     .toHaveAttribute("aria-valuetext", "0 full, next bar 99%, 2 total")
   await expect.element(meter).not.toHaveAttribute("data-ready")
-  expect(full()).toBe(0)
+  const [blue, next] = paint()
+  expect(next).toBe(blue)
   await screen.rerender(gauge(1))
   await expect.element(meter).toHaveAttribute("data-ready")
-  expect(full()).toBe(1)
+  const [gold, rest] = paint()
+  expect(gold).not.toBe(blue)
+  expect(rest).toBe(blue)
+})
+
+test("where motion is allowed a glint crosses the full bars only", async () => {
+  await prefer({ motion: "no-preference" })
+  const screen = await renderXiv(
+    <LimitBreak aria-label="Limit Break" value={1.5} bars={3} />
+  )
+  const glints = [
+    ...screen
+      .getByRole("meter")
+      .element()
+      .querySelectorAll("[data-slot=limit-break-bar]"),
+  ].map((bar) =>
+    bar
+      .getAnimations({ subtree: true })
+      .some((animation) => animation instanceof CSSAnimation)
+  )
+  expect(glints).toEqual([true, false, false])
 })
 
 test("getValueLabel says the charge your own way, already clamped", async () => {
@@ -106,4 +142,45 @@ test("content can be a function of the charge, and the bars stay", async () => {
   )
   await expect.element(screen.getByText("50% charged")).toBeVisible()
   expect(bars(screen.getByRole("meter").element())).toEqual([100, 0])
+})
+
+test("className and style can be functions of the charge", async () => {
+  const at = ({ percent }: { percent: number }) => `at-${percent}`
+  const screen = await renderXiv(
+    <>
+      <LimitBreak
+        value={1}
+        bars={2}
+        className={at}
+        style={({ percent }) => ({ opacity: percent / 100 })}
+      >
+        <LimitBreakLabel className={at}>Limit Break</LimitBreakLabel>
+      </LimitBreak>
+      <LimitBreak value={1} className="gauge" style={{ order: 2 }}>
+        <LimitBreakLabel className="label">Ready</LimitBreakLabel>
+      </LimitBreak>
+    </>
+  )
+  const half = screen.getByRole("meter", { name: "Limit Break" })
+  await expect.element(half).toHaveClass("at-50")
+  await expect.element(half).toHaveStyle({ opacity: "0.5" })
+  await expect.element(screen.getByText("Limit Break")).toHaveClass("at-50")
+  const ready = screen.getByRole("meter", { name: "Ready" })
+  await expect.element(ready).toHaveClass("gauge")
+  await expect.element(ready).toHaveStyle({ order: "2" })
+  await expect.element(screen.getByText("Ready")).toHaveClass("label")
+})
+
+test("in forced colours, which drop the gold, only a full bar has an end mark", async () => {
+  await prefer({ colours: "active" })
+  const screen = await renderXiv(
+    <LimitBreak aria-label="Limit Break" value={1.5} bars={3} />
+  )
+  const marks = [
+    ...screen
+      .getByRole("meter")
+      .element()
+      .querySelectorAll("[data-slot=limit-break-bar-full-mark]"),
+  ].map((mark) => mark.checkVisibility())
+  expect(marks).toEqual([true, false, false])
 })

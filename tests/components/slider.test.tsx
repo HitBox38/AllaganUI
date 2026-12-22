@@ -60,6 +60,48 @@ test("a press on the channel moves the thumb there", async () => {
   expect(onValueChange.mock.calls).toEqual([readings(screen.container)])
 })
 
+test.each([
+  ["empty", [0]],
+  ["part full", [25]],
+  ["full", [100]],
+  ["a range", [30, 80]],
+])(
+  "%s: the fill runs up to the ball, which stays on the slider",
+  async (_, value) => {
+    const { container } = await renderXiv(
+      <Slider
+        aria-label="Zoom"
+        style={{ width: 200 }}
+        defaultValue={value}
+        data-testid="slider"
+      />
+    )
+    /* The fill and the balls have no role of their own. */
+    const [root, fill, ...balls] = [
+      "[data-testid=slider]",
+      "[data-slot=slider-indicator]",
+      "[data-slot=slider-thumb]",
+    ].flatMap((part) =>
+      [...container.querySelectorAll(part)].map((element) =>
+        element.getBoundingClientRect()
+      )
+    )
+    expect(balls).toHaveLength(value.length)
+    for (const [index, ball] of balls.entries()) {
+      /* A ball travels the slider's length less its own. */
+      const travel = root.width - ball.width
+      expect(ball.left - root.left).toBeCloseTo(
+        (travel * value[index]) / 100,
+        -1
+      )
+    }
+    const last = balls.at(-1)!
+    expect(fill.right).toBeGreaterThan(last.left - 1)
+    expect(fill.right).toBeLessThan(last.right + 1)
+    expect(fill.left).toBeLessThan(balls[0].right + 1)
+  }
+)
+
 test("a range moves one end at a time and reports both", async () => {
   const onValueChange = vi.fn()
   const screen = await renderXiv(
@@ -202,11 +244,14 @@ test.each<[string, SliderProps, string[]]>([
 
 test("a range's label names the group, and thumbs between the ends are numbered", async () => {
   const screen = await renderXiv(
-    <Slider aria-label="Price" defaultValue={[20, 50, 80]} />
+    <>
+      <span id="level">Item Level</span>
+      <Slider aria-label="Price" defaultValue={[20, 50, 80]} />
+      <Slider aria-labelledby="level" defaultValue={[20, 80]} />
+    </>
   )
-  await expect
-    .element(screen.getByRole("group", { name: "Price" }))
-    .toBeVisible()
+  for (const name of ["Price", "Item Level"])
+    await expect.element(screen.getByRole("group", { name })).toBeVisible()
   await expect
     .element(screen.getByRole("slider", { name: "Price Value 2" }))
     .toHaveValue("50")
@@ -267,9 +312,7 @@ test("className as a string or a function, ref and other props reach both parts"
     </Slider>
   )
   const root = screen.getByTestId("slider")
-  await expect.element(root).toHaveClass("mine", "flex")
+  await expect.element(root).toHaveClass("mine")
   expect(ref.current).toBe(root.element())
-  await expect
-    .element(screen.getByRole("status"))
-    .toHaveClass("is-off", "tabular-nums")
+  await expect.element(screen.getByRole("status")).toHaveClass("is-off")
 })

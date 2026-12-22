@@ -134,3 +134,33 @@ test("ExpBarValue takes words of your own, but not blank ones", async () => {
   await screen.rerender(bar(""))
   await expect.element(screen.getByText("EXP 1/4")).toBeVisible()
 })
+
+test("className on the bar can be a function of its state", async () => {
+  const screen = await renderXiv(
+    <>
+      <ExpBar
+        aria-label="LNC"
+        value={1}
+        max={4}
+        className={({ percent }) => `at-${percent}`}
+      />
+      <ExpBar aria-label="MIN" value={1} max={4} className="mine" />
+    </>
+  )
+  const bar = (name: string) => screen.getByRole("meter", { name })
+  await expect.element(bar("LNC")).toHaveClass("at-25")
+  await expect.element(bar("MIN")).toHaveClass("mine")
+})
+
+test("a part outside a bar keeps an id of its own", async () => {
+  const screen = await renderXiv(
+    <>
+      <ExpBarJob id="job">LNC</ExpBarJob>
+      <ExpBarLevel id="level">6</ExpBarLevel>
+      <ExpBarRested id="moon" />
+    </>
+  )
+  await expect.element(screen.getByText("LNC")).toHaveAttribute("id", "job")
+  await expect.element(screen.getByText("Lv6")).toHaveAttribute("id", "level")
+  await expect.element(screen.getByRole("img")).toHaveAttribute("id", "moon")
+})

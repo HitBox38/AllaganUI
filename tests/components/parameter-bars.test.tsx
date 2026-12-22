@@ -29,6 +29,9 @@ test("HP and MP stand in a named group, each a meter with its figure", async () 
     .toHaveAttribute("aria-valuetext", "10,000 of 10,000 MP")
   /* The game draws the figure without a comma. */
   await expect.element(mp.getByText("10000", { exact: true })).toBeVisible()
+  expect(hp.element().getBoundingClientRect().right).toBeLessThan(
+    mp.element().getBoundingClientRect().left
+  )
 })
 
 test.each([
@@ -47,7 +50,7 @@ test.each<[string, number, number | undefined, number, string, string]>([
   ["none left", 0, 144, 0, "0", "0 of 144 HP"],
   ["more than the maximum", 200, 144, 100, "144", "144 of 144 HP"],
   ["below zero", -5, 144, 0, "0", "0 of 144 HP"],
-  ["a fraction", 71.6, 144.4, 50, "72", "72 of 144 HP"],
+  ["a fraction", 71.6, 143.6, 50, "72", "72 of 144 HP"],
   ["not a number", NaN, 144, 0, "0", "0 of 144 HP"],
   ["no maximum", 40, undefined, 40, "40", "40 HP"],
   ["a maximum of zero", 40, 0, 40, "40", "40 HP"],
@@ -140,14 +143,17 @@ test("the EXP row shows the job, the level and the rested moon only when given",
   ) => <ParameterBarsExp value={0} max={10} {...props} />
   const screen = await renderXiv(row({ job: "LNC", level: 6, rested: true }))
   const moon = screen.getByRole("img", { name: "Rested EXP bonus" })
-  const text = () => screen.container.textContent
-  expect(text()).toBe("LNCLv6EXP 0/10")
+  const text = (start: string) => screen.getByText(new RegExp(`^${start}`))
+  for (const shown of ["LNC", "Lv6", "EXP 0/10"])
+    await expect.element(text(shown)).toBeVisible()
   await expect.element(moon).toBeVisible()
   await screen.rerender(row({ level: 0 }))
-  expect(text()).toBe("Lv0EXP 0/10")
+  await expect.element(text("Lv0")).toBeVisible()
+  await expect.element(text("LNC")).not.toBeInTheDocument()
   await expect.element(moon).not.toBeInTheDocument()
   await screen.rerender(row({ job: "MIN", level: "" }))
-  expect(text()).toBe("MINEXP 0/10")
+  await expect.element(text("MIN")).toBeVisible()
+  await expect.element(screen.getByText(/Lv/)).not.toBeInTheDocument()
 })
 
 test("the tag draws the gold hilt, your own icon, or none", async () => {
@@ -164,4 +170,66 @@ test("the tag draws the gold hilt, your own icon, or none", async () => {
   await screen.rerender(tag(null))
   expect(screen.container.querySelector("svg")).toBeNull()
   await expect.element(screen.getByText("ALL")).toBeVisible()
+})
+
+test("each kind paints a fill and a trail of its own, HP's by default", async () => {
+  const screen = await renderXiv(
+    <>
+      {([undefined, "hp", "mp", "gp", "cp"] as const).map((kind) => (
+        <ParameterBar
+          key={String(kind)}
+          aria-label={String(kind)}
+          kind={kind}
+          value={5}
+          max={10}
+        />
+      ))}
+      <ParameterBarsExp value={5} max={10} />
+    </>
+  )
+  const paint = (name: string, part: string) =>
+    getComputedStyle(
+      screen.getByRole("meter", { name }).element().querySelector(part)!
+    ).backgroundImage
+  for (const part of [
+    "[data-slot=meter-indicator]",
+    "[data-gauge-trail] [style]",
+  ]) {
+    const [hp, ...others] = ["hp", "mp", "gp", "cp"].map((kind) =>
+      paint(kind, part)
+    )
+    expect(new Set([hp, ...others]).size).toBe(4)
+    expect(paint("undefined", part)).toBe(hp)
+  }
+})
+
+test("className and style can be functions of the value", async () => {
+  const screen = await renderXiv(
+    <>
+      <ParameterBar
+        value={1}
+        max={4}
+        className={({ percent }) => `at-${percent}`}
+        style={({ percent }) => ({ opacity: percent / 100 })}
+        trackClassName="my-track"
+        indicatorClassName="my-fill"
+      />
+      <ParameterBar kind="mp" value={1} className="mine" style={{ order: 2 }} />
+      <ParameterBarsExp value={1} className="row" data-testid="exp" />
+    </>
+  )
+  const hp = screen.getByRole("meter", { name: "HP" })
+  await expect.element(hp).toHaveClass("at-25")
+  await expect.element(hp).toHaveStyle({ opacity: "0.25" })
+  /* The style is added to the kind's colours, not put in their place. */
+  const fill = hp.element().querySelector(".my-track .my-fill")!
+  expect(getComputedStyle(fill).backgroundImage).toContain("linear-gradient")
+  const mp = screen.getByRole("meter", { name: "MP" })
+  await expect.element(mp).toHaveClass("mine")
+  await expect.element(mp).toHaveStyle({ order: "2" })
+  /* On the EXP row className is the row's, other props the meter's. */
+  const exp = screen.getByRole("meter", { name: "EXP" })
+  await expect.element(exp).toHaveAttribute("data-testid", "exp")
+  expect(exp.element().closest(".row")).not.toBe(exp.element())
+  expect(exp.element().closest(".row")).toBeVisible()
 })

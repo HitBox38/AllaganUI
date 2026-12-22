@@ -159,7 +159,7 @@ test("className as a string or a function, ref and other props reach the box", a
       <Textarea
         ref={ref}
         aria-label="A"
-        className="min-h-20"
+        className="w-64"
         rows={3}
         onSubmit={() => {}}
       />
@@ -171,11 +171,11 @@ test("className as a string or a function, ref and other props reach the box", a
     </>
   )
   const box = screen.getByRole("textbox", { name: "A" })
-  await expect.element(box).toHaveClass("min-h-20", "resize-none")
-  await expect.element(box).not.toHaveClass("min-h-9")
+  await expect.element(box).toHaveClass("w-64")
+  await expect.element(box).toHaveStyle({ width: "256px" })
   await expect.element(box).toHaveAttribute("rows", "3")
   expect(ref.current).toBe(box.element())
   await expect
     .element(screen.getByRole("textbox", { name: "B" }))
-    .toHaveClass("is-off", "resize-none")
+    .toHaveClass("is-off")
 })

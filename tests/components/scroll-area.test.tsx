@@ -36,22 +36,25 @@ beforeEach(() =>
   userEvent.hover(document.documentElement, { position: { x: 600, y: 600 } })
 )
 
-const shown = { display: "flex", opacity: "1" }
+async function expectShown(scrollbar: () => HTMLElement) {
+  await expect.element(scrollbar()).toBeVisible()
+  await expect.element(scrollbar()).toHaveStyle({ opacity: "1" })
+}
 
 test("the scrollbar shows without a touch when the list overflows, not when it fits", async () => {
   const screen = await renderXiv(list({ rows: 10 }))
-  await expect.element(bar()).toHaveStyle(shown)
+  await expectShown(bar)
   await screen.rerender(list({ rows: 1 }))
   await expect.element(bar()).not.toBeVisible()
   await screen.rerender(list({ rows: 10 }))
-  await expect.element(bar()).toHaveStyle(shown)
+  await expectShown(bar)
 })
 
 test("type hover shows the scrollbar only under the pointer", async () => {
   await renderXiv(list({ type: "hover", scrollHideDelay: 0 }))
   await expect.element(bar()).toHaveStyle({ opacity: "0" })
   await area.hover()
-  await expect.element(bar()).toHaveStyle(shown)
+  await expectShown(bar)
   await userEvent.hover(document.documentElement, {
     position: { x: 600, y: 600 },
   })
@@ -100,9 +103,11 @@ test("a horizontal ScrollBar beside the rows stays at the bottom edge and meets 
       ),
     })
   )
-  await expect.element(bar("horizontal")).toHaveStyle(shown)
+  await expectShown(() => bar("horizontal"))
   viewport().scrollTo(200, 200)
-  const thumb = bar("horizontal").firstElementChild!
+  const thumb = bar("horizontal").querySelector(
+    "[data-slot=scroll-area-thumb]"
+  )!
   await expect
     .poll(() => thumb.getBoundingClientRect().left)
     .toBeGreaterThan(area.element().getBoundingClientRect().left + 20)
@@ -177,7 +182,7 @@ test("className as a string or a function, and ref reach the area and its bar", 
       children: <ScrollBar orientation="horizontal" className="mine" />,
     })
   )
-  await expect.element(area).toHaveClass("is-long", "relative")
+  await expect.element(area).toHaveClass("is-long")
   expect(ref.current).toBe(area.element())
-  await expect.element(bar("horizontal")).toHaveClass("mine", "flex")
+  await expect.element(bar("horizontal")).toHaveClass("mine")
 })

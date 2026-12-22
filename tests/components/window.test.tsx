@@ -127,8 +127,15 @@ test("content of its own, plain or from the state, replaces the cross", async ()
       <WindowClose aria-label="State" disabled>
         {({ disabled }) => <>{disabled ? "Locked" : "Open"}</>}
       </WindowClose>
+      <WindowClose aria-label="Icon">
+        <i title="Mark" />
+      </WindowClose>
     </>
   )
+  await expect.element(screen.getByTitle("Mark")).toBeInTheDocument()
+  expect(
+    cross(screen.getByRole("button", { name: "Icon" }).element())
+  ).toBeNull()
   for (const [name, text] of [
     ["Zero", "0"],
     ["State", "Locked"],
@@ -159,14 +166,17 @@ test.each(THEMES.map(({ value }) => value))(
   "in %s the cross is drawn one way, forked or thin",
   async (theme) => {
     const screen = await renderXiv(<WindowClose />, { theme })
-    const shapes = cross(
-      screen.getByRole("button").element()
-    )!.querySelectorAll(":scope > g")
-    const [forked, thin] = [...shapes].map(
-      (shape) => getComputedStyle(shape).opacity
+    const parts = [
+      ...screen.container.querySelectorAll("svg :is(circle, path)"),
+    ]
+    const drawn = parts.filter((part) =>
+      part.checkVisibility({ opacityProperty: true })
     )
-    const clear = theme.startsWith("clear")
-    expect([forked, thin]).toEqual(clear ? ["0", "1"] : ["1", "0"])
+    expect(drawn.length).toBeGreaterThan(0)
+    expect(drawn.length).toBeLessThan(parts.length)
+    /* Only the forked cross has round ends. */
+    const forked = drawn.some((part) => part.matches("circle"))
+    expect(forked).toBe(!theme.startsWith("clear"))
   }
 )
 
@@ -187,16 +197,16 @@ test("className as a string or a function, ref and other props reach the parts",
     </>
   )
   const region = screen.getByRole("region", { name: "Party" })
-  await expect.element(region).toHaveClass("mine", "xiv-window")
+  await expect.element(region).toHaveClass("mine")
   await expect.element(region).toHaveAttribute("title", "Tip")
   expect(windowRef.current).toBe(region.element())
 
   const leave = screen.getByRole("button", { name: "Leave" })
-  await expect.element(leave).toHaveClass("is-off", "inline-grid")
+  await expect.element(leave).toHaveClass("is-off")
   /* The hook the source gives selectors, as UI SDK sets data-slot itself. */
   await expect.element(leave).toHaveAttribute("data-window-close")
   expect(closeRef.current).toBe(leave.element())
   await expect
     .element(screen.getByRole("button", { name: "Close" }))
-    .toHaveClass("mine", "inline-grid")
+    .toHaveClass("mine")
 })

@@ -38,7 +38,8 @@ test("each target is a group named by its name, and so is its HP bar", async () 
   )
   const bar = screen.getByRole("group", { name: "Target", exact: true })
   const target = bar.getByRole("group", { name: "Black Eft", exact: true })
-  await expect.element(target).toHaveTextContent("Lv 6ABlack Eft")
+  for (const text of ["Lv 6", "A", "Black Eft"])
+    await expect.element(target.getByText(text, { exact: true })).toBeVisible()
   await expect
     .element(target.getByRole("meter", { name: "Black Eft HP", exact: true }))
     .toHaveAttribute("aria-valuetext", "77.0%")
@@ -120,10 +121,10 @@ test("className on the HP bar can be a function of its state", async () => {
   )
   await expect
     .element(screen.getByRole("meter", { name: "A" }))
-    .toHaveClass("mine", "px-0.5")
+    .toHaveClass("mine")
   await expect
     .element(screen.getByRole("meter", { name: "B" }))
-    .toHaveClass("at-5", "px-0.5")
+    .toHaveClass("at-5")
 })
 
 test.each([
@@ -139,42 +140,71 @@ test.each([
   expect(container.textContent).toBe(text)
 })
 
-test("without a level or a letter nothing is drawn, and 0 counts as one", async () => {
-  const header = (content: React.ReactNode) => (
+test.each([
+  ["level", TargetBarLevel, "Lv 0"],
+  ["letter", TargetBarMarker, "0"],
+])(
+  "without a %s nothing is drawn, and 0 counts as one",
+  async (_, Part, drawn) => {
+    const screen = await renderXiv(<Part>{0}</Part>)
+    expect(screen.container.textContent).toBe(drawn)
+    for (const blank of [undefined, null, false, "", ["", null]]) {
+      await screen.rerender(<Part>{blank}</Part>)
+      expect(screen.container).toBeEmptyDOMElement()
+    }
+  }
+)
+
+test("the focus target and the target's target are drawn shorter than the target", async () => {
+  const screen = await renderXiv(
     <>
-      <TargetBarLevel>{content}</TargetBarLevel>
-      <TargetBarMarker>{content}</TargetBarMarker>
+      {([undefined, "target", "focus", "target-of-target"] as const).map(
+        (variant) => (
+          <TargetBarTarget key={String(variant)} variant={variant}>
+            <TargetBarHp aria-label={String(variant)} value={50} />
+          </TargetBarTarget>
+        )
+      )}
     </>
   )
-  const screen = await renderXiv(header(0))
-  expect(screen.container.textContent).toBe("Lv 00")
-  for (const blank of [undefined, null, false, "", ["", null]]) {
-    await screen.rerender(header(blank))
-    expect(screen.container).toBeEmptyDOMElement()
-  }
+  const width = (name: string) =>
+    screen.getByRole("meter", { name, exact: true }).element().clientWidth
+  expect(width("undefined")).toBe(width("target"))
+  expect(width("focus")).toBeLessThan(width("target"))
+  expect(width("target-of-target")).toBeLessThan(width("focus"))
 })
 
-test("a target's tone colors its texts and its letter's box", async () => {
+test("a target's tone colors its texts, its letter's box and its HP", async () => {
   const target = (tone?: "enemy" | "player") => (
     <TargetBarTarget tone={tone}>
       <TargetBarLevel>50</TargetBarLevel>
       <TargetBarPercent value={50} />
       <TargetBarMarker>A</TargetBarMarker>
       <TargetBarName>Scylla</TargetBarName>
+      <TargetBarHp value={50} />
     </TargetBarTarget>
   )
   const screen = await renderXiv(target())
+  const hp = (part: string) =>
+    getComputedStyle(screen.getByRole("meter").element().querySelector(part)!)
+      .background
   const paint = () => [
     ...["Lv 50", "50.0%", "Scylla"].map(
       (text) => getComputedStyle(screen.getByText(text).element()).color
     ),
     getComputedStyle(screen.getByText("A", { exact: true }).element())
       .backgroundColor,
+    hp("[data-slot=meter-indicator]"),
+    /* What a hit leaves behind. */
+    hp("[data-gauge-trail] [style]"),
   ]
   const unset = paint()
   await screen.rerender(target("enemy"))
   expect(paint()).toEqual(unset)
   await screen.rerender(target("player"))
   const player = paint()
+  /* An enemy's lost HP flashes solid, a player's is a see-through ghost. */
+  const solid = (paints: string[]) => !paints.at(-1)!.includes("rgba(160")
+  expect([solid(unset), solid(player)]).toEqual([true, false])
   expect(player.filter((color, index) => color === unset[index])).toEqual([])
 })

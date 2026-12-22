@@ -4,7 +4,7 @@ import { expect, test } from "vitest"
 import { Kbd, KbdGroup } from "@/registry/allagan/ui/kbd"
 import { renderXiv } from "@/tests/support/render"
 
-test("a key and a group of keys are kbd elements that read in order", async () => {
+test("a key and a group of keys are kbd elements in their order", async () => {
   const ref = React.createRef<HTMLElement>()
   const screen = await renderXiv(
     <p>
@@ -15,10 +15,19 @@ test("a key and a group of keys are kbd elements that read in order", async () =
       </KbdGroup>
     </p>
   )
-  await expect
-    .element(screen.getByRole("paragraph"))
-    .toHaveTextContent("Press ShiftTab")
-  expect(ref.current!.matches("kbd:has(> kbd + kbd)")).toBe(true)
+  const [shift, tab] = ["Shift", "Tab"].map((key) =>
+    screen.getByText(key).element()
+  )
+  expect([ref.current, shift, tab].map((key) => key?.tagName)).toEqual([
+    "KBD",
+    "KBD",
+    "KBD",
+  ])
+  expect(ref.current).toContainElement(shift as HTMLElement)
+  expect(ref.current).toContainElement(tab as HTMLElement)
+  expect(shift.getBoundingClientRect().right).toBeLessThan(
+    tab.getBoundingClientRect().left
+  )
   await expect.element(screen.getByTitle("Shift key")).toBeVisible()
   expect(getComputedStyle(ref.current!).columnGap).toBe("16px")
 })

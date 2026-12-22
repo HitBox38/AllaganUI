@@ -146,6 +146,7 @@ test.each<[string, React.ComponentProps<typeof RadioGroupItem>["children"]]>([
   ["an empty list", [null, ""]],
   ["an empty fragment", <></>],
   ["a function that returns nothing", () => null],
+  ["a function that returns an empty fragment", () => <></>],
 ])("a radio given %s as content keeps its gold orb", async (_, content) => {
   const screen = await renderXiv(
     <RadioGroup aria-label="Layout" defaultValue="6x2">
@@ -168,6 +169,9 @@ test("content of its own, plain or from the state, replaces the orb", async () =
       <RadioGroupItem value="zero" aria-label="Zero">
         {0}
       </RadioGroupItem>
+      <RadioGroupItem value="drawing" aria-label="Drawing">
+        <svg />
+      </RadioGroupItem>
       <RadioGroupItem value="state" aria-label="State">
         {({ checked }) => (checked ? "on" : "off")}
       </RadioGroupItem>
@@ -181,6 +185,12 @@ test("content of its own, plain or from the state, replaces the orb", async () =
   await expect.element(state).toHaveTextContent("off")
   await state.click()
   await expect.element(state).toHaveTextContent("on")
+
+  const drawing = screen.getByRole("radio", { name: "Drawing" })
+  await drawing.click()
+  await expect.element(drawing).toBeChecked()
+  expect(drawing.element().querySelector("svg")).not.toBeNull()
+  expect(orb(drawing.element())).toBeNull()
 })
 
 test("className as a string or a function, ref and other props reach both parts", async () => {
@@ -211,17 +221,16 @@ test("className as a string or a function, ref and other props reach both parts"
     </>
   )
   const groupA = screen.getByRole("radiogroup", { name: "A" })
-  await expect.element(groupA).toHaveClass("gap-0", "grid")
-  await expect.element(groupA).not.toHaveClass("gap-1.5")
+  await expect.element(groupA).toHaveStyle({ rowGap: "0px" })
   expect(group.current).toBe(groupA.element())
   const itemA = screen.getByRole("radio", { name: "A1" })
-  await expect.element(itemA).toHaveClass("mine", "inline-grid")
+  await expect.element(itemA).toHaveClass("mine")
   await expect.element(itemA).toHaveAttribute("title", "Tip")
   expect(item.current).toBe(itemA.element())
   await expect
     .element(screen.getByRole("radiogroup", { name: "B" }))
-    .toHaveClass("is-off", "grid")
+    .toHaveClass("is-off")
   await expect
     .element(screen.getByRole("radio", { name: "B1" }))
-    .toHaveClass("is-off", "inline-grid")
+    .toHaveClass("is-off")
 })

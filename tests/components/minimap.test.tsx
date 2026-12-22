@@ -13,11 +13,13 @@ import {
   AreaMapZoom,
   Minimap,
   MinimapArea,
+  MinimapButton,
   MinimapControls,
   MinimapCoordinates,
   MinimapLabel,
   MinimapMap,
   MinimapMarker,
+  MinimapPin,
   MinimapPlayer,
   MinimapSettings,
   MinimapWeather,
@@ -100,23 +102,47 @@ test("a fixed range leaves both zoom buttons inactive", async () => {
   await expect.element(zoomOut).toHaveAttribute("aria-disabled", "true")
 })
 
-test("a zoom button can be turned off, stopped by its own onClick, and worded", async () => {
+test("a zoom button can be turned off, drawn and worded your way", async () => {
   const onZoomChange = vi.fn()
   await renderXiv(
     <Minimap defaultZoom={2} onZoomChange={onZoomChange}>
       <MinimapZoom getValueLabel={(zoom) => `Scale ${zoom}`}>
-        <MinimapZoomIn onClick={(event) => event.preventDefault()}>
-          Closer
-        </MinimapZoomIn>
+        <MinimapZoomIn>Closer</MinimapZoomIn>
         <MinimapZoomOut disabled>{""}</MinimapZoomOut>
       </MinimapZoom>
     </Minimap>
   )
   await expect.element(zoomIn).toHaveTextContent("Closer")
   expect(zoomOut.element().querySelector("svg")).not.toBeNull()
-  await zoomIn.click()
   await zoomOut.click({ force: true })
   await expect.element(spoken).toHaveTextContent("Scale 2")
+  expect(onZoomChange).not.toHaveBeenCalled()
+})
+
+/* A sign's height tells a plus from a minus. */
+const sign = (button: Element) => button.querySelector("svg")!.getBBox().height
+
+test.each([
+  ["the minimap", <Zooming key="" />],
+  ["the area map", <AreaMapZoom key="" zoom={1} onZoomChange={() => {}} />],
+])("%s zooms in with a plus and out with a minus", async (_, ui) => {
+  await renderXiv(ui)
+  await expect.element(zoomIn).toBeVisible()
+  expect(sign(zoomIn.element())).toBeGreaterThan(0)
+  expect(sign(zoomOut.element())).toBe(0)
+})
+
+test.each([
+  ["Zoom in", MinimapZoomIn],
+  ["Zoom out", MinimapZoomOut],
+])("%s does nothing when its own onClick prevents it", async (name, Step) => {
+  const onZoomChange = vi.fn()
+  await renderXiv(
+    <Minimap defaultZoom={2} onZoomChange={onZoomChange}>
+      <Step onClick={(event) => event.preventDefault()} />
+    </Minimap>
+  )
+  await page.getByRole("button", { name }).click()
   expect(onZoomChange).not.toHaveBeenCalled()
 })
 
@@ -138,6 +164,10 @@ test("the map is one image, described by your words and the page's", async () =>
   await expect.element(image).toHaveAccessibleDescription("Gridania")
 })
 
+const turned = (element: Element) => {
+  const { a, b } = new DOMMatrix(getComputedStyle(element).transform)
+  return Math.round((Math.atan2(b, a) * 180) / Math.PI)
+}
 const middle = (element: Element) => {
   const { left, top, width, height } = element.getBoundingClientRect()
   return { x: left + width / 2, y: top + height / 2 }
@@ -153,7 +183,11 @@ const place = (element: Element) => {
   ]
 }
 
-const inMinimap = (children: React.ReactNode, zoom?: number, rotation = 0) => (
+const inMinimap = (
+  children: React.ReactNode,
+  zoom?: number,
+  rotation?: number
+) => (
   <Minimap zoom={zoom} maxZoom={4}>
     <MinimapMap rotation={rotation}>{children}</MinimapMap>
   </Minimap>
@@ -222,70 +256,130 @@ test("zooming spreads the markers but keeps their size, and turning keeps them u
 })
 
 test.each([
-  [0, "up"],
-  [90, "right"],
-  [-90, "left"],
-  [NaN, "up"],
-])("with the map turned %d° north is %s", async (rotation, side) => {
-  await renderXiv(inMinimap(null, 1, rotation))
-  const centre = middle(page.getByRole("img").element())
-  const north = middle(page.getByText("N", { exact: true }).element())
-  const [x, y] = [north.x - centre.x, north.y - centre.y]
-  const drawn =
-    Math.abs(x) > Math.abs(y)
-      ? x > 0
-        ? "right"
-        : "left"
-      : y > 0
-        ? "down"
-        : "up"
-  expect(drawn).toBe(side)
-})
-
-const turned = (element: Element) => {
-  const { a, b } = new DOMMatrix(getComputedStyle(element).transform)
-  return Math.round((Math.atan2(b, a) * 180) / Math.PI)
-}
+  [0, "NESW"],
+  [90, "WNES"],
+  [-90, "ESWN"],
+  [NaN, "NESW"],
+])(
+  "with the map turned %d° the points read %s clockwise from the top, upright",
+  async (rotation, letters) => {
+    await renderXiv(inMinimap(null, 1, rotation))
+    const centre = middle(page.getByRole("img").element())
+    const quarters = [..."NESW"].map((letter) => {
+      const point = page.getByText(letter, { exact: true }).element()
+      const { x, y } = middle(point)
+      expect(turned(point), letter).toBeCloseTo(0)
+      const angle = Math.atan2(x - centre.x, centre.y - y) / (Math.PI / 2)
+      return [(Math.round(angle) + 4) % 4, letter] as const
+    })
+    expect(
+      quarters
+        .sort(([a], [b]) => a - b)
+        .map(([, letter]) => letter)
+        .join("")
+    ).toBe(letters)
+  }
+)
 
 test.each([
-  [-38, -38],
-  [90, 90],
-  [NaN, 0],
+  [undefined, undefined, 0],
+  [-38, 0, -38],
+  [90, 0, 90],
+  [NaN, 0, 0],
+  [30, 90, 120],
 ])(
-  "a heading of %d° turns the player's arrow %d°",
-  async (heading, degrees) => {
+  "a heading of %s° on a map turned %s° turns the player's arrow %d°",
+  async (heading, rotation, degrees) => {
     await renderXiv(
       inMinimap(
         <MinimapMarker x={50} y={50}>
           <MinimapPlayer heading={heading} title="player" />
-        </MinimapMarker>
+        </MinimapMarker>,
+        1,
+        rotation
       )
     )
     expect(turned(page.getByTitle("player").element())).toBe(degrees)
   }
 )
 
-/* A quest area's width as a share of the map, and the number of dots around it. */
-const area = (container: HTMLElement) => {
-  const ring = container.querySelector("[aria-hidden=true]:has(> svg circle)")!
-  const map = ring.parentElement!
+test("a style of your own is added to the player's turn, and moves the other parts", async () => {
+  await renderXiv(
+    <>
+      {inMinimap(
+        <>
+          <MinimapPlayer
+            heading={30}
+            title="player"
+            style={{ transform: "rotate(15deg)" }}
+          />
+          <MinimapMarker x={50} y={50} style={{ left: "20%" }} title="marker">
+            !
+          </MinimapMarker>
+        </>
+      )}
+    </>
+  )
+  expect(turned(page.getByTitle("player").element())).toBe(45)
+  expect(place(page.getByTitle("marker").element())).toEqual([20, 50])
+})
+
+test("each kind of pin has its own colour, and a plain one is a quest's", async () => {
+  const tones = ["quest", "msq", "complete", "flag"] as const
+  await renderXiv(
+    <>
+      <MinimapPin data-testid="plain" />
+      {tones.map((tone) => (
+        <MinimapPin key={tone} data-testid={tone} tone={tone} />
+      ))}
+    </>
+  )
+  const colors = (id: string) =>
+    [...page.getByTestId(id).element().querySelectorAll("*")]
+      .map((shape) => getComputedStyle(shape).fill)
+      .join()
+  expect(new Set(tones.map(colors)).size).toBe(tones.length)
+  expect(colors("plain")).toBe(colors("quest"))
+})
+
+/*
+ * A quest area: its width as a share of the map, then in px the size of its dots, the pitch between
+ * them, how far they reach past the area's edge and the straight part of each.
+ */
+const area = () => {
+  const ring = page.getByTitle("area").element() as HTMLElement
+  const circle = ring.querySelector("circle")!
+  const dots = getComputedStyle(circle)
+  const count = Number(circle.getAttribute("pathLength"))
+  const width = ring.offsetWidth
+  const dot = (parseFloat(dots.strokeWidth) * width) / 100
+  const pitch = (Math.PI * width) / count
   return {
     share: Math.round(
-      ((ring as HTMLElement).offsetWidth / map.offsetWidth) * 100
+      (width / (ring.offsetParent as HTMLElement).offsetWidth) * 100
     ),
-    dots: Number(ring.querySelector("circle")!.getAttribute("pathLength")),
+    dot,
+    past: (parseFloat(dots.r) * width) / 100 + dot / 2 - width / 2,
+    pitch,
+    dash: parseFloat(dots.strokeDasharray) * pitch,
   }
 }
 
 test("a wider quest area has more dots, not bigger ones", async () => {
   const minimap = (radius: number) =>
-    inMinimap(<MinimapArea x={50} y={50} radius={radius} />)
-  const { container, rerender } = await renderXiv(minimap(14))
-  const small = area(container)
-  expect(small.share).toBe(28)
+    inMinimap(<MinimapArea x={30} y={60} radius={radius} title="area" />)
+  const { rerender } = await renderXiv(minimap(14))
+  const drawn = async (share: number) => {
+    await expect.poll(() => area().pitch).toBeCloseTo(4.7, 0)
+    expect(area().share).toBe(share)
+    expect(area().dot).toBeCloseTo(2.2, 1)
+    expect(area().past, "the dots stay inside").toBeCloseTo(0, 1)
+    expect(area().dash, "the dots are round").toBeCloseTo(0, 1)
+    expect(place(page.getByTitle("area").element())).toEqual([30, 60])
+  }
+  await drawn(28)
   await rerender(minimap(28))
-  await expect.poll(() => area(container).dots / small.dots).toBeCloseTo(2, 0)
-  expect(area(container).share).toBe(56)
+  await drawn(56)
 })
 
 test.each([
@@ -294,26 +388,33 @@ test.each([
 ])(
   "an area map quest area of size %d takes %d%% of its width",
   async (size, share) => {
-    const { container } = await renderXiv(
-      inAreaMap(<AreaMapArea x={50} y={50} size={size} />)
+    await renderXiv(
+      inAreaMap(<AreaMapArea x={40} y={70} size={size} title="area" />)
     )
-    expect(area(container).share).toBe(share)
+    expect(area().share).toBe(share)
+    expect(area().pitch).toBeCloseTo(4.5, 0)
+    expect(area().past, "the dots sit on the edge").toBeCloseTo(1.1, 1)
+    expect(area().dash, "the dots are square").toBeCloseTo(2.2, 1)
+    expect(place(page.getByTitle("area").element())).toEqual([40, 70])
   }
 )
 
 test.each([-10, 0, NaN])(
   "a quest area of size %d has no dots",
   async (size) => {
-    const { container } = await renderXiv(
+    await renderXiv(
       <>
-        {inMinimap(<MinimapArea x={50} y={50} radius={size} />)}
-        {inAreaMap(<AreaMapArea x={50} y={50} size={size} />)}
+        {inMinimap(<MinimapArea x={50} y={50} radius={size} title="area" />)}
+        {inAreaMap(<AreaMapArea x={50} y={50} size={size} title="area" />)}
       </>
     )
-    await expect
-      .element(page.getByRole("img", { name: "Area map" }))
-      .toBeVisible()
-    expect(container.querySelectorAll("[pathLength]")).toHaveLength(0)
+    const areas = page.getByTitle("area").elements()
+    expect(areas).toHaveLength(2)
+    for (const one of areas) {
+      expect(one.querySelector("circle")).toBeNull()
+      /* An area is drawn, not read out. */
+      expect(one).toHaveAttribute("aria-hidden", "true")
+    }
   }
 )
 
@@ -322,10 +423,8 @@ test.each([
   [0, 21, "X: 0.0 Y: 21.0"],
   [NaN, undefined, "X: -- Y: --"],
 ])("coordinates %s and %s read %s", async (x, y, text) => {
-  const { container } = await renderXiv(
-    <MinimapCoordinates x={x} y={y as number} />
-  )
-  expect(container.textContent).toBe(text)
+  await renderXiv(<MinimapCoordinates x={x} y={y as number} />)
+  await expect.element(page.getByText(text, { exact: true })).toBeVisible()
 })
 
 test("the weather is Clear Skies until you draw your own", async () => {
@@ -338,8 +437,8 @@ test("the weather is Clear Skies until you draw your own", async () => {
   const icon = page.getByRole("img", { name: "Weather" })
   await expect.element(icon).toBeVisible()
   expect(icon.element().querySelector("svg")).not.toBeNull()
-  await rerender(weather("Rain"))
-  await expect.element(icon).toHaveTextContent("Rain")
+  await rerender(weather(<b>Rain</b>))
+  await expect.element(icon.getByText("Rain")).toBeVisible()
   expect(icon.element().querySelector("svg")).toBeNull()
 })
 
@@ -398,11 +497,12 @@ test("the area map has a cross only when it can close", async () => {
 })
 
 test.each([
+  [undefined, 1],
   [1.5, 1.5],
   [0, 1],
   [-2, 1],
   [NaN, 1],
-])("an area map zoomed to %d is drawn at %d", async (zoom, scale) => {
+])("an area map zoomed to %s is drawn at %d", async (zoom, scale) => {
   const { container } = await renderXiv(
     <AreaMap>
       <AreaMapView zoom={zoom} description="3 quest areas.">
@@ -468,6 +568,7 @@ test("the area map's steppers move the thumb and stop at the ends without losing
 
 test.each<[string, Omit<ZoomProps, "onZoomChange">, string, number]>([
   ["part way", { zoom: 1.15 }, "Zoom 115%", 15],
+  ["in a wide range", { zoom: 2, max: 5 }, "Zoom 200%", 25],
   ["above the range", { zoom: 9 }, "Zoom 200%", 100],
   ["not a number", { zoom: NaN }, "Zoom 100%", 0],
   ["in a range upside down", { zoom: 3, min: 2, max: 1 }, "Zoom 200%", 0],
@@ -513,20 +614,86 @@ test("a zone is a button beside its name, and an empty subzone reads --", async 
     <>
       <AreaMapZone
         aria-label="Areas of Urqopacha"
-        label="Urqopacha"
+        label={<b>Urqopacha</b>}
         onClick={() => onClick()}
       >
-        (flying)
+        <i>(flying)</i>
       </AreaMapZone>
       <AreaMapSubzone title="empty">{""}</AreaMapSubzone>
       <AreaMapSubzone title="named">Wachunpelo</AreaMapSubzone>
     </>
   )
-  await expect.element(page.getByText("Urqopacha(flying)")).toBeVisible()
+  await expect.element(page.getByText("Urqopacha")).toBeVisible()
+  await expect.element(page.getByText("(flying)")).toBeVisible()
   await page.getByRole("button", { name: "Areas of Urqopacha" }).click()
   expect(onClick).toHaveBeenCalledTimes(1)
   await expect.element(page.getByTitle("empty")).toHaveTextContent("> --")
   await expect
     .element(page.getByTitle("named"))
     .toHaveTextContent("> Wachunpelo")
+  /* The arrow is only drawn, not read out. */
+  await expect
+    .element(page.getByText(">").first())
+    .toHaveAttribute("aria-hidden", "true")
+})
+
+test("the parts can be called something else", async () => {
+  await renderXiv(
+    <>
+      <Minimap>
+        <MinimapMap aria-label="Gridania map" />
+        <MinimapZoom aria-label="Scale">
+          <MinimapZoomIn aria-label="Closer" />
+          <MinimapZoomOut aria-label="Farther">
+            {({ disabled }) => (disabled ? "At the end" : "Farther")}
+          </MinimapZoomOut>
+        </MinimapZoom>
+        <MinimapSettings aria-label="Options">Set</MinimapSettings>
+      </Minimap>
+      <AreaMapView aria-label="Urqopacha" />
+      <AreaMapZoom
+        aria-label="Area scale"
+        zoom={1.5}
+        onZoomChange={() => {}}
+        getValueLabel={(zoom) => `Scale ${zoom}`}
+      />
+    </>
+  )
+  for (const name of ["Gridania map", "Urqopacha"])
+    await expect.element(page.getByRole("img", { name })).toBeInTheDocument()
+  for (const name of ["Scale", "Area scale"])
+    await expect
+      .element(page.getByRole("group", { name, exact: true }))
+      .toBeInTheDocument()
+  await expect
+    .element(page.getByRole("button", { name: "Closer" }))
+    .toBeInTheDocument()
+  await expect
+    .element(page.getByRole("button", { name: "Farther" }))
+    .toHaveTextContent("At the end")
+  await expect
+    .element(page.getByRole("button", { name: "Options" }))
+    .toHaveTextContent("Set")
+  await expect.element(page.getByText("Scale 1.5")).toBeInTheDocument()
+})
+
+test("className as a string or a function reaches the buttons, which keep their look", async () => {
+  type Name = React.ComponentProps<typeof MinimapButton>["className"]
+  const buttons = (className?: Name) => (
+    <Minimap>
+      <MinimapButton className={className}>1</MinimapButton>
+      <AreaMapTool className={className}>2</AreaMapTool>
+      <AreaMapZone className={className} label="Urqopacha" />
+    </Minimap>
+  )
+  const { rerender } = await renderXiv(buttons())
+  const all = () => page.getByRole("button").elements()
+  const faces = () =>
+    all().map((button) => getComputedStyle(button).backgroundImage)
+  const plain = faces()
+  await rerender(buttons("mine"))
+  for (const button of all()) expect(button).toHaveClass("mine")
+  await rerender(buttons(({ disabled }) => (disabled ? "off" : "on")))
+  for (const button of all()) expect(button).toHaveClass("on")
+  expect(faces()).toEqual(plain)
 })

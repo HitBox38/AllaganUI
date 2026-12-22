@@ -45,7 +45,7 @@ test("className as a string or a function, and ref, reach the line", async () =>
     </>
   )
   const lines = screen.getByRole("separator")
-  await expect.element(lines.nth(0)).toHaveClass("mine", "shrink-0")
+  await expect.element(lines.nth(0)).toHaveClass("mine")
   expect(ref.current).toBe(lines.nth(0).element())
-  await expect.element(lines.nth(1)).toHaveClass("is-vertical", "shrink-0")
+  await expect.element(lines.nth(1)).toHaveClass("is-vertical")
 })

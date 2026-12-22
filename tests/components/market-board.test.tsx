@@ -6,7 +6,12 @@ import {
   MarketBoardCategories,
   MarketBoardCategory,
   MarketBoardCategoryCard,
+  MarketBoardContent,
+  MarketBoardEmpty,
+  MarketBoardFooter,
   MarketBoardGil,
+  MarketBoardHeading,
+  MarketBoardHits,
   MarketBoardIconButton,
   MarketBoardItem,
   MarketBoardItemHeader,
@@ -16,6 +21,7 @@ import {
   MarketBoardResultsHeader,
   MarketBoardSearch,
   MarketBoardSearchInput,
+  MarketBoardSidebar,
   MarketBoardTable,
   MarketBoardTableBody,
   MarketBoardTableCaption,
@@ -33,9 +39,15 @@ test("the title bar holds your gil, and a cross only when the window can close",
       title="Search Results"
       actions={<MarketBoardGil>416</MarketBoardGil>}
       onClose={close}
-    />
+    >
+      <p>Iron Ingot</p>
+    </MarketBoard>
   )
   const screen = await renderXiv(board(onClose))
+  await expect
+    .element(screen.getByRole("heading", { name: "Search Results" }))
+    .toBeVisible()
+  await expect.element(screen.getByText("Iron Ingot")).toBeVisible()
   await expect.element(screen.getByText("416")).toBeVisible()
   await expect.element(screen.getByRole("img", { name: "gil" })).toBeVisible()
   await screen.getByRole("button", { name: "Close" }).click()
@@ -53,7 +65,8 @@ test("code can focus the title, and Tab passes it over", async () => {
   await expect
     .element(screen.getByRole("button", { name: "Close" }))
     .toHaveFocus()
-  title.element().focus()
+  /* The attribute the source gives code to find it by. */
+  screen.container.querySelector<HTMLElement>("[data-window-heading]")!.focus()
   await expect.element(title).toHaveFocus()
 })
 
@@ -93,6 +106,30 @@ test("listings are a table named by its caption, with one current row", async ()
   await expect
     .element(table.getByRole("row", { name: "560 2" }))
     .not.toHaveAttribute("aria-current")
+  /* The current row keeps its band without the pointer. */
+  const band = (name: string) =>
+    getComputedStyle(table.getByRole("row", { name }).element()).backgroundImage
+  expect(band("560 2")).toBe("none")
+  expect(band("555 1")).toContain("linear-gradient")
+})
+
+test("a price ends in the gil sign, a unit price is bold, and a quantity has its arrow", async () => {
+  const screen = await renderXiv(
+    <>
+      <MarketBoardPrice>1,110</MarketBoardPrice>
+      <MarketBoardPrice strong>555</MarketBoardPrice>
+      <MarketBoardQuantity>2</MarketBoardQuantity>
+    </>
+  )
+  const part = (text: string) => screen.getByText(text).element()
+  for (const text of ["1,110", "555", "2"]) {
+    const sign = part(text).querySelector("svg")
+    expect(sign).toBeVisible()
+    expect(sign!.ariaHidden).toBe("true")
+  }
+  const weight = (text: string) =>
+    Number(getComputedStyle(part(text)).fontWeight)
+  expect(weight("555")).toBeGreaterThan(weight("1,110"))
 })
 
 test.each([
@@ -100,17 +137,21 @@ test.each([
   ["the results header", MarketBoardResultsHeader],
 ])("%s frames an icon, also 0, only when it has one", async (_, Header) => {
   const header = (icon: React.ReactNode) => (
-    <Header icon={icon} data-testid="header">
+    <Header icon={icon}>
       <span>Iron Ingot</span>
     </Header>
   )
   const screen = await renderXiv(header(0))
-  const bar = screen.getByTestId("header")
-  await expect.element(bar).toHaveTextContent("0Iron Ingot")
-  for (const icon of [undefined, false, "", [null, ""]]) {
+  const left = () =>
+    screen.getByText("Iron Ingot").element().getBoundingClientRect().left
+  await expect.element(screen.getByText("0")).toBeVisible()
+  const beside = left()
+  await screen.rerender(header(undefined))
+  const alone = left()
+  expect(alone).toBeLessThan(beside)
+  for (const icon of [false, "", [null, ""]]) {
     await screen.rerender(header(icon))
-    await expect.element(bar).toHaveTextContent("Iron Ingot")
-    expect(bar.element().childElementCount).toBe(1)
+    expect(left()).toBe(alone)
   }
 })
 
@@ -241,6 +282,53 @@ test("a category keeps its metal under a style of its own, plain or from the sta
   await expect.poll(() => style("State").opacity).toBe("1")
 })
 
+test("a category is gold unless told, and each of the four metals is its own", async () => {
+  const tones = ["gold", "silver", "copper", "blue"] as const
+  const screen = await renderXiv(
+    <>
+      <MarketBoardCategory aria-label="none" />
+      {tones.map((tone) => (
+        <MarketBoardCategory key={tone} aria-label={tone} tone={tone} />
+      ))}
+    </>
+  )
+  const metal = (name: string) =>
+    getComputedStyle(screen.getByRole("button", { name }).element())
+      .backgroundImage
+  expect(new Set(tones.map(metal)).size).toBe(4)
+  expect(metal("none")).toBe(metal("gold"))
+})
+
+test("a rare item's name is green, and a gem stands by it once the row is lit", async () => {
+  const screen = await renderXiv(
+    <>
+      <p className="text-xiv-uncommon">Uncommon</p>
+      <MarketBoardItemList aria-label="Results">
+        <MarketBoardItem value="ingot">Iron Ingot</MarketBoardItem>
+        <MarketBoardItem value="helm" rare icon={["", false]}>
+          Bronze Helm
+        </MarketBoardItem>
+      </MarketBoardItemList>
+    </>
+  )
+  const color = (text: string) =>
+    getComputedStyle(screen.getByText(text).element()).color
+  expect(color("Bronze Helm")).toBe(color("Uncommon"))
+  expect(color("Iron Ingot")).not.toBe(color("Uncommon"))
+  /* A blank icon leaves no frame before the name. */
+  const left = (text: string) =>
+    screen.getByText(text).element().getBoundingClientRect().left
+  expect(left("Bronze Helm")).toBe(left("Iron Ingot"))
+
+  /* The gem has no role: the option's text says it. */
+  const helm = screen.getByRole("option", { name: /uncommon/ })
+  const gem = helm.element().querySelector("[aria-hidden=true]")
+  expect(gem).not.toBeVisible()
+  await helm.click()
+  await expect.element(helm).toHaveAttribute("aria-selected", "true")
+  expect(gem).toBeVisible()
+})
+
 test("items are chosen by key or click, and a rare one says so", async () => {
   const onValueChange = vi.fn()
   const screen = await renderXiv(
@@ -274,4 +362,93 @@ test("items are chosen by key or click, and a rare one says so", async () => {
   await options.nth(0).click()
   await expect.element(options.nth(0)).toHaveAttribute("aria-selected", "true")
   expect(onValueChange.mock.calls).toEqual([["helm"], ["ingot"]])
+})
+
+test("className, plain or from the state, and other props reach every part", async () => {
+  const part = (name: string) => ({ "data-testid": name, className: name })
+  const screen = await renderXiv(
+    <MarketBoard title="Item Search" {...part("window")}>
+      <MarketBoardContent {...part("content")}>
+        <MarketBoardSidebar {...part("sidebar")}>
+          <MarketBoardHeading {...part("heading")}>Search</MarketBoardHeading>
+          <MarketBoardSearch {...part("search")}>
+            <MarketBoardSearchInput aria-label="Name" {...part("input")} />
+          </MarketBoardSearch>
+          <MarketBoardCategories {...part("categories")}>
+            <MarketBoardCategoryCard title="Armor" {...part("card")}>
+              <MarketBoardCategory aria-label="Head" {...part("category")} />
+            </MarketBoardCategoryCard>
+          </MarketBoardCategories>
+        </MarketBoardSidebar>
+        <MarketBoardItemHeader {...part("item-header")} />
+        <MarketBoardResultsHeader {...part("results-header")} />
+        <MarketBoardItemList aria-label="Results" {...part("list")}>
+          <MarketBoardItem
+            value="ingot"
+            data-testid="item"
+            className={({ selected }) => (selected ? "chosen" : "item")}
+          >
+            Iron Ingot
+          </MarketBoardItem>
+        </MarketBoardItemList>
+        <MarketBoardEmpty {...part("empty")} />
+        <MarketBoardTable {...part("table")}>
+          <MarketBoardTableCaption {...part("caption")} />
+          <MarketBoardTableHeader {...part("header")}>
+            <MarketBoardTableRow>
+              <MarketBoardTableHead {...part("head")}>
+                Price
+              </MarketBoardTableHead>
+            </MarketBoardTableRow>
+          </MarketBoardTableHeader>
+          <MarketBoardTableBody {...part("body")}>
+            <MarketBoardTableRow {...part("row")}>
+              <MarketBoardTableCell {...part("cell")}>
+                <MarketBoardPrice {...part("price")} />
+                <MarketBoardQuantity {...part("quantity")} />
+              </MarketBoardTableCell>
+            </MarketBoardTableRow>
+          </MarketBoardTableBody>
+        </MarketBoardTable>
+      </MarketBoardContent>
+      <MarketBoardFooter {...part("footer")}>
+        <MarketBoardGil {...part("gil")} />
+        <MarketBoardIconButton aria-label="History" {...part("button")} />
+        <MarketBoardHits {...part("hits")} />
+      </MarketBoardFooter>
+    </MarketBoard>
+  )
+  for (const name of [
+    "window",
+    "content",
+    "sidebar",
+    "heading",
+    "search",
+    "input",
+    "categories",
+    "card",
+    "category",
+    "item-header",
+    "results-header",
+    "list",
+    "item",
+    "empty",
+    "table",
+    "caption",
+    "header",
+    "head",
+    "body",
+    "row",
+    "cell",
+    "price",
+    "quantity",
+    "footer",
+    "gil",
+    "button",
+    "hits",
+  ])
+    await expect.element(screen.getByTestId(name)).toHaveClass(name)
+  await expect
+    .element(screen.getByRole("heading", { name: "Search", exact: true }))
+    .toBeVisible()
 })

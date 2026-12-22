@@ -12,7 +12,7 @@ import {
 } from "@/registry/allagan/ui/card"
 import { renderXiv } from "@/tests/support/render"
 
-test("the parts read in order, with the action at the end of the title's row", async () => {
+test("the parts stand in order, with the action at the end of the title's row", async () => {
   const screen = await renderXiv(
     <Card role="group" aria-label="Thunder" style={{ width: 300 }}>
       <CardHeader>
@@ -25,11 +25,15 @@ test("the parts read in order, with the action at the end of the title's row", a
     </Card>
   )
   const card = screen.getByRole("group", { name: "Thunder" })
-  expect(card.element().textContent).toBe(
-    "ThunderLv. 6300 MPDeals lightning damage.Black Mage"
-  )
   const box = (text: string) =>
-    screen.getByText(text, { exact: true }).element().getBoundingClientRect()
+    card.getByText(text, { exact: true }).element().getBoundingClientRect()
+  const tops = [
+    "Thunder",
+    "Lv. 6",
+    "Deals lightning damage.",
+    "Black Mage",
+  ].map((text) => box(text).top)
+  expect(tops).toEqual([...new Set(tops)].sort((a, b) => a - b))
   expect(box("300 MP").top).toBe(box("Thunder").top)
   expect(box("300 MP").left).toBeGreaterThanOrEqual(box("Thunder").right)
 })
@@ -41,16 +45,30 @@ test("a locked card says so, in your words or not at all", async () => {
     </Card>
   )
   const screen = await renderXiv(card({}))
-  const reads = () => screen.getByRole("group").element().textContent
-  expect(reads()).toBe("Fire")
+  const group = screen.getByRole("group")
+  await expect.element(group).toHaveTextContent("Fire")
   await screen.rerender(card({ locked: true }))
-  expect(reads()).toBe("FireLocked")
+  await expect.element(group).toMatchTextContent(/^Fire ?Locked$/)
   await screen.rerender(card({ locked: true, lockedLabel: "Not learned" }))
-  expect(reads()).toBe("FireNot learned")
+  await expect.element(group).toMatchTextContent(/^Fire ?Not learned$/)
   await screen.rerender(card({ locked: true, lockedLabel: "" }))
-  expect(reads()).toBe("Fire")
+  await expect.element(group).toHaveTextContent("Fire")
   await screen.rerender(card({ lockedLabel: "Not learned" }))
-  expect(reads()).toBe("Fire")
+  await expect.element(group).toHaveTextContent("Fire")
+})
+
+test("a small card is tighter than the default one", async () => {
+  const screen = await renderXiv(
+    <>
+      <Card>Bare</Card>
+      <Card size="default">Named</Card>
+      <Card size="sm">Small</Card>
+    </>
+  )
+  const height = (text: string) =>
+    screen.getByText(text).element().getBoundingClientRect().height
+  expect(height("Bare")).toBe(height("Named"))
+  expect(height("Small")).toBeLessThan(height("Bare"))
 })
 
 test("locking dims the icon, or puts a padlock by the title when there is no icon", async () => {
@@ -63,7 +81,7 @@ test("locking dims the icon, or puts a padlock by the title when there is no ico
     </Card>
   )
   const screen = await renderXiv(card(false, true))
-  const padlock = screen.getByText("Fire").element().querySelector("svg")!
+  const padlock = screen.container.querySelector("svg")!
   const icon = screen.getByText("Icon")
   await expect.element(icon).toHaveStyle({ filter: "none" })
   await expect.element(padlock).not.toBeVisible()

@@ -21,7 +21,7 @@ import { setTheme, THEMES } from "@/tests/support/theme"
 
 test("the screen keeps its starfield when given a style of its own", async () => {
   const screen = await renderXiv(
-    <TitleScreen style={{ height: 500 }}>
+    <TitleScreen data-testid="screen" style={{ height: 500 }}>
       <TitleScreenTitle>Character Selection</TitleScreenTitle>
     </TitleScreen>
   )
@@ -31,15 +31,15 @@ test("the screen keeps its starfield when given a style of its own", async () =>
     )
     .toBeVisible()
   const { height, backgroundImage } = getComputedStyle(
-    screen.container.firstElementChild!
+    screen.getByTestId("screen").element()
   )
   expect(height).toBe("500px")
   expect(backgroundImage).toContain("radial-gradient")
 })
 
 test("the lobby looks the same in every theme", async () => {
-  const screen = await renderXiv(<TitleScreen />)
-  const style = getComputedStyle(screen.container.firstElementChild!)
+  const screen = await renderXiv(<TitleScreen data-testid="screen" />)
+  const style = getComputedStyle(screen.getByTestId("screen").element())
   const tokens = () =>
     ["--xiv-window-top", "--xiv-text", "--xiv-lobby-text"].map((name) =>
       style.getPropertyValue(name)
@@ -98,16 +98,17 @@ test("the World shows its data center and region, and leaves out empty ones", as
   const screen = await renderXiv(
     world({ region: "Japan", dataCenter: "Elemental" })
   )
-  const paragraphs = () =>
-    screen
-      .getByRole("paragraph")
-      .elements()
-      .map((line) => line.textContent)
-  expect(paragraphs()).toEqual(["Aegis", "Japan[ Elemental ]"])
-  await screen.rerender(world({ region: "", dataCenter: "Elemental" }))
-  expect(paragraphs()).toEqual(["Aegis", "[ Elemental ]"])
-  await screen.rerender(world({ dataCenter: "" }))
-  expect(paragraphs()).toEqual(["Aegis"])
+  for (const text of ["Aegis", "Japan", "[ Elemental ]"])
+    await expect.element(screen.getByText(text, { exact: true })).toBeVisible()
+  await screen.rerender(world({ dataCenter: "Elemental" }))
+  await expect.element(screen.getByText("Japan")).not.toBeInTheDocument()
+  await expect
+    .element(screen.getByText("[ Elemental ]", { exact: true }))
+    .toBeVisible()
+  /* Without a data center there are no brackets, and no region on its own. */
+  await screen.rerender(world({ region: "Japan", dataCenter: "" }))
+  await expect.element(screen.getByText("Aegis")).toBeVisible()
+  await expect.element(screen.getByText(/[[\]]|Japan/)).not.toBeInTheDocument()
 })
 
 test("only the selected character is the current one, with its detail in its name", async () => {
@@ -129,7 +130,9 @@ test("only the selected character is the current one, with its detail in its nam
   const other = list.getByRole("button", { name: "Meteor Survivor" })
   await expect.element(current).toHaveAttribute("aria-current", "true")
   await expect.element(other).not.toHaveAttribute("aria-current")
-  expect(other.element().childElementCount).toBe(1)
+  const color = (name: string) =>
+    getComputedStyle(list.getByText(name).element()).color
+  expect(color("Final Fantasy")).not.toBe(color("Meteor Survivor"))
 
   await other.click()
   await userEvent.keyboard("{Enter}")
@@ -192,4 +195,30 @@ test("a character opens its subcommand menu and gets focus back", async () => {
   await expect.element(menu).not.toBeInTheDocument()
   await expect.element(character).toHaveFocus()
   expect(onSelect.mock.calls).toEqual([["delete"]])
+})
+
+test("className as a string or a function reaches the buttons, which keep their look", async () => {
+  type Name = React.ComponentProps<typeof CharacterSelectSettings>["className"]
+  const buttons = (className?: Name) => (
+    <TitleScreen>
+      <CharacterSelectSettings className={className} />
+      <CharacterSelectCharacter className={className}>
+        Final Fantasy
+      </CharacterSelectCharacter>
+      <CharacterSelectIconButton
+        className={className}
+        aria-label="Character Settings"
+      />
+    </TitleScreen>
+  )
+  const screen = await renderXiv(buttons())
+  const all = () => screen.getByRole("button").elements()
+  const size = () =>
+    all().map((button) => [button.clientWidth, button.clientHeight])
+  const plain = size()
+  await screen.rerender(buttons("mine"))
+  for (const button of all()) expect(button).toHaveClass("mine")
+  await screen.rerender(buttons(({ disabled }) => (disabled ? "off" : "on")))
+  for (const button of all()) expect(button).toHaveClass("on")
+  expect(size()).toEqual(plain)
 })

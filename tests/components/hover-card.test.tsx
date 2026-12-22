@@ -152,8 +152,8 @@ test("className as a string or a function, ref and other props reach the card", 
   const screen = await renderXiv(
     <Item root={{ open: true }} content={{ ref, className: "mine w-96" }} />
   )
-  await expect.element(card).toHaveClass("mine", "w-96", "xiv-motion-popup")
-  await expect.element(card).not.toHaveClass("w-80")
+  await expect.element(card).toHaveClass("mine", "w-96")
+  await expect.element(card).toHaveStyle({ width: "384px" })
   expect(ref.current).toBe(card.element())
   await screen.rerender(
     <Item
@@ -161,5 +161,7 @@ test("className as a string or a function, ref and other props reach the card", 
       content={{ className: ({ open }) => (open ? "is-open" : "is-shut") }}
     />
   )
-  await expect.element(card).toHaveClass("is-open", "xiv-motion-popup")
+  await expect.element(card).toHaveClass("is-open")
+  /* It is still drawn as the panel. */
+  await expect.element(card).not.toHaveStyle({ backgroundImage: "none" })
 })

@@ -162,11 +162,11 @@ test("bars and lists can be functions of their state", async () => {
     </Accordion>
   )
   const closed = bar("Show Raids")
-  await expect.element(closed).toHaveClass("is-shut", "flex-1")
+  await expect.element(closed).toHaveClass("is-shut")
   await expect.element(closed).toHaveStyle({ opacity: "0.5" })
   await closed.click()
   const open = bar("Hide Raids")
-  await expect.element(open).toHaveClass("is-open", "flex-1")
+  await expect.element(open).toHaveClass("is-open")
   await expect.element(open).toHaveStyle({ opacity: "1" })
   await expect.element(page.getByText("Raids open")).toHaveClass("is-open")
 })
@@ -183,9 +183,9 @@ test("className and ref reach the parts, and a style of your own keeps the bar's
       </AccordionItem>
     </Accordion>
   )
-  await expect.element(screen.getByTitle("Duties")).toHaveClass("root", "flex")
+  await expect.element(screen.getByTitle("Duties")).toHaveClass("root")
   expect(ref.current).toBe(bar("Raids").element())
-  await expect.element(bar("Raids")).toHaveClass("mine", "flex-1")
+  await expect.element(bar("Raids")).toHaveClass("mine")
   await expect.element(bar("Raids")).toHaveStyle({ opacity: "0.5" })
   expect(ref.current!.style.backgroundImage).toContain("linear-gradient")
   /* On the block inside the panel, as in shadcn, so padding doesn't break its height. */

@@ -103,8 +103,8 @@ test("the arrows, Home, End and Enter choose; Escape closes without choosing", a
 
 test("the list opens just under the pill, a little in from its left edge", async () => {
   await renderXiv(
-    <div style={{ padding: 40 }}>
-      <Position />
+    <div style={{ padding: 200 }}>
+      <Position defaultValue="centered" />
     </div>
   )
   await trigger.click()
@@ -235,12 +235,44 @@ test("a form gets the value, and a required one isn't sent without it", async ()
   expect(onSubmit.mock.calls).toEqual([["hidden"]])
 })
 
+test("a small pill is lower than the default one", async () => {
+  const height = () => trigger.element().getBoundingClientRect().height
+  const screen = await renderXiv(<Position />)
+  const usual = height()
+  await screen.rerender(<Position trigger={{ size: "sm" }} />)
+  await expect.poll(height).toBeLessThan(usual)
+  await screen.rerender(<Position trigger={{ size: "default" }} />)
+  await expect.poll(height).toBe(usual)
+})
+
+test("className and other props reach every part of the list", async () => {
+  const part = (name: string) => ({ className: name, "data-testid": name })
+  await renderXiv(
+    <Select defaultOpen defaultValue="gla">
+      <SelectTrigger aria-label="Class">
+        <SelectValue {...part("value")} />
+      </SelectTrigger>
+      <SelectContent {...part("list")}>
+        <SelectGroup {...part("group")}>
+          <SelectLabel {...part("label")}>Tank</SelectLabel>
+          <SelectItem value="gla" {...part("item")}>
+            Gladiator
+          </SelectItem>
+        </SelectGroup>
+        <SelectSeparator {...part("line")} />
+      </SelectContent>
+    </Select>
+  )
+  for (const name of ["value", "list", "group", "label", "item", "line"])
+    await expect.element(page.getByTestId(name)).toHaveClass(name)
+})
+
 test("className as a string or a function, ref and other props reach the pill", async () => {
   const ref = React.createRef<HTMLButtonElement>()
   const screen = await renderXiv(
     <Position trigger={{ ref, className: "mine", title: "Tip" }} />
   )
-  await expect.element(trigger).toHaveClass("mine", "xiv-button-face")
+  await expect.element(trigger).toHaveClass("mine")
   await expect.element(trigger).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(trigger.element())
   await screen.rerender(
@@ -248,7 +280,7 @@ test("className as a string or a function, ref and other props reach the pill", 
       trigger={{ className: ({ open }) => (open ? "is-open" : "is-shut") }}
     />
   )
-  await expect.element(trigger).toHaveClass("is-shut", "xiv-button-face")
+  await expect.element(trigger).toHaveClass("is-shut")
   await trigger.click()
-  await expect.element(trigger).toHaveClass("is-open", "xiv-button-face")
+  await expect.element(trigger).toHaveClass("is-open")
 })

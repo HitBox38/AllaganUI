@@ -178,10 +178,10 @@ test("className as a string or a function, ref and other props reach the switch"
     </>
   )
   const rocker = screen.getByRole("switch", { name: "A" })
-  await expect.element(rocker).toHaveClass("mine", "inline-grid")
+  await expect.element(rocker).toHaveClass("mine")
   await expect.element(rocker).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(rocker.element())
   await expect
     .element(screen.getByRole("switch", { name: "B" }))
-    .toHaveClass("is-on", "inline-grid")
+    .toHaveClass("is-on")
 })

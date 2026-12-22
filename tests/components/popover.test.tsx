@@ -155,7 +155,7 @@ test("className as a string or a function, ref and other props reach the panel",
       content={{ ref, className: "mine", title: "Tip" }}
     />
   )
-  await expect.element(panel).toHaveClass("mine", "xiv-window")
+  await expect.element(panel).toHaveClass("mine")
   await expect.element(panel).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(panel.element())
   await screen.rerender(
@@ -163,5 +163,7 @@ test("className as a string or a function, ref and other props reach the panel",
       content={{ className: ({ open }) => (open ? "is-open" : "is-shut") }}
     />
   )
-  await expect.element(panel).toHaveClass("is-open", "xiv-window")
+  await expect.element(panel).toHaveClass("is-open")
+  /* It is still drawn as the window. */
+  await expect.element(panel).not.toHaveStyle({ backgroundImage: "none" })
 })

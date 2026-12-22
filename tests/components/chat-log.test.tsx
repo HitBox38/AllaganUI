@@ -18,6 +18,7 @@ import {
   ChatLogTab,
   ChatLogTabs,
   ChatLogTime,
+  type ChatChannel,
 } from "@/registry/allagan/ui/chat-log"
 import {
   DropdownMenu,
@@ -60,7 +61,8 @@ test("each tab shows its own messages, by click and arrow key, and a locked one 
     .element(page.getByRole("tablist", { name: "Chat tabs" }))
     .toBeVisible()
   await expect.element(log).toHaveAccessibleName("Chat messages")
-  await expect.element(log).toHaveTextContent("[21:46]Naoh Gamduhla: Well met!")
+  for (const text of ["[21:46]", "Naoh Gamduhla:", /Well met!/])
+    await expect.element(log.getByText(text)).toBeVisible()
   await tab("Event").click()
   await expect.element(log).toHaveTextContent("The bell tolls.")
   await expect.element(tab("Event!")).toHaveAttribute("aria-selected", "true")
@@ -100,7 +102,17 @@ test("the log opens at its newest line and follows new ones", async () => {
     .not.toBeInViewport()
   await rerender(<Scrolling count={35} />)
   await expect.element(page.getByText("Line 35")).toBeInViewport()
+  const thumb = "[data-slot=scroll-area-thumb]"
+  await expect
+    .poll(() => document.querySelector(thumb)?.checkVisibility())
+    .toBe(true)
   await expect.poll(above).toBe(0)
+})
+
+test("a log too short to scroll is a Tab stop as well", async () => {
+  await renderXiv(<Scrolling count={1} />)
+  await userEvent.tab()
+  await expect.element(log).toHaveFocus()
 })
 
 test("the log is one Tab stop that Home, End and the page keys scroll", async () => {
@@ -142,20 +154,47 @@ test.each<[string, React.ComponentProps<typeof ChatLogPanel>["children"]]>([
   await expect.element(page.getByRole("button")).toHaveFocus()
 })
 
-test("a message without a channel, or with an unknown one, is in Say's colour", async () => {
+test.each([
+  ["say", "--xiv-say"],
+  ["shout", "--xiv-shout"],
+  ["yell", "--xiv-yell"],
+  ["tell", "--xiv-tell"],
+  ["party", "--xiv-party"],
+  ["alliance", "--xiv-alliance"],
+  ["free-company", "--xiv-fc"],
+  ["linkshell", "--xiv-linkshell"],
+  ["novice-network", "--xiv-novice-network"],
+  ["npc", "--xiv-npc"],
+  ["emote", "--xiv-emote"],
+  ["system", "--xiv-system"],
+  ["echo", "--xiv-echo"],
+  ["error", "--xiv-error"],
+  [undefined, "--xiv-say"],
+  /* From an untyped caller. */
+  ["cross-world", "--xiv-say"],
+])("a message on the channel %s has the colour %s", async (channel, colour) => {
   await renderXiv(
     <>
-      <ChatLogMessage channel="say">say</ChatLogMessage>
-      <ChatLogMessage>none</ChatLogMessage>
-      <ChatLogMessage channel={"cross-world" as "say"}>unknown</ChatLogMessage>
-      <ChatLogMessage channel="free-company">company</ChatLogMessage>
+      <ChatLogMessage channel={channel as ChatChannel}>message</ChatLogMessage>
+      <p style={{ color: `var(${colour})` }}>swatch</p>
     </>
   )
-  const colour = (text: string) =>
+  const paint = (text: string) =>
     getComputedStyle(page.getByText(text).element()).color
-  expect(colour("none")).toBe(colour("say"))
-  expect(colour("unknown")).toBe(colour("say"))
-  expect(colour("company")).not.toBe(colour("say"))
+  expect(paint("message")).toBe(paint("swatch"))
+})
+
+test("a message's own style is added to its channel's colour", async () => {
+  await renderXiv(
+    <ChatLogMessage channel="error" style={{ opacity: 0.5 }}>
+      message
+    </ChatLogMessage>
+  )
+  const message = page.getByText("message")
+  await expect.element(message).toHaveStyle({ opacity: "0.5" })
+  expect(
+    getComputedStyle(message.element()).getPropertyValue("--chat-color")
+  ).not.toBe("")
 })
 
 const trigger = page.getByRole("button", { name: "Chat mode" })
@@ -209,6 +248,7 @@ test("the chat mode list ticks the current mode, and choosing one closes it", as
   const tick = (name: string) => mode(name).element().querySelector("svg")
   expect(tick("Say")).not.toBeNull()
   expect(tick("Party")).toBeNull()
+  await mode("Tell").click({ force: true })
   await mode("Party").click()
   await expect.element(menu).not.toBeInTheDocument()
   await expect.element(trigger).toHaveFocus()
@@ -285,4 +325,80 @@ test("the round buttons are pressed unless disabled", async () => {
   )
   await button.click({ force: true })
   expect(onClick).toHaveBeenCalledTimes(1)
+})
+
+test("the chat mode list opens above its button, from its left edge", async () => {
+  await renderXiv(
+    <div style={{ padding: "400px 0 0 400px" }}>
+      <Modes />
+    </div>
+  )
+  await trigger.click()
+  await expect.element(menu).toBeVisible()
+  const side = () => {
+    const list = menu.element().getBoundingClientRect()
+    const button = trigger.element().getBoundingClientRect()
+    return {
+      above: list.bottom < button.top + button.height / 2,
+      fromLeftEdge: list.left > button.left && list.left < button.right,
+    }
+  }
+  await expect.poll(side).toEqual({ above: true, fromLeftEdge: true })
+})
+
+test("className on each part can be a function of its state", async () => {
+  await renderXiv(
+    <>
+      <ChatLog defaultValue="a" className={() => "root"} data-testid="root">
+        <ChatLogPanel value="a" className={() => "panel"}>
+          {() => "Hi"}
+        </ChatLogPanel>
+        <ChatLogTabs className={() => "tabs"}>
+          <ChatLogTab
+            value="a"
+            className={({ selected }) => (selected ? "is-open" : "is-shut")}
+          >
+            A
+          </ChatLogTab>
+          <ChatLogTab value="b" className="mine">
+            B
+          </ChatLogTab>
+        </ChatLogTabs>
+      </ChatLog>
+      <ChatLogField className={() => "field"} />
+      <ChatLogButton aria-label="New tab" className={() => "button"} />
+      <DropdownMenu defaultOpen>
+        <ChatLogChannelTrigger
+          className={({ open }) => (open ? "is-open" : "is-shut")}
+        />
+        <ChatLogChannelContent
+          className={() => "list"}
+          style={() => ({ opacity: 0.5 })}
+        >
+          <DropdownMenuRadioGroup value="Say">
+            <ChatLogChannelItem
+              value="Say"
+              className={({ checked }) => (checked ? "is-on" : "is-off")}
+            >
+              {({ checked }) => (checked ? "Say, current" : "Say")}
+            </ChatLogChannelItem>
+          </DropdownMenuRadioGroup>
+        </ChatLogChannelContent>
+      </DropdownMenu>
+    </>
+  )
+  const part = (role: "tablist" | "tabpanel" | "textbox" | "button") =>
+    page.getByRole(role, { includeHidden: true })
+  await expect.element(page.getByTestId("root")).toHaveClass("root")
+  await expect.element(part("tabpanel")).toHaveClass("panel")
+  await expect.element(part("tabpanel")).toHaveTextContent("Hi")
+  await expect.element(part("tablist")).toHaveClass("tabs")
+  await expect.element(tab("A")).toHaveClass("is-open")
+  await expect.element(tab("B")).toHaveClass("mine")
+  await expect.element(part("textbox")).toHaveClass("field")
+  await expect.element(part("button").nth(0)).toHaveClass("button")
+  await expect.element(part("button").nth(1)).toHaveClass("is-open")
+  await expect.element(menu).toHaveClass("list")
+  await expect.element(menu).toHaveStyle({ opacity: "0.5" })
+  await expect.element(mode("Say, current")).toHaveClass("is-on")
 })

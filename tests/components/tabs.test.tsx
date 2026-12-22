@@ -148,6 +148,33 @@ test("neighbouring tabs overlap, and each takes the clicks on its own half", asy
   expect(tabAt(edge)).toBe(tab("Sharing").element())
 })
 
+test.each([
+  [undefined, "below"],
+  ["vertical", "beside"],
+] as const)(
+  "with the orientation %s the page stands %s its tabs",
+  async (orientation, side) => {
+    await renderXiv(settings({ orientation }))
+    const tabs = page.getByRole("tablist").element().getBoundingClientRect()
+    const open = panel.element().getBoundingClientRect()
+    expect([open.top >= tabs.bottom, open.left >= tabs.right]).toEqual([
+      side === "below",
+      side === "beside",
+    ])
+  }
+)
+
+test("angled tabs share the whole row, line tabs are as wide as their names", async () => {
+  const free = () => {
+    const row = page.getByRole("tablist").element().getBoundingClientRect()
+    return row.right - tab("Cross").element().getBoundingClientRect().right
+  }
+  const screen = await renderXiv(settings())
+  expect(free()).toBeLessThan(2)
+  await screen.rerender(settings({ variant: "line" }))
+  expect(free()).toBeGreaterThan(100)
+})
+
 test("a tab's content and className can be functions of its state", async () => {
   await renderXiv(
     <Tabs defaultValue="on">
@@ -164,10 +191,8 @@ test("a tab's content and className can be functions of its state", async () => 
       </TabsList>
     </Tabs>
   )
-  await expect.element(tab("Open tab")).toHaveClass("is-open", "inline-flex")
-  await expect
-    .element(tab("Closed tab"))
-    .toHaveClass("is-closed", "inline-flex")
+  await expect.element(tab("Open tab")).toHaveClass("is-open")
+  await expect.element(tab("Closed tab")).toHaveClass("is-closed")
 })
 
 test("className, ref and other props reach the parts", async () => {

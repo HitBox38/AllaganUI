@@ -133,6 +133,10 @@ test("EXP lights up what was gained for 600ms, and leaves nothing on a drop", as
   expect(gauge.trail()).toBe("none")
   await gauge.set(10)
   expect(gauge.trail()).toBe("none")
+  /* After a level up, the next gain starts from the new reading at once. */
+  await gauge.wait(0)
+  await gauge.set(40)
+  expect(gauge.trail()).toBe("gain from 10% for 30%")
 })
 
 test("a cast leaves no trail, unless trail asks for one", async () => {
@@ -152,6 +156,67 @@ test("switching trails never replays an old reading", async () => {
   await gauge.set(20)
   await gauge.set(20, { trail: "loss" })
   expect(gauge.trail()).toBe("unseen to 20%")
+})
+
+test("the trail keeps to the bar's own range, and to its ends", async () => {
+  const gauge = await clockedGauge(45, { min: 20, max: 40 })
+  expect(gauge.trail()).toBe("unseen to 100%")
+  await gauge.set(30)
+  expect(gauge.trail()).toBe("hold to 100%")
+  await gauge.set(10)
+  await gauge.wait(350)
+  expect(gauge.trail()).toBe("drain to 0%")
+})
+
+test.each([
+  ["part of a range", 25, 20, 40, 25],
+  ["no range", 40, 40, 40, 0],
+  ["a range upside down", 40, 40, 20, 0],
+  ["a range that isn't one", 40, NaN, NaN, 40],
+  ["an endless range", 40, -Infinity, Infinity, 40],
+  ["not a number", NaN, 20, 40, 0],
+])("%s: the trail of %d from %d to %d ends at %d%%", async (...row) => {
+  const [, value, min, max, percent] = row
+  const gauge = await clockedGauge(value, { min, max })
+  expect(gauge.trail()).toBe(`unseen to ${percent}%`)
+})
+
+test("each size is taller than the one before, in every variant; framed and default unless told", async () => {
+  const sizes = ["xs", "sm", "default", "lg"] as const
+  const variants = ["framed", "glow", "line"] as const
+  const screen = await renderXiv(
+    <>
+      <Gauge aria-label="unset" value={50} trackClassName="track" />
+      {variants.map((variant) =>
+        sizes.map((size) => (
+          <Gauge
+            key={variant + size}
+            aria-label={`${variant} ${size}`}
+            value={50}
+            variant={variant}
+            size={size}
+            trackClassName="track"
+          />
+        ))
+      )}
+    </>
+  )
+  const height = (name: string) =>
+    screen
+      .getByRole("meter", { name, exact: true })
+      .element()
+      .querySelector(".track")!
+      .getBoundingClientRect().height
+  for (const variant of variants) {
+    const [xs, sm, normal, lg] = sizes.map((size) =>
+      height(`${variant} ${size}`)
+    )
+    expect(xs).toBeLessThan(sm)
+    expect(sm).toBeLessThan(normal)
+    expect(normal).toBeLessThan(lg)
+  }
+  expect(height("unset")).toBe(height("framed default"))
+  expect(height("unset")).not.toBe(height("glow default"))
 })
 
 test("someone who prefers reduced motion sees no trail", async () => {
@@ -232,19 +297,17 @@ test("className, style, ref and other props reach the parts", async () => {
     </>
   )
   const hp = screen.getByRole("meter", { name: "HP" })
-  await expect.element(hp).toHaveClass("is-low", "flex")
+  await expect.element(hp).toHaveClass("is-low")
   await expect.element(hp).toHaveStyle({ opacity: "0.1" })
   await expect.element(hp).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(hp.element())
-  await expect.element(screen.getByText("HP")).toHaveClass("is-low", "xiv-wide")
-  await expect
-    .element(screen.getByText("10%"))
-    .toHaveClass("is-low", "tabular-nums")
+  await expect.element(screen.getByText("HP")).toHaveClass("is-low")
+  await expect.element(screen.getByText("10%")).toHaveClass("is-low")
   /* The style is added to the tone's colours, not put in their place. */
-  const fill = hp.element().querySelector(".my-track > .my-fill")!
+  const fill = hp.element().querySelector(".my-track .my-fill")!
   expect(getComputedStyle(fill).backgroundImage).toContain("linear-gradient")
 
   const mp = screen.getByRole("meter", { name: "MP" })
-  await expect.element(mp).toHaveClass("mine", "flex")
+  await expect.element(mp).toHaveClass("mine")
   await expect.element(mp).toHaveStyle({ order: "2" })
 })

@@ -62,6 +62,15 @@ test("the trigger asks the question, with the first answer ready to press", asyn
   await expect.element(question).toBeVisible()
   await expect.element(question).toHaveAccessibleDescription("Are you ready?")
   await expect.element(answer("Yes")).toHaveFocus()
+  /* Both are plain buttons of one size. */
+  const look = (name: string) => {
+    const button = answer(name).element()
+    const { fontSize, paddingLeft, height } = getComputedStyle(button)
+    const variant = button.getAttribute("data-variant")
+    return { variant, fontSize, paddingLeft, height }
+  }
+  expect(look("Yes").variant).toBe("default")
+  expect(look("No")).toEqual(look("Yes"))
 })
 
 test.each<[string, () => Promise<void>, string | undefined]>([
@@ -85,6 +94,27 @@ test.each<[string, () => Promise<void>, string | undefined]>([
     ])
   }
 )
+
+/* The shade has no role, so its slot finds it. */
+const shade = () =>
+  document.querySelector<HTMLElement>("[data-slot=alert-dialog-backdrop]")
+
+test("the whole screen behind it is shaded while it is open", async () => {
+  await renderXiv(<ReadyCheck />)
+  expect(shade()).toBeNull()
+  await trigger.click()
+  await expect.element(question).toBeVisible()
+  expect(shade()).toBeVisible()
+  const { left, top, width, height } = shade()!.getBoundingClientRect()
+  expect([left, top, width, height]).toEqual([0, 0, innerWidth, innerHeight])
+  await expect.poll(() => getComputedStyle(shade()!).opacity).toBe("1")
+  expect(getComputedStyle(shade()!).backgroundColor).not.toMatch(
+    /transparent|[,/] 0\)$/
+  )
+  await userEvent.keyboard("{Escape}")
+  await expect.element(question).not.toBeInTheDocument()
+  await expect.poll(shade).toBeNull()
+})
 
 test("a press outside doesn't answer it", async () => {
   const onAnswer = vi.fn()
@@ -145,6 +175,18 @@ test("showCloseButton takes the cross away", async () => {
   await expect.element(answer("Close")).not.toBeInTheDocument()
 })
 
+test("size sm asks in a narrower window", async () => {
+  const width = () => (question.element() as HTMLElement).offsetWidth
+  const screen = await renderXiv(<ReadyCheck />)
+  await trigger.click()
+  await expect.element(question).toBeVisible()
+  const plain = width()
+  await screen.rerender(<ReadyCheck content={{ size: "default" }} />)
+  expect(width()).toBe(plain)
+  await screen.rerender(<ReadyCheck content={{ size: "sm" }} />)
+  await expect.poll(width).toBeLessThan(plain)
+})
+
 test("a controlled question follows its prop and only asks to close", async () => {
   const onOpenChange = vi.fn()
   const ui = (open: boolean) => (
@@ -175,6 +217,8 @@ test("content can be a function of the state, and keeps the cross", async () => 
   await expect
     .element(dialog.getByRole("button", { name: "Close" }))
     .toBeVisible()
+  const cross = dialog.getByRole("button", { name: "Close" }).element()
+  expect(cross.querySelector("svg")).toBeVisible()
 })
 
 test("className as a string or a function, ref and Button's props reach the parts", async () => {
@@ -196,7 +240,9 @@ test("className as a string or a function, ref and Button's props reach the part
     </AlertDialog>
   )
   const dialog = page.getByRole("alertdialog", { name: "Ready check" })
-  await expect.element(dialog).toHaveClass("is-open", "xiv-window")
+  await expect.element(dialog).toHaveClass("is-open")
+  /* It is still drawn as the window. */
+  await expect.element(dialog).not.toHaveStyle({ backgroundImage: "none" })
   expect(ref.current).toBe(dialog.element())
   for (const name of ["Yes", "No"]) {
     const button = dialog.getByRole("button", { name })

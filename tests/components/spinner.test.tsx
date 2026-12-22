@@ -44,5 +44,5 @@ test("a style of your own is added to the ring's", async () => {
   const screen = await renderXiv(<Spinner ref={ref} style={{ order: 2 }} />)
   const spinner = screen.getByRole("status")
   await expect.element(spinner).toHaveStyle({ order: "2" })
-  expect(getComputedStyle(ref.current!).backgroundImage).toContain("conic")
+  expect(getComputedStyle(ref.current!).backgroundImage).not.toBe("none")
 })

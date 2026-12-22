@@ -146,7 +146,7 @@ test.each([
       </>
     )
     const button = screen.getByRole("button", { name: words })
-    await expect.element(button).toHaveClass(...words.split(" "), "inline-flex")
+    await expect.element(button).toHaveClass(...words.split(" "))
     const { style } = button.element() as HTMLElement
     expect(style.getPropertyValue("--state")).toBe(words)
     await expect
@@ -202,6 +202,27 @@ test("it can be a link, which a pending one won't follow", async () => {
   await duty.click()
   await expect.poll(() => location.hash).toBe("#duty-finder")
   history.replaceState(null, "", location.pathname + location.search)
+})
+
+test("without a variant or size it is the default one", async () => {
+  const screen = await renderXiv(
+    <>
+      <Button>Bare</Button>
+      <Button variant="default" size="default">
+        Named
+      </Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button size="lg">Large</Button>
+    </>
+  )
+  const look = (name: string) => {
+    const button = screen.getByRole("button", { name }).element()
+    const { height, minWidth, backgroundImage } = getComputedStyle(button)
+    return { height, minWidth, backgroundImage }
+  }
+  expect(look("Bare")).toEqual(look("Named"))
+  expect(look("Bare")).not.toEqual(look("Ghost"))
+  expect(look("Bare")).not.toEqual(look("Large"))
 })
 
 test("className, style, ref and other props reach the button", async () => {

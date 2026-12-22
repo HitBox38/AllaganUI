@@ -1,3 +1,4 @@
+import * as React from "react"
 import { expect, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 
@@ -12,7 +13,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/allagan/ui/dialog"
+import { WindowCloseIcon } from "@/registry/allagan/ui/window"
 import { renderXiv } from "@/tests/support/render"
+import { setTheme, THEMES } from "@/tests/support/theme"
 
 type Props = {
   content?: Partial<React.ComponentProps<typeof DialogContent>>
@@ -60,6 +63,14 @@ test.each([
     () => dialog.getByRole("button", { name: "Close" }).click(),
   ],
   ["a DialogClose", () => dialog.getByRole("button", { name: "No" }).click()],
+  [
+    "a press outside",
+    () =>
+      userEvent.click(document.documentElement, {
+        position: { x: 5, y: 5 },
+        force: true,
+      }),
+  ],
 ])("%s closes it and gives focus back to the trigger", async (_, close) => {
   const onOpenChange = vi.fn()
   await renderXiv(<Teleport onOpenChange={onOpenChange} />)
@@ -69,6 +80,27 @@ test.each([
   await expect.element(dialog).not.toBeInTheDocument()
   await expect.element(trigger).toHaveFocus()
   expect(onOpenChange.mock.calls).toEqual([[true], [false]])
+})
+
+/* The shade has no role, so its slot finds it. */
+const shade = () =>
+  document.querySelector<HTMLElement>("[data-slot=dialog-backdrop]")
+
+test("the whole screen behind it is shaded while it is open", async () => {
+  await renderXiv(<Teleport />)
+  expect(shade()).toBeNull()
+  await trigger.click()
+  await expect.element(dialog).toBeVisible()
+  expect(shade()).toBeVisible()
+  const { left, top, width, height } = shade()!.getBoundingClientRect()
+  expect([left, top, width, height]).toEqual([0, 0, innerWidth, innerHeight])
+  await expect.poll(() => getComputedStyle(shade()!).opacity).toBe("1")
+  expect(getComputedStyle(shade()!).backgroundColor).not.toMatch(
+    /transparent|[,/] 0\)$/
+  )
+  await userEvent.keyboard("{Escape}")
+  await expect.element(dialog).not.toBeInTheDocument()
+  await expect.poll(shade).toBeNull()
 })
 
 test("Tab stays inside the window", async () => {
@@ -128,4 +160,63 @@ test("content can be a function of the state, and keeps the cross", async () => 
   await expect
     .element(dialog.getByRole("button", { name: "Close" }))
     .toBeVisible()
+})
+
+/* What an icon draws, whatever its ids and sizes. */
+const drawing = (part: Element) =>
+  [...part.querySelectorAll("path")].map((path) => path.getAttribute("d"))
+
+test("the lobby window has its own cross and buttons, and looks the same in every theme", async () => {
+  const ui = (variant?: "lobby") => (
+    <>
+      <i data-testid="cross">
+        <WindowCloseIcon />
+      </i>
+      <Dialog defaultOpen>
+        <DialogContent aria-label="Aetheryte" variant={variant}>
+          <DialogFooter showCloseButton />
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+  const close = dialog.getByRole("button", { name: "Close" })
+  const cross = () => drawing(close.filter({ hasNotText: "Close" }).element())
+  const footer = close.filter({ hasText: "Close" })
+  const screen = await renderXiv(ui())
+  await expect.element(dialog).toBeVisible()
+  expect(cross()).toEqual(drawing(screen.getByTestId("cross").element()))
+  await expect.element(footer).toHaveAttribute("data-variant", "default")
+
+  await screen.rerender(ui("lobby"))
+  await expect.element(footer).toHaveAttribute("data-variant", "lobby")
+  expect(cross()).not.toHaveLength(0)
+  expect(cross()).not.toEqual(drawing(screen.getByTestId("cross").element()))
+  const face = () => getComputedStyle(dialog.element()).backgroundImage
+  const dark = face()
+  for (const { value } of THEMES) {
+    await setTheme(value)
+    expect(face(), value).toBe(dark)
+  }
+})
+
+test("className as a string or a function, ref and other props reach the window", async () => {
+  const ref = React.createRef<HTMLDivElement>()
+  const ui = (content: React.ComponentProps<typeof DialogContent>) => (
+    <Dialog defaultOpen>
+      <DialogContent ref={ref} {...content}>
+        <DialogTitle className="mine">Aetheryte</DialogTitle>
+      </DialogContent>
+    </Dialog>
+  )
+  const screen = await renderXiv(ui({ className: "mine", title: "Tip" }))
+  await expect.element(dialog).toHaveClass("mine")
+  await expect.element(dialog).toHaveAttribute("title", "Tip")
+  await expect.element(dialog.getByRole("heading")).toHaveClass("mine")
+  expect(ref.current).toBe(dialog.element())
+  await screen.rerender(
+    ui({ className: ({ open }) => (open ? "is-open" : "is-closed") })
+  )
+  await expect.element(dialog).toHaveClass("is-open")
+  /* It is still drawn as the window. */
+  await expect.element(dialog).not.toHaveStyle({ backgroundImage: "none" })
 })

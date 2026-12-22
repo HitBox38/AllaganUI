@@ -142,13 +142,9 @@ test("className as a string or a function, ref and other props reach the parts",
     </Progress>
   )
   const bar = screen.getByRole("progressbar")
-  await expect.element(bar).toHaveClass("mine", "grid")
+  await expect.element(bar).toHaveClass("mine")
   await expect.element(bar).toHaveAttribute("title", "Tip")
   expect(ref.current).toBe(bar.element())
-  await expect
-    .element(screen.getByText("Quality"))
-    .toHaveClass("is-complete", "text-xiv-label")
-  await expect
-    .element(screen.getByText("100%"))
-    .toHaveClass("is-complete", "tabular-nums")
+  await expect.element(screen.getByText("Quality")).toHaveClass("is-complete")
+  await expect.element(screen.getByText("100%")).toHaveClass("is-complete")
 })

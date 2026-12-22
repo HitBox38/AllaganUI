@@ -1,4 +1,5 @@
-import { expect, test, vi } from "vitest"
+import { afterEach, expect, test, vi } from "vitest"
+import { cdp } from "vitest/browser"
 
 import {
   Flytext,
@@ -11,6 +12,22 @@ import {
   type FlytextKind,
 } from "@/registry/allagan/ui/flytext"
 import { renderXiv } from "@/tests/support/render"
+
+/* Holds an animation at its first frame, however long the test takes. */
+const held = { animationPlayState: "paused" }
+
+/* The harness asks for reduced motion; this lets a test allow it. */
+const allowMotion = (allowed = true) =>
+  cdp().send("Emulation.setEmulatedMedia", {
+    features: [
+      {
+        name: "prefers-reduced-motion",
+        value: allowed ? "no-preference" : "reduce",
+      },
+    ],
+  })
+
+afterEach(() => allowMotion(false))
 
 test.each([
   ["damage-dealt", "Damage dealt: "],
@@ -57,7 +74,11 @@ test("each part of a line is read in order, its art left out", async () => {
       <FlytextNote>(+49%)</FlytextNote>
     </Flytext>
   )
-  expect(container.textContent).toBe("Experience earned: Fast Blade84EXP(+49%)")
+  const read = container.textContent
+  const parts = ["Experience earned: ", "Fast Blade", "84", "EXP", "(+49%)"]
+  const places = parts.map((part) => read.indexOf(part))
+  expect(places).not.toContain(-1)
+  expect(places).toEqual(places.toSorted((a, b) => a - b))
   expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true")
 })
 
@@ -105,6 +126,8 @@ test("digits are set one by one, from a number or a string, and words aren't", a
   await screen.rerender(value("Dodge"))
   expect(digits()).toBe("")
   expect(screen.container.textContent).toBe("Dodge")
+  await screen.rerender(value(["+", 84]))
+  expect(screen.container.textContent).toBe("+84")
   await screen.rerender(value(<em>Miss</em>))
   await expect.element(screen.getByRole("emphasis")).toHaveTextContent("Miss")
 })
@@ -137,6 +160,75 @@ test.each([undefined, false, true, "pop"] as const)(
   }
 )
 
+test("where motion is allowed the text pops in only when asked, and a fly outlasts a pop", async () => {
+  await allowMotion()
+  const { container } = await renderXiv(
+    <>
+      {([undefined, false, true, "pop", "fly"] as const).map((animated) => (
+        <Flytext key={String(animated)} animated={animated} style={held}>
+          Miss
+        </Flytext>
+      ))}
+    </>
+  )
+  const lives = Array.from(
+    container.querySelectorAll("[data-slot=flytext]"),
+    (text) =>
+      text
+        .getAnimations()
+        .map((animation) => Number(animation.effect!.getTiming().duration))
+  )
+  const [unset, off, on, pop, fly] = lives
+  expect([unset, off]).toEqual([[], []])
+  expect(pop).toHaveLength(1)
+  expect(on).toEqual(pop)
+  expect(fly[0]).toBeGreaterThan(pop[0])
+})
+
+test("a critical hit pops from larger than a plain one, by its own size", async () => {
+  await allowMotion()
+  const { container } = await renderXiv(
+    <>
+      <Flytext animated style={held}>
+        <FlytextValue>417</FlytextValue>
+      </Flytext>
+      <Flytext animated style={held}>
+        <FlytextValue critical>417</FlytextValue>
+      </Flytext>
+    </>
+  )
+  const [plain, critical] = Array.from(
+    container.querySelectorAll<HTMLElement>("[data-slot=flytext]"),
+    (text) => text.getBoundingClientRect().width / text.offsetWidth
+  )
+  expect(plain).toBeGreaterThan(1)
+  expect(critical).toBeGreaterThan(plain)
+})
+
+test("an enhancement's icon points up, an enfeeblement's down, and any other is square", async () => {
+  const screen = await renderXiv(
+    <>
+      {([undefined, "square", "enhancement", "enfeeblement"] as const).map(
+        (shape) => (
+          <FlytextIcon key={String(shape)} shape={shape}>
+            <span data-testid={String(shape)} />
+          </FlytextIcon>
+        )
+      )}
+    </>
+  )
+  const cut = (shape: string) => {
+    const { clipPath, borderRadius } = getComputedStyle(
+      screen.getByTestId(shape).element()
+    )
+    return { clipPath, borderRadius }
+  }
+  expect(cut("undefined")).toEqual(cut("square"))
+  expect(cut("square").clipPath).toBe("none")
+  expect(cut("enhancement").clipPath).toContain("50% 0")
+  expect(cut("enfeeblement").clipPath).toContain("50% 100%")
+})
+
 test("an icon draws its rank, 0 too, but doesn't say it", async () => {
   const icon = (rank?: React.ReactNode) => (
     <FlytextIcon rank={rank}>
@@ -160,7 +252,7 @@ test("an icon draws its rank, 0 too, but doesn't say it", async () => {
   }
 })
 
-test("physical and magical hits have marks of their own, physical by default", async () => {
+test("a physical hit has a blue mark, the default, and a magical one a violet mark", async () => {
   const { container } = await renderXiv(
     <>
       <FlytextDamageType />
@@ -168,10 +260,14 @@ test("physical and magical hits have marks of their own, physical by default", a
       <FlytextDamageType type="magical" />
     </>
   )
-  const [unset, physical, magical] = Array.from(
-    container.querySelectorAll("svg"),
-    (mark) => mark.innerHTML
-  )
+  const marks = [...container.querySelectorAll("svg")]
+  const [unset, physical, magical] = marks.map((mark) => mark.innerHTML)
   expect(unset).toBe(physical)
   expect(magical).not.toBe(physical)
+  const violet = marks.map((mark) => {
+    const { fill } = getComputedStyle(mark.querySelector("path")!)
+    const [red, green] = fill.match(/\d+/g)!.map(Number)
+    return red > green
+  })
+  expect(violet).toEqual([false, false, true])
 })
