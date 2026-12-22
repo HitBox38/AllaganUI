@@ -1,53 +1,6 @@
 import assert from "node:assert/strict"
 import { chromium } from "playwright"
 
-/*
- * Known bug: a component's install doesn't bring the theme's standard tokens.
- *
- * `shadcn add` overwrites a CSS variable the app already has only when a theme,
- * style, font or base item is named in the command. A theme that arrives as a
- * dependency only adds what is missing, so the values `shadcn init` wrote stay:
- * dark text is stock white, not the game's cream, and a named theme shows the
- * stock value of any token it doesn't set itself. Naming the theme, as the
- * README does (`shadcn add @allagan/theme-allagan`), replaces them.
- *
- * Once that is fixed, empty this list: these tokens differ and no others do.
- */
-const STOCK_TOKENS = [
-  "--background",
-  "--foreground",
-  "--card",
-  "--card-foreground",
-  "--popover",
-  "--popover-foreground",
-  "--primary",
-  "--primary-foreground",
-  "--secondary",
-  "--secondary-foreground",
-  "--muted",
-  "--muted-foreground",
-  "--accent",
-  "--accent-foreground",
-  "--destructive",
-  "--border",
-  "--input",
-  "--ring",
-  "--chart-1",
-  "--chart-2",
-  "--chart-3",
-  "--chart-4",
-  "--chart-5",
-  "--radius",
-  "--sidebar",
-  "--sidebar-foreground",
-  "--sidebar-primary",
-  "--sidebar-primary-foreground",
-  "--sidebar-accent",
-  "--sidebar-accent-foreground",
-  "--sidebar-border",
-  "--sidebar-ring",
-]
-
 /** Puts a page in a theme. A named one goes on the same element as .dark, where only its place in the CSS wins. */
 function setTheme(theme) {
   const { classList, dataset } = document.documentElement
@@ -82,20 +35,6 @@ function readTokens(tokens) {
   return Object.fromEntries(values)
 }
 
-/** Each token as the pixel it paints, since the build also rewrites oklch() as lab(). Not a color: as written, but .5 is 0.5. */
-function paintTokens(tokens) {
-  const style = getComputedStyle(document.documentElement)
-  const canvas = new OffscreenCanvas(1, 1).getContext("2d")
-  return tokens.map((token) => {
-    const value = style.getPropertyValue(token).trim()
-    if (!CSS.supports("color", value)) return value.replace(/^\./, "0.")
-    canvas.clearRect(0, 0, 1, 1)
-    canvas.fillStyle = value
-    canvas.fillRect(0, 0, 1, 1)
-    return [...canvas.getImageData(0, 0, 1, 1).data]
-  })
-}
-
 const css = (locator, ...properties) =>
   locator.evaluate(
     (element, names) =>
@@ -108,7 +47,7 @@ const css = (locator, ...properties) =>
     properties
   )
 
-export async function checkInBrowser(url, { theme, stock, fonts, count }) {
+export async function checkInBrowser(url, { theme, fonts, count }) {
   const browser = await chromium.launch()
   try {
     const context = await browser.newContext({ reducedMotion: "reduce" })
@@ -130,9 +69,6 @@ export async function checkInBrowser(url, { theme, stock, fonts, count }) {
     // The same tokens from allagan.css itself, to compare with.
     const source = await context.newPage()
     await source.setContent(`<style>${theme.css}</style>`)
-    // And from the app before the install: a token that wasn't replaced has to be untouched.
-    const before = await context.newPage()
-    await before.setContent(`<style>${stock.css}</style>`)
 
     const named = Object.keys(theme.blocks)
       .map((selector) => /data-xiv-theme="(.+)"/.exec(selector)?.[1])
@@ -145,33 +81,18 @@ export async function checkInBrowser(url, { theme, stock, fonts, count }) {
       await source.evaluate(setTheme, name)
       const actual = await page.evaluate(readTokens, theme.tokens)
       const expected = await source.evaluate(readTokens, theme.tokens)
-      await before.evaluate(setTheme, name)
       const different = theme.tokens.filter(
         (token) => actual[token] !== expected[token]
       )
       assert.deepEqual(
         different,
-        STOCK_TOKENS.filter(
-          (token) => !theme.blocks[`[data-xiv-theme="${name}"]`]?.has(token)
-        ),
-        `${name}: the installed tokens that differ from allagan.css aren't the expected ones (see STOCK_TOKENS in tests/consumer/browser.mjs)\n${different
+        [],
+        `${name}: installed tokens that differ from allagan.css\n${different
           .map(
             (token) => `  ${token}: ${actual[token]}, not ${expected[token]}`
           )
           .join("\n")}`
       )
-
-      const kept = await page.evaluate(paintTokens, different)
-      const original = await before.evaluate(paintTokens, different)
-      different.forEach((token, index) => {
-        const [now, then] = [kept[index], original[index]]
-        assert.ok(
-          Array.isArray(now)
-            ? now.every((channel, i) => Math.abs(channel - then[i]) <= 1)
-            : now === then,
-          `${name}: ${token} is neither the theme's value nor the one the app had (${now}, not ${then})`
-        )
-      })
 
       for (const frame of [window, popup]) {
         const style = await css(

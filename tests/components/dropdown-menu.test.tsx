@@ -162,22 +162,37 @@ test("the keyboard reaches a disabled command or submenu, but neither does anyth
   expect(onClick).not.toHaveBeenCalled()
 })
 
-/* A disabled command must not run. shadcn's rows take no pointer events while disabled; these do,
-   and UI SDK only stops its own selection, not a click handler. */
-test("known bug: a mouse click still runs a disabled command's onClick", async () => {
+test("a mouse click on a disabled row of any kind runs nothing", async () => {
   const onClick = vi.fn()
+  const row = { disabled: true, onClick: () => onClick() }
   await renderXiv(
     <Character>
-      <DropdownMenuItem disabled onClick={() => onClick()}>
-        Mount Guide
+      <DropdownMenuItem {...row}>Trade</DropdownMenuItem>
+      <DropdownMenuItem {...row} render={<a href="#moved" />}>
+        Lodestone
       </DropdownMenuItem>
+      <DropdownMenuCheckboxItem {...row}>Title</DropdownMenuCheckboxItem>
+      <DropdownMenuRadioGroup>
+        <DropdownMenuRadioItem {...row} value="near">
+          Near
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger {...row}>Invite</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem>Party</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
     </Character>
   )
   await trigger.click()
   /* force: the browser clicks, though Vitest sees the row is disabled. */
-  await item("Mount Guide").click({ force: true })
+  for (const name of ["Trade", "Lodestone", "Title", "Near", "Invite"])
+    await menu.getByText(name).click({ force: true })
   await expect.element(menu).toBeVisible()
-  expect(onClick).toHaveBeenCalledTimes(1)
+  await expect.element(item("Party")).not.toBeInTheDocument()
+  expect(onClick).not.toHaveBeenCalled()
+  expect(location.hash).toBe("")
 })
 
 test("checkbox rows toggle on their own, keep the menu open and draw their mark", async () => {
