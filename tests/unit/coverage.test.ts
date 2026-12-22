@@ -28,7 +28,15 @@ test.each(uiItems)("%s has tests that run", (name) => {
     .filter(({ expression }) => /^(test|it)$/.test(expression.getText()))
   expect(tests.length, `Write a plain test() in ${path}`).toBeGreaterThan(0)
   expect(
-    tests.filter((call) => call.arguments.length < 2).map((c) => c.getText()),
+    tests
+      .filter(
+        (call) =>
+          !call.arguments.some(
+            (argument) =>
+              ts.isArrowFunction(argument) || ts.isFunctionExpression(argument)
+          )
+      )
+      .map((call) => call.getText()),
     `Give these tests in ${path} a body: without one they are todos`
   ).toEqual([])
 })

@@ -82,6 +82,20 @@ function readTokens(tokens) {
   return Object.fromEntries(values)
 }
 
+/** Each token as the pixel it paints, since the build also rewrites oklch() as lab(). Not a color: as written, but .5 is 0.5. */
+function paintTokens(tokens) {
+  const style = getComputedStyle(document.documentElement)
+  const canvas = new OffscreenCanvas(1, 1).getContext("2d")
+  return tokens.map((token) => {
+    const value = style.getPropertyValue(token).trim()
+    if (!CSS.supports("color", value)) return value.replace(/^\./, "0.")
+    canvas.clearRect(0, 0, 1, 1)
+    canvas.fillStyle = value
+    canvas.fillRect(0, 0, 1, 1)
+    return [...canvas.getImageData(0, 0, 1, 1).data]
+  })
+}
+
 const css = (locator, ...properties) =>
   locator.evaluate(
     (element, names) =>
@@ -94,7 +108,7 @@ const css = (locator, ...properties) =>
     properties
   )
 
-export async function checkInBrowser(url, { theme, fonts, count }) {
+export async function checkInBrowser(url, { theme, stock, fonts, count }) {
   const browser = await chromium.launch()
   try {
     const context = await browser.newContext({ reducedMotion: "reduce" })
@@ -116,6 +130,9 @@ export async function checkInBrowser(url, { theme, fonts, count }) {
     // The same tokens from allagan.css itself, to compare with.
     const source = await context.newPage()
     await source.setContent(`<style>${theme.css}</style>`)
+    // And from the app before the install: a token that wasn't replaced has to be untouched.
+    const before = await context.newPage()
+    await before.setContent(`<style>${stock.css}</style>`)
 
     const named = Object.keys(theme.blocks)
       .map((selector) => /data-xiv-theme="(.+)"/.exec(selector)?.[1])
@@ -128,6 +145,7 @@ export async function checkInBrowser(url, { theme, fonts, count }) {
       await source.evaluate(setTheme, name)
       const actual = await page.evaluate(readTokens, theme.tokens)
       const expected = await source.evaluate(readTokens, theme.tokens)
+      await before.evaluate(setTheme, name)
       const different = theme.tokens.filter(
         (token) => actual[token] !== expected[token]
       )
@@ -142,6 +160,18 @@ export async function checkInBrowser(url, { theme, fonts, count }) {
           )
           .join("\n")}`
       )
+
+      const kept = await page.evaluate(paintTokens, different)
+      const original = await before.evaluate(paintTokens, different)
+      different.forEach((token, index) => {
+        const [now, then] = [kept[index], original[index]]
+        assert.ok(
+          Array.isArray(now)
+            ? now.every((channel, i) => Math.abs(channel - then[i]) <= 1)
+            : now === then,
+          `${name}: ${token} is neither the theme's value nor the one the app had (${now}, not ${then})`
+        )
+      })
 
       for (const frame of [window, popup]) {
         const style = await css(

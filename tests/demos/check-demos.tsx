@@ -44,7 +44,14 @@ function checkDemos(part: number) {
       const stage = container.querySelector("[data-slot=stage]")!
       await expect.poll(() => stage.childElementCount).toBeGreaterThan(0)
 
-      const found = await audit("everything else")
+      const hint = "Fix it, or change tests/demos/known-issues.ts and say why."
+      /* Both, since a demo can show other parts in each. */
+      for (const theme of ["light", "dark"] as const) {
+        await setTheme(theme)
+        expect
+          .soft(await audit("everything else"), `${theme}: ${hint}`)
+          .toEqual(knownIssues[name]?.found ?? [])
+      }
       const contrast = new Map<string, ContrastFinding>()
       for (const { value: theme } of THEMES) {
         await setTheme(theme)
@@ -56,8 +63,6 @@ function checkDemos(part: number) {
         }
       }
 
-      const hint = "Fix it, or change tests/demos/known-issues.ts and say why."
-      expect.soft(found, hint).toEqual(knownIssues[name]?.found ?? [])
       expect
         .soft([...contrast.values()], hint)
         .toEqual(contrastIssues[name]?.found ?? [])

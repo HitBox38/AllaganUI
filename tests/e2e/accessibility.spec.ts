@@ -2,7 +2,7 @@ import { AxeBuilder } from "@axe-core/playwright"
 import type { Page } from "@playwright/test"
 
 import { expect, hydrated, test, visit } from "./fixtures"
-import { knownIssues, type Finding } from "./known-issues"
+import { knownIssues, type Finding, type Route } from "./known-issues"
 
 /* Names each element by its tag, role, data-slot and label, which stay the same between builds, unlike ids and classes. */
 const describe = (page: Page, selectors: string[]) =>
@@ -49,7 +49,7 @@ async function audit(page: Page) {
 }
 
 /* What a page fills in after it loads has to be there, or axe judges a page half done. */
-const ready: Record<string, (page: Page) => Promise<void>> = {
+const ready: Record<Route, (page: Page) => Promise<void>> = {
   "/": (page) =>
     expect(
       page.locator("#content [data-slot=scroll-area-viewport]")
@@ -61,11 +61,11 @@ const ready: Record<string, (page: Page) => Promise<void>> = {
   "/components/dialog": (page) => hydrated(page.locator("[data-playground]")),
 }
 
-for (const [route, issues] of Object.entries(knownIssues))
+for (const route of Object.keys(ready) as Route[])
   test(`axe on ${route}`, async ({ page }) => {
     await visit(page, route)
     await ready[route](page)
-    const known = issues.map(({ rule, target, count }) => ({
+    const known = (knownIssues[route] ?? []).map(({ rule, target, count }) => ({
       rule,
       target,
       count,

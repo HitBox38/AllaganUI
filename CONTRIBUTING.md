@@ -52,7 +52,7 @@ Component tests run in a real browser. `checkbox`, `dialog` and `cast-bar` in `t
 - For a HUD component, test zero, normal, full and out-of-range values, and the empty and hidden states.
 - Find elements by role and name, then by text.
 - Don't mock UI SDK or registry files. Don't use snapshots or fixed waits.
-- Break the component on purpose and check that a test fails.
+- Break the component on purpose, in two different ways, and check that a test fails each time.
 
 If you find a bug you aren't fixing, write a passing test for what happens today, name it `known bug: …` and say why in a comment.
 

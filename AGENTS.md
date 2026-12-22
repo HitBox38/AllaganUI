@@ -71,7 +71,7 @@ Component tests run in Chromium. Before writing one, read `node_modules/@ui-sdk/
 - Test `className`, `ref` and other props only on parts that render a DOM element. Roots such as `Dialog` and `Select` don't.
 - Prove the tests: make at least two breaks in the item's source, one at a time, and see a test fail for each. Restore the source after. In a checkout shared with other agents, do this in your own worktree.
 - A bug you find but aren't asked to fix gets a passing test of today's behavior, named `known bug: …`, with the reason. Don't use `test.fails`, although UI SDK's guide suggests it. Report the bug.
-- `tests/demos/known-issues.ts` must match axe's findings exactly. Never add an entry only to make a test pass: fix the cause or give the reason.
+- `tests/demos/known-issues.ts` must match axe's findings exactly. Fix what your change causes. Add an entry only when the game's own design causes the problem, with the reason.
 - After changing anything in `registry/`, run `pnpm registry:build` and commit the result. CI fails on stale generated files.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
