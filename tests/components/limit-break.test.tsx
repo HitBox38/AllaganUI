@@ -17,15 +17,13 @@ afterEach(() => prefer())
 
 type Props = React.ComponentProps<typeof LimitBreak>
 
+/* A bar's fill has no role: it is the only part with a style of its own. */
+const FILL = "[data-slot=limit-break-bar] [style]"
+
 /* How full each bar is drawn, in percent. */
 function bars(meter: Element) {
-  return [...meter.querySelectorAll("[data-slot=limit-break-bar]")].map(
-    (bar) => {
-      const fill = bar.querySelector<HTMLElement>("[style*=width]")!
-      return Math.round(
-        (fill.offsetWidth / fill.parentElement!.clientWidth) * 100
-      )
-    }
+  return [...meter.querySelectorAll<HTMLElement>(FILL)].map((fill) =>
+    Math.round((fill.offsetWidth / fill.parentElement!.clientWidth) * 100)
   )
 }
 
@@ -86,7 +84,7 @@ test("a bar turns gold, and the gauge ready, only when it is quite full", async 
   const screen = await renderXiv(gauge(0.999))
   const meter = screen.getByRole("meter")
   const paint = () =>
-    [...meter.element().querySelectorAll("[style*=width]")].map(
+    [...meter.element().querySelectorAll(FILL)].map(
       (fill) => getComputedStyle(fill).background
     )
   await expect

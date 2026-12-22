@@ -56,8 +56,9 @@ test.describe("with motion", () => {
         copy.querySelectorAll(".invisible").forEach((rest) => rest.remove())
         return copy.textContent
       })
-    expect(typed.length).toBeGreaterThan(0)
-    expect(typed.length).toBeLessThan(line.length)
+    /* It types 50 characters a second. */
+    expect(typed.length).toBeGreaterThanOrEqual(45)
+    expect(typed.length).toBeLessThanOrEqual(55)
     expect(line.startsWith(typed)).toBe(true)
     await expect(text.getByText(line).first()).toHaveCSS("opacity", "0")
 

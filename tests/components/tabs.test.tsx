@@ -149,11 +149,11 @@ test("neighbouring tabs overlap, and each takes the clicks on its own half", asy
 })
 
 test.each([
-  [undefined, "below"],
-  ["vertical", "beside"],
+  [undefined, "below", "in a row"],
+  ["vertical", "beside", "in a column"],
 ] as const)(
-  "with the orientation %s the page stands %s its tabs",
-  async (orientation, side) => {
+  "with the orientation %s the page stands %s its tabs, which stand %s",
+  async (orientation, side, line) => {
     await renderXiv(settings({ orientation }))
     const tabs = page.getByRole("tablist").element().getBoundingClientRect()
     const open = panel.element().getBoundingClientRect()
@@ -161,6 +161,9 @@ test.each([
       side === "below",
       side === "beside",
     ])
+    const first = tab("Display").element().getBoundingClientRect()
+    const second = tab("Sharing").element().getBoundingClientRect()
+    expect(second.top >= first.bottom).toBe(line === "in a column")
   }
 )
 

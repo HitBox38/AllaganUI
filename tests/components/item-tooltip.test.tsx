@@ -173,12 +173,16 @@ test("the high quality mark is read out only when it has a label", async () => {
 
 test("a stat pairs its label with its value, and marks a gain or a loss", async () => {
   const screen = await renderXiv(
-    <ItemTooltipStats>
-      <ItemTooltipStat label="Physical Damage" value={20} delta="+2" />
-      <ItemTooltipStat label="Auto-attack" value={12} delta="-1" worse />
-      <ItemTooltipStat label="Delay" value={0} delta={0} />
-      <ItemTooltipStat label="Block" value={5} delta="" />
-    </ItemTooltipStats>
+    <>
+      <ItemTooltipStats>
+        <ItemTooltipStat label="Physical Damage" value={20} delta="+2" />
+        <ItemTooltipStat label="Auto-attack" value={12} delta="-1" worse />
+        <ItemTooltipStat label="Delay" value={0} delta={0} />
+        <ItemTooltipStat label="Block" value={5} delta="" />
+      </ItemTooltipStats>
+      <p style={{ color: "var(--xiv-positive)" }}>gain colour</p>
+      <p style={{ color: "var(--xiv-negative)" }}>loss colour</p>
+    </>
   )
   const stats = [
     ["Physical Damage", "20", "(+2)"],
@@ -197,8 +201,10 @@ test("a stat pairs its label with its value, and marks a gain or a loss", async 
   expect(plain.textContent).toBe("5")
   const color = (text: string) =>
     getComputedStyle(screen.getByText(text).element()).color
-  expect(color("(+2)")).toBe(color("(0)"))
-  expect(color("(-1)")).not.toBe(color("(+2)"))
+  expect(color("gain colour")).not.toBe(color("loss colour"))
+  expect(color("(+2)")).toBe(color("gain colour"))
+  expect(color("(0)")).toBe(color("gain colour"))
+  expect(color("(-1)")).toBe(color("loss colour"))
 })
 
 test("the card says the item level, and which requirement you don't meet", async () => {

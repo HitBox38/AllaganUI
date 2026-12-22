@@ -6,6 +6,7 @@ import {
   TriangleAlertIcon,
 } from "lucide-react"
 import * as React from "react"
+import { flushSync } from "react-dom"
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 
@@ -66,12 +67,13 @@ test("a notice stays for its duration, then leaves by itself", async () => {
   const onDismiss = vi.fn()
   const toaster = await renderToaster()
   vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] })
-  toaster(NOTICE, {
-    duration: 200,
-    onDismiss: ({ reason }) => onDismiss(reason),
+  /* Vitest moves a faked clock while it waits, so the notice is drawn at once instead of waited for. */
+  flushSync(() => {
+    toaster(NOTICE, {
+      duration: 200,
+      onDismiss: ({ reason }) => onDismiss(reason),
+    })
   })
-  /* Vitest moves a faked clock while it waits, so it shows by the next frame without waiting. */
-  await new Promise(requestAnimationFrame)
   vi.advanceTimersByTime(199)
   expect(notice(NOTICE).element()).toBeVisible()
   expect(onDismiss).not.toHaveBeenCalled()

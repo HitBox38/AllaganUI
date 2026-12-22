@@ -64,13 +64,13 @@ test("a parameter's line has its resource's colour, HP's unless told", async () 
       ))}
     </>
   )
-  /* The line has no role: it is the only part painted by a style. */
+  /* The line has no role: it is the only part screen readers skip. */
   const line = (name: string) =>
     getComputedStyle(
       screen
         .getByRole("group", { name })
         .element()
-        .querySelector("[style*=background]")!
+        .querySelector("[aria-hidden=true]")!
     ).backgroundImage
   for (const tone of tones)
     expect(line(tone)).toContain(
@@ -94,9 +94,9 @@ test("only a boosted attribute's name changes colour", async () => {
   expect(color("Intelligence")).not.toBe(color("Strength"))
 })
 
-/* The bar has no role: it is the only part of a slot sized by a style. */
+/* The bar has no role: it is the only part of a slot with a style of its own. */
 const bar = (container: Element) =>
-  container.querySelector<HTMLElement>("[style*=height]")
+  container.querySelector<HTMLElement>("[style]")
 
 test.each([
   [undefined, 100],
