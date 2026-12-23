@@ -83,3 +83,5 @@ Sources live in `registry/allagan/`: `ui/` (one file per item), `items/` (metada
 `CONTRIBUTING.md` covers set-up, adding a component and writing its tests. To report a vulnerability, see `SECURITY.md`.
 
 Final Fantasy XIV is a trademark of Square Enix. This project is not affiliated with or endorsed by Square Enix.
+
+© SQUARE ENIX
