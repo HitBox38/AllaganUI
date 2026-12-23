@@ -36,6 +36,15 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener)
 }
 
+/* Picks a theme everywhere at once: storage, the class on <html> and every control that shows it. */
+function chooseXivTheme(next: XivTheme, setTheme: (mode: string) => void) {
+  const theme = THEMES.find((t) => t.value === next)
+  if (!theme) return
+  localStorage.setItem(STORAGE_KEY, next)
+  setTheme(theme.mode)
+  listeners.forEach((listener) => listener())
+}
+
 /* The site's in-game theme, shared by every control that shows or sets it. */
 function useXivTheme() {
   const { setTheme } = useTheme()
@@ -49,15 +58,9 @@ function useXivTheme() {
     applyXivTheme(value)
   }, [value])
 
-  function choose(next: XivTheme) {
-    const theme = THEMES.find((t) => t.value === next)
-    if (!theme) return
-    localStorage.setItem(STORAGE_KEY, next)
-    setTheme(theme.mode)
-    listeners.forEach((listener) => listener())
-  }
+  const choose = (next: XivTheme) => chooseXivTheme(next, setTheme)
 
   return [value, choose] as const
 }
 
-export { THEMES, useXivTheme, type XivTheme }
+export { THEMES, chooseXivTheme, useXivTheme, type XivTheme }

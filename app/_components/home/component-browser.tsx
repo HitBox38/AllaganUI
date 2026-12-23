@@ -7,6 +7,7 @@ import { cn } from "cn"
 
 import { CopyButton } from "@/app/_components/home/copy-button"
 import { StageFrame } from "@/app/_components/home/ornament"
+import { installCommand } from "@/app/_components/install-command"
 import { siteHeading, siteLink } from "@/app/_components/site-link"
 import { RegistryDemo } from "@/app/_registry/demos"
 
@@ -101,7 +102,7 @@ function ComponentBrowser({ groups }: { groups: BrowserGroup[] }) {
                     </span>
                   </Link>
                   <CopyButton
-                    text={`npx shadcn@latest add @allagan/${item.name}`}
+                    text={installCommand([item.name])}
                     label="Copy install command"
                     className="h-10 min-w-[12.5rem] text-[0.9375rem]"
                   />

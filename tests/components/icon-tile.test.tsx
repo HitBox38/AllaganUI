@@ -100,13 +100,9 @@ test("a positioned child is centred over the icon", async () => {
   expect(top).toBe(child)
 })
 
-/*
- * The source says children are drawn over the icon. The icon's drop shadow lifts it into a layer of
- * its own, so a child that isn't positioned is painted behind it.
- */
-test("known bug: a plain child is centred behind the icon", async () => {
-  const { icon, top } = await badged(<b>HQ</b>)
-  expect(top).toBe(icon)
+test("a plain child is centred over the icon too", async () => {
+  const { child, top } = await badged(<b>HQ</b>)
+  expect(top).toBe(child)
 })
 
 test("style, className, ref and other props reach the tile", async () => {

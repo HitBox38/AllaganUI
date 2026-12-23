@@ -699,19 +699,13 @@ test("counts you don't give are neither shown nor said", async () => {
     expect(counts(row)).toEqual(["Stored: 0, HQ 7."])
 })
 
-test("known bug: a count missing on one line of the raw materials pulls the other line's out of place", async () => {
-  /* The lines of CraftingMaterialsListItem's columns have no height when empty, so the other
-     line's count stands between the bags, and nothing shows whose it is. */
+test("a count missing on one line leaves the other line's in place", async () => {
   await renderXiv(mica({ carried: { nq: 5, hq: 3 }, stored: { nq: 0 } }))
-  expect(drawn(page.getByRole("listitem").element())).toEqual([
-    "bag 5",
-    "/HQ3",
-    "bag 0",
-  ])
-  expect(drawn(page.getByRole("treeitem").element())).toEqual([
-    "bag 5/HQ3",
-    "bag 0",
-  ])
+  for (const role of ["listitem", "treeitem"] as const)
+    expect(drawn(page.getByRole(role).element())).toEqual([
+      "bag 5/HQ3",
+      "bag 0",
+    ])
 })
 
 test("the raw materials are listed under their heading with their amounts", async () => {

@@ -16,6 +16,7 @@ import { cn } from "cn"
 import { nightPanel } from "@/app/_components/aetheryte/page-link"
 import { completeObjective } from "@/app/_components/aetheryte/tour"
 import { CopyButton } from "@/app/_components/home/copy-button"
+import { installCommand, installNames } from "@/app/_components/install-command"
 import type { RegistryEntry } from "@/app/_registry/entries"
 import lake from "@/public/aetheryte/lake.webp"
 import meadow from "@/public/aetheryte/meadow.webp"
@@ -77,7 +78,7 @@ function InstallFinder({ items }: { items: Item[] }) {
   const current = items.find((item) => item.name === currentName) ?? items[0]
   const group =
     GROUPS.find((entry) => entry.value === current.group) ?? GROUPS[0]
-  const command = `npx shadcn@latest add ${selected.map((name) => `@allagan/${name}`).join(" ")}`
+  const command = installCommand(selected)
 
   return (
     <div
@@ -129,10 +130,10 @@ function InstallFinder({ items }: { items: Item[] }) {
             {selected.length > 0 ? (
               <>
                 npx shadcn@latest add
-                {selected.map((name) => (
+                {installNames(selected).map((name) => (
                   <React.Fragment key={name}>
                     {" "}
-                    <span className="inline-block">@allagan/{name}</span>
+                    <span className="inline-block">{name}</span>
                   </React.Fragment>
                 ))}
               </>
