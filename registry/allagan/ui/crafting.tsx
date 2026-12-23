@@ -1342,16 +1342,18 @@ function CraftingMaterialsListItem({
         aria-hidden="true"
         className="flex flex-col items-end text-xiv-message xiv-outline group-data-missing/item:text-xiv-text-dim"
       >
-        <span>
+        <span className="min-h-4">
           {carried ? (hasContent(carried.nq) ? carried.nq : 0) : null}
         </span>
-        <span>{stored ? (hasContent(stored.nq) ? stored.nq : 0) : null}</span>
+        <span className="min-h-4">
+          {stored ? (hasContent(stored.nq) ? stored.nq : 0) : null}
+        </span>
       </span>
       <span
         aria-hidden="true"
         className="flex flex-col pl-1 text-xiv-message xiv-outline group-data-missing/item:text-xiv-text-dim"
       >
-        <span>
+        <span className="min-h-4">
           {hasContent(carried?.hq) ? (
             <>
               /<HqMark />
@@ -1359,7 +1361,7 @@ function CraftingMaterialsListItem({
             </>
           ) : null}
         </span>
-        <span>
+        <span className="min-h-4">
           {hasContent(stored?.hq) ? (
             <>
               /<HqMark />

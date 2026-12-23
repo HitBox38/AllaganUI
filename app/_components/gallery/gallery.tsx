@@ -9,6 +9,7 @@ import { cn } from "cn"
 import { setPicks, togglePick, usePicks } from "@/app/_components/gallery/picks"
 import { Preview } from "@/app/_components/gallery/preview"
 import { CopyButton } from "@/app/_components/home/copy-button"
+import { installCommand } from "@/app/_components/install-command"
 import { PictureTransition } from "@/app/_components/page-transition"
 import { search, type Searchable } from "@/app/_components/search"
 import { siteHeading, siteLink } from "@/app/_components/site-link"
@@ -136,7 +137,7 @@ const grid =
 
 /* One command for everything ticked. It stays in reach at the foot of the screen. */
 function Tray({ picks }: { picks: string[] }) {
-  const command = `npx shadcn@latest add ${picks.map((name) => `@allagan/${name}`).join(" ")}`
+  const command = installCommand(picks)
   return (
     <>
       <p role="status" className="sr-only">

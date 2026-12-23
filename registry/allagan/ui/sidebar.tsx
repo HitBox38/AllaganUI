@@ -141,6 +141,8 @@ type SidebarRegistry = {
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null)
 const SidebarRegistryContext = React.createContext<SidebarRegistry | null>(null)
+/* Whether the column an entry stands in can fold, and so hide its text. */
+const SidebarFoldsContext = React.createContext(true)
 
 function useSidebar() {
   const context = React.useContext(SidebarContext)
@@ -330,7 +332,7 @@ function SidebarProvider({
           data-mobile="true"
           data-variant={foldable[0].variant}
           side={foldable[0].side}
-          className="group/sidebar w-(--sidebar-width) gap-0 p-0 pt-2 text-xiv-text"
+          className="group/sidebar gap-0 p-0 pt-2 text-xiv-text data-[side=left]:w-(--sidebar-width) data-[side=right]:w-(--sidebar-width)"
           style={
             { "--sidebar-width": SIDEBAR_WIDTH_MOBILE } as React.CSSProperties
           }
@@ -493,7 +495,9 @@ function Sidebar({
         inert={collapsed && collapsible === "offcanvas"}
         className="flex min-h-0 w-full flex-1 flex-col group-data-[collapsible=icon]/sidebar:items-center group-data-[collapsible=offcanvas]/sidebar:w-(--sidebar-width) group-data-[collapsible=offcanvas]/sidebar:shrink-0 group-data-[variant=floating]/sidebar:xiv-panel group-data-[variant=floating]/sidebar:shadow-[inset_0_0_0_1px_var(--xiv-inset-edge),0_0_0_1px_color-mix(in_oklab,var(--xiv-frame-hi)_45%,transparent),0_2px_4px_rgb(0_0_0/35%)] group-data-[variant=rail]/sidebar:items-center"
       >
-        {children}
+        <SidebarFoldsContext.Provider value={canCollapse}>
+          {children}
+        </SidebarFoldsContext.Provider>
       </div>
     </div>
   )
@@ -939,10 +943,12 @@ function SidebarMenuButton({
   tooltip?: string | React.ComponentProps<typeof TooltipContent>
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const { isMobile, state } = useSidebar()
+  const folds = React.useContext(SidebarFoldsContext)
   const [tooltipOpen, setTooltipOpen] = React.useState(false)
   // Icon-only buttons always name themselves on hover; text entries only once
   // a collapsed column hides their text.
-  const tooltipDisabled = size !== "icon" && (state !== "collapsed" || isMobile)
+  const tooltipDisabled =
+    size !== "icon" && (!folds || state !== "collapsed" || isMobile)
   // The tooltip, decided once: a string, or TooltipContent props whose
   // children draw something (a state function counts). An empty one is none.
   const tip = typeof tooltip === "string" ? { children: tooltip } : tooltip

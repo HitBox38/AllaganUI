@@ -292,7 +292,7 @@ export default function ButtonDemo() {
                   "relative flex flex-col gap-0.5",
                   action.gapBefore && !child ? "mt-5" : "",
                   child
-                    ? "before:border-xiv-frame-hi/70 ml-5 before:absolute before:top-0 before:-left-3 before:h-1/2 before:w-2.5 before:rounded-bl-[3px] before:border-b before:border-l"
+                    ? "ml-5 before:absolute before:top-0 before:-left-3 before:h-1/2 before:w-2.5 before:rounded-bl-[3px] before:border-b before:border-l before:border-(color:--xiv-frame-hi)/70"
                     : "",
                 ].join(" ")}
               >

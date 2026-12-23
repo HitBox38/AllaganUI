@@ -52,23 +52,23 @@ test("a picked theme reaches an open popup", async ({ page }) => {
   expect(await background(popup)).toBe(await background(inPage))
 })
 
-/* The D key, from shadcn's stock ThemeProvider, switches between Dark and Light behind the picker's back. */
-test("known bug: the D key leaves the picker on the old theme", async ({
+test("the D key switches between Dark and Light, and the picker follows", async ({
   page,
 }) => {
+  const theme = (label: Theme["label"]) =>
+    THEMES.find((item) => item.label === label)!
   await visit(page, "/")
-  await page.locator("#content").press("d")
-  await expect(page.locator("html")).toContainClass("light")
-  const picker = page.getByRole("combobox", { name: "Theme" })
-  await expect(picker).toHaveText("Dark")
+  const content = page.locator("#content")
+  await content.press("d")
+  await expectTheme(page, theme("Light"))
+  await content.press("d")
+  await expectTheme(page, theme("Dark"))
 
+  /* From one of the other six it goes to whichever of the two is unlike it, and stays there. */
   await chooseTheme(page, "Clear Pink")
-  await page.locator("#content").press("d")
-  /* Clear Pink's colours with Dark's class: a mix the game doesn't have. */
-  await expect(page.locator("html")).toContainClass("dark")
-  await expect(page.locator("body")).toHaveAttribute(
-    "data-xiv-theme",
-    "clear-pink"
-  )
-  await expect(picker).toHaveText("Clear Pink")
+  await content.press("d")
+  await expectTheme(page, theme("Dark"))
+  await page.reload()
+  await hydrated(content)
+  await expectTheme(page, theme("Dark"))
 })

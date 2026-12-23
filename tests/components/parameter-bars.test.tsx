@@ -63,19 +63,20 @@ test.each<[string, number, number | undefined, number, string, string]>([
   await expect.poll(() => filled(meter.element())).toBe(percent)
 })
 
-test("known bug: a maximum under one half counts as zero", async () => {
-  /* A maximum is meant to be a whole number above zero, or none at all, but it is
-     rounded after the check for zero, so the bar reads 0 of 0 whatever its value. */
+test("a maximum that rounds to zero counts as none given", async () => {
   const screen = await renderXiv(
     <>
       <ParameterBar value={5} max={0.4} />
+      <ParameterBar value={5} />
       <ParameterBarsExp value={5} max={0.4} />
     </>
   )
-  await expect
-    .element(screen.getByRole("meter", { name: "HP" }))
-    .toHaveAttribute("aria-valuetext", "0 of 0 HP")
-  await expect.element(screen.getByText("EXP 0/0")).toBeVisible()
+  const bars = screen.getByRole("meter", { name: "HP" })
+  await expect.element(bars.nth(1)).toHaveAttribute("aria-valuetext")
+  expect(bars.nth(0).element().getAttribute("aria-valuetext")).toBe(
+    bars.nth(1).element().getAttribute("aria-valuetext")
+  )
+  await expect.element(screen.getByText("EXP 5/100")).toBeVisible()
 })
 
 test("format or getValueLabel says the value another way, and the figure stays", async () => {

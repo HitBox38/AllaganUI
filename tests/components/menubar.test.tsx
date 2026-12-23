@@ -306,8 +306,7 @@ test("a new sideOffset puts a lowered list back", async () => {
   await expect.poll(() => depth(0)).toBe(0)
 })
 
-/* The source says the lowering lasts until the menu closes, but only a list that leaves the page loses it. */
-test("known bug: a keepMounted gamepad list stays lowered the next time it opens", async () => {
+test("a keepMounted gamepad list isn't lowered the next time it opens", async () => {
   await renderXiv(
     <OneMenu variant="gamepad" sideOffset={wrapped} keepMounted>
       {rows(4)}
@@ -320,7 +319,7 @@ test("known bug: a keepMounted gamepad list stays lowered the next time it opens
   await expect.element(menu("Travel")).not.toBeInTheDocument()
   await pill("Travel").click()
   await expect.element(menu("Travel")).toBeVisible()
-  expect(depth(0)).toBe(58)
+  await expect.poll(() => depth(0)).toBe(0)
 })
 
 test("going up a long gamepad list scrolls it so the cursor stays below the band", async () => {

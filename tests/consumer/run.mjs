@@ -200,15 +200,13 @@ else
     })
   })
 
-// The app's own tokens, before anything is added.
-const stock = await step("serve the registry", async () => {
+await step("serve the registry", async () => {
   await new Promise((done) => server.listen(0, "127.0.0.1", done))
   const config = JSON.parse(read("components.json"))
   config.registries = {
     "@allagan": `http://127.0.0.1:${server.address().port}/{name}.json`,
   }
   writeFileSync(join(app, "components.json"), JSON.stringify(config, null, 2))
-  return readTheme(join(app, "app/globals.css"))
 })
 
 await step("add hotbar alone: its dependencies come with it", async () => {
@@ -238,8 +236,9 @@ await step("add hotbar alone: its dependencies come with it", async () => {
   )
 })
 
-await step("add every component", async () => {
-  await add(components)
+// Named like in the site's commands: only a named theme replaces the tokens the app already has.
+await step("add the theme and every component", async () => {
+  await add(["theme-allagan", ...components])
   assertLocked()
   assert.deepEqual(installed(), filesOf(components))
   for (const file of installed())
@@ -266,7 +265,7 @@ const url = await step("next start", () =>
 )
 
 await step("look at it in Chromium", () =>
-  checkInBrowser(url, { theme, stock, fonts, count: components.length })
+  checkInBrowser(url, { theme, fonts, count: components.length })
 )
 
 server.close()

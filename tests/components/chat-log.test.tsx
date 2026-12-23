@@ -203,8 +203,10 @@ const mode = (name: string) => menu.getByRole("menuitemradio", { name })
 
 function Modes({
   item,
+  onLocked,
   onChange,
 }: {
+  onLocked?: () => void
   item?: Partial<React.ComponentProps<typeof ChatLogChannelItem>>
   onChange?: (mode: string) => void
 }) {
@@ -224,7 +226,11 @@ function Modes({
             <ChatLogChannelItem value="Say" {...item}>
               Say
             </ChatLogChannelItem>
-            <ChatLogChannelItem value="Tell" disabled>
+            <ChatLogChannelItem
+              value="Tell"
+              disabled
+              onClick={() => onLocked?.()}
+            >
               Tell
             </ChatLogChannelItem>
             <ChatLogChannelItem value="Party" {...item}>
@@ -241,7 +247,8 @@ function Modes({
 
 test("the chat mode list ticks the current mode, and choosing one closes it", async () => {
   const onChange = vi.fn()
-  await renderXiv(<Modes onChange={onChange} />)
+  const onLocked = vi.fn()
+  await renderXiv(<Modes onChange={onChange} onLocked={onLocked} />)
   await trigger.click()
   await expect.element(mode("Say")).toBeChecked()
   await expect.element(mode("Party")).not.toBeChecked()
@@ -254,6 +261,7 @@ test("the chat mode list ticks the current mode, and choosing one closes it", as
   await expect.element(trigger).toHaveFocus()
   await expect.element(page.getByTitle("Mode")).toHaveTextContent("Party")
   expect(onChange.mock.calls).toEqual([["Party"]])
+  expect(onLocked).not.toHaveBeenCalled()
 })
 
 test("the chat mode list works from the keyboard", async () => {

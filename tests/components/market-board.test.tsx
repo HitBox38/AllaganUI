@@ -245,18 +245,21 @@ test("the arrow keys go from card to card and reach a disabled category, which s
     .toHaveFocus()
 })
 
-/*
- * Each card is a group with a visible caption, "Armor" or "Items", but the two aren't connected, so a
- * screen reader announces a group without a name.
- */
-test("known bug: a category card's group isn't named by its caption", async () => {
-  const screen = await renderXiv(categories())
-  await expect.element(screen.getByText("Armor")).toBeVisible()
+test("a category card is a group named by its caption, or by you", async () => {
+  const screen = await renderXiv(
+    <>
+      {categories()}
+      <MarketBoardCategoryCard title="Items" aria-label="Medicines and meals" />
+    </>
+  )
   const cards = screen
     .getByRole("group", { name: "Category" })
     .getByRole("group")
-  await expect.element(cards.nth(0)).not.toHaveAccessibleName()
-  await expect.element(cards.nth(1)).not.toHaveAccessibleName()
+  await expect.element(cards.nth(0)).toHaveAccessibleName("Armor")
+  await expect.element(cards.nth(1)).toHaveAccessibleName("Items")
+  await expect
+    .element(screen.getByRole("group", { name: "Medicines and meals" }))
+    .toBeVisible()
 })
 
 test("a category keeps its metal under a style of its own, plain or from the state", async () => {
