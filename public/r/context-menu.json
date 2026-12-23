@@ -4,8 +4,8 @@
   "title": "Context Menu",
   "description": "The dark translucent menu that opens on a player, item or party member, with the amber wash on the highlighted row.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

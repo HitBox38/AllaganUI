@@ -4,8 +4,8 @@
   "title": "Parameter Bars",
   "description": "The player's HP and MP gauges side by side in thin gold-trimmed frames, green and pink, with their labels and values set large beneath and the long gold-on-teal EXP bar under both ending in the rested moon. Gatherers swap MP for blue GP and crafters for purple CP.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

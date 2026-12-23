@@ -1585,8 +1585,8 @@
       "description": "The bronze-trimmed window every FFXIV menu sits in: condensed title, etched rule, bone-ended close button and footer actions. Dialog, Sheet, Popover and Card build on it.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -1636,8 +1636,8 @@
       "description": "The resource bar behind HP, MP, GP, CP, cast, EXP and enemy health: a bronze-framed channel, the thin glowing party-list bar, or a flat line.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -1667,8 +1667,8 @@
       "description": "A hotbar slot: bevelled icon frame with its keybind, MP cost, charges, recast sweep, proc glow and the dimmed out-of-range state.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -1698,8 +1698,8 @@
       "description": "The pill-shaped command button (Confirm, Cancel, Commence), plus the lobby's glowing variant, list-row ghost buttons and square slot toggles.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -1728,8 +1728,8 @@
       "description": "The small bevelled square from Character and System Configuration that lights up amber when checked.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -1756,8 +1756,8 @@
       "description": "The angled hexagon tabs from Character Configuration, with the corner mark that turns gold on the open tab.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -1787,8 +1787,8 @@
       "description": "The pill dropdown from Character Configuration: a white ▼ before the value and a dark list with the amber highlight row.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -1817,8 +1817,8 @@
       "description": "The small dark pearls of configuration grids that glow gold when chosen, like the hotbar layout columns.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -1845,8 +1845,8 @@
       "description": "The dark translucent menu that opens on a player, item or party member, with the amber wash on the highlighted row.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -1875,8 +1875,8 @@
       "description": "The main menu's popup list: a plain label over a rule, bracketed shortcuts after each entry, and greyed-out entries you haven't unlocked.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -1904,8 +1904,8 @@
       "description": "A bronze-framed window centered over the screen, with the condensed title over an etched rule, body text and pill buttons; the lobby variant is the translucent navy panel with glowing blue text from the character select screen.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -1937,8 +1937,8 @@
       "description": "The small confirm window with no title bar: the question in plain white text, the bone-ended cross in the corner and a row of equal pill buttons such as Yes, Hold and No.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -1969,8 +1969,8 @@
       "description": "FFXIV has no slide-in drawer. Sheet keeps shadcn's docked, edge-anchored panel so it drops into shadcn code, and draws that panel as an ordinary bronze-framed game window: here Portraits, with its gear-set row, Edit button and preview.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
@@ -1998,8 +1998,8 @@
       "description": "The small gold-rimmed popup a filter button opens, like the Crafting Log's Filter Conditions: no title bar, a plain grey label at the top, the controls under it and pill buttons at the bottom.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2026,8 +2026,8 @@
       "description": "The item details that appear while you rest on an item: the action tooltip's dark rounded panel holding the icon, name, category, a rule, the description and the sell price.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2055,8 +2055,8 @@
       "description": "Two in-game tooltips: the floating white label over a soft shadow that names a button, and the dark rounded action panel with an icon, a title, a rule and the effect text.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2110,8 +2110,8 @@
       "description": "The etched two-tone rule, a dark line over a lighter one, that runs under every window title and between the panes of a window.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2139,8 +2139,8 @@
       "description": "Native scrolling with the in-game scrollbar: a thin, rounded grey thumb with no track, shown whenever the list overflows.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2168,8 +2168,8 @@
       "description": "The screen notice across the upper middle of the view: cream text with a warm glow in a dark pill with soft, rounded ends, such as the unspoiled node announcement.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn",
         "lucide-react"
       ],
@@ -2197,8 +2197,8 @@
       "description": "The flat grey text field of configuration windows that rings in gold while you type, plus the chat log's black input line.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2227,8 +2227,8 @@
       "description": "The market board's level stepper: a small recessed grey box with the number set right, followed by square dark + and − buttons.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2256,8 +2256,8 @@
       "description": "The Party Finder's comment box: a flat grey multi-line field with soft corners, its line count tucked into the corner and the characters left set below.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2284,8 +2284,8 @@
       "description": "The configuration slider: a black channel with a lime fill set inside it, a brushed-silver ball for a thumb and the value after the track; disabled sliders dim to olive and grey.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2313,8 +2313,8 @@
       "description": "The segmented DISPLAY MODE switch from the crafting and gathering logs, joined grey segments in a bronze rim with the chosen one washed gold, plus the Party Finder's gold-framed category tiles.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2391,8 +2391,8 @@
       "description": "The gamepad/mouse mode rocker from the top of Character Configuration's icon rail: a paddle in a gold-rimmed housing that pivots like a light switch, the end that is on lit cyan and flush, the other raised as a silver key. Press the raised end to rock it over; Space and a wrapping label also toggle it.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2420,8 +2420,8 @@
       "description": "The gathering Integrity bar: a dark pill with a white fill, its label above and the count after it; give it a tone for the bronze-framed Gauge fill instead.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
@@ -2448,8 +2448,8 @@
       "description": "The category column inside a window: Actions & Traits' small-caps serif list behind an etched divider, the active entry in the amber selection wash, red-and-gold command icons in a three-across grid, or Character Configuration's rail of lacquer icon buttons.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -2514,8 +2514,8 @@
       "description": "The flat olive triangle arrows lists page with, outlined in dark bronze on dark windows, beside an orange glowing range or tally like the Party Finder's \"1-10\" or the Glamour Dresser's \"6/200\".",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2544,8 +2544,8 @@
       "description": "The Duty Finder's expansion category bars: a slim bar in the list-header shade, kept dark under its white chevron, the expansion name and its level range, opening onto the duty list below.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2574,8 +2574,8 @@
       "description": "A row of pill menus modeled on the controller Main Menu: category pills that each drop a command list, in the window's button face by default or as the glowing blue pills on a translucent band with variant=\"gamepad\".",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2607,8 +2607,8 @@
       "description": "The game's small markers: the white LT/ST/ET plaque by the HUD clock, the dark home World pill on portraits, the sunken count box at the end of Duty Finder rows and the gold [Loot] tags of Party Finder listings.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2639,8 +2639,8 @@
       "description": "A character picture in a thin dark frame: the tall portrait card Doman Mahjong and adventurer plates show, or a square or round thumbnail, with a corner marker such as the new adventurer sprout.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2668,8 +2668,8 @@
       "description": "A row of twelve action slots with keybind labels and MP costs, the hotbar number between thin grey cycle chevrons in a warm brown bloom at the left and a padlock at the right, in any of the six HUD layouts from 12x1 to 1x12; and the gamepad cross hotbar, two halves of diamond clusters under L2 and R2 with the lock on the divider and the set number below.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2762,8 +2762,8 @@
       "description": "The enemy cast bar: a thin white fill in a dark brown track with a glowing red-orange edge, the action name in white over its right end and a ring that pulses while the cast can be interrupted, plus the INTERRUPTED! flytext and a bronze-framed player cast bar with the seconds left.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
@@ -2790,8 +2790,8 @@
       "description": "The player's HP and MP gauges side by side in thin gold-trimmed frames, green and pink, with their labels and values set large beneath and the long gold-on-teal EXP bar under both ending in the rested moon. Gatherers swap MP for blue GP and crafters for purple CP.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
@@ -2846,8 +2846,8 @@
       "description": "The Limit Gauge: LIMIT BREAK in white wide capitals with an orange glow over one bar (solo or a light party) or three (a full party), bronze-gold parallelograms whose inset tracks fill blue while charging and pale yellow when full.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2875,8 +2875,8 @@
       "description": "The Enemy List: each engaged enemy on one compact row, with a gem colored by your enmity rank (a square while you hold top enmity), its boxed letter and name, a white HP bar and, while it casts, a grey cast bar with the action's name on a dark plate that covers the end of a long name. Your current target sits on a tan plate.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
@@ -2904,8 +2904,8 @@
       "description": "The row of round red-enamel buttons in gold bezels at the bottom right of the HUD, each with a raised gold emblem, that opens the Character, Duty, Logs, Travel, Party, Social and System menus.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "class-variance-authority",
         "cn"
       ],
@@ -2939,8 +2939,8 @@
       "description": "The log window: lines of chat in each channel's color over a faint dark backdrop with a thin scrollbar on the left, the input field with its round chat mode button, and the metal General / Battle / Event tab strip with a glowing dot on the open tab.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -2974,8 +2974,8 @@
       "description": "The round parchment map in a brass bezel with gold studs, a red N and silver S, E and W, quest pins and the player's arrow, flanked by the weather orb, square zoom buttons and a round settings button, with the X / Y position underneath.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
@@ -3033,8 +3033,8 @@
       "description": "The Currency window's body, with square category icons (the open one in a gold frame), rounded grey ❖ group bars, ruled subgroups with a reset countdown and grey Total labels over cream amounts, plus the HUD's gil count beside its gold coin.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -3197,8 +3197,8 @@
       "description": "The dark rounded card the game opens over an item: icon with dye bars, name, warm-grey stat labels over large values, the dark ITEM LEVEL band (a tan strip on the light themes), green class and level lines, Bonuses, Materia sockets and the sell lines; plus the two-pane Item Comparison window with its glowing white chevron and Ctrl Key hint.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
@@ -3227,8 +3227,8 @@
       "description": "The Inventory and Armoury Chest windows: small hexagonal bag tabs or a column of gold gear categories with orange counts, over a grid of rounded slots whose chosen slot glows pale gold. The arrow keys move a whole row up or down, Shift extends a selection, and an empty panel says what it holds.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -3261,8 +3261,8 @@
       "description": "The Character window: the character's name in gold small caps, four angled tabs with Attributes open, current-over-maximum parameters and the stat list on the left, and on the right the gear set bar, LEVEL with the class name in large gold serif, condition-barred gear slots around the model, ending in the soul crystal slot, and the cyan item level; plus the Gear Set List rows with the gold equipped marker. In the demo, Classes/Jobs lists every class and job by role, Blue Mage under Limited Jobs, under a DoW/DoM and DotL/DotH bar, with the gear pane staying beside it, + saves the worn gear as a new set, and Enter or a double-click equips the chosen set.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
@@ -3292,8 +3292,8 @@
       "description": "The Duty Finder: a dark profile band with LEVEL, teal item level and the job in gold serif, a gold-lit Regular/High-end Duty bar, category icons, the checkbox duty list under grey ❖ group bands, and the parchment detail card under its emblem in a silver crescent ring, with its rewards. In the demo the card belongs to Duty Roulette, a sixth tick or Join with nothing ticked says why until a change makes it untrue, and the categories no reference shows say so.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
@@ -3321,8 +3321,8 @@
       "description": "The market board windows: Item Search with its gold-glowing SEARCH box and metal category tiles in rounded cards, Search Results with grey column captions over an etched rule, bold gil prices, the yellow quantity arrow and an orange hit count, and History with its centred Recent Transactions table.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -3358,8 +3358,8 @@
       "description": "NPC conversation: the gold-rimmed option list with no title bar, a white prompt and cream options. The spoken dialogue box (dark translucent panel with the speaker's name on a tab over its top edge) is built from memory of the game and stays out of the demo until a reference exists.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -3386,8 +3386,8 @@
       "description": "The Crafting Log: crafter tabs, the efficiency notes, Recipe Search and History, the recipe list under a grey craft band, and the chosen recipe with its crystals and NQ/HQ material picks, every item drawn on the same dark plate; plus the Recipe Tree, the Raw Materials List and the Filter Conditions popup, with the tree and list on the game's dark see-through surface. The demo recreates the reference: the log with its recipe menu open (right-click the recipe to reopen it), the Recipe Tree below and the Raw Materials List at the right. The search, its history and the All filter find or hide the recipe, Synthesize puts the log away as the game does, clicking a window brings it to the front, and the menu reopens the windows you close. On a narrower stage the scene is shown whole at a reduced scale while it stays readable. The tree's rows below the fold (Abalathian Mistletoe and the Titanium Rivets branch) are what the Raw Materials List totals leave over; the stat labels hidden under the menu are left empty, and the Filter Conditions popup is built from its own reference but kept out of the demo.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": [
@@ -3420,8 +3420,8 @@
       "description": "The character select (lobby) screen: a blue starfield with the cyan-glowing title, World and New Character lobby buttons beside the settings gears, the World and data center in wide capitals over a glowing rule, characters in tall glowing type with the current one framed, the slot count, and the white glove cursor. The demo opens the subcommand menu as the reference does, with the cursor on Import Character Settings; World lists the data center's Worlds.",
       "type": "registry:ui",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.25",
-        "@ui-sdk/react@0.1.0-beta.25",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
       "registryDependencies": ["@allagan/theme-allagan"],

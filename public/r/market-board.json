@@ -4,8 +4,8 @@
   "title": "Market Board",
   "description": "The market board windows: Item Search with its gold-glowing SEARCH box and metal category tiles in rounded cards, Search Results with grey column captions over an etched rule, bold gil prices, the yellow quantity arrow and an orange hit count, and History with its centred Recent Transactions table.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

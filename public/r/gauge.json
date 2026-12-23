@@ -4,8 +4,8 @@
   "title": "Gauge",
   "description": "The resource bar behind HP, MP, GP, CP, cast, EXP and enemy health: a bronze-framed channel, the thin glowing party-list bar, or a flat line.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

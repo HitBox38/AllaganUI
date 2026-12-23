@@ -4,8 +4,8 @@
   "title": "Tooltip",
   "description": "Two in-game tooltips: the floating white label over a soft shadow that names a button, and the dark rounded action panel with an icon, a title, a rule and the effect text.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

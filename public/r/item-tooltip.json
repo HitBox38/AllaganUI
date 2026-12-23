@@ -4,8 +4,8 @@
   "title": "Item Tooltip",
   "description": "The dark rounded card the game opens over an item: icon with dye bars, name, warm-grey stat labels over large values, the dark ITEM LEVEL band (a tan strip on the light themes), green class and level lines, Bonuses, Materia sockets and the sell lines; plus the two-pane Item Comparison window with its glowing white chevron and Ctrl Key hint.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

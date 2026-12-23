@@ -4,8 +4,8 @@
   "title": "Textarea",
   "description": "The Party Finder's comment box: a flat grey multi-line field with soft corners, its line count tucked into the corner and the characters left set below.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

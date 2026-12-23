@@ -4,8 +4,8 @@
   "title": "Limit Break",
   "description": "The Limit Gauge: LIMIT BREAK in white wide capitals with an orange glow over one bar (solo or a light party) or three (a full party), bronze-gold parallelograms whose inset tracks fill blue while charging and pale yellow when full.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

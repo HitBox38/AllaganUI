@@ -4,8 +4,8 @@
   "title": "Checkbox",
   "description": "The small bevelled square from Character and System Configuration that lights up amber when checked.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

@@ -4,8 +4,8 @@
   "title": "Switch",
   "description": "The gamepad/mouse mode rocker from the top of Character Configuration's icon rail: a paddle in a gold-rimmed housing that pivots like a light switch, the end that is on lit cyan and flush, the other raised as a silver key. Press the raised end to rock it over; Space and a wrapping label also toggle it.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [
