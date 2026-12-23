@@ -159,10 +159,7 @@ function unknownNames(text: string) {
 }
 
 /* Bugs in today's code, exactly. A fixed one turns red here too: delete its line. */
-const KNOWN: Record<string, string[]> = {
-  /* --xiv-frame-hi has no --color- alias, so Tailwind drops the class and the tree lines take the text color. */
-  "registry/allagan/examples/button-demo.tsx": ["border-xiv-frame-hi"],
-}
+const KNOWN: Record<string, string[]> = {}
 
 test.each(registrySources)("%s uses only xiv-* classes that exist", (path) => {
   expect(

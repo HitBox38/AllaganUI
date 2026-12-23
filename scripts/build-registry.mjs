@@ -182,7 +182,7 @@ const IMPORT =
 const IGNORED = new Set(["react", "react-dom", "next"])
 
 // Prerelease packages change between betas, so items pin the version the
-// registry was built and tested with (e.g. @ui-sdk/react@0.1.0-beta.25).
+// registry was built and tested with (e.g. @ui-sdk/react@0.1.0-beta.26).
 // Stable packages stay unpinned and resolve to the consumer's range.
 const PACKAGE_VERSIONS = JSON.parse(read("package.json")).dependencies ?? {}
 const withVersion = (name) =>

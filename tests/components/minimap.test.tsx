@@ -594,18 +594,18 @@ test.each([0, -1, NaN])("a step of %d becomes a quarter", async (step) => {
   expect(onZoomChange.mock.calls).toEqual([[1.75], [1.25]])
 })
 
-/*
- * The new zoom is rounded to two decimals after it is kept inside the range, so a limit with more
- * decimals is rounded away: the stepper stays active at the end and every press asks for the same zoom.
- */
-test("known bug: a limit with three decimals is never reached", async () => {
+test("a limit with three decimals is reached, and stops there", async () => {
   const onZoomChange = vi.fn()
-  await renderXiv(<AreaZooming max={1.333} onZoomChange={onZoomChange} />)
+  await renderXiv(
+    <AreaZooming min={0.875} max={1.333} onZoomChange={onZoomChange} />
+  )
   await zoomIn.click()
   await zoomIn.click()
-  await zoomIn.click()
-  expect(onZoomChange.mock.calls).toEqual([[1.25], [1.33], [1.33]])
-  await expect.element(zoomIn).not.toHaveAttribute("aria-disabled")
+  await expect.element(zoomIn).toHaveAttribute("aria-disabled", "true")
+  await zoomOut.click()
+  await zoomOut.click()
+  await expect.element(zoomOut).toHaveAttribute("aria-disabled", "true")
+  expect(onZoomChange.mock.calls).toEqual([[1.25], [1.333], [1.08], [0.875]])
 })
 
 test("a zone is a button beside its name, and an empty subzone reads --", async () => {

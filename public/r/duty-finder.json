@@ -4,8 +4,8 @@
   "title": "Duty Finder",
   "description": "The Duty Finder: a dark profile band with LEVEL, teal item level and the job in gold serif, a gold-lit Regular/High-end Duty bar, category icons, the checkbox duty list under grey ❖ group bands, and the parchment detail card under its emblem in a silver crescent ring, with its rewards. In the demo the card belongs to Duty Roulette, a sixth tick or Join with nothing ticked says why until a change makes it untrue, and the categories no reference shows say so.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

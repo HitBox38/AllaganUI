@@ -273,13 +273,11 @@ test.each<[string, CloseChildren, string]>([
   expect(close.querySelector("svg")).toBeNull()
 })
 
-test("known bug: a disabled ToastClose looks like one that works", async () => {
-  /* Its cross should fade (toast.tsx, above ToastClose), but the style waits for
-     data-disabled, which UI SDK's ToastClose never sets: only `disabled` is there. */
+test("a disabled ToastClose is faded", async () => {
   const close = await renderClose({ disabled: true })
   expect(close).toBeDisabled()
-  expect(close).not.toHaveAttribute("data-disabled")
-  expect(getComputedStyle(close).color).toBe("rgb(240, 226, 197)")
+  const alpha = (color: string) => Number(/[\d.]+(?=\)$)/.exec(color)![0])
+  expect(alpha(getComputedStyle(close).color)).toBeCloseTo(0.4)
 })
 
 test("className as a string or a function, and ref reach the parts", async () => {

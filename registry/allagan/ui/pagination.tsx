@@ -198,8 +198,9 @@ function linkHost<State>(
  *
  * It stays focusable, so focus never drops to the page when a step reaches
  * its end: a button natively, any other host through tabIndex. It keeps the
- * role it has while enabled: a link where the part is one (`tag` "a"), a
- * button otherwise, so a custom anchor host in action mode stays a button.
+ * role it has while enabled: a link where the part is one (`tag` "a") or
+ * the caller's anchor has an href, a button otherwise, so an anchor without
+ * one stays a button in action mode.
  * A link stays in the tab order where the SDK keeps its steps there
  * (buttons), and leaves it where the SDK takes them out (links), as -1 still
  * holds focus it already has.
@@ -215,7 +216,9 @@ function inert<State>(
       typeof rendered.type === "string"
         ? rendered
         : React.createElement(tag, props)
-    const link = element.type === "a" && tag === "a"
+    const { href } = element.props as HostProps
+    const link =
+      element.type === "a" && (tag === "a" || typeof href === "string")
     const host = link ? element : asHost(element)
     const own = host.props as HostProps
     return React.cloneElement(host, {

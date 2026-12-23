@@ -155,9 +155,7 @@ test.each([
   }
 )
 
-test("known bug: a pending button in a disabled fieldset is told it isn't disabled", async () => {
-  /* UI SDK counts a disabled fieldset as disabled, and so does this button while it isn't
-     pending; a pending one looks only at its own disabled prop. */
+test("a disabled fieldset disables its buttons, pending or not", async () => {
   const words = ({ disabled }: { disabled: boolean }) =>
     disabled ? "off" : "on"
   const screen = await renderXiv(
@@ -169,7 +167,7 @@ test("known bug: a pending button in a disabled fieldset is told it isn't disabl
     </fieldset>
   )
   await expect.element(screen.getByTitle("Idle")).toHaveTextContent("off")
-  await expect.element(screen.getByTitle("Waiting")).toHaveTextContent("on")
+  await expect.element(screen.getByTitle("Waiting")).toHaveTextContent("off")
 })
 
 test("a Promise from onClick makes it pending until it settles", async () => {

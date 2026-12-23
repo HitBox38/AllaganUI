@@ -33,9 +33,7 @@ function wholeAmount(value: unknown) {
 
 /* A maximum: a whole number above zero, or none. */
 function wholeLimit(value: unknown) {
-  return typeof value === "number" && Number.isFinite(value) && value > 0
-    ? Math.round(value)
-    : undefined
+  return wholeAmount(value) || undefined
 }
 
 const count = (value: number) => value.toLocaleString("en-US")

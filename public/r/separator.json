@@ -4,8 +4,8 @@
   "title": "Separator",
   "description": "The etched two-tone rule, a dark line over a lighter one, that runs under every window title and between the panes of a window.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

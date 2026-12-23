@@ -4,8 +4,8 @@
   "title": "Main Menu",
   "description": "The row of round red-enamel buttons in gold bezels at the bottom right of the HUD, each with a raised gold emblem, that opens the Character, Duty, Logs, Travel, Party, Social and System menus.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

@@ -20,7 +20,7 @@ Add the registry to your project's `components.json`:
 
 To try unreleased changes, point it at `http://localhost:3000/r/{name}.json` while `pnpm dev` runs here.
 
-Then add the theme and any component. Components pull in the theme, fonts and foundation items they need.
+Then add the theme and any component. Components pull in the fonts and foundation items they need. Name the theme once yourself: only then do its colors replace the ones `shadcn init` wrote.
 
 ```bash
 npx shadcn@latest add @allagan/theme-allagan
@@ -83,3 +83,5 @@ Sources live in `registry/allagan/`: `ui/` (one file per item), `items/` (metada
 `CONTRIBUTING.md` covers set-up, adding a component and writing its tests. To report a vulnerability, see `SECURITY.md`.
 
 Final Fantasy XIV is a trademark of Square Enix. This project is not affiliated with or endorsed by Square Enix.
+
+© SQUARE ENIX

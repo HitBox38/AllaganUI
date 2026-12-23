@@ -1,6 +1,6 @@
 import * as React from "react"
 import { createListboxController } from "@ui-sdk/react/listbox"
-import { expect, onTestFinished, test, vi } from "vitest"
+import { expect, test, vi } from "vitest"
 import { page, userEvent } from "vitest/browser"
 
 import {
@@ -483,29 +483,27 @@ test.each([" ", "{Enter}"])(
   }
 )
 
-/*
- * The grid reports the press as `list-navigation`, a reason UI SDK keeps for keys. In development that
- * logs a warning the first time, and with UI SDK's strict mode it throws before the range is selected.
- */
-test("known bug: a Shift press selects a range, but UI SDK warns about it", async () => {
-  globalThis.__UI_SDK_STRICT__ = false
-  onTestFinished(() => {
-    globalThis.__UI_SDK_STRICT__ = true
-  })
-  const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
-  await renderXiv(<InventoryGrid {...bag(6)} multiple />)
+/* The setup file has UI SDK throw what it would warn about, such as a press reported as a key. */
+test("a Shift press selects a range and is reported as a press", async () => {
+  const onValueChange = vi.fn()
+  await renderXiv(
+    <InventoryGrid
+      {...bag(6)}
+      multiple
+      onValueChange={(_, { reason }) => onValueChange(reason)}
+    />
+  )
   await slot(1).click()
   await slot(5).click()
   await slot(8).click({ modifiers: ["Shift"] })
   await expect.poll(chosen).toEqual([1, 5, 7, 8])
   await slot(4).click({ modifiers: ["Shift"] })
   await expect.poll(chosen).toEqual([1, 4, 5])
-  expect(warn.mock.calls).toEqual([
-    [
-      expect.stringContaining(
-        "reported `list-navigation` with a PointerEvent (`click`)"
-      ),
-    ],
+  await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}")
+  await expect.poll(chosen).toEqual([1, 5])
+  expect(onValueChange.mock.calls.flat()).toEqual([
+    ...Array(4).fill("item-press"),
+    "list-navigation",
   ])
 })
 

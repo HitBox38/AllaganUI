@@ -41,7 +41,10 @@ for (const { name, title } of registryEntries) {
     await expect(
       page
         .getByRole("region", { name: "Installation" })
-        .getByText(`npx shadcn@latest add @allagan/${name}`, { exact: true })
+        .getByText(
+          `npx shadcn@latest add @allagan/theme-allagan @allagan/${name}`,
+          { exact: true }
+        )
     ).toBeVisible()
     const playground = page.locator("[data-playground]")
     await expect(
@@ -60,6 +63,6 @@ test("copies the install command", async ({ page, context }) => {
     "Copied to clipboard"
   )
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "npx shadcn@latest add @allagan/checkbox"
+    "npx shadcn@latest add @allagan/theme-allagan @allagan/checkbox"
   )
 })

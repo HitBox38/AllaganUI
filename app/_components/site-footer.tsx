@@ -40,6 +40,7 @@ function SiteFooter() {
           Final Fantasy XIV is a trademark of Square Enix. This project is not
           affiliated with or endorsed by Square Enix.
         </p>
+        <p className="text-(--site-soft)">© SQUARE ENIX</p>
       </div>
       <nav aria-label="Footer" className="flex gap-x-6">
         <Link href="/" className={siteLink}>

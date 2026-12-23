@@ -4,8 +4,8 @@
   "title": "Badge",
   "description": "The game's small markers: the white LT/ST/ET plaque by the HUD clock, the dark home World pill on portraits, the sunken count box at the end of Duty Finder rows and the gold [Loot] tags of Party Finder listings.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],
