@@ -4,7 +4,7 @@ Bug fixes, new components and better matches to the game are welcome. For a new 
 
 ## Set up
 
-You need Node.js 24 and pnpm. The pnpm version is in `package.json`.
+You need Node.js 26 and pnpm. The pnpm version is in `package.json`.
 
 ```bash
 pnpm install

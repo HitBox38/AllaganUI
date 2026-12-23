@@ -27,7 +27,7 @@ jobs:
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         id: setup
         with:
-          runtime: node@24
+          runtime: node@26
           cache: true
           require-lockfile: true
 
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: false
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          runtime: node@24
+          runtime: node@26
           cache: true
           require-lockfile: true
       - run: pnpm exec playwright install --with-deps --only-shell chromium
@@ -99,7 +99,7 @@ jobs:
           persist-credentials: false
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          runtime: node@24
+          runtime: node@26
           cache: true
           require-lockfile: true
       - run: pnpm exec playwright install --with-deps --only-shell chromium
@@ -125,7 +125,7 @@ jobs:
           persist-credentials: false
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          runtime: node@24
+          runtime: node@26
           cache: true
           require-lockfile: true
       - run: pnpm exec playwright install --with-deps --only-shell chromium
