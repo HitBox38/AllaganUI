@@ -4,8 +4,8 @@
   "title": "Hotbar",
   "description": "A row of twelve action slots with keybind labels and MP costs, the hotbar number between thin grey cycle chevrons in a warm brown bloom at the left and a padlock at the right, in any of the six HUD layouts from 12x1 to 1x12; and the gamepad cross hotbar, two halves of diamond clusters under L2 and R2 with the lock on the divider and the set number below.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

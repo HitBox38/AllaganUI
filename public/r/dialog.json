@@ -4,8 +4,8 @@
   "title": "Dialog",
   "description": "A bronze-framed window centered over the screen, with the condensed title over an etched rule, body text and pill buttons; the lobby variant is the translucent navy panel with glowing blue text from the character select screen.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

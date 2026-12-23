@@ -4,8 +4,8 @@
   "title": "Sheet",
   "description": "FFXIV has no slide-in drawer. Sheet keeps shadcn's docked, edge-anchored panel so it drops into shadcn code, and draws that panel as an ordinary bronze-framed game window: here Portraits, with its gear-set row, Edit button and preview.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

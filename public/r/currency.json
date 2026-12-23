@@ -4,8 +4,8 @@
   "title": "Currency",
   "description": "The Currency window's body, with square category icons (the open one in a gold frame), rounded grey ❖ group bars, ruled subgroups with a reset countdown and grey Total labels over cream amounts, plus the HUD's gil count beside its gold coin.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

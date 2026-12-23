@@ -4,8 +4,8 @@
   "title": "Pagination",
   "description": "The flat olive triangle arrows lists page with, outlined in dark bronze on dark windows, beside an orange glowing range or tally like the Party Finder's \"1-10\" or the Glamour Dresser's \"6/200\".",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

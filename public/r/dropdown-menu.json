@@ -4,8 +4,8 @@
   "title": "Dropdown Menu",
   "description": "The main menu's popup list: a plain label over a rule, bracketed shortcuts after each entry, and greyed-out entries you haven't unlocked.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

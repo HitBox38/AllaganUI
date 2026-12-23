@@ -4,8 +4,8 @@
   "title": "Accordion",
   "description": "The Duty Finder's expansion category bars: a slim bar in the list-header shade, kept dark under its white chevron, the expansion name and its level range, opening onto the duty list below.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

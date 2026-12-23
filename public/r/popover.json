@@ -4,8 +4,8 @@
   "title": "Popover",
   "description": "The small gold-rimmed popup a filter button opens, like the Crafting Log's Filter Conditions: no title bar, a plain grey label at the top, the controls under it and pill buttons at the bottom.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

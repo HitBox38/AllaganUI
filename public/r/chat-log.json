@@ -4,8 +4,8 @@
   "title": "Chat Log",
   "description": "The log window: lines of chat in each channel's color over a faint dark backdrop with a thin scrollbar on the left, the input field with its round chat mode button, and the metal General / Battle / Event tab strip with a glowing dot on the open tab.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

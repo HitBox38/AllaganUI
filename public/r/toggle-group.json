@@ -4,8 +4,8 @@
   "title": "Toggle Group",
   "description": "The segmented DISPLAY MODE switch from the crafting and gathering logs, joined grey segments in a bronze rim with the chosen one washed gold, plus the Party Finder's gold-framed category tiles.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

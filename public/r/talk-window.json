@@ -4,8 +4,8 @@
   "title": "Talk Window",
   "description": "NPC conversation: the gold-rimmed option list with no title bar, a white prompt and cream options. The spoken dialogue box (dark translucent panel with the speaker's name on a tab over its top edge) is built from memory of the game and stays out of the demo until a reference exists.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

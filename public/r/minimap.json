@@ -4,8 +4,8 @@
   "title": "Minimap",
   "description": "The round parchment map in a brass bezel with gold studs, a red N and silver S, E and W, quest pins and the player's arrow, flanked by the weather orb, square zoom buttons and a round settings button, with the X / Y position underneath.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

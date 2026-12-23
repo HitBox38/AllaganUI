@@ -4,8 +4,8 @@
   "title": "Character Window",
   "description": "The Character window: the character's name in gold small caps, four angled tabs with Attributes open, current-over-maximum parameters and the stat list on the left, and on the right the gear set bar, LEVEL with the class name in large gold serif, condition-barred gear slots around the model, ending in the soul crystal slot, and the cyan item level; plus the Gear Set List rows with the gold equipped marker. In the demo, Classes/Jobs lists every class and job by role, Blue Mage under Limited Jobs, under a DoW/DoM and DotL/DotH bar, with the gear pane staying beside it, + saves the worn gear as a new set, and Enter or a double-click equips the chosen set.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [
