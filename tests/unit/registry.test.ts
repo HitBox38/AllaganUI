@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join, posix } from "node:path"
-import ts from "typescript"
+import * as ts from "typescript/ast"
 import { expect, test } from "vitest"
 
 import {
@@ -151,7 +151,7 @@ test.each(uiItems)("public/r/%s.json holds the current source", (name) => {
 /* Every module a file names: import, export from, import() and import types. */
 function importsOf(path: string) {
   return nodesOf(path)
-    .filter(ts.isStringLiteralLike)
+    .filter(ts.isStringLiteralLikeNode)
     .filter(
       ({ parent }) =>
         ts.isImportDeclaration(parent) ||

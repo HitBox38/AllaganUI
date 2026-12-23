@@ -11,8 +11,8 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { format } from "oxfmt"
 import postcss from "postcss"
-import * as prettier from "prettier"
 
 const root = process.cwd()
 const base = join(root, "registry/allagan")
@@ -355,13 +355,14 @@ const registry = {
   homepage: HOMEPAGE,
   items: [themeItem(), ...fontItems(), ...components],
 }
-/* Both outputs are written as Prettier would format them, so a format check stays clean. */
+/* Both outputs are written as `pnpm format` would format them, so a format check stays clean. */
+const formatOptions = JSON.parse(read(".oxfmtrc.json"))
+delete formatOptions.$schema
+delete formatOptions.ignorePatterns
 async function writeFormatted(file, text) {
-  const options = await prettier.resolveConfig(file)
-  writeFileSync(
-    file,
-    await prettier.format(text, { ...options, filepath: file })
-  )
+  const { code, errors } = await format(file, text, formatOptions)
+  if (errors.length > 0) throw new Error(`${file}: ${errors[0].message}`)
+  writeFileSync(file, code)
 }
 await writeFormatted(
   join(root, "registry.json"),

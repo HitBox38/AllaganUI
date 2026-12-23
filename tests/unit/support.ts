@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
-import ts from "typescript"
+import type { Node } from "typescript/ast"
+import { API } from "typescript/sync"
 
 /* Paths are relative to the repo root, where Vitest runs. */
 
@@ -42,14 +43,16 @@ export const registrySources = ["ui", "examples"].flatMap((folder) =>
   )
 )
 
+/* TypeScript's own parser. It runs in a process of its own, which ends with this one. */
+const typescript = new API()
+
 /* Every node of a file, so comments never count as code. */
 export function nodesOf(path: string) {
-  const nodes: ts.Node[] = []
-  const visit = (node: ts.Node) => {
+  const nodes: Node[] = []
+  const visit = (node: Node) => {
     nodes.push(node)
-    ts.forEachChild(node, visit)
+    node.forEachChild(visit)
   }
-  /* The third argument sets each node's parent. */
-  visit(ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true))
+  visit(typescript.createSourceFile(path, read(path)).sourceFile)
   return nodes
 }

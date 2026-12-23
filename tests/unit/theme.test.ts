@@ -1,5 +1,5 @@
 import postcss from "postcss"
-import ts from "typescript"
+import * as ts from "typescript/ast"
 import { describe, expect, test } from "vitest"
 
 import { nodesOf, read, registrySources } from "./support"
@@ -79,8 +79,8 @@ describe("theme blocks", () => {
 /* The text of every string and template of a file, piece by piece. */
 const stringsOf = (path: string) =>
   nodesOf(path).filter(
-    (node): node is ts.StringLiteralLike | ts.TemplateLiteralLikeNode =>
-      ts.isStringLiteralLike(node) ||
+    (node): node is ts.StringLiteralLikeNode | ts.TemplateLiteralLikeNode =>
+      ts.isStringLiteralLikeNode(node) ||
       ts.isTemplateHead(node) ||
       ts.isTemplateMiddleOrTemplateTail(node)
   )
