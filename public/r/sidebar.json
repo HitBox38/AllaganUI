@@ -4,8 +4,8 @@
   "title": "Sidebar",
   "description": "The category column inside a window: Actions & Traits' small-caps serif list behind an etched divider, the active entry in the amber selection wash, red-and-gold command icons in a three-across grid, or Character Configuration's rail of lacquer icon buttons.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn",
     "lucide-react"

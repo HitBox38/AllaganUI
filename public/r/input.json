@@ -4,8 +4,8 @@
   "title": "Input",
   "description": "The flat grey text field of configuration windows that rings in gold while you type, plus the chat log's black input line.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

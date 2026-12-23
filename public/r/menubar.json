@@ -4,8 +4,8 @@
   "title": "Menubar",
   "description": "A row of pill menus modeled on the controller Main Menu: category pills that each drop a command list, in the window's button face by default or as the glowing blue pills on a translucent band with variant=\"gamepad\".",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

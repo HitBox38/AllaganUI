@@ -4,8 +4,8 @@
   "title": "Slider",
   "description": "The configuration slider: a black channel with a lime fill set inside it, a brushed-silver ball for a thumb and the value after the track; disabled sliders dim to olive and grey.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

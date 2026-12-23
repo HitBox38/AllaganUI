@@ -4,8 +4,8 @@
   "title": "Button",
   "description": "The pill-shaped command button (Confirm, Cancel, Commence), plus the lobby's glowing variant, list-row ghost buttons and square slot toggles.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

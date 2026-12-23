@@ -4,8 +4,8 @@
   "title": "Alert Dialog",
   "description": "The small confirm window with no title bar: the question in plain white text, the bone-ended cross in the corner and a row of equal pill buttons such as Yes, Hold and No.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

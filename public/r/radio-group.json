@@ -4,8 +4,8 @@
   "title": "Radio Group",
   "description": "The small dark pearls of configuration grids that glow gold when chosen, like the hotbar layout columns.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

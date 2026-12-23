@@ -4,8 +4,8 @@
   "title": "Inventory",
   "description": "The Inventory and Armoury Chest windows: small hexagonal bag tabs or a column of gold gear categories with orange counts, over a grid of rounded slots whose chosen slot glows pale gold. The arrow keys move a whole row up or down, Shift extends a selection, and an empty panel says what it holds.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

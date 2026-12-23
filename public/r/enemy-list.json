@@ -4,8 +4,8 @@
   "title": "Enemy List",
   "description": "The Enemy List: each engaged enemy on one compact row, with a gem colored by your enmity rank (a square while you hold top enmity), its boxed letter and name, a white HP bar and, while it casts, a grey cast bar with the action's name on a dark plate that covers the end of a long name. Your current target sits on a tan plate.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [

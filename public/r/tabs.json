@@ -4,8 +4,8 @@
   "title": "Tabs",
   "description": "The angled hexagon tabs from Character Configuration, with the corner mark that turns gold on the open tab.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "class-variance-authority",
     "cn"
   ],

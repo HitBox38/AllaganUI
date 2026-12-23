@@ -4,8 +4,8 @@
   "title": "Progress",
   "description": "The gathering Integrity bar: a dark pill with a white fill, its label above and the count after it; give it a tone for the bronze-framed Gauge fill instead.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.25",
-    "@ui-sdk/react@0.1.0-beta.25",
+    "@ui-sdk/core@0.1.0-beta.26",
+    "@ui-sdk/react@0.1.0-beta.26",
     "cn"
   ],
   "registryDependencies": [
