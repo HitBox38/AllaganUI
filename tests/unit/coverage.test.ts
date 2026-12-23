@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs"
-import ts from "typescript"
+import * as ts from "typescript/ast"
 import { expect, test } from "vitest"
 
 import { nodesOf, uiItems } from "./support"

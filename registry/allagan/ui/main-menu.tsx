@@ -75,7 +75,13 @@ function MainMenuButton({ className, size, ...props }: MainMenuButtonProps) {
 }
 
 type MainMenuIconName =
-  "character" | "duty" | "logs" | "travel" | "party" | "social" | "system"
+  | "character"
+  | "duty"
+  | "logs"
+  | "travel"
+  | "party"
+  | "social"
+  | "system"
 
 /* Gold emblems drawn after the in-game ones, on a 24px grid. */
 function emblem(name: MainMenuIconName, dark: string) {
