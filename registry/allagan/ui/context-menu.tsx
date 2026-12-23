@@ -20,7 +20,7 @@ const menuContentClassName =
   "xiv-menu max-h-(--available-height) max-w-(--available-width) min-w-40 origin-(--transform-origin) overflow-x-hidden overflow-y-auto px-1 py-1.5 outline-none focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-(--xiv-menu-text) focus-visible:outline-solid xiv-motion-popup"
 
 const menuItemClassName =
-  "group/menu-item xiv-menu-item flex cursor-default items-center gap-2 px-2.5 text-[1rem] leading-[1.375rem] select-none [overflow-wrap:anywhere] data-inset:pl-7 not-data-disabled:data-[variant=destructive]:text-xiv-menu-error data-disabled:[&_[data-slot=icon-tile]]:opacity-45 data-disabled:[&_[data-slot=icon-tile]]:saturate-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "group/menu-item xiv-menu-item flex cursor-default items-center gap-2 px-2.5 text-[1rem] leading-[1.375rem] select-none [overflow-wrap:anywhere] data-inset:pl-7 not-data-disabled:data-[variant=destructive]:text-xiv-menu-error data-disabled:pointer-events-none data-disabled:[&_[data-slot=icon-tile]]:opacity-45 data-disabled:[&_[data-slot=icon-tile]]:saturate-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 
 /* The small white pointer FFXIV draws beside submenus and dropdown triggers. */
 function MenuArrow({ className, ...props }: React.ComponentProps<"svg">) {
@@ -90,7 +90,7 @@ function ContextMenuLabel({
 }) {
   return (
     <MenuPrimitive.MenuGroupLabel
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(
         "mb-0.5 flex items-center px-1.5 pt-0.5 pb-1 text-[0.9375rem] text-xiv-menu-label shadow-[0_1px_0_var(--xiv-rule-dark),0_2px_0_var(--xiv-rule-light)] xiv-outline data-inset:pl-7",
         className
@@ -111,7 +111,7 @@ function ContextMenuItem({
 }) {
   return (
     <MenuPrimitive.MenuItem
-      data-inset={inset}
+      data-inset={inset || undefined}
       data-variant={variant}
       className={withBase(menuItemClassName, className)}
       {...props}
@@ -135,7 +135,7 @@ function ContextMenuSubTrigger({
 }) {
   return (
     <MenuPrimitive.MenuSubTrigger
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(
         cn(menuItemClassName, "data-open:text-xiv-text-strong"),
         className
@@ -191,7 +191,7 @@ function ContextMenuCheckboxItem({
   return (
     <MenuPrimitive.MenuCheckboxItem
       value={value ?? id}
-      data-inset={inset}
+      data-inset={inset || undefined}
       checked={checked}
       className={withBase(cn(menuItemClassName, "pl-7"), className)}
       {...props}
@@ -225,7 +225,7 @@ function ContextMenuRadioItem({
 }) {
   return (
     <MenuPrimitive.MenuRadioItem
-      data-inset={inset}
+      data-inset={inset || undefined}
       className={withBase(cn(menuItemClassName, "pl-7"), className)}
       {...props}
     >

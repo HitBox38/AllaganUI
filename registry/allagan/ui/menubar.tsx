@@ -164,7 +164,13 @@ function MenubarContent({
   const followCursor = React.useCallback(
     (node: HTMLDivElement | null) => {
       if (!node || line <= 0) return
-      const observer = new MutationObserver(() => {
+      const observer = new MutationObserver((changes) => {
+        // A list kept mounted opens as if new: the lowering ends with the visit that needed it.
+        if (
+          "open" in node.dataset &&
+          changes.some(({ attributeName }) => attributeName === "data-open")
+        )
+          node.style.paddingTop = ""
         if (node.dataset.modality !== "keyboard") return
         const row = node.querySelector("[role^=menuitem][data-highlighted]")
         if (!row) return
@@ -182,7 +188,7 @@ function MenubarContent({
       observer.observe(node, {
         subtree: true,
         attributes: true,
-        attributeFilter: ["data-highlighted", "data-modality"],
+        attributeFilter: ["data-highlighted", "data-modality", "data-open"],
       })
       return () => {
         observer.disconnect()

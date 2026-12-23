@@ -372,7 +372,10 @@ function InventoryGrid<
     requested.current = next
     const done = api.setValue(
       next as ListboxPrimitive.ListboxValue<T, Multiple>,
-      { reason: "list-navigation", event: event.nativeEvent }
+      {
+        reason: "key" in event ? "list-navigation" : "item-press",
+        event: event.nativeEvent,
+      }
     )
     if (!done) requested.current = null
   }

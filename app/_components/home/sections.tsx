@@ -15,6 +15,7 @@ import {
   SameCodeSource,
 } from "@/app/_components/home/same-code"
 import { ThemeWindow } from "@/app/_components/home/theme-window"
+import { installCommand } from "@/app/_components/install-command"
 import { registryEntries } from "@/app/_registry/entries"
 import { buttonVariants } from "@/registry/allagan/ui/button"
 
@@ -229,8 +230,8 @@ const STEPS = [
   },
   {
     title: "Add the components you need",
-    text: "The theme, the fonts and any parts a component is built on come with it. The files land in your project, so you can edit them.",
-    code: "npx shadcn@latest add @allagan/hotbar @allagan/party-list",
+    text: "The fonts and any parts a component is built on come with it. Keep the theme in the command, so its colors replace shadcn’s. The files land in your project, so you can edit them.",
+    code: installCommand(["hotbar", "party-list"]),
     label: "Copy the add command",
   },
 ]

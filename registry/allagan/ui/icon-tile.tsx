@@ -61,7 +61,7 @@ function IconTile({
       data-slot="icon-tile"
       data-tone={tone}
       className={cn(
-        "relative inline-grid size-full place-items-center overflow-hidden text-[#fff8e4] *:[grid-area:1/1] [&>svg]:size-[58%] [&>svg]:[stroke-width:2.25] [&>svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/85%)]",
+        "relative isolate inline-grid size-full place-items-center overflow-hidden text-[#fff8e4] *:[grid-area:1/1] [&>svg]:-z-1 [&>svg]:size-[58%] [&>svg]:[stroke-width:2.25] [&>svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/85%)]",
         className
       )}
       style={{

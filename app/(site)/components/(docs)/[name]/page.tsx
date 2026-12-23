@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { cn } from "cn"
 
 import { CopyCommand } from "@/app/_components/copy-command"
+import { installCommand } from "@/app/_components/install-command"
 import {
   PageTransition,
   PictureTransition,
@@ -100,9 +101,7 @@ export default async function ComponentPage(
           >
             Installation
           </h2>
-          <CopyCommand
-            command={`npx shadcn@latest add @allagan/${entry.name}`}
-          />
+          <CopyCommand command={installCommand([entry.name])} />
           <p className="text-[0.9375rem] leading-6">
             First time?{" "}
             <Link

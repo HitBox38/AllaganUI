@@ -524,9 +524,11 @@ function MarketBoardCategoryCard({
   children,
   ...props
 }: Omit<React.ComponentProps<"div">, "title"> & { title: React.ReactNode }) {
+  const caption = React.useId()
   return (
     <div
       role="group"
+      aria-labelledby={props["aria-label"] === undefined ? caption : undefined}
       data-slot="market-board-category-card"
       className={cn(
         "flex flex-col gap-1.5 rounded-[0.4rem] px-2 pt-0.5 pb-2 shadow-[inset_0_0_0_1px_rgb(0_0_0/40%),inset_0_0_0_2px_rgb(255_255_255/5%)] has-data-pressed:shadow-[0_0_0_2px_#b89548,0_0_6px_2px_rgb(255_200_90/35%),inset_0_0_0_1px_rgb(0_0_0/60%)]",
@@ -534,7 +536,10 @@ function MarketBoardCategoryCard({
       )}
       {...props}
     >
-      <span className="text-[0.8125rem] text-xiv-label xiv-outline">
+      <span
+        id={caption}
+        className="text-[0.8125rem] text-xiv-label xiv-outline"
+      >
         {title}
       </span>
       <div className="flex flex-wrap gap-1 pl-2.5">{children}</div>
