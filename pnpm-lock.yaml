@@ -226,8 +226,8 @@ importers:
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.66.1)
       '@fontsource-variable/cinzel':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource-variable/mulish':
         specifier: ^5.3.1
         version: 5.3.1
@@ -455,8 +455,8 @@ packages:
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
 
-  '@fontsource-variable/cinzel@5.3.1':
-    resolution: {integrity: sha512-EdOgkXcXp7MlKfFRgZlP3no40zPPrqKqj62BdAgs/Qs/WYbioooIbiRvZABodFpvTUvqmZVTRt61uacaudZHIg==}
+  '@fontsource-variable/cinzel@6.0.0':
+    resolution: {integrity: sha512-bw4rRs/NJLAjtbxGNqhUBFCEdd8VosSbzVEK7xzc7CNygp+B49/jIgPUFfTtO+6/tJrPPl9QMGxrqbGvvQj0Rw==}
 
   '@fontsource-variable/mulish@5.3.1':
     resolution: {integrity: sha512-KTdlfIeEbkrxHWKoDzxoGfZd/QE/VFkqT6ltlHmc4chX96z7cAMnVECN3of9jQx3L1wV384XIx0p/fivJskmRQ==}
@@ -2887,7 +2887,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource-variable/cinzel@5.3.1': {}
+  '@fontsource-variable/cinzel@6.0.0': {}
 
   '@fontsource-variable/mulish@5.3.1': {}
 
