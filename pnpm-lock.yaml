@@ -229,8 +229,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/mulish':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/krona-one':
         specifier: ^5.3.1
         version: 5.3.1
@@ -458,8 +458,8 @@ packages:
   '@fontsource-variable/cinzel@5.3.1':
     resolution: {integrity: sha512-EdOgkXcXp7MlKfFRgZlP3no40zPPrqKqj62BdAgs/Qs/WYbioooIbiRvZABodFpvTUvqmZVTRt61uacaudZHIg==}
 
-  '@fontsource-variable/mulish@5.3.1':
-    resolution: {integrity: sha512-KTdlfIeEbkrxHWKoDzxoGfZd/QE/VFkqT6ltlHmc4chX96z7cAMnVECN3of9jQx3L1wV384XIx0p/fivJskmRQ==}
+  '@fontsource-variable/mulish@6.0.0':
+    resolution: {integrity: sha512-ZaIi3CU3I3GX+qfxyRUPK02WfkB0Lk0gH33D0g8YdkAv1Nj9Ekh6XbdX74ymRTtAGgUdNeV0lREsHoDz/ash/g==}
 
   '@fontsource/krona-one@5.3.1':
     resolution: {integrity: sha512-naRZLv8kZ0e7kEKG9puFkUIv0wg6XvYapL6XpAUP8RdgXLG2EmFmqF99zgWnn70lENeJ/LduuQxfK7ewPg9tFA==}
@@ -2889,7 +2889,7 @@ snapshots:
 
   '@fontsource-variable/cinzel@5.3.1': {}
 
-  '@fontsource-variable/mulish@5.3.1': {}
+  '@fontsource-variable/mulish@6.0.0': {}
 
   '@fontsource/krona-one@5.3.1': {}
 
