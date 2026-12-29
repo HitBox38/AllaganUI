@@ -142,7 +142,7 @@ function Flytext({
 /*
  * The game sets numbers in old-style figures: 0, 1 and 2 sit at x-height,
  * 3, 5, 7 and 9 hang below the line, 6 and 8 rise above it, and 4 does both.
- * Cinzel only has lining figures, so each digit is set smaller and stretched.
+ * Not every build of Cinzel has them, so each lining digit is set smaller and stretched.
  */
 const OLD_STYLE: Record<string, string> = {
   "0": "",
@@ -204,7 +204,7 @@ function FlytextValue({
       className={cn(
         // A critical or direct hit stays larger once its pop settles: 1.35 times a plain hit.
         marks ? "text-[5.25rem]" : "text-[3.875rem]",
-        "font-xiv-serif leading-none font-semibold text-(--fly-tint) [font-variant-numeric:oldstyle-nums] [text-shadow:var(--fly-shadow)]",
+        "font-xiv-serif leading-none font-semibold text-(--fly-tint) lining-nums [text-shadow:var(--fly-shadow)]",
         "group-data-[kind=status]/flytext:font-normal",
         className
       )}
