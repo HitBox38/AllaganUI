@@ -108,6 +108,24 @@ test("a critical or direct hit is set larger than a plain one", async () => {
   expect(size(/^Direct!!/)).toBe(size(/^Critical!/))
 })
 
+/* The component shapes lining figures itself. A font's own old-style figures would be shaped twice. */
+test("digits are drawn from the font's lining figures", async () => {
+  const screen = await renderXiv(
+    <>
+      <FlytextValue>0</FlytextValue>
+      <span className="font-xiv-serif text-[100px] font-semibold lining-nums">
+        00
+      </span>
+    </>
+  )
+  const widthInEm = (text: string) => {
+    const element = screen.getByText(text, { exact: true }).element()
+    const { width } = element.getBoundingClientRect()
+    return width / parseFloat(getComputedStyle(element).fontSize)
+  }
+  expect(widthInEm("0")).toBeCloseTo(widthInEm("00") / 2, 2)
+})
+
 test("digits are set one by one, from a number or a string, and words aren't", async () => {
   const value = (content: React.ReactNode) => (
     <FlytextValue>{content}</FlytextValue>
