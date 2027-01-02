@@ -69,12 +69,12 @@ function Hero() {
               <div
                 data-ui=""
                 role="region"
-                aria-label="Actions & Traits window"
+                aria-label="System Configuration window"
                 tabIndex={0}
                 className="[scrollbar-width:thin] overflow-x-auto overscroll-x-contain py-10 pr-5 pl-5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--site-focus) focus-visible:outline-solid md:px-10 md:py-12"
               >
-                {/* The window is 860px wide. It fills the stage, within readable sizes. */}
-                <div className="mx-auto min-h-[444px] w-max min-w-[860px] lg:[zoom:clamp(0.8,tan(atan2(100cqw-5rem,860px)),1.3)]">
+                {/* The window is 608px wide. It fills the stage, within readable sizes. */}
+                <div className="mx-auto min-h-[444px] w-max min-w-[608px] lg:[zoom:clamp(0.8,tan(atan2(100cqw-5rem,608px)),1.1)]">
                   <RegistryDemo name="window" />
                 </div>
               </div>
@@ -85,10 +85,10 @@ function Hero() {
               <span
                 className={cn(siteHeading, "text-[1.0625rem] font-semibold")}
               >
-                Actions &amp; Traits
+                System Configuration
               </span>
               <span className="ml-3 text-(--site-soft)">
-                The live component. Pick another category.
+                The live component. Change a setting.
               </span>
             </span>
             <Link

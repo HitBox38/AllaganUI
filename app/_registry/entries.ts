@@ -16,13 +16,13 @@ export const registryEntries: RegistryEntry[] = [
     name: "window",
     title: "Window",
     description:
-      "The bronze-trimmed window every FFXIV menu sits in: condensed title, etched rule, bone-ended close button and footer actions. Dialog, Sheet, Popover and Card build on it.",
+      "The bronze-trimmed window every menu sits in, with a title, a close button and footer buttons.",
     group: "foundation",
     ffxiv: "Window frame (Actions & Traits, System Configuration, any menu)",
     shadcn: "card",
     references: [
-      "research/ui-reference/ui-themes/lead-theme-dark-actions-traits.jpg",
-      "research/ui-reference/checkbox/neon-checkbox-recast-setting-patch70-01.png",
+      "research/ui-reference/dialog/neon-dialog-system-config-patch70-01.png",
+      "research/ui-reference/slider/neon-slider-sysconfig-lighting-uiguide-02.jpg",
     ],
     hasDemo: true,
     hasPlayground: true,
