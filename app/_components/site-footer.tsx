@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
-import { siteLink } from "@/app/_components/site-link"
+import { GITHUB, siteLink } from "@/app/_components/site-link"
 
 /* A small aetheryte crystal. It is the only way into the hidden page and, lit, the way back. */
 function Crystal({ lit }: { lit: boolean }) {
@@ -49,7 +49,7 @@ function SiteFooter() {
         <Link href="/components" className={siteLink}>
           Components
         </Link>
-        <a href="https://github.com/HitBox38/AllaganUI" className={siteLink}>
+        <a href={GITHUB} className={siteLink}>
           GitHub
         </a>
       </nav>

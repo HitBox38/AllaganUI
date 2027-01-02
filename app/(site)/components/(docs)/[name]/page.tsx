@@ -23,7 +23,20 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { name } = await props.params
   const entry = registryEntries.find((e) => e.name === name)
-  return entry ? { title: entry.title, description: entry.description } : {}
+  return entry
+    ? { title: entry.title, description: entry.description }
+    : { title: "Page not found" }
+}
+
+/* Demos that start closed, and how to open them. */
+const OPENS: Record<string, string> = {
+  "alert-dialog": "Press the button to open it.",
+  dialog: "Press the button to open it.",
+  sheet: "Press the button to open it.",
+  popover: "Press the button to open it.",
+  tooltip: "Point at the icon, or move focus to it, to open it.",
+  "dropdown-menu": "Press one of the round buttons to open its menu.",
+  "main-menu": "Press one of the round buttons to open its menu.",
 }
 
 /* Pages run in sidebar order: Foundation, Controls, then HUD. */
@@ -71,14 +84,18 @@ export default async function ComponentPage(
           </dl>
         </header>
         <section className="flex flex-col gap-1.5">
+          {name in OPENS ? (
+            <p className="text-[0.9375rem] leading-6 text-(--site-soft)">
+              {OPENS[name]}
+            </p>
+          ) : null}
           <PictureTransition name={entry.name}>
             <div>
-              <Stage className="min-h-80" label={`${entry.title} demo`}>
-                {entry.hasDemo ? (
-                  <RegistryDemo name={entry.name} />
-                ) : (
-                  <p>Demo coming soon.</p>
-                )}
+              <Stage
+                className={name in OPENS ? "min-h-40" : "min-h-80"}
+                label={`${entry.title} demo`}
+              >
+                <RegistryDemo name={entry.name} />
               </Stage>
             </div>
           </PictureTransition>
@@ -89,7 +106,7 @@ export default async function ComponentPage(
             Open the demo on its own
           </Link>
         </section>
-        {entry.hasPlayground ? <RegistryPlayground name={entry.name} /> : null}
+        <RegistryPlayground name={entry.name} />
         <section
           id="installation"
           aria-labelledby="installation-title"

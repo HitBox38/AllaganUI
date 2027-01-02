@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { SelectLabel } from "@ui-sdk/react/select"
 import { cn } from "cn"
 
@@ -12,14 +13,22 @@ import {
   SelectValue,
 } from "@/registry/allagan/ui/select"
 
+const never = () => () => {}
+
 function ThemePicker({
-  labelClassName = "xiv-wide text-[0.625rem]",
+  labelClassName,
   selectClassName,
 }: {
   labelClassName?: string
   selectClassName?: string
 }) {
   const [value, choose] = useXivTheme()
+  /* The server doesn't know the saved theme, so its name waits for React. */
+  const known = React.useSyncExternalStore(
+    never,
+    () => true,
+    () => false
+  )
 
   return (
     <div className="flex min-w-0 items-center gap-2 text-xs text-xiv-text-dim">
@@ -30,7 +39,7 @@ function ThemePicker({
       >
         <SelectLabel className={labelClassName}>Theme</SelectLabel>
         <SelectTrigger className={cn("cursor-pointer", selectClassName)}>
-          <SelectValue className="block" />
+          <SelectValue className={cn("block", !known && "invisible")} />
         </SelectTrigger>
         <SelectContent align="end">
           {THEMES.map((theme) => (

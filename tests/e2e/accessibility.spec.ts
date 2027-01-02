@@ -51,9 +51,12 @@ async function audit(page: Page) {
 /* What a page fills in after it loads has to be there, or axe judges a page half done. */
 const ready: Record<Route, (page: Page) => Promise<void>> = {
   "/": (page) =>
-    expect(
-      page.locator("#content [data-slot=scroll-area-viewport]")
-    ).toHaveAttribute("tabindex", "0"),
+    hydrated(
+      page
+        .getByRole("region", { name: "System Configuration window" })
+        .getByRole("radio")
+        .first()
+    ),
   "/components": (page) =>
     expect(
       page.getByRole("heading", { level: 2, name: "Foundation" })

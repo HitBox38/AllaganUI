@@ -55,7 +55,7 @@ export type World = {
   dispose(): void
 }
 
-export type SceneStage = { progress: number; stage: string }
+export type SceneStage = { progress: number }
 
 // Build in stages so the HUD stays interactive on a cold load. Calling
 // return() between stages releases everything already built. Once complete,
@@ -66,7 +66,7 @@ export function* createWorld(
 ): Generator<SceneStage, World | undefined> {
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(43, 1, 0.055, 320)
-  // The close dummy is behind the mirror camera’s visible shoreline.
+  // The close dummy is behind the mirror camera's visible shoreline.
   // Spells stay on the default layer and remain visible to both views.
   camera.layers.enable(1)
   camera.position.set(0, 2.55, 10)
@@ -83,17 +83,16 @@ export function* createWorld(
     while (!prepareSurfaces())
       yield {
         progress: 0.08 + surfaceProgress() * 0.37,
-        stage: "Preparing surface textures…",
       }
     const lights = lighting(scene, renderer)
     resources.push(lights)
-    yield { progress: 0.54, stage: "Attuning twilight lighting…" }
+    yield { progress: 0.54 }
     const post = film(renderer, scene, camera)
     resources.push(post)
     const dusk = uniforms(grainTexture())
     const landscape = yield* environment(scene, camera, dusk)
     resources.push(landscape)
-    yield { progress: 0.84, stage: "Shaping the lakeside meadow…" }
+    yield { progress: 0.84 }
     const body = dummy(scene)
     const fx = effects(body.root, dusk)
     const pending: CombatEvent[] = []
@@ -101,7 +100,7 @@ export function* createWorld(
     let sky = 6,
       breeze = 0
     const size = new T.Vector2()
-    yield { progress: 0.9, stage: "Summoning the striking dummy…" }
+    yield { progress: 0.9 }
     complete = true
     return {
       compile: post.compile,

@@ -39,7 +39,7 @@ function SiteIcon() {
   const [value] = useXivTheme()
   return (
     <Image
-      src={themeIcon(value, GROUNDS[value])}
+      src={themeIcon(value)}
       alt=""
       width={32}
       height={32}

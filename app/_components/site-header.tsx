@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { MenuIcon } from "lucide-react"
 import { cn } from "cn"
 
-import { siteHeading, siteLink } from "@/app/_components/site-link"
+import { GITHUB, siteHeading, siteLink } from "@/app/_components/site-link"
 import { SiteIcon } from "@/app/_components/theme-color"
 import { ThemePicker } from "@/app/_components/theme-picker"
 import { Button } from "@/registry/allagan/ui/button"
@@ -17,7 +17,6 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/allagan/ui/dropdown-menu"
 
-const GITHUB = "https://github.com/HitBox38/AllaganUI"
 const HIDDEN = "/aetheryte"
 
 const SECTIONS = [

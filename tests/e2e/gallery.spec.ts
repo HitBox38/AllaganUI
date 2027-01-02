@@ -6,7 +6,7 @@ test("finds an item by another name and opens it", async ({ page }) => {
   await visit(page, "/components")
   const field = page.getByRole("searchbox", { name: "Search components" })
   await field.fill("modal")
-  const results = page.getByRole("region", { name: "Results for “modal”" })
+  const results = page.getByRole("region", { name: 'Results for "modal"' })
   await expect(results.getByRole("heading", { level: 3 }).first()).toHaveText(
     "Dialog"
   )
@@ -29,7 +29,7 @@ test("says when nothing matches and starts over", async ({ page }) => {
     .getByRole("searchbox", { name: "Search components" })
     .fill("no such thing")
   const nothing = page.getByRole("region", {
-    name: "Nothing matches “no such thing”",
+    name: 'Nothing matches "no such thing"',
   })
   await expect(nothing).toBeVisible()
   await expect(page.getByText("No matches")).toBeVisible()
@@ -55,4 +55,15 @@ test("shows one group", async ({ page }) => {
       .filter(({ group }) => group === "hud")
       .map(({ title }) => title)
   )
+})
+
+test("the tray counts what is picked", async ({ page }) => {
+  await visit(page, "/components")
+  const tray = page.getByRole("region", { name: "Install command" })
+  for (const [index, title] of ["Window", "Gauge", "Button"].entries()) {
+    await page
+      .getByRole("checkbox", { name: `Add ${title} to the install command` })
+      .click()
+    await expect(tray.getByText(`${index + 1} selected`)).toBeVisible()
+  }
 })

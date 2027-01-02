@@ -59,7 +59,6 @@ function AetheryteCrystalMark({ className }: { className?: string }) {
 
 type AetheryteLoadingScreenProps = {
   progress: number | null
-  stage: string
   fading?: boolean
   onTransitionEnd?: React.TransitionEventHandler<HTMLDivElement>
   className?: string
@@ -67,7 +66,6 @@ type AetheryteLoadingScreenProps = {
 
 function AetheryteLoadingScreen({
   progress,
-  stage,
   fading = false,
   onTransitionEnd,
   className,
@@ -120,14 +118,10 @@ function AetheryteLoadingScreen({
         >
           AllaganUI
         </p>
-        <p className="mt-2.5 text-sm text-[#b9b6ab]">
-          Preparing the twilight shore &amp; 3D arena
-        </p>
         <div data-ui="" className="dark mt-8 w-full max-w-xs text-left">
           <Progress tone="gp" max={100} value={pct} className="gap-y-2">
-            <ProgressLabel className="flex items-center gap-2 text-[0.875rem] font-medium text-[#e6cc98]">
-              <Spinner aria-hidden="true" className="size-3.5 text-[#96d8ff]" />
-              <span>{stage}</span>
+            <ProgressLabel className="sr-only">
+              Loading the 3D scene
             </ProgressLabel>
             {pct !== null ? (
               <ProgressValue className="text-[0.875rem] text-[#f3efe4] tabular-nums">
@@ -137,13 +131,6 @@ function AetheryteLoadingScreen({
           </Progress>
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-8 bottom-7 hidden items-center gap-2.5 font-xiv-serif text-xs tracking-[0.2em] text-[#e6cc98]/80 uppercase md:flex"
-      >
-        <Spinner className="size-3.5 text-[#e6cc98]" />
-        <span>Now Loading</span>
-      </div>
     </div>
   )
 }
@@ -152,7 +139,6 @@ function AetheryteHeroStage({ children }: { children: React.ReactNode }) {
   const [loadState, setLoadState] = React.useState<SceneLoadState>({
     status: "loading",
     progress: 0.05,
-    stage: "Attuning to Aetheryte…",
   })
   const [showVeil, setShowVeil] = React.useState(true)
   const isBlocking =
@@ -192,7 +178,6 @@ function AetheryteHeroStage({ children }: { children: React.ReactNode }) {
       {showVeil ? (
         <AetheryteLoadingScreen
           progress={loadState.progress}
-          stage={loadState.stage}
           fading={!isBlocking}
           onTransitionEnd={(event) => {
             if (event.target === event.currentTarget && !isBlocking)
@@ -207,7 +192,7 @@ function AetheryteHeroStage({ children }: { children: React.ReactNode }) {
           className="pointer-events-none absolute bottom-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-[#e6cc98]/35 bg-[#0a0e0c]/85 px-4 py-2 text-sm text-[#f3efe4] backdrop-blur-sm"
         >
           <Spinner aria-hidden="true" className="size-4 text-[#96d8ff]" />
-          <span>{loadState.stage}</span>
+          <span>Restoring the 3D scene</span>
         </div>
       ) : null}
     </section>

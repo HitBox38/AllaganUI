@@ -12,10 +12,7 @@ export default function AetheryteLoading() {
         aria-label="Loading Aetheryte"
         className="relative isolate flex min-h-[max(100svh,40rem)] flex-col overflow-clip pt-16"
       >
-        <AetheryteLoadingScreen
-          progress={null}
-          stage="Attuning to Aetheryte…"
-        />
+        <AetheryteLoadingScreen progress={null} />
       </section>
     </main>
   )

@@ -5,9 +5,10 @@ const siteLink =
 /* The game's menu and zone-title lettering. Cinzel's lowercase is drawn as small capitals. */
 const siteHeading = "font-xiv-serif font-medium text-(--site-heading)"
 
-/* One cut corner, like a window tab's angled end, marks the two stages. */
+/* One cut corner, like a window tab's angled end, marks a stage. */
 const stageShape =
   "[--cut:2.5rem] [clip-path:polygon(var(--cut)_0,100%_0,100%_100%,0_100%,0_var(--cut))] md:[--cut:4rem]"
-const stage = `bg-(--site-stage) ${stageShape}`
 
-export { siteHeading, siteLink, stage, stageShape }
+const GITHUB = "https://github.com/HitBox38/AllaganUI"
+
+export { GITHUB, siteHeading, siteLink, stageShape }

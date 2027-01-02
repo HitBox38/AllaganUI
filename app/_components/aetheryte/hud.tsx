@@ -28,6 +28,7 @@ import {
   type Fly,
   type LogLine,
 } from "@/app/_components/aetheryte/combat"
+import { isTyping } from "@/app/_components/is-typing"
 import { useTour } from "@/app/_components/aetheryte/tour"
 import {
   Banner,
@@ -346,14 +347,6 @@ function ActionButton({
   )
 }
 
-function isTyping(target: EventTarget | null) {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable ||
-      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-  )
-}
-
 /*
  * The number keys press the slots, so each press flashes its icon as a click does. They work only while
  * the bar is on screen, never while typing, and the padlock turns them off.
@@ -441,7 +434,7 @@ function CombatPrompt({ className }: { className?: string }) {
       )}
     >
       <span className="max-md:hidden">
-        Press 1–8 or click a spell to strike the dummy
+        Press 1 to 8 or click a spell to strike the dummy
       </span>
       <span className="md:hidden">Tap a spell to strike the dummy</span>
     </p>

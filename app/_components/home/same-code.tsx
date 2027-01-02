@@ -173,7 +173,6 @@ function Rows({
           id={`${id}-numbers`}
           checked={settings.numbers}
           onCheckedChange={(numbers) => change({ numbers })}
-          {...(popupStyle ? {} : { orientation: "horizontal" })}
         />
       </div>
       <Button className="mt-auto self-end" onClick={() => change(START)}>

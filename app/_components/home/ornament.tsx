@@ -3,7 +3,7 @@ import { cn } from "cn"
 
 import { stageShape } from "@/app/_components/site-link"
 
-/* The small cut gem that marks rules, eyebrows and lists. It takes the text colour. */
+/* The small cut gem that marks rules and lists. It takes the text colour. */
 function Diamond({ className }: { className?: string }) {
   return (
     <svg
@@ -41,38 +41,6 @@ function DiamondRule({ className }: { className?: string }) {
   )
 }
 
-/* The line above a section's title: its number and subject, or a gem and its subject. */
-function Eyebrow({
-  number,
-  children,
-  className,
-}: {
-  number?: string
-  children: React.ReactNode
-  className?: string
-}) {
-  return (
-    <p
-      className={cn(
-        "flex items-center gap-2.5 font-xiv-serif text-[0.9375rem] leading-6 font-semibold tracking-[0.08em] text-(--site-heading) uppercase",
-        className
-      )}
-    >
-      {number ? (
-        <>
-          <span>{number}</span>
-          <span aria-hidden="true" className="text-(--site-soft)">
-            /
-          </span>
-        </>
-      ) : (
-        <Diamond />
-      )}
-      <span>{children}</span>
-    </p>
-  )
-}
-
 /* A hairline border, a narrow margin of the page's ground, then the content, all with the stage's cut corner. */
 function StageFrame({
   className,
@@ -90,4 +58,4 @@ function StageFrame({
   )
 }
 
-export { Diamond, DiamondRule, Eyebrow, StageFrame }
+export { Diamond, DiamondRule, StageFrame }

@@ -5,7 +5,6 @@ import { flushSync } from "react-dom"
 import { CheckIcon, SwordIcon } from "lucide-react"
 import { cn } from "cn"
 
-import { Diamond } from "@/app/_components/home/ornament"
 import { THEMES, useXivTheme, type XivTheme } from "@/app/_components/xiv-theme"
 import { buttonVariants } from "@/registry/allagan/ui/button"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
@@ -110,15 +109,6 @@ function ThemeWindow({ onChoose }: { onChoose?: () => void }) {
 
   return (
     <div>
-      {/* The radio buttons already announce the choice. */}
-      <p
-        aria-hidden="true"
-        className="mb-5 flex w-fit items-center gap-2.5 rounded-full border border-(--site-line) bg-(--site-raise) py-1.5 pr-4 pl-3.5 text-[0.9375rem] leading-6"
-      >
-        <Diamond className="text-(--site-heading)" />
-        <span className="text-(--site-soft)">Theme in use</span>
-        <span className="font-semibold">{THEMES[active].label}</span>
-      </p>
       <fieldset className="relative h-[34.25rem] lg:h-[28rem]">
         <legend className="sr-only">In-game theme</legend>
         <div aria-hidden="true" inert data-ui="" className="absolute inset-0">

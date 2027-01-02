@@ -95,10 +95,6 @@ const knownIssues: Known<Finding> = {
     why: "A slot's name leaves out the keybind printed on it.",
     found: mislabelled(button("Truth of Mountains")),
   },
-  window: {
-    why: "The System button shows the letters XIV as its icon.",
-    found: mislabelled(button("System")),
-  },
 }
 
 /* axe doesn't count a text's outline, which these rely on. */

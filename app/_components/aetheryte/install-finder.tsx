@@ -192,7 +192,7 @@ function InstallFinder({ items }: { items: Item[] }) {
           <p>
             {current.shadcn
               ? `Same parts as ${current.shadcn}`
-              : "Nothing like it, so this one is new"}
+              : "No equivalent"}
           </p>
         </DutyFinderDetailText>
         <DutyFinderDetailHeading icon={<BookOpenIcon />} className="mt-4">
