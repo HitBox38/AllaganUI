@@ -39,7 +39,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@fontsource-variable/cinzel": "^5.3.1",
-    "@fontsource-variable/mulish": "^5.3.1",
+    "@fontsource-variable/mulish": "^6.0.0",
     "@fontsource/krona-one": "^5.3.1",
     "@fontsource/michroma": "^5.3.1",
     "@fontsource/pathway-gothic-one": "^5.3.1",
