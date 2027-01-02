@@ -1,7 +1,7 @@
 {
   "name": "slider",
   "title": "Slider",
-  "description": "The configuration slider: a black channel with a lime fill set inside it, a brushed-silver ball for a thumb and the value after the track; disabled sliders dim to olive and grey.",
+  "description": "The slider from the configuration windows, with a silver thumb on a lime fill and the value after the track.",
   "group": "controls",
   "order": 73,
   "ffxiv": "Sliders (System Configuration, Group Pose camera settings)",

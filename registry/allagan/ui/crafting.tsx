@@ -11,6 +11,7 @@ import { Toggle } from "@ui-sdk/react/toggle"
 import * as TreePrimitive from "@ui-sdk/react/tree"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { Button } from "@/registry/allagan/ui/button"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
 import {
@@ -19,25 +20,6 @@ import {
   WindowHeader,
   WindowTitle,
 } from "@/registry/allagan/ui/window"
-
-/* UI SDK parts take className as a string or as a function of their state: keep both. */
-function partClass<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/*
- * Whether a value draws anything. null, undefined, true, false, "" and arrays holding only those draw
- * nothing; the number 0 does. Every occupied-or-empty decision in this file is made through this, once per
- * value, after any render callback has run.
- */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 /*
  * Forced colours drop the box-shadow rings these controls draw for keyboard focus, so there the focus is a
@@ -148,7 +130,7 @@ function CraftingLog({
 
 /*
  * LEVEL 80, the class crest and ARMORER in gold small capitals. The crest has no frame: in
- * grok-crafting-log-recipe-menu-01 it is a silver figure 15×20px that starts at the capitals' top and
+ * the game it is a silver figure 15×20px that starts at the capitals' top and
  * ends 2px under their baseline. LEVEL 80 is low and wide there (8px tall, 90px long).
  */
 function CraftingLogCrafter({
@@ -188,7 +170,7 @@ function CraftingLogTabs({
 }: React.ComponentProps<typeof TabsPrimitive.Tabs>) {
   return (
     <TabsPrimitive.Tabs
-      className={partClass("flex min-h-0 flex-1 flex-col", className)}
+      className={withBase("flex min-h-0 flex-1 flex-col", className)}
       {...props}
     />
   )
@@ -218,7 +200,7 @@ function CraftingLogClassList({
 }: React.ComponentProps<typeof TabsPrimitive.TabsList>) {
   return (
     <TabsPrimitive.TabsList
-      className={partClass(
+      className={withBase(
         "mr-auto flex items-center gap-1.5 pt-1.5 pl-1",
         className
       )}
@@ -238,7 +220,7 @@ function CraftingLogClass({
 }: React.ComponentProps<typeof TabsPrimitive.TabsTab>) {
   return (
     <TabsPrimitive.TabsTab
-      className={partClass(
+      className={withBase(
         "grid size-7 place-items-center rounded-[0.3rem] bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_50%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_58%))] text-[color-mix(in_oklab,var(--xiv-button-text)_85%,var(--xiv-button-bottom))] shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_1px_0_rgb(255_255_255/7%)] outline-none select-none hover:brightness-130 focus-visible:outline-2 focus-visible:outline-offset-[4px] focus-visible:outline-(--ring) focus-visible:outline-solid data-[selected]:shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_0_0_2px_#b4975a,0_0_0_3px_rgb(0_0_0/60%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:data-[selected]:border-2 forced-colors:data-[selected]:border-[Highlight] data-disabled:pointer-events-none data-disabled:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-button-top)_35%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_35%,var(--xiv-window-bottom)))] data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_40%,var(--xiv-window-bottom))] data-disabled:data-[selected]:not-focus-visible:shadow-[inset_0_0_0_1px_var(--xiv-button-edge),0_0_0_2px_#77694a] forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[selected]:border-[GrayText] [&_svg]:size-5 [&_svg]:drop-shadow-[0_1px_1px_var(--xiv-outline)] data-disabled:[&_svg]:drop-shadow-none data-disabled:[&>[data-slot=icon-tile]]:opacity-45 data-disabled:[&>[data-slot=icon-tile]]:saturate-0",
         className
       )}
@@ -273,7 +255,7 @@ function CraftingLogPanel({
 }: React.ComponentProps<typeof TabsPrimitive.TabsPanel>) {
   return (
     <TabsPrimitive.TabsPanel
-      className={partClass(
+      className={withBase(
         "grid min-h-0 flex-1 grid-cols-[11rem_20.75rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] outline-none",
         className
       )}
@@ -314,7 +296,7 @@ function CraftingLogSearch({
         {label}
       </span>
       <InputPrimitive
-        className={partClass(
+        className={withBase(
           cn(
             "h-[1.1875rem] min-w-0 rounded-[0.3rem] bg-[color-mix(in_srgb,var(--input),var(--xiv-outline)_15%)] px-2 text-[0.875rem] tracking-[0.02em] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_1px_rgb(0_0_0/45%)] outline-none placeholder:text-xiv-placeholder focus-visible:shadow-[inset_0_1px_1px_rgb(0_0_0/45%),0_0_0_1px_var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:disabled:outline-1 forced-colors:disabled:outline-[GrayText] forced-colors:disabled:outline-solid forced-colors:disabled:placeholder:text-[GrayText]",
             forcedFocus
@@ -363,7 +345,7 @@ function CraftingLogHistoryModes({
 }: React.ComponentProps<typeof SegmentedControlPrimitive.SegmentedControl>) {
   return (
     <SegmentedControlPrimitive.SegmentedControl
-      className={partClass(
+      className={withBase(
         "grid h-[1.6875rem] auto-cols-fr grid-flow-col overflow-hidden rounded-[0.35rem] border border-[#7a6a48] bg-[color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_45%)] p-px shadow-[0_0_0_1px_rgb(0_0_0/70%)]",
         className
       )}
@@ -380,7 +362,7 @@ function CraftingLogHistoryMode({
 >) {
   return (
     <SegmentedControlPrimitive.SegmentedControlItem
-      className={partClass(
+      className={withBase(
         "grid place-items-center bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_15%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_35%))] text-[color-mix(in_oklab,var(--xiv-button-text)_82%,var(--xiv-button-bottom))] outline-none select-none not-first:border-l not-first:border-(--xiv-button-edge) hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-[3px] focus-visible:outline-[oklch(from_var(--ring)_calc(l_-_clamp(0,(0.6_-_l)*1000,0.07))_c_h)] focus-visible:outline-solid data-checked:rounded-[0.2rem] data-checked:bg-[linear-gradient(to_bottom,color-mix(in_oklab,color-mix(in_oklab,var(--xiv-select),#b4a77a_55%),var(--xiv-outline)_38%),color-mix(in_oklab,color-mix(in_oklab,var(--xiv-select),#7a6e48_30%),var(--xiv-outline)_38%))] data-checked:text-xiv-gold data-checked:shadow-[inset_0_0_0_1px_#b4975a] forced-colors:data-checked:border-2 forced-colors:data-checked:border-[Highlight] data-disabled:pointer-events-none data-disabled:opacity-45 data-disabled:saturate-50 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 forced-colors:data-disabled:data-checked:border-[GrayText] [&_svg]:size-4",
         className
       )}
@@ -396,7 +378,7 @@ function CraftingLogHistoryItem({
 }: React.ComponentProps<typeof ButtonPrimitive>) {
   return (
     <ButtonPrimitive
-      className={partClass(
+      className={withBase(
         cn(
           "flex h-[1.1875rem] w-[7.375rem] items-center rounded-full bg-[linear-gradient(to_right,color-mix(in_srgb,var(--xiv-select)_80%,var(--xiv-outline)),color-mix(in_srgb,var(--xiv-select)_40%,transparent)_70%,transparent)] px-1.5 text-[0.875rem] tracking-[0.02em] whitespace-nowrap text-(--xiv-selected-text) outline-none xiv-outline hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:pointer-events-none data-disabled:bg-[linear-gradient(to_right,color-mix(in_srgb,var(--xiv-select)_35%,transparent),transparent)] data-disabled:text-xiv-disabled-text data-disabled:[text-shadow:none] forced-colors:data-disabled:text-[GrayText]",
           forcedFocus
@@ -441,7 +423,7 @@ function CraftingLogRecipeFilter({
 }) {
   return (
     <ButtonPrimitive
-      className={partClass(
+      className={withBase(
         cn(
           "flex h-5 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_15%),color-mix(in_srgb,var(--xiv-button-bottom),var(--xiv-outline)_30%))] pr-3.5 pl-2 text-[0.875rem] text-(--xiv-button-text) shadow-[inset_0_0_0_1px_rgb(0_0_0/75%),inset_0_1px_0_1px_rgb(255_255_255/8%)] outline-none xiv-outline hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:pointer-events-none data-disabled:text-[color-mix(in_oklab,var(--xiv-button-text)_45%,var(--xiv-button-bottom))] data-disabled:[text-shadow:none] forced-colors:data-disabled:text-[GrayText]",
           forcedFocus
@@ -482,7 +464,7 @@ function CraftingLogIconButton({
 }: React.ComponentProps<typeof ButtonPrimitive>) {
   return (
     <ButtonPrimitive
-      className={partClass(
+      className={withBase(
         cn(
           "grid size-[1.1875rem] shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,var(--xiv-button-top),color-mix(in_oklab,var(--xiv-button-bottom),black_6%)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_35%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/16%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:hover:brightness-100 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:size-2.5 data-disabled:[&>svg]:opacity-40 forced-colors:data-disabled:[&>svg]:opacity-100",
           forcedFocus
@@ -501,7 +483,7 @@ function CraftingLogRecipes({
 }: ListboxPrimitive.ListboxProps<string>) {
   return (
     <ListboxPrimitive.Listbox
-      className={partClass(
+      className={withBase(
         "flex min-h-0 xiv-scrollbar flex-col gap-1 overflow-y-auto outline-none",
         className
       )}
@@ -516,17 +498,13 @@ function CraftingLogGroup({
 }: React.ComponentProps<typeof ListboxPrimitive.ListboxGroup>) {
   return (
     <ListboxPrimitive.ListboxGroup
-      className={partClass("flex flex-col gap-1", className)}
+      className={withBase("flex flex-col gap-1", className)}
       {...props}
     />
   )
 }
 
-/*
- * The craft band: a warm bar fading right (the theme's header colours warmed toward taupe), with the ❖ mark
- * and near-black text. The reference band is #6b665f under the label (about 3.5:1 with its black text); the
- * left third keeps the band's hue with its lightness held at 0.6 or more, so the label reads at 4.5:1.
- */
+/* The craft band: the theme's group bar with the ❖ mark before its name. */
 function CraftingLogGroupLabel({
   className,
   children,
@@ -534,8 +512,8 @@ function CraftingLogGroupLabel({
 }: React.ComponentProps<typeof ListboxPrimitive.ListboxGroupLabel>) {
   return (
     <ListboxPrimitive.ListboxGroupLabel
-      className={partClass(
-        "flex h-4 items-center gap-1.5 rounded-[0.3rem] bg-[linear-gradient(to_right,oklch(from_color-mix(in_oklab,var(--xiv-header-from),#d0c4b0_42%)_max(l,0.6)_c_h),oklch(from_color-mix(in_oklab,var(--xiv-header-from),#b8ab98_36%)_max(l,0.6)_c_h)_30%,color-mix(in_oklab,var(--xiv-header-from),var(--xiv-header-to))_65%,color-mix(in_oklab,var(--xiv-header-to),#b8ab98_33%))] px-1.5 text-[0.875rem] leading-none text-[color-mix(in_oklab,var(--xiv-header-to),black_75%)] shadow-[0_1px_1px_rgb(0_0_0/50%)]",
+      className={withBase(
+        "flex h-4 items-center gap-1.5 xiv-subbar rounded-[0.3rem] px-1.5 text-[0.875rem] leading-none",
         className
       )}
       {...props}
@@ -683,7 +661,7 @@ function CraftingLogRecipe({
   return (
     <ListboxPrimitive.ListboxItem
       data-crafted={crafted ? "" : undefined}
-      className={partClass(
+      className={withBase(
         "group/recipe flex h-8 shrink-0 cursor-default items-center gap-1 rounded-[0.3rem] outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[oklch(from_var(--ring)_calc(l_-_clamp(0,(0.6_-_l)*1000,0.07))_c_h)] focus-visible:outline-solid data-disabled:pointer-events-none forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:[&_*]:text-[GrayText]",
         className
       )}
@@ -1011,7 +989,7 @@ function CraftingLogSynthesize({
 }: React.ComponentProps<typeof Button>) {
   return (
     <Button
-      className={partClass(
+      className={withBase(
         "h-[1.375rem] min-w-[7.75rem] rounded-full bg-[linear-gradient(to_bottom,#fff1c4,#e8c46a_45%,#b88a2c)] text-[0.9375rem] text-[#2a1c08] shadow-[inset_0_0_0_1px_rgb(255_250_220/60%),0_0_0_1px_rgb(0_0_0/70%),0_0_6px_rgb(255_200_90/45%)] [text-shadow:0_1px_0_rgb(255_255_255/35%)] hover:brightness-110 data-disabled:bg-[linear-gradient(to_bottom,#d8cfb6,#b6a578_45%,#8b7a52)] data-disabled:text-[#2a1c08]/55 data-disabled:not-focus-visible:shadow-[inset_0_0_0_1px_rgb(255_250_220/25%),0_0_0_1px_rgb(0_0_0/70%)]",
         className
       )}
@@ -1081,7 +1059,7 @@ function CraftingMaterialsListLock({
   return (
     <Toggle
       aria-label="Lock window"
-      className={partClass(
+      className={withBase(
         cn(
           "grid size-5 place-items-center text-xiv-label outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-pressed:text-xiv-gold forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] data-disabled:pointer-events-none data-disabled:text-xiv-disabled-text data-disabled:data-pressed:text-[color-mix(in_oklab,var(--xiv-gold)_50%,var(--xiv-window-bottom))] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-pressed:border-[GrayText] forced-colors:data-disabled:data-pressed:text-[GrayText]",
           forcedFocus
@@ -1179,7 +1157,7 @@ function CraftingMaterialsListQuantity({
   const step = `grid h-4 w-[1.1875rem] place-items-center rounded-[0.15rem] bg-[color-mix(in_srgb,var(--xiv-button-top),var(--xiv-outline)_35%)] text-[color-mix(in_oklab,var(--xiv-button-text)_82%,var(--xiv-button-bottom))] shadow-[inset_0_0_0_1px_rgb(0_0_0/50%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_0_1px_var(--ring)] data-disabled:pointer-events-none data-disabled:opacity-50 forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100 [&_svg]:size-2.5 ${forcedFocus}`
   return (
     <NumberInputPrimitive.NumberInput
-      className={partClass("mr-px", className)}
+      className={withBase("mr-px", className)}
       {...props}
     >
       <NumberInputPrimitive.NumberInputGroup
@@ -1494,7 +1472,7 @@ function CraftingRecipeTreeContent({
       <TreePrimitive.Tree
         mode="none"
         expandOnPress={false}
-        className={partClass(
+        className={withBase(
           "flex flex-col gap-9 pt-[2.3125rem] pb-3 pl-10 outline-none [&:has(>[data-crystals]:first-child)]:pt-[0.3125rem]",
           className
         )}
@@ -1599,7 +1577,7 @@ function CraftingRecipeTreeItem({
   return (
     <TreePrimitive.TreeItem
       data-crystals={hasCrystals ? "" : undefined}
-      className={partClass(
+      className={withBase(
         cn(
           "relative flex items-start outline-none [--card-top:0px] data-crystals:pt-8 data-crystals:[--card-top:2rem]",
           "[&:focus-visible>[data-slot=tree-label]]:shadow-[0_0_0_1px_var(--ring),0_0_5px_var(--ring)] forced-colors:[&:focus-visible>[data-slot=tree-label]]:outline-2 forced-colors:[&:focus-visible>[data-slot=tree-label]]:outline-offset-1 forced-colors:[&:focus-visible>[data-slot=tree-label]]:outline-[Highlight] forced-colors:[&:focus-visible>[data-slot=tree-label]]:outline-solid",
@@ -1677,7 +1655,7 @@ function CraftingRecipeTreeNode({
   return (
     <TreePrimitive.TreeItemLabel
       data-missing={missing ? "" : undefined}
-      className={partClass(
+      className={withBase(
         cn(
           "group/node relative grid h-[3.75rem] w-[15.375rem] shrink-0 cursor-default grid-cols-[2.75rem_2.625rem_minmax(0,1fr)] items-center gap-x-1 rounded-[0.3125rem] pr-1.5",
           /* Disabled, what the card holds fades, not the card: the item still takes focus, and the ring is the card's. */
@@ -1732,7 +1710,7 @@ function CraftingRecipeTreeGroup({
 }: React.ComponentProps<typeof TreePrimitive.TreeGroup>) {
   return (
     <TreePrimitive.TreeGroup
-      className={partClass(
+      className={withBase(
         "ml-[2.625rem] flex flex-col gap-1 [&:has(>[data-crystals]:first-child)]:-mt-8",
         className
       )}
@@ -1813,7 +1791,7 @@ function CraftingFilterOption({
         className
       )}
     >
-      <Checkbox className={partClass("size-3", checkboxClassName)} {...props} />
+      <Checkbox className={withBase("size-3", checkboxClassName)} {...props} />
       {children}
     </label>
   )

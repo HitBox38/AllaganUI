@@ -4,15 +4,7 @@ import * as React from "react"
 import { Meter, MeterLabel } from "@ui-sdk/react/meter"
 import { cn } from "cn"
 
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 /*
  * Each bar is a bronze-gold parallelogram leaning right. Its two sharp tips

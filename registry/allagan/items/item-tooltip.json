@@ -1,7 +1,7 @@
 {
   "name": "item-tooltip",
   "title": "Item Tooltip",
-  "description": "The dark rounded card the game opens over an item: icon with dye bars, name, warm-grey stat labels over large values, the dark ITEM LEVEL band (a tan strip on the light themes), green class and level lines, Bonuses, Materia sockets and the sell lines; plus the two-pane Item Comparison window with its glowing white chevron and Ctrl Key hint.",
+  "description": "The card the game opens over an item, with its stats, item level, materia and price. Item Comparison shows two side by side.",
   "group": "hud",
   "order": 240,
   "ffxiv": "Item tooltip / Item Comparison",

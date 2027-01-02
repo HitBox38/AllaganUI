@@ -37,23 +37,15 @@ const MODES = [
   "Free Company",
 ]
 
-/*
- * The General log from the chat guide. The open chat mode menu hides the start
- * of each player line there, so only the visible ends are shown, indented to
- * where they appear. null rows are lines the menu hides completely. A sliver
- * is a letter the menu edge cuts in half: it is drawn, mostly under the menu,
- * but not read out.
- */
-const SAY_TAILS: ({ sliver?: string; text: string } | null)[] = [
-  null,
-  { text: "e else new on? I just started today" },
-  { text: "ya" },
-  { text: "arted yesterday" },
-  { text: "guys" },
-  { text: "e know if you need help with anything, okay?" },
-  { sliver: "t", text: "hanks" },
-  null,
-  { sliver: "t", text: " mention it" },
+/* The General log from the chat guide. Its open menu hides the speakers and the start of each line, so those are filled in. */
+const SAY = [
+  "Warrior Light: Anyone else new on? I just started today",
+  "Square Enix: Hiya",
+  "Kain Highwind: I started yesterday",
+  "Warrior Light: Hi guys",
+  "Square Enix: Let me know if you need help with anything, okay?",
+  "Warrior Light: thanks",
+  "Square Enix: Don't mention it",
 ]
 
 /* Event: the NPC lines from the Gridania HUD overview. */
@@ -311,26 +303,9 @@ export default function ChatLogDemo() {
           {/* Older lines the guide's log has scrolled past: room for the gold scrollbar, no text. */}
           <div aria-hidden="true" className="h-32 shrink-0" />
           <ChatLogMessage channel="system">Screenshot saved.</ChatLogMessage>
-          {SAY_TAILS.map((tail, index) =>
-            tail === null ? (
-              <ChatLogMessage key={index} aria-hidden="true">
-                {" "}
-              </ChatLogMessage>
-            ) : (
-              <ChatLogMessage
-                key={index}
-                className={
-                  tail.sliver ? "pl-[calc(9.725rem-5.4px)]" : "pl-[9.725rem]"
-                }
-              >
-                …
-                {tail.sliver ? (
-                  <span aria-hidden="true">{tail.sliver}</span>
-                ) : null}
-                {tail.text}
-              </ChatLogMessage>
-            )
-          )}
+          {SAY.map((line) => (
+            <ChatLogMessage key={line}>{line}</ChatLogMessage>
+          ))}
         </ChatLogPanel>
         <ChatLogPanel value="battle">
           {BATTLE.map((line, index) => (

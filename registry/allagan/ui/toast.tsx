@@ -12,21 +12,11 @@ import {
   XIcon,
 } from "lucide-react"
 
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 import { Button } from "@/registry/allagan/ui/button"
 
 const toast = ToastPrimitive.toast
 const createToaster = ToastPrimitive.createToaster
-
-/* UI SDK parts take className as a string or as a function of their state: keep both forms. */
-function withBase<
-  T extends string | ((state: never) => string | undefined) | undefined,
->(base: string, className: T): T {
-  if (typeof className === "function") {
-    const resolve = className as (state: unknown) => string | undefined
-    return ((state: unknown) => cn(base, resolve(state))) as unknown as T
-  }
-  return cn(base, className as string | undefined) as T
-}
 
 /*
  * FFXIV announces events in a dark pill across the upper middle of the screen,

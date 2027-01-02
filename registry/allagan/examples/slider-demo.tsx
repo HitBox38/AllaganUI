@@ -385,13 +385,7 @@ export default function SliderDemo() {
         </div>
         <div aria-hidden="true" className="mt-[7px] xiv-rule-vertical" />
         <WindowContent className="w-[19.375rem] gap-0 pt-5 pr-0 pb-2 pl-[7px]">
-          {/*
-           * The section band is flat in the reference (#756f68 under black
-           * text, about 4.1:1). It keeps the theme header hue, nearly flat and
-           * a step lighter, so its dark text reads 4.5:1 or better down to the
-           * lower edge of the band in every theme.
-           */}
-          <h3 className="w-[18.75rem] rounded-full bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-header-from),white_30%),color-mix(in_oklab,var(--xiv-header-from),white_28%)_45%,color-mix(in_oklab,var(--xiv-header-to),white_31%))] px-2 text-[0.875rem] leading-[1.0625rem] text-[color-mix(in_oklab,var(--xiv-header-to),black_80%)] shadow-[inset_0_1px_0_rgb(255_255_255/18%),0_1px_1px_rgb(0_0_0/45%)]">
+          <h3 className="w-[18.75rem] rounded-full px-2 text-[0.875rem] leading-[1.0625rem] xiv-subbar">
             ❖ Camera Settings
           </h3>
           <div className="flex w-[18.75rem] flex-col">

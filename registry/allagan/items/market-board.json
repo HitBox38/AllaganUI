@@ -1,7 +1,7 @@
 {
   "name": "market-board",
   "title": "Market Board",
-  "description": "The market board windows: Item Search with its gold-glowing SEARCH box and metal category tiles in rounded cards, Search Results with grey column captions over an etched rule, bold gil prices, the yellow quantity arrow and an orange hit count, and History with its centred Recent Transactions table.",
+  "description": "The market board windows. Item Search has category tiles, Search Results lists prices, and History lists recent sales.",
   "group": "hud",
   "order": 244,
   "ffxiv": "Market board (Item Search, Search Results, History)",

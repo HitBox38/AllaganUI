@@ -64,7 +64,8 @@ export default function GaugeDemo() {
       >
         <div className="flex items-baseline gap-2 xiv-gold-glow">
           <GaugeLabel className="font-xiv-body text-[0.875rem] font-semibold tracking-normal normal-case [text-shadow:inherit]!">
-            LNC <span className="xiv-wide text-[0.625rem]">Lv6</span>
+            LNC{" "}
+            <span className="xiv-wide text-[0.625rem] normal-case">Lv6</span>
           </GaugeLabel>
           <GaugeValue className="font-xiv-body text-[0.875rem] font-semibold [text-shadow:inherit]!">
             EXP 500/1,940

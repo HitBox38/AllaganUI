@@ -1,7 +1,7 @@
 {
   "name": "tooltip",
   "title": "Tooltip",
-  "description": "Two in-game tooltips: the floating white label over a soft shadow that names a button, and the dark rounded action panel with an icon, a title, a rule and the effect text.",
+  "description": "The label that names a button when you point at it. The action variant is a dark panel with an icon, a title and effect text.",
   "group": "controls",
   "order": 55,
   "ffxiv": "Button labels and action tooltips (Gear Set List, Limit Break)",

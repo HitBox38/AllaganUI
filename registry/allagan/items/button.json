@@ -1,7 +1,7 @@
 {
   "name": "button",
   "title": "Button",
-  "description": "The pill-shaped command button (Confirm, Cancel, Commence), plus the lobby's glowing variant, list-row ghost buttons and square slot toggles.",
+  "description": "The pill button used for Confirm and Cancel. Variants cover the glowing lobby pill, list rows and square icon buttons.",
   "group": "controls",
   "order": 20,
   "ffxiv": "Command buttons in dialogs and windows",

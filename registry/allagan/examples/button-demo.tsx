@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import {
   FlameIcon,
-  LayoutListIcon,
+  ListIcon,
   ListTreeIcon,
   SparklesIcon,
   SwordIcon,
@@ -346,7 +346,7 @@ export default function ButtonDemo() {
             aria-labelledby="dragoon-display-mode"
           >
             <ToggleGroupItem value="list" aria-label="List view">
-              <LayoutListIcon />
+              <ListIcon />
             </ToggleGroupItem>
             <ToggleGroupItem value="tree" aria-label="Tree view">
               <ListTreeIcon />

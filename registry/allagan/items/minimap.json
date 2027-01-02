@@ -1,7 +1,7 @@
 {
   "name": "minimap",
   "title": "Minimap",
-  "description": "The round parchment map in a brass bezel with gold studs, a red N and silver S, E and W, quest pins and the player's arrow, flanked by the weather orb, square zoom buttons and a round settings button, with the X / Y position underneath.",
+  "description": "The round map in a brass frame, with quest pins, weather, zoom buttons and your position. The full area map is included.",
   "group": "hud",
   "order": 222,
   "ffxiv": "Minimap",

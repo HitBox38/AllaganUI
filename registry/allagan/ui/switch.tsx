@@ -4,6 +4,8 @@ import * as React from "react"
 import { Switch as SwitchPrimitive, SwitchThumb } from "@ui-sdk/react/switch"
 import { cn } from "cn"
 
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
+
 /*
  * FFXIV has no sliding switch. Its two-state control is the rocker at the top
  * of Character Configuration's icon rail, drawn here as a real rocker: one
@@ -27,16 +29,6 @@ const SIZES = {
     lg: "h-[3.25rem] w-[6.25rem] rounded-[6px] [--r:4px] perspective-[24rem]",
   },
 } as const
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 /*
  * The raised end's silver face, measured from the game: shaded under the end

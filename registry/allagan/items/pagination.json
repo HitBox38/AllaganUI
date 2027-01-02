@@ -1,7 +1,7 @@
 {
   "name": "pagination",
   "title": "Pagination",
-  "description": "The flat olive triangle arrows lists page with, outlined in dark bronze on dark windows, beside an orange glowing range or tally like the Party Finder's \"1-10\" or the Glamour Dresser's \"6/200\".",
+  "description": "The arrows that turn the pages of a list, beside the range or count on screen. It can also show page numbers.",
   "group": "controls",
   "order": 92,
   "ffxiv": "Page arrows (Glamour Dresser, Party Finder)",

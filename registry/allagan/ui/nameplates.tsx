@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
 import { Gauge } from "@/registry/allagan/ui/gauge"
 
 /* Name colors by who the character is. Nameplates don't follow the UI theme. */
@@ -14,11 +15,6 @@ const NAMEPLATE_KINDS = {
 } as const
 
 type NameplateKind = keyof typeof NAMEPLATE_KINDS
-
-/* Empty is null, undefined, a boolean, "" or a list of those; 0 is content. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 type NameplateProps = React.ComponentProps<"div"> & {
   kind?: NameplateKind
@@ -160,7 +156,7 @@ function NameplateLevel({
       className={cn("mr-1 tracking-tight", className)}
       {...props}
     >
-      Lv<span className="font-xiv-wide text-[0.82em]">{children}</span>
+      <span className="font-xiv-wide text-[0.72em]">Lv{children}</span>
     </span>
   )
 }

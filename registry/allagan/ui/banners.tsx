@@ -125,7 +125,7 @@ function LayeredText({
 }
 
 /*
- * Champagne gold, sampled down a small-cap T of neon-banners-dungeon-title-wiki-03:
+ * Champagne gold, sampled down a small-cap T of a duty title:
  * a pale top edge (#faf1dc), a dip (#b59b72), the peak (#e6cc98), then down to
  * #ae9358 with a bright lip on the baseline serif (#fde894). Stops are placed
  * on the line box: capitals span about 8–79%, small capitals 24–79%.
@@ -250,8 +250,8 @@ function BannerRule({
 /*
  * The Cosmic Exploration emblem behind a quest banner: a glowing globe in an
  * orbit with a small moon, and a pink arrow climbing a striped trail. The
- * four rays and their gaps are measured on neon-banners-quest-accepted-wiki-01
- * near their ends: 51px rays with 34, 40 and 44px between them; pink at both
+ * four rays and their gaps are measured near their ends in the
+ * game: 51px rays with 34, 40 and 44px between them; pink at both
  * ends of the trail and cyan between.
  */
 function BannerEmblem({

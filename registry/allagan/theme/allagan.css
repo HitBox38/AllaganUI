@@ -63,7 +63,7 @@
   --xiv-tab-top: #fbe9cf;
   --xiv-tab-mid: #e8c9a0;
   --xiv-tab-bottom: #d2ad7e;
-  /* The Tabs face: in the Dark-style themes a 1–2px highlight over a flat matte body, sampled from neon-select-open-dropdown-uiguide-03. */
+  /* The Tabs face. The pale themes shade it from top to bottom, the others put a 1-2px highlight over a flat body. */
   --xiv-tab-face-top: #fbe9cf;
   --xiv-tab-face-stop: 45%;
   --xiv-tab-face-mid: #e8c9a0;
@@ -72,6 +72,8 @@
   --xiv-tab-active-mid: #84592f;
   --xiv-tab-active-bottom: #6a4322;
   --xiv-tab-edge: #5a3a22;
+  /* The lit half of the Duty Finder's tab bar: olive, or amber on the Clear themes. */
+  --xiv-tab-lit: #726b55;
   --xiv-tab-text: #5e3d2a;
   --xiv-tab-active-text: #fff6e6;
   --xiv-tab-text-shadow: rgb(255 246 230 / 55%);
@@ -143,7 +145,8 @@
   --xiv-menu-text: #5e3d2a;
   --xiv-keyword: #a33a00;
   --xiv-leader: #8a5200;
-  /* The Duty Finder sub-bar: taupe with dark text on Light and Dark, header-tinted with white text elsewhere. */
+  /* The group bar (xiv-subbar): taupe with dark text on Light and Dark, bright green with dark text on
+     Clear Green, and the header colour with white text on the others. */
   --xiv-subbar-from: color-mix(
     in oklab,
     var(--xiv-frame-base) 55%,
@@ -231,8 +234,8 @@
   --xiv-tab-mid: #5a5b5a;
   --xiv-tab-bottom: #3f403f;
   /* The Tabs face: a closed tab is the same two-zone bevel as the pills (--xiv-button-face-*): a lit upper face that
-     breaks onto a darker shelf, under a lit top line and a soft #272627 rim, sampled on the configuration tabs of
-     neon-party-list-hud-uiguide-01 and neon-sidebar-charconfig-hud-uiguide-02. The shelf and rim tokens are read
+     breaks onto a darker shelf, under a lit top line and a soft #272627 rim, sampled on the game's
+     configuration tabs. The shelf and rim tokens are read
      only where --xiv-button-gloss is 1. */
   --xiv-tab-face-top: #696869;
   --xiv-tab-face-stop: 45%;
@@ -387,7 +390,6 @@
   --xiv-tab-top: #7b7c7b;
   --xiv-tab-mid: #5a5b5a;
   --xiv-tab-bottom: #3f403f;
-  /* The Tabs face: in the Dark-style themes a 1–2px highlight over a flat matte body, sampled from neon-select-open-dropdown-uiguide-03. */
   --xiv-tab-face-top: #5b5c5b;
   --xiv-tab-face-stop: 20%;
   --xiv-tab-face-mid: #3a3939;
@@ -450,7 +452,6 @@
   --xiv-menu-text: #f8f7fc;
   --xiv-keyword: #ff7c1b;
   --xiv-leader: #f2b45a;
-  /* The Duty Finder sub-bar: taupe with dark text on Light and Dark, header-tinted with white text elsewhere. */
   --xiv-subbar-from: color-mix(in oklab, var(--xiv-header-from) 85%, black);
   --xiv-subbar-to: color-mix(in oklab, var(--xiv-header-to) 88%, black);
   --xiv-subbar-text: #ffffff;
@@ -523,7 +524,6 @@
   --xiv-tab-top: #7b7c7b;
   --xiv-tab-mid: #5a5b5a;
   --xiv-tab-bottom: #3f403f;
-  /* The Tabs face: in the Dark-style themes a 1–2px highlight over a flat matte body, sampled from neon-select-open-dropdown-uiguide-03. */
   --xiv-tab-face-top: #5b5c5b;
   --xiv-tab-face-stop: 20%;
   --xiv-tab-face-mid: #3a3939;
@@ -532,6 +532,7 @@
   --xiv-tab-active-mid: #1d1d1d;
   --xiv-tab-active-bottom: #0c0c0c;
   --xiv-tab-edge: rgb(0 0 0 / 85%);
+  --xiv-tab-lit: #8b6822;
   --xiv-tab-text: #ffffff;
   --xiv-tab-active-text: #ffffff;
   --xiv-tab-text-shadow: rgb(0 0 0 / 90%);
@@ -590,7 +591,6 @@
   --xiv-menu-text: #e9dbc1;
   --xiv-keyword: #ff7c1b;
   --xiv-leader: #e8a84a;
-  /* The Duty Finder sub-bar: taupe with dark text on Light and Dark, header-tinted with white text elsewhere. */
   --xiv-subbar-from: color-mix(in oklab, var(--xiv-header-from) 85%, black);
   --xiv-subbar-to: color-mix(in oklab, var(--xiv-header-to) 88%, black);
   --xiv-subbar-text: #ffffff;
@@ -620,7 +620,7 @@
 [data-xiv-theme="clear-white"] {
   --xiv-header-from: #f2f2f4;
   --xiv-header-to: #c3c2c7;
-  /* The list category header bar (Duty Finder expansions): mid-grey with white text in neon-ui-theme-clear-white-wiki-05 (#8a8a8b, darkened to pass 4.5:1). */
+  /* The list category header bar (Duty Finder expansions): mid-grey with white text in the game (#8a8a8b, darkened to pass 4.5:1). */
   --xiv-list-header-from: #757577;
   --xiv-list-header-to: #757577;
   --xiv-list-header-text: #ffffff;
@@ -663,7 +663,6 @@
   --xiv-tab-top: #7e7e80;
   --xiv-tab-mid: #6a6a6c;
   --xiv-tab-bottom: #5d5e60;
-  /* The Tabs face: in the Dark-style themes a 1–2px highlight over a flat matte body, sampled from neon-select-open-dropdown-uiguide-03. */
   --xiv-tab-face-top: #7e7e80;
   --xiv-tab-face-stop: 45%;
   --xiv-tab-face-mid: #6a6a6c;
@@ -672,6 +671,7 @@
   --xiv-tab-active-mid: #505056;
   --xiv-tab-active-bottom: #3a3a3f;
   --xiv-tab-edge: #3a3a3e;
+  --xiv-tab-lit: #8b6822;
   --xiv-tab-text: #ffffff;
   --xiv-tab-active-text: #ffffff;
   --xiv-tab-text-shadow: rgb(0 0 0 / 60%);
@@ -797,10 +797,9 @@
   --xiv-close-lo: #e0ead8;
   --xiv-close-edge: #173012;
   --xiv-close-boss: #e0ead8;
-  --xiv-tab-top: #7b7c7b;
-  --xiv-tab-mid: #5a5b5a;
-  --xiv-tab-bottom: #3f403f;
-  /* The Tabs face: in the Dark-style themes a 1–2px highlight over a flat matte body, sampled from neon-select-open-dropdown-uiguide-03. */
+  --xiv-tab-top: #5c8a46;
+  --xiv-tab-mid: #306420;
+  --xiv-tab-bottom: #275319;
   --xiv-tab-face-top: #5b5c5b;
   --xiv-tab-face-stop: 20%;
   --xiv-tab-face-mid: #3a3939;
@@ -809,6 +808,7 @@
   --xiv-tab-active-mid: #1d1d1d;
   --xiv-tab-active-bottom: #0c0c0c;
   --xiv-tab-edge: rgb(0 0 0 / 85%);
+  --xiv-tab-lit: #8b6822;
   --xiv-tab-text: #ffffff;
   --xiv-tab-active-text: #ffffff;
   --xiv-tab-text-shadow: rgb(0 0 0 / 90%);
@@ -868,11 +868,10 @@
   --xiv-menu-text: #f7ebd2;
   --xiv-keyword: #ffc48a;
   --xiv-leader: #ffd27a;
-  /* The Duty Finder sub-bar: taupe with dark text on Light and Dark, header-tinted with white text elsewhere. */
-  --xiv-subbar-from: color-mix(in oklab, var(--xiv-header-from) 85%, black);
-  --xiv-subbar-to: color-mix(in oklab, var(--xiv-header-to) 88%, black);
-  --xiv-subbar-text: #ffffff;
-  --xiv-subbar-shadow: 0 1px 1px rgb(0 0 0 / 55%);
+  --xiv-subbar-from: #64b83e;
+  --xiv-subbar-to: #235b1b;
+  --xiv-subbar-text: #0a0a0a;
+  --xiv-subbar-shadow: 0 1px 0 rgb(255 255 255 / 12%);
   /* The dark edge of the orange HUD glow: crisp on light panels so the cream letters stay readable. */
   --xiv-glow-edge: 0 0 1px #5a2600, 0 0 1px #5a2600;
   /* The sunken well behind counts: lighter on the light themes so dark text stays readable. */
@@ -941,7 +940,6 @@
   --xiv-tab-top: #7b7c7b;
   --xiv-tab-mid: #5a5b5a;
   --xiv-tab-bottom: #3f403f;
-  /* The Tabs face: in the Dark-style themes a 1–2px highlight over a flat matte body, sampled from neon-select-open-dropdown-uiguide-03. */
   --xiv-tab-face-top: #5b5c5b;
   --xiv-tab-face-stop: 20%;
   --xiv-tab-face-mid: #3a3939;
@@ -950,6 +948,7 @@
   --xiv-tab-active-mid: #1d1d1d;
   --xiv-tab-active-bottom: #0c0c0c;
   --xiv-tab-edge: rgb(0 0 0 / 85%);
+  --xiv-tab-lit: #8b6822;
   --xiv-tab-text: #ffffff;
   --xiv-tab-active-text: #ffffff;
   --xiv-tab-text-shadow: rgb(0 0 0 / 90%);
@@ -1006,7 +1005,6 @@
   --xiv-menu-text: #e7dcc0;
   --xiv-keyword: #ff9a50;
   --xiv-leader: #ecb052;
-  /* The Duty Finder sub-bar: taupe with dark text on Light and Dark, header-tinted with white text elsewhere. */
   --xiv-subbar-from: color-mix(in oklab, var(--xiv-header-from) 85%, black);
   --xiv-subbar-to: color-mix(in oklab, var(--xiv-header-to) 88%, black);
   --xiv-subbar-text: #ffffff;
@@ -1079,7 +1077,6 @@
   --xiv-tab-top: #f8dcef;
   --xiv-tab-mid: #e9b8da;
   --xiv-tab-bottom: #d79cc6;
-  /* The Tabs face: in the Dark-style themes a 1–2px highlight over a flat matte body, sampled from neon-select-open-dropdown-uiguide-03. */
   --xiv-tab-face-top: #f8dcef;
   --xiv-tab-face-stop: 45%;
   --xiv-tab-face-mid: #e9b8da;
@@ -1088,6 +1085,7 @@
   --xiv-tab-active-mid: #7c406a;
   --xiv-tab-active-bottom: #602d52;
   --xiv-tab-edge: #4a2a40;
+  --xiv-tab-lit: #8b6822;
   --xiv-tab-text: #4a2a40;
   --xiv-tab-active-text: #ffffff;
   --xiv-tab-text-shadow: rgb(255 240 250 / 55%);
@@ -1176,9 +1174,7 @@
  */
 :root {
   --xiv-hp: #8fd14f;
-  --xiv-hp-deep: #3e8a1e;
   --xiv-mp: #e86fb4;
-  --xiv-mp-deep: #a8256d;
   --xiv-gp: #5fc4f0;
   --xiv-gp-deep: #1f74a8;
   --xiv-cp: #c88ef0;
@@ -1187,7 +1183,6 @@
   --xiv-cast-deep: #b88a2c;
   --xiv-exp: #f2c04a;
   --xiv-exp-track: #3eadab;
-  --xiv-party-hp: #d6ecff;
   --xiv-party-glow: #49b8ff;
   --xiv-tank: #3a63c9;
   --xiv-healer: #3c8f3a;
@@ -1432,6 +1427,20 @@
     0 1px 0 rgb(0 0 0 / 45%);
 }
 
+/* The bar that names a group in a list, after its ❖ mark: Duty Roulette, Battle, Camera Settings. */
+@utility xiv-subbar {
+  background: linear-gradient(
+    to right,
+    var(--xiv-subbar-from),
+    var(--xiv-subbar-to)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 1px 1px rgb(0 0 0 / 50%);
+  color: var(--xiv-subbar-text);
+  text-shadow: var(--xiv-subbar-shadow);
+}
+
 /* The orange glow on counts and labels: "4/8", "1-10", DISPLAY MODE. */
 @utility xiv-glow-orange {
   color: #fff0dc;
@@ -1481,7 +1490,6 @@
     0 0 8px 2px rgb(64 196 255 / 55%);
 }
 
-/* The 1px dark edge every in-game string carries. */
 /* HUD text keeps a dark edge in every theme: the game never lightens it for Light or Clear White. */
 @utility xiv-hud-outline {
   text-shadow:
@@ -1493,7 +1501,6 @@
     0 0 5px rgb(0 0 0 / 40%);
 }
 
-/* The navy halo on party names and numbers. */
 /* The HUD's gold glow: near-white text in a dark gold edge and a warm halo, as on the
    server info above the minimap. In em, so it scales with the text; icons inside get
    a matching drop shadow. */
@@ -1513,6 +1520,7 @@
   }
 }
 
+/* The navy halo on party names and numbers. */
 @utility xiv-party-glow {
   text-shadow:
     0 0 1px var(--xiv-party-glow-text),
@@ -1522,7 +1530,7 @@
 }
 
 /* The dark red halo on enemy names and target text. */
-/* In neon-target-bar-uiguide-02 the halo is about 60% strong one pixel out (#4e0000–#620000 on
+/* In the game the halo is about 60% strong one pixel out (#4e0000–#620000 on
    black) and fades by two pixels (#0f0101–#180000): the 1px layer is tripled to reach that core. */
 @utility xiv-enemy-glow {
   text-shadow:
@@ -1534,6 +1542,7 @@
     0 0 6px color-mix(in oklab, var(--xiv-enemy-glow-text) 60%, transparent);
 }
 
+/* The 1px edge every in-game string carries: dark on the dark themes, pale on the pale ones. */
 @utility xiv-outline {
   text-shadow:
     -1px 0 1px var(--xiv-outline),

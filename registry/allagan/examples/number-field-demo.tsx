@@ -2,21 +2,48 @@
 
 import * as React from "react"
 import {
+  Anvil,
   Axe,
+  Bomb,
+  Book,
+  BookOpen,
+  BowArrow,
+  Brush,
+  CookingPot,
+  Crosshair,
   Crown,
+  Diamond,
+  Disc3,
+  Fish,
   Flame,
+  FlaskConical,
   Footprints,
   Gem,
-  Glasses,
   Hammer,
+  Hand,
+  HandFist,
   HardHat,
-  Scroll,
+  Leaf,
+  Moon,
+  Orbit,
+  Pickaxe,
+  PocketKnife,
+  Ruler,
+  Scissors,
   Shield,
   Shirt,
+  Shovel,
+  Slash,
+  Slice,
   Sparkles,
+  Spool,
   Sword,
   Swords,
+  Syringe,
+  VenetianMask,
   Wand,
+  WandSparkles,
+  Watch,
 } from "lucide-react"
 import { cn } from "cn"
 
@@ -47,22 +74,61 @@ import {
   WindowTitle,
 } from "@/registry/allagan/ui/window"
 
+/* One stand-in per weapon and tool, grouped by role: tank, melee, ranged, magic, healing, crafting, gathering. */
 const ARMS = [
-  Swords,
-  Axe,
-  Sparkles,
-  Wand,
   Sword,
+  Axe,
+  Swords,
+  Crosshair,
+  Slash,
+  Moon,
+  HandFist,
+  Slice,
+  PocketKnife,
+  VenetianMask,
+  BowArrow,
+  Bomb,
+  Disc3,
   Flame,
+  BookOpen,
+  WandSparkles,
+  Brush,
+  Wand,
+  Leaf,
+  Book,
+  Orbit,
+  Syringe,
+  Ruler,
   Hammer,
-  Gem,
-  Scroll,
-  Crown,
+  Anvil,
+  Diamond,
+  Scissors,
+  Spool,
+  FlaskConical,
+  CookingPot,
+  Pickaxe,
+  Shovel,
+  Fish,
 ]
-const ARM_ICONS = Array.from({ length: 33 }, (_, index) => ({
-  id: `arm-${index}`,
-  icon: ARMS[(index * 3 + Math.floor(index / 10)) % ARMS.length],
-}))
+const ARM_ICONS = ARMS.map((icon, index) => ({ id: `arm-${index}`, icon }))
+
+/* Trousers, which lucide has no icon for. */
+function Trousers(props: React.ComponentProps<"svg">) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M6.5 3h11L19 21h-5l-2-10-2 10H5Z" />
+    </svg>
+  )
+}
+
 /*
  * Game icon art stand-ins: the market board draws category icons as dark
  * glyphs on gold and silver plates. The Armor plates are light silver, the same
@@ -83,12 +149,12 @@ const ARMOR = [
   { id: "shield", label: "Shields", icon: Shield },
   { id: "head", label: "Head", icon: HardHat },
   { id: "body", label: "Body", icon: Shirt },
-  { id: "hands", label: "Hands", icon: Hammer },
-  { id: "legs", label: "Legs", icon: Footprints },
+  { id: "hands", label: "Hands", icon: Hand },
+  { id: "legs", label: "Legs", icon: Trousers },
   { id: "feet", label: "Feet", icon: Footprints },
   { id: "earrings", label: "Earrings", icon: Gem },
   { id: "necklace", label: "Necklaces", icon: Sparkles },
-  { id: "bracelets", label: "Bracelets", icon: Glasses },
+  { id: "bracelets", label: "Bracelets", icon: Watch },
   { id: "rings", label: "Rings", icon: Crown },
 ]
 const CLASSES = [

@@ -5,20 +5,11 @@ import { Toggle } from "@ui-sdk/react/toggle"
 import { Toolbar, ToolbarButton, ToolbarGroup } from "@ui-sdk/react/toolbar"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import {
   ActionSlot,
   type ActionSlotProps,
 } from "@/registry/allagan/ui/action-slot"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 /*
  * Arrow keys move focus along a bar without scrolling, and a slot that is
@@ -454,15 +445,6 @@ function CrossHotbarDivider({
  * high. The pill's rim is a cream line (#f8e9d2) between thin dark-gold edges
  * (#946b02), open in the middle.
  */
-/*
- * Whether a label has anything to draw, decided once for its box and its
- * text: null, undefined, booleans, "" and arrays of those are empty; 0 is
- * not.
- */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
-
 function CrossHotbarSet({
   set,
   button = "R1",

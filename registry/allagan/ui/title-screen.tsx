@@ -4,24 +4,7 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import { cn } from "cn"
 
-/* UI SDK parts take className as a string or as a function of their state: keep both. */
-function partClass<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/*
- * Whether a value draws anything. null, undefined, true, false, "" and arrays holding only those draw
- * nothing; the number 0 does. Every occupied-or-empty decision in this file is made through this, once per
- * value, after any render callback has run.
- */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 
 /*
  * The lobby keeps its own blue look whatever UI theme a character uses, so these parts draw with the
@@ -44,7 +27,7 @@ const STARS = [
 ] as const
 
 /*
- * The sky of neon-context-menu-charselect-patch71-02: dark navy behind the lobby buttons (#072d5e), deepening
+ * The sky of the character select screen: dark navy behind the lobby buttons (#072d5e), deepening
  * to a bright blue toward the bottom (#0d428e at 42% of the height, #0f53ae at 63%, #116ce3 at 75% under
  * the menu), with the right edge about a fifth darker (#0b3571, #104897, #1054af at the same heights).
  */
@@ -137,7 +120,7 @@ const GEAR_OUTLINE = `M${Array.from({ length: 8 }, (_, tooth) =>
   .join("L")}Z`
 
 /*
- * One settings gear as neon-context-menu-charselect-patch71-02 draws it: a 1px near-white outline round a
+ * One settings gear as the game draws it: a 1px near-white outline round a
  * blue body (#1d4b91 on the #0a2a5b sky) and a round hub, with a blue glow outside the line. `hub` is the
  * hub's radius against the 10.4 tip radius (4 of 10 on the large gear, 1.5 of 6.5 on the small one).
  */
@@ -177,7 +160,7 @@ const lobbyIconFocus =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid focus-visible:outline-xiv-lobby-line forced-colors:focus-visible:outline-[Highlight]"
 
 /*
- * The two-gear system settings button. In neon-context-menu-charselect-patch71-02 (pills 24px tall) the
+ * The two-gear system settings button. In the game (pills 24px tall) the
  * large gear is 21px across, centred 21px right of the New Character pill and 3.5px above its middle; the
  * small one is 13px across, 13px further right and 13px lower, its teeth meshing with the large one's.
  */
@@ -189,7 +172,7 @@ function CharacterSelectSettings({
   return (
     <ButtonPrimitive
       aria-label="System Settings"
-      className={partClass(
+      className={withBase(
         cn(
           "relative block size-9 shrink-0 rounded-full text-xiv-lobby-text [filter:drop-shadow(0_0_0.5px_rgb(155_213_242/90%))_drop-shadow(0_0_2px_rgb(40_120_222/90%))] hover:text-white hover:[filter:drop-shadow(0_0_1px_rgb(155_213_242))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))] focus-visible:[filter:drop-shadow(0_0_1px_rgb(155_213_242))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))] data-disabled:pointer-events-none data-disabled:not-focus-visible:[filter:none] forced-colors:data-disabled:text-[GrayText] data-disabled:[&>*]:opacity-45 data-disabled:[&>*]:saturate-50 forced-colors:data-disabled:[&>*]:opacity-100",
           lobbyIconFocus
@@ -221,7 +204,7 @@ function CharacterSelectSettings({
 
 /*
  * The World in wide capitals behind a white square, the data center at the right, over a glowing rule. In
- * neon-context-menu-charselect-patch71-02 the square is as tall as the capitals (9.5px against 10px), its
+ * the game the square is as tall as the capitals (9.5px against 10px), its
  * foot on their baseline and 5.5px before the A, with a blue glow (#0187cc beside it). The rule is a 1px white
  * line in a blue glow (#045b99 beside it, fading over 3px) that starts at the square's left edge at full
  * strength and runs on to the edge of the screen.
@@ -306,7 +289,7 @@ function CharacterSelectList({
 /*
  * A character: the name in tall type, with an optional line under it. The current character's name is mint
  * white with a crisp teal edge; the cyan-lit frame shows on hover. It's a button, so it can open the
- * subcommand menu (render it as a menu trigger). In neon-context-menu-charselect-patch71-02 "Final" is 26px
+ * subcommand menu (render it as a menu trigger). In the game "Final" is 26px
  * tall and 37px wide with 3px strokes, 12px under the World rule: the stand-in face is wider, so it is set at
  * 35px and drawn at 71% width. Across a stem the reference runs sky, a 1px teal ring (#0d7381), a mint edge
  * (#81e4ce), the white core, then mint and teal again; chained drop-shadows draw that ring outside the glyph
@@ -327,7 +310,7 @@ function CharacterSelectCharacter({
       data-character-select-item=""
       data-current={selected ? "" : undefined}
       aria-current={selected ? "true" : undefined}
-      className={partClass(
+      className={withBase(
         "group/character relative isolate flex w-full flex-col items-start rounded-[0.6rem] border border-transparent pt-1 pr-2.5 pb-1.5 pl-[1.1875rem] text-left transition-[border-color,box-shadow] duration-100 outline-none before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[radial-gradient(ellipse_at_30%_50%,rgb(40_170_190/22%),transparent_75%)] before:opacity-0 before:transition-opacity before:duration-100 hover:border-xiv-lobby-line/70 hover:shadow-[0_0_8px_1px_rgb(70_220_210/45%),inset_0_0_10px_rgb(70_220_210/25%)] hover:before:opacity-100 focus-visible:border-xiv-lobby-line focus-visible:shadow-[0_0_8px_color-mix(in_oklab,var(--xiv-lobby-glow)_60%,transparent)] motion-reduce:transition-none motion-reduce:before:transition-none forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid forced-colors:data-[current]:border-[CanvasText] data-disabled:pointer-events-none forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:data-[current]:border-[GrayText] data-disabled:[&>*]:opacity-45 data-disabled:[&>*]:saturate-50 forced-colors:data-disabled:[&>*]:opacity-100",
         className
       )}
@@ -350,7 +333,7 @@ function CharacterSelectCharacter({
 }
 
 /*
- * The character settings icon and the slot count. In neon-context-menu-charselect-patch71-02 the icon's
+ * The character settings icon and the slot count. In the game the icon's
  * right edge lines up with the settings gears' (x438 against x437), its centre sits 27px under the World
  * rule, and the count's centre 71px under it, 42px left of the gears' right edge.
  */
@@ -380,7 +363,7 @@ function CharacterSelectIconButton({
 }: React.ComponentProps<typeof ButtonPrimitive>) {
   return (
     <ButtonPrimitive
-      className={partClass(
+      className={withBase(
         cn(
           "grid size-9 place-items-center rounded-full text-xiv-lobby-text [filter:drop-shadow(0_0_1px_var(--xiv-lobby-deep))_drop-shadow(0_0_1.5px_rgb(80_140_228/85%))] hover:[filter:drop-shadow(0_0_1px_var(--xiv-lobby-deep))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))] focus-visible:[filter:drop-shadow(0_0_1px_var(--xiv-lobby-deep))_drop-shadow(0_0_5px_var(--xiv-lobby-glow))] data-disabled:pointer-events-none data-disabled:not-focus-visible:[filter:none] forced-colors:data-disabled:text-[GrayText] [&_svg]:size-8 data-disabled:[&>*]:opacity-45 data-disabled:[&>*]:saturate-50 forced-colors:data-disabled:[&>*]:opacity-100",
           lobbyIconFocus

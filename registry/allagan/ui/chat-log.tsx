@@ -14,6 +14,7 @@ import {
 import * as TabsPrimitive from "@ui-sdk/react/tabs"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
 import {
   DropdownMenuContent,
   DropdownMenuTrigger,
@@ -38,17 +39,6 @@ const CHAT_CHANNELS = {
 } as const
 
 type ChatChannel = keyof typeof CHAT_CHANNELS
-
-/*
- * Whether rendered children show anything. null, undefined, true, false, a
- * blank string and arrays of those don't; 0 and any element do. Call a render
- * callback first and pass its result, so every part decides the same way.
- */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) =>
-    typeof child === "string" ? child.trim() !== "" : true
-  )
-}
 
 const chatLogClassName =
   "group/chat-log flex min-h-0 flex-col gap-1 font-xiv-body"
@@ -319,8 +309,8 @@ function ChatLogChannelTrigger({
 
 /*
  * The chat mode list is a lighter grey than other menus: the window colour
- * lifted 25% toward white (Dark: #5b5a5b, as sampled #5e5e5e on
- * neon-chat-log-uiguide-02). On the dark-floored palettes the lift is capped
+ * lifted 25% toward white (Dark: #5b5a5b, #5e5e5e in the
+ * game). On the dark-floored palettes the lift is capped
  * at oklch L 0.47, so light text keeps 4.5:1 (Clear Green and Clear Grey lifted
  * past it). Pale lists (L above 0.75) keep their lift and their dark text.
  *

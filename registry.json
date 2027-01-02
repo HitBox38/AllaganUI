@@ -7,7 +7,7 @@
       "name": "theme-allagan",
       "type": "registry:theme",
       "title": "Allagan Theme",
-      "description": "The Final Fantasy XIV interface theme: Light on :root and Dark under .dark, as shadcn's light and dark, the six other in-game themes behind data-xiv-theme on <html> or <body>, gameplay colors, fonts and the window, panel, rule and text utilities every AllaganUI component uses.",
+      "description": "The colors, fonts and utilities every AllaganUI component uses. Light and Dark follow shadcn's light and dark, and data-xiv-theme on <html> or <body> sets one of the six other in-game themes.",
       "registryDependencies": [
         "@allagan/font-mulish",
         "@allagan/font-pathway-gothic-one",
@@ -145,6 +145,7 @@
           "xiv-tab-active-mid": "#84592f",
           "xiv-tab-active-bottom": "#6a4322",
           "xiv-tab-edge": "#5a3a22",
+          "xiv-tab-lit": "#726b55",
           "xiv-tab-text": "#5e3d2a",
           "xiv-tab-active-text": "#fff6e6",
           "xiv-tab-text-shadow": "rgb(255 246 230 / 55%)",
@@ -214,9 +215,7 @@
           "xiv-disabled-filter": "saturate(0.7) brightness(0.96)",
           "xiv-disabled-text": "color-mix(\n    in oklab,\n    var(--xiv-text) 55%,\n    var(--xiv-window-bottom)\n  )",
           "xiv-hp": "#8fd14f",
-          "xiv-hp-deep": "#3e8a1e",
           "xiv-mp": "#e86fb4",
-          "xiv-mp-deep": "#a8256d",
           "xiv-gp": "#5fc4f0",
           "xiv-gp-deep": "#1f74a8",
           "xiv-cp": "#c88ef0",
@@ -225,7 +224,6 @@
           "xiv-cast-deep": "#b88a2c",
           "xiv-exp": "#f2c04a",
           "xiv-exp-track": "#3eadab",
-          "xiv-party-hp": "#d6ecff",
           "xiv-party-glow": "#49b8ff",
           "xiv-tank": "#3a63c9",
           "xiv-healer": "#3c8f3a",
@@ -448,6 +446,12 @@
         "@utility xiv-list-header": {
           "background": "linear-gradient(\n    to bottom,\n    var(--xiv-list-header-from),\n    var(--xiv-list-header-to)\n  )",
           "box-shadow": "inset 0 1px 0 rgb(255 255 255 / 12%),\n    0 1px 0 rgb(0 0 0 / 45%)"
+        },
+        "@utility xiv-subbar": {
+          "background": "linear-gradient(\n    to right,\n    var(--xiv-subbar-from),\n    var(--xiv-subbar-to)\n  )",
+          "box-shadow": "inset 0 1px 0 rgb(255 255 255 / 12%),\n    0 1px 1px rgb(0 0 0 / 50%)",
+          "color": "var(--xiv-subbar-text)",
+          "text-shadow": "var(--xiv-subbar-shadow)"
         },
         "@utility xiv-glow-orange": {
           "color": "#fff0dc",
@@ -965,6 +969,7 @@
           "--xiv-tab-active-mid": "#1d1d1d",
           "--xiv-tab-active-bottom": "#0c0c0c",
           "--xiv-tab-edge": "rgb(0 0 0 / 85%)",
+          "--xiv-tab-lit": "#8b6822",
           "--xiv-tab-text": "#ffffff",
           "--xiv-tab-active-text": "#ffffff",
           "--xiv-tab-text-shadow": "rgb(0 0 0 / 90%)",
@@ -1084,6 +1089,7 @@
           "--xiv-tab-active-mid": "#505056",
           "--xiv-tab-active-bottom": "#3a3a3f",
           "--xiv-tab-edge": "#3a3a3e",
+          "--xiv-tab-lit": "#8b6822",
           "--xiv-tab-text": "#ffffff",
           "--xiv-tab-active-text": "#ffffff",
           "--xiv-tab-text-shadow": "rgb(0 0 0 / 60%)",
@@ -1190,9 +1196,9 @@
           "--xiv-close-lo": "#e0ead8",
           "--xiv-close-edge": "#173012",
           "--xiv-close-boss": "#e0ead8",
-          "--xiv-tab-top": "#7b7c7b",
-          "--xiv-tab-mid": "#5a5b5a",
-          "--xiv-tab-bottom": "#3f403f",
+          "--xiv-tab-top": "#5c8a46",
+          "--xiv-tab-mid": "#306420",
+          "--xiv-tab-bottom": "#275319",
           "--xiv-tab-face-top": "#5b5c5b",
           "--xiv-tab-face-stop": "20%",
           "--xiv-tab-face-mid": "#3a3939",
@@ -1201,6 +1207,7 @@
           "--xiv-tab-active-mid": "#1d1d1d",
           "--xiv-tab-active-bottom": "#0c0c0c",
           "--xiv-tab-edge": "rgb(0 0 0 / 85%)",
+          "--xiv-tab-lit": "#8b6822",
           "--xiv-tab-text": "#ffffff",
           "--xiv-tab-active-text": "#ffffff",
           "--xiv-tab-text-shadow": "rgb(0 0 0 / 90%)",
@@ -1254,10 +1261,10 @@
           "--xiv-menu-text": "#f7ebd2",
           "--xiv-keyword": "#ffc48a",
           "--xiv-leader": "#ffd27a",
-          "--xiv-subbar-from": "color-mix(in oklab, var(--xiv-header-from) 85%, black)",
-          "--xiv-subbar-to": "color-mix(in oklab, var(--xiv-header-to) 88%, black)",
-          "--xiv-subbar-text": "#ffffff",
-          "--xiv-subbar-shadow": "0 1px 1px rgb(0 0 0 / 55%)",
+          "--xiv-subbar-from": "#64b83e",
+          "--xiv-subbar-to": "#235b1b",
+          "--xiv-subbar-text": "#0a0a0a",
+          "--xiv-subbar-shadow": "0 1px 0 rgb(255 255 255 / 12%)",
           "--xiv-glow-edge": "0 0 1px #5a2600, 0 0 1px #5a2600",
           "--xiv-inset-from": "color-mix(in oklab, var(--xiv-inset-edge) 80%, black)",
           "--xiv-inset-to": "var(--xiv-inset-edge)",
@@ -1321,6 +1328,7 @@
           "--xiv-tab-active-mid": "#1d1d1d",
           "--xiv-tab-active-bottom": "#0c0c0c",
           "--xiv-tab-edge": "rgb(0 0 0 / 85%)",
+          "--xiv-tab-lit": "#8b6822",
           "--xiv-tab-text": "#ffffff",
           "--xiv-tab-active-text": "#ffffff",
           "--xiv-tab-text-shadow": "rgb(0 0 0 / 90%)",
@@ -1440,6 +1448,7 @@
           "--xiv-tab-active-mid": "#7c406a",
           "--xiv-tab-active-bottom": "#602d52",
           "--xiv-tab-edge": "#4a2a40",
+          "--xiv-tab-lit": "#8b6822",
           "--xiv-tab-text": "#4a2a40",
           "--xiv-tab-active-text": "#ffffff",
           "--xiv-tab-text-shadow": "rgb(255 240 250 / 55%)",
@@ -1580,16 +1589,30 @@
       }
     },
     {
+      "name": "xiv-utils",
+      "type": "registry:lib",
+      "title": "Allagan Utils",
+      "description": "Two helpers the AllaganUI components share. One adds classes to a className, the other checks whether children draw anything.",
+      "dependencies": ["cn"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/allagan/lib/xiv-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "window",
       "title": "Window",
-      "description": "The bronze-trimmed window every FFXIV menu sits in: condensed title, etched rule, bone-ended close button and footer actions. Dialog, Sheet, Popover and Card build on it.",
+      "description": "The bronze-trimmed window every menu sits in, with a title, a close button and footer buttons.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/window.tsx",
@@ -1611,7 +1634,7 @@
     {
       "name": "icon-tile",
       "title": "Icon Tile",
-      "description": "A glossy gradient square that stands in for game icon art, keyed by element or role. Use it with any SVG icon, or pass real icons to Action Slot and Avatar.",
+      "description": "A glossy square that stands in for the game's icon art. Give it any SVG icon and the color of an element or a role.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -1633,7 +1656,7 @@
     {
       "name": "gauge",
       "title": "Gauge",
-      "description": "The resource bar behind HP, MP, GP, CP, cast, EXP and enemy health: a bronze-framed channel, the thin glowing party-list bar, or a flat line.",
+      "description": "The bar behind HP, MP, cast and EXP. It comes as a bronze frame, a thin glowing bar or a flat line, in each resource's color.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -1641,7 +1664,7 @@
         "class-variance-authority",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/gauge.tsx",
@@ -1664,7 +1687,7 @@
     {
       "name": "action-slot",
       "title": "Action Slot",
-      "description": "A hotbar slot: bevelled icon frame with its keybind, MP cost, charges, recast sweep, proc glow and the dimmed out-of-range state.",
+      "description": "A hotbar slot for an action icon. It can show a keybind, MP cost, charges, recast timer, proc glow and an out-of-range state.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -1695,7 +1718,7 @@
     {
       "name": "button",
       "title": "Button",
-      "description": "The pill-shaped command button (Confirm, Cancel, Commence), plus the lobby's glowing variant, list-row ghost buttons and square slot toggles.",
+      "description": "The pill button used for Confirm and Cancel. Variants cover the glowing lobby pill, list rows and square icon buttons.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -1725,14 +1748,14 @@
     {
       "name": "checkbox",
       "title": "Checkbox",
-      "description": "The small bevelled square from Character and System Configuration that lights up amber when checked.",
+      "description": "The small square from the configuration windows. It lights up amber when checked.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/checkbox.tsx",
@@ -1753,7 +1776,7 @@
     {
       "name": "tabs",
       "title": "Tabs",
-      "description": "The angled hexagon tabs from Character Configuration, with the corner mark that turns gold on the open tab.",
+      "description": "The angled tabs at the top of a window. The open tab is darker and has a gold mark in its corner.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -1761,7 +1784,7 @@
         "class-variance-authority",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/tabs.tsx",
@@ -1784,14 +1807,13 @@
     {
       "name": "select",
       "title": "Select",
-      "description": "The pill dropdown from Character Configuration: a white ▼ before the value and a dark list with the amber highlight row.",
+      "description": "The pill dropdown from Character Configuration. Its arrow points right while it is closed and down while it is open.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
-        "@ui-sdk/react@0.1.0-beta.26",
-        "cn"
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/select.tsx",
@@ -1814,14 +1836,14 @@
     {
       "name": "radio-group",
       "title": "Radio Group",
-      "description": "The small dark pearls of configuration grids that glow gold when chosen, like the hotbar layout columns.",
+      "description": "The small round options from the configuration windows. The chosen one glows gold.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/radio-group.tsx",
@@ -1842,14 +1864,14 @@
     {
       "name": "context-menu",
       "title": "Context Menu",
-      "description": "The dark translucent menu that opens on a player, item or party member, with the amber wash on the highlighted row.",
+      "description": "The dark menu that opens when you right-click a player, an item or a party member.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/context-menu.tsx",
@@ -1872,14 +1894,14 @@
     {
       "name": "dropdown-menu",
       "title": "Dropdown Menu",
-      "description": "The main menu's popup list: a plain label over a rule, bracketed shortcuts after each entry, and greyed-out entries you haven't unlocked.",
+      "description": "The list a main menu button opens. Entries can show a shortcut, be locked, or work as checkboxes and radio items.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/dropdown-menu.tsx",
@@ -1901,7 +1923,7 @@
     {
       "name": "dialog",
       "title": "Dialog",
-      "description": "A bronze-framed window centered over the screen, with the condensed title over an etched rule, body text and pill buttons; the lobby variant is the translucent navy panel with glowing blue text from the character select screen.",
+      "description": "A window that opens over the screen, with a title, text and buttons. The lobby variant is the blue panel from character select.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -1911,7 +1933,8 @@
       "registryDependencies": [
         "@allagan/button",
         "@allagan/theme-allagan",
-        "@allagan/window"
+        "@allagan/window",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -1934,7 +1957,7 @@
     {
       "name": "alert-dialog",
       "title": "Alert Dialog",
-      "description": "The small confirm window with no title bar: the question in plain white text, the bone-ended cross in the corner and a row of equal pill buttons such as Yes, Hold and No.",
+      "description": "A small confirm window that asks one question over a row of equal buttons, such as Yes, Hold and No.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -1944,7 +1967,8 @@
       "registryDependencies": [
         "@allagan/button",
         "@allagan/theme-allagan",
-        "@allagan/window"
+        "@allagan/window",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -1966,14 +1990,18 @@
     {
       "name": "sheet",
       "title": "Sheet",
-      "description": "FFXIV has no slide-in drawer. Sheet keeps shadcn's docked, edge-anchored panel so it drops into shadcn code, and draws that panel as an ordinary bronze-framed game window: here Portraits, with its gear-set row, Edit button and preview.",
+      "description": "A panel that opens from an edge of the screen. FFXIV has no sliding panel, so this one is drawn as a game window.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
+      "registryDependencies": [
+        "@allagan/theme-allagan",
+        "@allagan/window",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/sheet.tsx",
@@ -1995,14 +2023,14 @@
     {
       "name": "popover",
       "title": "Popover",
-      "description": "The small gold-rimmed popup a filter button opens, like the Crafting Log's Filter Conditions: no title bar, a plain grey label at the top, the controls under it and pill buttons at the bottom.",
+      "description": "The small popup a filter button opens, with a label, a few controls and buttons at the bottom.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/popover.tsx",
@@ -2023,14 +2051,14 @@
     {
       "name": "hover-card",
       "title": "Hover Card",
-      "description": "The item details that appear while you rest on an item: the action tooltip's dark rounded panel holding the icon, name, category, a rule, the description and the sell price.",
+      "description": "The details panel that opens while you rest on an item, with its icon, name, description and sell price.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/hover-card.tsx",
@@ -2052,15 +2080,14 @@
     {
       "name": "tooltip",
       "title": "Tooltip",
-      "description": "Two in-game tooltips: the floating white label over a soft shadow that names a button, and the dark rounded action panel with an icon, a title, a rule and the effect text.",
+      "description": "The label that names a button when you point at it. The action variant is a dark panel with an icon, a title and effect text.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
-        "class-variance-authority",
-        "cn"
+        "class-variance-authority"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/tooltip.tsx",
@@ -2082,7 +2109,7 @@
     {
       "name": "card",
       "title": "Card",
-      "description": "The recessed grey panel lists sit in, like the action entries of Actions & Traits: a softly rounded inset with an icon, a cream name and a level and cost line.",
+      "description": "The recessed panel that holds one entry of a list, with an icon, a name and a line of details, as in Actions & Traits.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2107,14 +2134,13 @@
     {
       "name": "separator",
       "title": "Separator",
-      "description": "The etched two-tone rule, a dark line over a lighter one, that runs under every window title and between the panes of a window.",
+      "description": "The two-tone line under every window title and between the panes of a window. It can be horizontal or vertical.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
-        "@ui-sdk/react@0.1.0-beta.26",
-        "cn"
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/separator.tsx",
@@ -2136,14 +2162,13 @@
     {
       "name": "scroll-area",
       "title": "Scroll Area",
-      "description": "Native scrolling with the in-game scrollbar: a thin, rounded grey thumb with no track, shown whenever the list overflows.",
+      "description": "A scrolling box with the game's thin grey scrollbar. The scrollbar shows when the content overflows.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
-        "@ui-sdk/react@0.1.0-beta.26",
-        "cn"
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/scroll-area.tsx",
@@ -2165,7 +2190,7 @@
     {
       "name": "toast",
       "title": "Toast",
-      "description": "The screen notice across the upper middle of the view: cream text with a warm glow in a dark pill with soft, rounded ends, such as the unspoiled node announcement.",
+      "description": "The notice that appears across the upper middle of the screen, in cream text on a dark pill.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2173,7 +2198,11 @@
         "cn",
         "lucide-react"
       ],
-      "registryDependencies": ["@allagan/button", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/button",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/toast.tsx",
@@ -2194,15 +2223,14 @@
     {
       "name": "input",
       "title": "Input",
-      "description": "The flat grey text field of configuration windows that rings in gold while you type, plus the chat log's black input line.",
+      "description": "The flat grey text field from the configuration windows. It takes a gold ring while you type. The chat variant is the black input line.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
-        "class-variance-authority",
-        "cn"
+        "class-variance-authority"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/input.tsx",
@@ -2224,14 +2252,13 @@
     {
       "name": "number-field",
       "title": "Number Field",
-      "description": "The market board's level stepper: a small recessed grey box with the number set right, followed by square dark + and − buttons.",
+      "description": "A small number box with plus and minus buttons, used for the level filter on the market board.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
-        "@ui-sdk/react@0.1.0-beta.26",
-        "cn"
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/number-field.tsx",
@@ -2253,14 +2280,13 @@
     {
       "name": "textarea",
       "title": "Textarea",
-      "description": "The Party Finder's comment box: a flat grey multi-line field with soft corners, its line count tucked into the corner and the characters left set below.",
+      "description": "The Party Finder's comment box, a flat grey field for several lines of text.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
-        "@ui-sdk/react@0.1.0-beta.26",
-        "cn"
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/textarea.tsx",
@@ -2281,14 +2307,13 @@
     {
       "name": "slider",
       "title": "Slider",
-      "description": "The configuration slider: a black channel with a lime fill set inside it, a brushed-silver ball for a thumb and the value after the track; disabled sliders dim to olive and grey.",
+      "description": "The slider from the configuration windows, with a silver thumb on a lime fill and the value after the track.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
-        "@ui-sdk/react@0.1.0-beta.26",
-        "cn"
+        "@ui-sdk/react@0.1.0-beta.26"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/slider.tsx",
@@ -2310,7 +2335,7 @@
     {
       "name": "toggle-group",
       "title": "Toggle Group",
-      "description": "The segmented DISPLAY MODE switch from the crafting and gathering logs, joined grey segments in a bronze rim with the chosen one washed gold, plus the Party Finder's gold-framed category tiles.",
+      "description": "Buttons joined into one switch, such as DISPLAY MODE in the crafting log. The outline variant makes gold-framed icon tiles.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2318,7 +2343,7 @@
         "class-variance-authority",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/toggle-group.tsx",
@@ -2340,7 +2365,7 @@
     {
       "name": "kbd",
       "title": "Kbd",
-      "description": "The pale grey key field from the Keybind window: a softly bevelled bar with the bound key set in dark type at its left.",
+      "description": "The pale grey field that shows a bound key in the Keybind window.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2364,7 +2389,7 @@
     {
       "name": "spinner",
       "title": "Spinner",
-      "description": "The \"Preparing data...\" ring: a thick band whose bright head sweeps clockwise with a tail fading out behind it.",
+      "description": "The turning ring the game shows while it prepares data.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2388,14 +2413,14 @@
     {
       "name": "switch",
       "title": "Switch",
-      "description": "The gamepad/mouse mode rocker from the top of Character Configuration's icon rail: a paddle in a gold-rimmed housing that pivots like a light switch, the end that is on lit cyan and flush, the other raised as a silver key. Press the raised end to rock it over; Space and a wrapping label also toggle it.",
+      "description": "The gamepad and mouse switch from Character Configuration. It rocks like a light switch, and the side that is on lights up cyan.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/switch.tsx",
@@ -2417,14 +2442,18 @@
     {
       "name": "progress",
       "title": "Progress",
-      "description": "The gathering Integrity bar: a dark pill with a white fill, its label above and the count after it; give it a tone for the bronze-framed Gauge fill instead.",
+      "description": "A progress bar with a label above and a count after it, like the gathering Integrity bar. A tone gives it a Gauge fill.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/gauge",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/progress.tsx",
@@ -2445,7 +2474,7 @@
     {
       "name": "sidebar",
       "title": "Sidebar",
-      "description": "The category column inside a window: Actions & Traits' small-caps serif list behind an etched divider, the active entry in the amber selection wash, red-and-gold command icons in a three-across grid, or Character Configuration's rail of lacquer icon buttons.",
+      "description": "The column of categories inside a window. It can be a list of names, a grid of command icons or a rail of icon buttons.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2458,7 +2487,8 @@
         "@allagan/button",
         "@allagan/input",
         "@allagan/sheet",
-        "@allagan/theme-allagan"
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -2483,7 +2513,7 @@
     {
       "name": "table",
       "title": "Table",
-      "description": "The game's list grids: dim column headings over an etched rule, outlined cream rows that take the warm selection wash on hover, and the Party Finder's alternating stripes when striped.",
+      "description": "The game's list grid, with dim column headings and rows that light up on hover. Rows can be striped.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -2511,7 +2541,7 @@
     {
       "name": "pagination",
       "title": "Pagination",
-      "description": "The flat olive triangle arrows lists page with, outlined in dark bronze on dark windows, beside an orange glowing range or tally like the Party Finder's \"1-10\" or the Glamour Dresser's \"6/200\".",
+      "description": "The arrows that turn the pages of a list, beside the range or count on screen. It can also show page numbers.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2519,7 +2549,7 @@
         "class-variance-authority",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/pagination.tsx",
@@ -2541,14 +2571,14 @@
     {
       "name": "accordion",
       "title": "Accordion",
-      "description": "The Duty Finder's expansion category bars: a slim bar in the list-header shade, kept dark under its white chevron, the expansion name and its level range, opening onto the duty list below.",
+      "description": "The bars that open and close each expansion's duty list in the Duty Finder. Open one at a time or several together.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/accordion.tsx",
@@ -2571,7 +2601,7 @@
     {
       "name": "menubar",
       "title": "Menubar",
-      "description": "A row of pill menus modeled on the controller Main Menu: category pills that each drop a command list, in the window's button face by default or as the glowing blue pills on a translucent band with variant=\"gamepad\".",
+      "description": "A row of pill buttons that each open a command list, like the controller's main menu. The gamepad variant glows blue.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2580,7 +2610,8 @@
       ],
       "registryDependencies": [
         "@allagan/dropdown-menu",
-        "@allagan/theme-allagan"
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -2604,7 +2635,7 @@
     {
       "name": "badge",
       "title": "Badge",
-      "description": "The game's small markers: the white LT/ST/ET plaque by the HUD clock, the dark home World pill on portraits, the sunken count box at the end of Duty Finder rows and the gold [Loot] tags of Party Finder listings.",
+      "description": "The game's small markers. Variants include the LT clock plate, the home World pill, the Duty Finder count and the [Loot] tag.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2636,7 +2667,7 @@
     {
       "name": "avatar",
       "title": "Avatar",
-      "description": "A character picture in a thin dark frame: the tall portrait card Doman Mahjong and adventurer plates show, or a square or round thumbnail, with a corner marker such as the new adventurer sprout.",
+      "description": "A character picture in a thin dark frame, as a tall portrait, a square or a circle. A badge can mark its corner.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2644,7 +2675,7 @@
         "class-variance-authority",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/avatar.tsx",
@@ -2665,7 +2696,7 @@
     {
       "name": "hotbar",
       "title": "Hotbar",
-      "description": "A row of twelve action slots with keybind labels and MP costs, the hotbar number between thin grey cycle chevrons in a warm brown bloom at the left and a padlock at the right, in any of the six HUD layouts from 12x1 to 1x12; and the gamepad cross hotbar, two halves of diamond clusters under L2 and R2 with the lock on the divider and the set number below.",
+      "description": "Twelve action slots with keybinds, MP costs and recast timers, in six layouts from 12x1 to 1x12. Includes the gamepad cross hotbar.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2674,7 +2705,8 @@
       ],
       "registryDependencies": [
         "@allagan/action-slot",
-        "@allagan/theme-allagan"
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -2702,13 +2734,14 @@
     {
       "name": "party-list",
       "title": "Party List",
-      "description": "The PARTY list beside the HUD: a bronze-framed job icon in its role color, a boxed party number, level and glowing cyan name, and thin white HP and MP bars edged in blue with their values beneath.",
+      "description": "The party list beside the HUD, with each member's job, level, name, HP, MP and status effects.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": [
         "@allagan/gauge",
         "@allagan/icon-tile",
-        "@allagan/theme-allagan"
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -2733,10 +2766,14 @@
     {
       "name": "target-bar",
       "title": "Target Bar",
-      "description": "Target info: the enemy's level or remaining HP percentage, boxed battle marker and name in glowing pink over a thin red-edged HP bar, with cyan chevrons leading to the target's own target and a shorter bar for the focus target.",
+      "description": "The bar for your target, with its level or HP, name and marker. It can also show the target's own target and a focus target.",
       "type": "registry:ui",
       "dependencies": ["class-variance-authority", "cn"],
-      "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/gauge",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/target-bar.tsx",
@@ -2759,14 +2796,18 @@
     {
       "name": "cast-bar",
       "title": "Cast Bar",
-      "description": "The enemy cast bar: a thin white fill in a dark brown track with a glowing red-orange edge, the action name in white over its right end and a ring that pulses while the cast can be interrupted, plus the INTERRUPTED! flytext and a bronze-framed player cast bar with the seconds left.",
+      "description": "The bar that fills while an enemy or the player casts. The enemy bar can show that a cast can be, or was, interrupted.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/gauge",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/cast-bar.tsx",
@@ -2787,14 +2828,18 @@
     {
       "name": "parameter-bars",
       "title": "Parameter Bars",
-      "description": "The player's HP and MP gauges side by side in thin gold-trimmed frames, green and pink, with their labels and values set large beneath and the long gold-on-teal EXP bar under both ending in the rested moon. Gatherers swap MP for blue GP and crafters for purple CP.",
+      "description": "The player's HP and MP bars with their values. MP can be GP for gatherers or CP for crafters, and the EXP bar sits below.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/gauge",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/parameter-bars.tsx",
@@ -2818,7 +2863,7 @@
     {
       "name": "status-effects",
       "title": "Status Effects",
-      "description": "Buff and debuff icons on shield-shaped tiles, buffs peaked at the top and debuffs pointed at the bottom on red, each with its time left beneath, a stack count and a pale blue bar above the ones Esuna can remove.",
+      "description": "Buff and debuff icons with their time left and stacks. A blue bar marks the ones Esuna can remove.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": ["@allagan/icon-tile", "@allagan/theme-allagan"],
@@ -2843,14 +2888,14 @@
     {
       "name": "limit-break",
       "title": "Limit Break",
-      "description": "The Limit Gauge: LIMIT BREAK in white wide capitals with an orange glow over one bar (solo or a light party) or three (a full party), bronze-gold parallelograms whose inset tracks fill blue while charging and pale yellow when full.",
+      "description": "The Limit Gauge, with one to three bars that fill blue while they charge and turn pale yellow when full.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/limit-break.tsx",
@@ -2872,14 +2917,18 @@
     {
       "name": "enemy-list",
       "title": "Enemy List",
-      "description": "The Enemy List: each engaged enemy on one compact row, with a gem colored by your enmity rank (a square while you hold top enmity), its boxed letter and name, a white HP bar and, while it casts, a grey cast bar with the action's name on a dark plate that covers the end of a long name. Your current target sits on a tan plate.",
+      "description": "The list of enemies you are fighting. Each row shows your enmity rank, the enemy's HP and what it is casting.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/gauge",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/enemy-list.tsx",
@@ -2901,7 +2950,7 @@
     {
       "name": "main-menu",
       "title": "Main Menu",
-      "description": "The row of round red-enamel buttons in gold bezels at the bottom right of the HUD, each with a raised gold emblem, that opens the Character, Duty, Logs, Travel, Party, Social and System menus.",
+      "description": "The row of round red and gold buttons at the bottom right of the HUD. Each one opens a menu.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2936,7 +2985,7 @@
     {
       "name": "chat-log",
       "title": "Chat Log",
-      "description": "The log window: lines of chat in each channel's color over a faint dark backdrop with a thin scrollbar on the left, the input field with its round chat mode button, and the metal General / Battle / Event tab strip with a glowing dot on the open tab.",
+      "description": "The chat window, with a color for each channel, an input line with a chat mode menu, and tabs for each log.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -2945,7 +2994,8 @@
       ],
       "registryDependencies": [
         "@allagan/dropdown-menu",
-        "@allagan/theme-allagan"
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -2971,14 +3021,18 @@
     {
       "name": "minimap",
       "title": "Minimap",
-      "description": "The round parchment map in a brass bezel with gold studs, a red N and silver S, E and W, quest pins and the player's arrow, flanked by the weather orb, square zoom buttons and a round settings button, with the X / Y position underneath.",
+      "description": "The round map in a brass frame, with quest pins, weather, zoom buttons and your position. The full area map is included.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
+      "registryDependencies": [
+        "@allagan/theme-allagan",
+        "@allagan/window",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/minimap.tsx",
@@ -3002,10 +3056,10 @@
     {
       "name": "server-info",
       "title": "Server Info",
-      "description": "The readout above the minimap: the home world after its dome icon, unread mail, the connection fan, and the clocks, a white ET, LT or ST plate followed by the time. Text and icons are white with an amber glow.",
+      "description": "The line above the minimap, with the home World, mail, connection status and a local, server or Eorzea clock.",
       "type": "registry:ui",
       "dependencies": ["cn"],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/badge", "@allagan/theme-allagan"],
       "files": [
         {
           "path": "registry/allagan/ui/server-info.tsx",
@@ -3030,14 +3084,14 @@
     {
       "name": "currency",
       "title": "Currency",
-      "description": "The Currency window's body, with square category icons (the open one in a gold frame), rounded grey ❖ group bars, ruled subgroups with a reset countdown and grey Total labels over cream amounts, plus the HUD's gil count beside its gold coin.",
+      "description": "The Currency window, with category tabs, group bars, totals and a reset countdown. The HUD's gil count is a separate part.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/currency.tsx",
@@ -3059,7 +3113,7 @@
     {
       "name": "duty-list",
       "title": "Duty List",
-      "description": "The quest tracker under the minimap: right-aligned quest names, white or gold, with their quest markers, and pale blue objectives with a blue glow and a ▶ marker that dim and take a check once done.",
+      "description": "The quest tracker under the minimap, with quest names, markers and objectives. A finished objective dims and takes a check.",
       "type": "registry:ui",
       "dependencies": ["cn"],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -3087,10 +3141,14 @@
     {
       "name": "exp-bar",
       "title": "EXP Bar",
-      "description": "The long, thin EXP line under the HP and MP bars, gold for the EXP earned and teal for the rest with a gold tip at each end, the job, level and EXP count in white with a warm glow beneath it, and a crescent moon at the end while resting. At the level cap it stays teal and reads EXP -/-.",
+      "description": "The thin EXP line under the HP and MP bars, with the job, level and EXP count. It can show the rested moon and the level cap.",
       "type": "registry:ui",
       "dependencies": ["cn"],
-      "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/gauge",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/exp-bar.tsx",
@@ -3115,7 +3173,7 @@
     {
       "name": "banners",
       "title": "Banners",
-      "description": "The large text that flashes up mid-screen: a zone or duty title card in gold metallic small caps over a gold rule, or a quest milestone such as QUEST ACCEPTED in wide striped cyan-and-pink capitals with a blue glow, a globe-and-arrow emblem and a dashed rule.",
+      "description": "The large text that appears mid-screen for a zone, a duty or a quest. It comes as a gold title card or a QUEST ACCEPTED banner.",
       "type": "registry:ui",
       "dependencies": ["class-variance-authority", "cn"],
       "registryDependencies": ["@allagan/theme-allagan"],
@@ -3141,10 +3199,10 @@
     {
       "name": "flytext",
       "title": "Flytext",
-      "description": "The combat text that floats over targets: white old-style serif numbers with an orange, red or green glow and a slanted ! for criticals, MP and EXP in wide capitals, Dodge and Miss in grey small caps, and icon-led lines for items and statuses, the buff and debuff icons cut as shields.",
+      "description": "The numbers and words that float over a target in combat. Each kind has its own look, from damage and healing to EXP and misses.",
       "type": "registry:ui",
       "dependencies": ["cn"],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/flytext.tsx",
@@ -3167,10 +3225,14 @@
     {
       "name": "nameplates",
       "title": "Nameplates",
-      "description": "The names that float over characters: an enemy's icon, small wide Lv and name in pale yellow, turning pink with a dark red edge, a boxed target letter and a thin pink HP bar once engaged; players in pale blue, with the green sprout for new adventurers.",
+      "description": "The names that float over characters, with an icon, a level and a name. An enemy's turns pink and gains an HP bar once engaged.",
       "type": "registry:ui",
       "dependencies": ["cn"],
-      "registryDependencies": ["@allagan/gauge", "@allagan/theme-allagan"],
+      "registryDependencies": [
+        "@allagan/gauge",
+        "@allagan/theme-allagan",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/nameplates.tsx",
@@ -3194,14 +3256,18 @@
     {
       "name": "item-tooltip",
       "title": "Item Tooltip",
-      "description": "The dark rounded card the game opens over an item: icon with dye bars, name, warm-grey stat labels over large values, the dark ITEM LEVEL band (a tan strip on the light themes), green class and level lines, Bonuses, Materia sockets and the sell lines; plus the two-pane Item Comparison window with its glowing white chevron and Ctrl Key hint.",
+      "description": "The card the game opens over an item, with its stats, item level, materia and price. Item Comparison shows two side by side.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
+      "registryDependencies": [
+        "@allagan/theme-allagan",
+        "@allagan/window",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/item-tooltip.tsx",
@@ -3224,7 +3290,7 @@
     {
       "name": "inventory",
       "title": "Inventory",
-      "description": "The Inventory and Armoury Chest windows: small hexagonal bag tabs or a column of gold gear categories with orange counts, over a grid of rounded slots whose chosen slot glows pale gold. The arrow keys move a whole row up or down, Shift extends a selection, and an empty panel says what it holds.",
+      "description": "The Inventory and Armoury Chest windows, with bag tabs, gear categories and a grid of slots you can select by mouse or keyboard.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -3234,7 +3300,8 @@
       "registryDependencies": [
         "@allagan/item-tooltip",
         "@allagan/theme-allagan",
-        "@allagan/window"
+        "@allagan/window",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -3258,14 +3325,18 @@
     {
       "name": "character-window",
       "title": "Character Window",
-      "description": "The Character window: the character's name in gold small caps, four angled tabs with Attributes open, current-over-maximum parameters and the stat list on the left, and on the right the gear set bar, LEVEL with the class name in large gold serif, condition-barred gear slots around the model, ending in the soul crystal slot, and the cyan item level; plus the Gear Set List rows with the gold equipped marker. In the demo, Classes/Jobs lists every class and job by role, Blue Mage under Limited Jobs, under a DoW/DoM and DotL/DotH bar, with the gear pane staying beside it, + saves the worn gear as a new set, and Enter or a double-click equips the chosen set.",
+      "description": "The Character window, with attribute tabs, gear slots and item level. It also includes the Gear Set List.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
+      "registryDependencies": [
+        "@allagan/theme-allagan",
+        "@allagan/window",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/character-window.tsx",
@@ -3289,14 +3360,18 @@
     {
       "name": "duty-finder",
       "title": "Duty Finder",
-      "description": "The Duty Finder: a dark profile band with LEVEL, teal item level and the job in gold serif, a gold-lit Regular/High-end Duty bar, category icons, the checkbox duty list under grey ❖ group bands, and the parchment detail card under its emblem in a silver crescent ring, with its rewards. In the demo the card belongs to Duty Roulette, a sixth tick or Join with nothing ticked says why until a change makes it untrue, and the categories no reference shows say so.",
+      "description": "The Duty Finder window, with a duty list you can tick, category filters and a detail card for the current duty.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan", "@allagan/window"],
+      "registryDependencies": [
+        "@allagan/theme-allagan",
+        "@allagan/window",
+        "@allagan/xiv-utils"
+      ],
       "files": [
         {
           "path": "registry/allagan/ui/duty-finder.tsx",
@@ -3318,7 +3393,7 @@
     {
       "name": "market-board",
       "title": "Market Board",
-      "description": "The market board windows: Item Search with its gold-glowing SEARCH box and metal category tiles in rounded cards, Search Results with grey column captions over an etched rule, bold gil prices, the yellow quantity arrow and an orange hit count, and History with its centred Recent Transactions table.",
+      "description": "The market board windows. Item Search has category tiles, Search Results lists prices, and History lists recent sales.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -3328,7 +3403,8 @@
       "registryDependencies": [
         "@allagan/item-tooltip",
         "@allagan/theme-allagan",
-        "@allagan/window"
+        "@allagan/window",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -3355,14 +3431,15 @@
     {
       "name": "talk-window",
       "title": "Talk Window",
-      "description": "NPC conversation: the gold-rimmed option list with no title bar, a white prompt and cream options. The spoken dialogue box (dark translucent panel with the speaker's name on a tab over its top edge) is built from memory of the game and stays out of the demo until a reference exists.",
+      "description": "The option list an NPC opens, with a prompt and choices. A spoken dialogue box with a speaker name is included.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
+        "class-variance-authority",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/talk-window.tsx",
@@ -3383,7 +3460,7 @@
     {
       "name": "crafting",
       "title": "Crafting Log",
-      "description": "The Crafting Log: crafter tabs, the efficiency notes, Recipe Search and History, the recipe list under a grey craft band, and the chosen recipe with its crystals and NQ/HQ material picks, every item drawn on the same dark plate; plus the Recipe Tree, the Raw Materials List and the Filter Conditions popup, with the tree and list on the game's dark see-through surface. The demo recreates the reference: the log with its recipe menu open (right-click the recipe to reopen it), the Recipe Tree below and the Raw Materials List at the right. The search, its history and the All filter find or hide the recipe, Synthesize puts the log away as the game does, clicking a window brings it to the front, and the menu reopens the windows you close. On a narrower stage the scene is shown whole at a reduced scale while it stays readable. The tree's rows below the fold (Abalathian Mistletoe and the Titanium Rivets branch) are what the Raw Materials List totals leave over; the stat labels hidden under the menu are left empty, and the Filter Conditions popup is built from its own reference but kept out of the demo.",
+      "description": "The Crafting Log window, with recipe search, a recipe list and material picks. The Recipe Tree, Raw Materials List and Filter Conditions popup are separate parts.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
@@ -3394,7 +3471,8 @@
         "@allagan/button",
         "@allagan/checkbox",
         "@allagan/theme-allagan",
-        "@allagan/window"
+        "@allagan/window",
+        "@allagan/xiv-utils"
       ],
       "files": [
         {
@@ -3417,14 +3495,14 @@
     {
       "name": "title-screen",
       "title": "Title Screen",
-      "description": "The character select (lobby) screen: a blue starfield with the cyan-glowing title, World and New Character lobby buttons beside the settings gears, the World and data center in wide capitals over a glowing rule, characters in tall glowing type with the current one framed, the slot count, and the white glove cursor. The demo opens the subcommand menu as the reference does, with the cursor on Import Character Settings; World lists the data center's Worlds.",
+      "description": "The character select screen, with World and New Character buttons, a character list and the glove cursor.",
       "type": "registry:ui",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.26",
         "@ui-sdk/react@0.1.0-beta.26",
         "cn"
       ],
-      "registryDependencies": ["@allagan/theme-allagan"],
+      "registryDependencies": ["@allagan/theme-allagan", "@allagan/xiv-utils"],
       "files": [
         {
           "path": "registry/allagan/ui/title-screen.tsx",

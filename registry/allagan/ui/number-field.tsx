@@ -9,17 +9,8 @@ import {
   NumberInputIncrement,
   NumberInputScrubArea,
 } from "@ui-sdk/react/number-input"
-import { cn } from "cn"
 
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 /*
  * A step button that reaches its bound is disabled, and the browser drops its

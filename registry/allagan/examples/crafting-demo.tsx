@@ -561,9 +561,9 @@ function revealFocus(event: React.FocusEvent<HTMLElement>) {
 const OVERVIEW_MIN = 0.7
 
 /*
- * The reference: the log with its recipe menu open over Titanium Hoplon, the Recipe Tree below and
- * the Raw Materials List at the right. The stat labels under the menu aren't visible there, so they
- * are left empty rather than made up. Clicking a window brings it to the front. On a stage narrower
+ * The reference: the log with Titanium Hoplon chosen, the Recipe Tree below and the Raw Materials
+ * List at the right. Right-click the recipe for its menu. The menu covers the stat labels in the
+ * reference, so those are filled in. Clicking a window brings it to the front. On a stage narrower
  * than the scene, the whole scene is shown scaled down when it stays readable.
  */
 export default function CraftingDemo() {
@@ -594,7 +594,6 @@ export default function CraftingDemo() {
   const root = React.useRef<HTMLDivElement>(null)
   const scene = React.useRef<HTMLDivElement>(null)
   const recipeList = React.useRef<HTMLDivElement>(null)
-  const menuFootprint = React.useRef<HTMLSpanElement>(null)
   const reopenLog = React.useRef<HTMLButtonElement>(null)
 
   /* Fit the scene to the stage it sits in, as an overview, while it stays readable. */
@@ -679,41 +678,13 @@ export default function CraftingDemo() {
     onFocusCapture: () => raise(name),
   })
 
-  /*
-   * The menu is open over the recipe in the reference, where a right-click on the row would put it. On a
-   * stage too narrow for the scene, the scene pans once so the menu and the row under it are in view.
-   */
+  /* On a stage narrower than the scene, start at the log rather than the empty space left of it. */
   React.useEffect(() => {
-    void menu.open({
-      focus: "none",
-      anchor: {
-        getBoundingClientRect: () => {
-          const box = recipeList.current?.getBoundingClientRect()
-          const content = scene.current
-          const scale = content
-            ? content.getBoundingClientRect().width / content.offsetWidth
-            : 1
-          return new DOMRect(
-            (box?.left ?? 0) + 112 * scale,
-            (box?.top ?? 0) + 56 * scale,
-            1,
-            1
-          )
-        },
-      },
-    })
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => {
-        const box = root.current
-        if (!box || box.scrollWidth <= box.clientWidth) return
-        menuFootprint.current?.scrollIntoView({
-          block: "nearest",
-          inline: "end",
-        })
-      })
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [menu])
+    const log = scene.current?.querySelector<HTMLElement>(
+      '[data-crafting-window="log"]'
+    )
+    if (root.current && log) root.current.scrollLeft = log.offsetLeft
+  }, [])
 
   React.useEffect(() => {
     if (!refreshing) return
@@ -870,12 +841,6 @@ export default function CraftingDemo() {
                     </CraftingLogHistory>
                   </CraftingLogSidebar>
                   <CraftingLogRecipeList ref={recipeList} className="relative">
-                    {/* Where the open recipe menu sits, for panning it into view on a narrow stage. */}
-                    <span
-                      ref={menuFootprint}
-                      aria-hidden="true"
-                      className="pointer-events-none invisible absolute top-[3.5rem] left-[6rem] h-[13.125rem] w-[19.5rem]"
-                    />
                     <div className="flex items-center gap-1.5">
                       {/* The shown set: all crafters, or one. The demo's one result is an Armorer recipe. */}
                       <DropdownMenu>
@@ -1036,16 +1001,23 @@ export default function CraftingDemo() {
                       </CraftingLogRecipeHeader>
                       <div className="grid grid-cols-[10.5rem_minmax(0,1fr)] gap-x-4 pt-1">
                         <CraftingLogStats>
-                          <CraftingLogStat>808</CraftingLogStat>
-                          <CraftingLogStat>70</CraftingLogStat>
-                          <CraftingLogStat className="[&>*]:pt-3">
+                          <CraftingLogStat label="Difficulty">
+                            808
+                          </CraftingLogStat>
+                          <CraftingLogStat label="Durability">
+                            70
+                          </CraftingLogStat>
+                          <CraftingLogStat
+                            label="Total Crafted"
+                            className="[&>*]:pt-3"
+                          >
                             0
                           </CraftingLogStat>
                         </CraftingLogStats>
                         <p className="justify-self-end text-right text-[0.875rem] leading-4 text-xiv-label xiv-outline">
                           Quality
                           <br />
-                          (Max 50%
+                          (Max 50%)
                         </p>
                       </div>
                       <div className="flex gap-6 pt-2 pl-6">

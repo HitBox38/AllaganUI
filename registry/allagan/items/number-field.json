@@ -1,7 +1,7 @@
 {
   "name": "number-field",
   "title": "Number Field",
-  "description": "The market board's level stepper: a small recessed grey box with the number set right, followed by square dark + and − buttons.",
+  "description": "A small number box with plus and minus buttons, used for the level filter on the market board.",
   "group": "controls",
   "order": 71,
   "ffxiv": "Numeric steppers (market board level, Party Finder item level)",

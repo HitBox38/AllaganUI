@@ -19,7 +19,7 @@ import {
   TalkWindowText,
 } from "@/registry/allagan/ui/talk-window"
 
-/* The retainer's options from neon-talk-window-retainer-choice-patch71-01, Quit always last. */
+/* The retainer's options, Quit always last. */
 const OPTIONS = [
   "Entrust or withdraw items. (Slots filled: 170)",
   "Entrust or withdraw gil. (Gil entrusted: 1,279,746)",
@@ -73,7 +73,7 @@ export default function TalkWindowPlayground() {
           prop: "disabled",
           of: "TalkWindowNext",
           default: false,
-          note: "Dims the arrow and stops it bobbing, a look the game doesn't have. Set View to Dialogue box to see it.",
+          note: "Dims the gem and stops it bobbing, a look the game doesn't have. Set View to Dialogue box to see it.",
         },
         hidden: {
           ...hiddenState,
@@ -88,6 +88,15 @@ export default function TalkWindowPlayground() {
             { value: "dialogue", label: "Dialogue box" },
           ],
           default: "choices",
+        },
+        variant: {
+          type: "select",
+          label: "Variant (dialogue)",
+          options: [
+            { value: "default", label: "default" },
+            { value: "system", label: "system" },
+          ],
+          default: "default",
         },
         speaker: { type: "text", default: "Storm'blood" },
         text: {
@@ -104,7 +113,7 @@ export default function TalkWindowPlayground() {
         },
         more: {
           type: "boolean",
-          label: "Next arrow (dialogue)",
+          label: "Next gem (dialogue)",
           default: true,
         },
       }}
@@ -117,6 +126,7 @@ export default function TalkWindowPlayground() {
           nextDisabled,
           hidden,
           view,
+          variant,
           speaker,
           text,
           options,
@@ -125,7 +135,7 @@ export default function TalkWindowPlayground() {
         set
       ) =>
         view === "dialogue" ? (
-          <TalkWindow hidden={hidden}>
+          <TalkWindow variant={variant} hidden={hidden}>
             {speaker ? <TalkWindowSpeaker>{speaker}</TalkWindowSpeaker> : null}
             <TalkWindowText>{text}</TalkWindowText>
             {more ? <TalkWindowNext disabled={nextDisabled} /> : null}
@@ -162,6 +172,7 @@ export default function TalkWindowPlayground() {
         nextDisabled,
         hidden,
         view,
+        variant,
         speaker,
         text,
         options,
@@ -169,7 +180,7 @@ export default function TalkWindowPlayground() {
       }) => {
         if (view === "dialogue")
           return [
-            `<TalkWindow${attrs({ hidden })}>`,
+            `<TalkWindow${attrs({ variant: variant === "system" && variant, hidden })}>`,
             speaker
               ? `  <TalkWindowSpeaker>${jsxText(speaker)}</TalkWindowSpeaker>`
               : null,

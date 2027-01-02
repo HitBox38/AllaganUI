@@ -1,7 +1,7 @@
 {
   "name": "toast",
   "title": "Toast",
-  "description": "The screen notice across the upper middle of the view: cream text with a warm glow in a dark pill with soft, rounded ends, such as the unspoiled node announcement.",
+  "description": "The notice that appears across the upper middle of the screen, in cream text on a dark pill.",
   "group": "controls",
   "order": 59,
   "ffxiv": "Screen notices and system banners",

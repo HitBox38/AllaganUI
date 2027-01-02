@@ -1,7 +1,7 @@
 {
   "name": "gauge",
   "title": "Gauge",
-  "description": "The resource bar behind HP, MP, GP, CP, cast, EXP and enemy health: a bronze-framed channel, the thin glowing party-list bar, or a flat line.",
+  "description": "The bar behind HP, MP, cast and EXP. It comes as a bronze frame, a thin glowing bar or a flat line, in each resource's color.",
   "group": "foundation",
   "order": 12,
   "ffxiv": "HP/MP/cast/EXP bars",

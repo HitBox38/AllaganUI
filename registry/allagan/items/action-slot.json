@@ -1,7 +1,7 @@
 {
   "name": "action-slot",
   "title": "Action Slot",
-  "description": "A hotbar slot: bevelled icon frame with its keybind, MP cost, charges, recast sweep, proc glow and the dimmed out-of-range state.",
+  "description": "A hotbar slot for an action icon. It can show a keybind, MP cost, charges, recast timer, proc glow and an out-of-range state.",
   "group": "foundation",
   "order": 13,
   "ffxiv": "Hotbar slot / action icon",

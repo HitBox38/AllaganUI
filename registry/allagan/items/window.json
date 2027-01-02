@@ -1,7 +1,7 @@
 {
   "name": "window",
   "title": "Window",
-  "description": "The bronze-trimmed window every FFXIV menu sits in: condensed title, etched rule, bone-ended close button and footer actions. Dialog, Sheet, Popover and Card build on it.",
+  "description": "The bronze-trimmed window every menu sits in, with a title, a close button and footer buttons.",
   "group": "foundation",
   "order": 10,
   "ffxiv": "Window frame (Actions & Traits, System Configuration, any menu)",

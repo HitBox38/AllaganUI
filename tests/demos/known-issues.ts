@@ -19,31 +19,7 @@ const mislabelled = (...targets: string[]): Finding[] =>
   }))
 const button = (label: string) =>
   `button[data-slot=button][aria-label=${label}]`
-const category = (label: string): Finding => ({
-  rule: "aria-allowed-role",
-  target: `li[role=img][aria-label=${label}]`,
-  count: 1,
-})
-
 const knownIssues: Known<Finding> = {
-  accordion: {
-    why: "The demo's category icons are list items with role=img, so the list has no items.",
-    found: [
-      ...[
-        "Dungeons 1",
-        "Dungeons 2",
-        "Duty Roulette",
-        "Gold Saucer",
-        "Guildhests",
-        "PvP",
-        "Raids 1",
-        "Raids 2",
-        "Trials 1",
-        "Trials 2",
-      ].map(category),
-      { rule: "list", target: "ul[aria-label=Duty categories]", count: 1 },
-    ],
-  },
   "action-slot": {
     why: "A slot's name leaves out the keybind, cost or count printed on it.",
     found: mislabelled(
@@ -109,17 +85,6 @@ const knownIssues: Known<Finding> = {
       button("Set Main Arm/Off Arm minimum level to 1")
     ),
   },
-  "scroll-area": {
-    why: "The open list's listbox holds something other than options and groups.",
-    found: [
-      {
-        rule: "aria-required-children",
-        target:
-          "div[role=listbox][data-slot=select-content][aria-label=Current UI Element]",
-        count: 1,
-      },
-    ],
-  },
   sidebar: {
     why: "The System button shows the letters XIV as its icon.",
     found: mislabelled(
@@ -153,9 +118,8 @@ const contrastIssues: Known<ContrastFinding> = {
     found: [{ target: "span", count: 1, themes: EVERY_THEME }],
   },
   "limit-break": {
-    why: "The party list's small level labels.",
+    why: "The gauge's small gold label.",
     found: [
-      { target: "span", count: 3, themes: EVERY_THEME },
       { target: "span[data-slot=meter-label]", count: 2, themes: EVERY_THEME },
     ],
   },

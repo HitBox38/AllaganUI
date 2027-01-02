@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spinner",
   "title": "Spinner",
-  "description": "The \"Preparing data...\" ring: a thick band whose bright head sweeps clockwise with a tail fading out behind it.",
+  "description": "The turning ring the game shows while it prepares data.",
   "dependencies": [
     "cn"
   ],

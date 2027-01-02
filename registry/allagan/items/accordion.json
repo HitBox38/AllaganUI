@@ -1,7 +1,7 @@
 {
   "name": "accordion",
   "title": "Accordion",
-  "description": "The Duty Finder's expansion category bars: a slim bar in the list-header shade, kept dark under its white chevron, the expansion name and its level range, opening onto the duty list below.",
+  "description": "The bars that open and close each expansion's duty list in the Duty Finder. Open one at a time or several together.",
   "group": "controls",
   "order": 93,
   "ffxiv": "Duty Finder expansion categories",

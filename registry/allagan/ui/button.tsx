@@ -69,7 +69,7 @@ const buttonVariants = cva(
           "data-pending:focus-visible:[--xiv-button-shadow:0_0_0_1px_#ff5a4a,0_0_6px_1px_rgb(255_90_74/60%)]"
         ),
         /* Hover and keyboard focus light the pill (xiv-lobby-lit): a cyan edge round a field dark
-           enough for the pale label. At rest, as in neon-title-screen-charselect-patch71-02, the
+           enough for the pale label. At rest, as in the game, the
            white border sits in a saturated blue glow about 3px deep (#0271a6, #045e8c, #053c5b
            going out) with a 1px #0272a8 line inside it. */
         lobby:

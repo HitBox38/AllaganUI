@@ -10,6 +10,8 @@ import {
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
+
 /*
  * Two ways to drive it. Page-driven: give Pagination a pageCount (or total and
  * pageSize) and each PaginationLink a page, and the SDK tracks the current
@@ -56,15 +58,6 @@ function Pagination({
 }
 
 const cancel = (event: React.SyntheticEvent) => event.preventDefault()
-
-/*
- * Whether children, already resolved from a state function, draw anything:
- * null, undefined, true, false, "" and lists of those are empty, so a part
- * falls back to its own content (a page's number, a step's arrow); 0 is
- * content.
- */
-const hasContent = (node: React.ReactNode) =>
-  React.Children.toArray(node).some((child) => child !== "")
 
 type KeyHandler = React.KeyboardEventHandler<HTMLElement> | undefined
 
@@ -129,7 +122,7 @@ const buttonKeyUp =
  * say. An anchor with an href and a native button act on their own: the
  * anchor is left alone, and the button drops any href and link role (it can't
  * follow one) and defaults to type="button" (an explicit type is kept). Any
- * other host — an anchor without an href, a span, a div — can't be reached
+ * other host (an anchor without an href, a span, a div) can't be reached
  * or pressed on its own, so it takes a button's semantics: role="button"
  * unless the caller gave a role, a tab stop unless the caller gave a
  * tabIndex, and Enter and Space activation that clicks once. A component host

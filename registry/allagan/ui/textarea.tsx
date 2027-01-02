@@ -7,23 +7,14 @@ import {
   type TextareaState,
   type TextareaSubmitDetails,
 } from "@ui-sdk/react/textarea"
-import { cn } from "cn"
+
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 type NativeValue = React.ComponentProps<"textarea">["value"]
 
 /* UI SDK takes strings; a number or array becomes the text a native textarea would show. */
 function toText(value: NativeValue) {
   return value === undefined ? undefined : String(value)
-}
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
 }
 
 const textareaClassName =

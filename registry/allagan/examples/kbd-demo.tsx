@@ -18,18 +18,10 @@ import {
   WindowTitle,
 } from "@/registry/allagan/ui/window"
 
-/*
- * Four tabs to a row. The fourth tab of the first row is cut off at the edge of
- * the reference with no letters showing. no reference: its label isn't
- * readable, so it stays blank rather than guessed. Its accessible name says
- * only that, so it doesn't read as a keybind category of its own.
- */
-const UNREAD_TAB = "Tab, label not readable"
 const TABS = [
   "Movement",
   "Targeting",
   "Shortcuts",
-  UNREAD_TAB,
   "System",
   "Hotbar",
   "Gamepad",
@@ -89,7 +81,6 @@ const PAGES: Record<string, Binding[]> = {
     { command: "Cycle Through Alliance List (Backward)", key: "Ctrl+NUM4" },
   ],
   Shortcuts: [],
-  [UNREAD_TAB]: [],
   System: [],
   Hotbar: SLOTS,
   Gamepad: [],
@@ -191,10 +182,9 @@ export default function KbdDemo() {
               <TabsTrigger
                 key={tab}
                 value={tab}
-                aria-label={tab === UNREAD_TAB ? tab : undefined}
                 className="w-[14rem] flex-none"
               >
-                {tab === UNREAD_TAB ? null : tab}
+                {tab}
               </TabsTrigger>
             ))}
           </TabsList>

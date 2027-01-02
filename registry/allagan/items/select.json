@@ -1,7 +1,7 @@
 {
   "name": "select",
   "title": "Select",
-  "description": "The pill dropdown from Character Configuration: a white ▼ before the value and a dark list with the amber highlight row.",
+  "description": "The pill dropdown from Character Configuration. Its arrow points right while it is closed and down while it is open.",
   "group": "controls",
   "order": 31,
   "ffxiv": "Dropdown lists in configuration windows",

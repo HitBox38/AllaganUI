@@ -1,7 +1,7 @@
 {
   "name": "menubar",
   "title": "Menubar",
-  "description": "A row of pill menus modeled on the controller Main Menu: category pills that each drop a command list, in the window's button face by default or as the glowing blue pills on a translucent band with variant=\"gamepad\".",
+  "description": "A row of pill buttons that each open a command list, like the controller's main menu. The gamepad variant glows blue.",
   "group": "controls",
   "order": 94,
   "ffxiv": "Main Menu category bar (controller layout)",

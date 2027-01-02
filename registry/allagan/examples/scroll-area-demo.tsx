@@ -182,7 +182,7 @@ export default function ScrollAreaDemo() {
       {open ? (
         /* 36rem wide, as in the reference; on a narrow stage the window narrows to fit
            and its rows share the width, so the element field stays whole on screen. */
-        <div className="flex min-h-[34rem] w-full items-start pt-4">
+        <div className="w-full">
           <Window className="w-full">
             <WindowHeader>
               <WindowTitle>HUD Layout</WindowTitle>
@@ -259,10 +259,8 @@ export default function ScrollAreaDemo() {
                   Current UI Element
                 </span>
                 <div className="flex items-center gap-5">
-                  {/* Open at rest, as in the reference: the list hangs below the window. */}
                   <Select
                     defaultValue="hotbar-1"
-                    defaultOpen
                     items={ELEMENTS}
                     /* The element settings note is about the element it was posted for: choosing another clears it. */
                     onValueChange={() => post("")}

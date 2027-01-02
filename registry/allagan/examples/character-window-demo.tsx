@@ -615,7 +615,6 @@ const OPENS = {
 
 /* The pages no reference shows, or shows only in part, say so under the window rather than inside it. */
 const PAGE_NOTES: Record<string, string> = {
-  attributes: "The rest of the Attributes page isn't part of this example.",
   profile: "The Profile page isn't part of this example.",
   reputation: "The Reputation page isn't part of this example.",
 }
@@ -789,31 +788,47 @@ export default function CharacterWindowDemo() {
               <div className="flex min-w-0 flex-col">
                 {/* The reference's page: its three visible tabs (Profile, Classes/Jobs, Reputation) are all the inactive grey (#595859), so the open one is Attributes, off the crop's left edge. */}
                 <TabsContent value="attributes" className="flex flex-col">
-                  {/* The crop shows only MP, the right-hand figure; HP, left of it, is cut off and left blank. */}
+                  {/* The crop cuts off HP, the first three attributes and everything below Magic Defense, so those figures are filled in. */}
                   <CharacterParameters className="pr-[2.375rem]">
+                    <CharacterParameter label="HP" value="1170" max="1170" />
                     <CharacterParameter
                       label="MP"
                       tone="mp"
                       value="10000"
                       max="10000"
-                      className="col-start-2"
                     />
                   </CharacterParameters>
-                  <div aria-hidden="true" className="mt-[1.6875rem] xiv-rule" />
-                  <CharacterAttributes className="mt-0.5">
+                  <CharacterAttributes>
+                    <CharacterAttributesHeading>
+                      Attributes
+                    </CharacterAttributesHeading>
+                    <CharacterAttribute label="Strength" value="96" />
+                    <CharacterAttribute label="Dexterity" value="61" />
+                    <CharacterAttribute label="Vitality" value="92" />
                     <CharacterAttribute
                       label="Intelligence"
                       value="25"
                       highlight
                     />
                     <CharacterAttribute label="Mind" value="43" />
-                    <CharacterAttributesHeading className="mt-[2.125rem]">
+                    <CharacterAttributesHeading>
                       Defensive Properties
                     </CharacterAttributesHeading>
                     <CharacterAttribute label="Defense" value="173" />
                     <CharacterAttribute label="Magic Defense" value="173" />
+                    <CharacterAttributesHeading>
+                      Mental Properties
+                    </CharacterAttributesHeading>
+                    <CharacterAttribute
+                      label="Attack Magic Potency"
+                      value="25"
+                    />
+                    <CharacterAttribute
+                      label="Healing Magic Potency"
+                      value="43"
+                    />
+                    <CharacterAttribute label="Spell Speed" value="79" />
                   </CharacterAttributes>
-                  {/* The crop ends below Magic Defense, on a cut-off "…ntal Properties" with no rows; the page stops there. */}
                 </TabsContent>
                 {/* No reference shows the Profile or Reputation page: they stay empty. */}
                 <TabsContent value="profile" className="rounded-[0.5rem]" />

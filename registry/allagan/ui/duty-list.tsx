@@ -77,7 +77,7 @@ function DutyListIcon({
           <stop offset="0.6" stopColor="#2a3c80" />
           <stop offset="1" stopColor="#121c44" />
         </radialGradient>
-        {/* The main scenario disc's face is a greyed navy: #394458–#4a4c63 inside "Close to Home"'s disc on neon-hud-overview-labeled-uiguide-01. */}
+        {/* The main scenario disc's face is a greyed navy: #394458–#4a4c63 in the game. */}
         <radialGradient id={`${id}-slate`} cx="0.4" cy="0.35" r="0.7">
           <stop offset="0" stopColor="#68749a" />
           <stop offset="0.6" stopColor="#424a68" />
@@ -203,7 +203,7 @@ function DutyListTitle({
       className={cn(
         "flex items-center gap-1 text-[1.125rem] leading-[1.75rem] text-[#fbf9f4]",
         /*
-         * gold, sampled on grok-hud-overview-crystarium-08: ivory letters
+         * gold, as in the game: ivory letters
          * (#f8f6f1, peaking #ffffff) at a semibold weight, a 1px bronze edge
          * (#543f0f–#644b11) and a faint warm glow gone 3px out. A wide amber
          * halo tints the strokes orange, so there is none.
@@ -231,8 +231,7 @@ type DutyListObjectiveProps = React.ComponentProps<"p"> & {
 /*
  * One step: pale blue with a blue glow and a ▶ marker, or dimmed with a check
  * once done. A long step wraps, right-aligned, with the marker beside its
- * first line ("…Minstrel's Ballad: ▶ / Ultima's Bane." on
- * grok-hud-overview-crystarium-08).
+ * first line ("…Minstrel's Ballad: ▶ / Ultima's Bane.").
  */
 function DutyListObjective({
   className,

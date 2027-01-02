@@ -1,7 +1,7 @@
 {
   "name": "checkbox",
   "title": "Checkbox",
-  "description": "The small bevelled square from Character and System Configuration that lights up amber when checked.",
+  "description": "The small square from the configuration windows. It lights up amber when checked.",
   "group": "controls",
   "order": 21,
   "ffxiv": "Configuration checkboxes",

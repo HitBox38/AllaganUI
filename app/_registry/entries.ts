@@ -16,7 +16,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "window",
     title: "Window",
     description:
-      "The bronze-trimmed window every FFXIV menu sits in: condensed title, etched rule, bone-ended close button and footer actions. Dialog, Sheet, Popover and Card build on it.",
+      "The bronze-trimmed window every menu sits in, with a title, a close button and footer buttons.",
     group: "foundation",
     ffxiv: "Window frame (Actions & Traits, System Configuration, any menu)",
     shadcn: "card",
@@ -31,7 +31,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "icon-tile",
     title: "Icon Tile",
     description:
-      "A glossy gradient square that stands in for game icon art, keyed by element or role. Use it with any SVG icon, or pass real icons to Action Slot and Avatar.",
+      "A glossy square that stands in for the game's icon art. Give it any SVG icon and the color of an element or a role.",
     group: "foundation",
     ffxiv: "Action and item icon art (stand-in)",
     shadcn: null,
@@ -43,7 +43,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "gauge",
     title: "Gauge",
     description:
-      "The resource bar behind HP, MP, GP, CP, cast, EXP and enemy health: a bronze-framed channel, the thin glowing party-list bar, or a flat line.",
+      "The bar behind HP, MP, cast and EXP. It comes as a bronze frame, a thin glowing bar or a flat line, in each resource's color.",
     group: "foundation",
     ffxiv: "HP/MP/cast/EXP bars",
     shadcn: "progress (meter semantics)",
@@ -59,7 +59,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "action-slot",
     title: "Action Slot",
     description:
-      "A hotbar slot: bevelled icon frame with its keybind, MP cost, charges, recast sweep, proc glow and the dimmed out-of-range state.",
+      "A hotbar slot for an action icon. It can show a keybind, MP cost, charges, recast timer, proc glow and an out-of-range state.",
     group: "foundation",
     ffxiv: "Hotbar slot / action icon",
     shadcn: "toggle (button semantics)",
@@ -75,7 +75,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "button",
     title: "Button",
     description:
-      "The pill-shaped command button (Confirm, Cancel, Commence), plus the lobby's glowing variant, list-row ghost buttons and square slot toggles.",
+      "The pill button used for Confirm and Cancel. Variants cover the glowing lobby pill, list rows and square icon buttons.",
     group: "controls",
     ffxiv: "Command buttons in dialogs and windows",
     shadcn: "button",
@@ -90,7 +90,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "checkbox",
     title: "Checkbox",
     description:
-      "The small bevelled square from Character and System Configuration that lights up amber when checked.",
+      "The small square from the configuration windows. It lights up amber when checked.",
     group: "controls",
     ffxiv: "Configuration checkboxes",
     shadcn: "checkbox",
@@ -104,7 +104,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "tabs",
     title: "Tabs",
     description:
-      "The angled hexagon tabs from Character Configuration, with the corner mark that turns gold on the open tab.",
+      "The angled tabs at the top of a window. The open tab is darker and has a gold mark in its corner.",
     group: "controls",
     ffxiv: "Window tabs (Character Configuration, Armoire)",
     shadcn: "tabs",
@@ -120,7 +120,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "select",
     title: "Select",
     description:
-      "The pill dropdown from Character Configuration: a white ▼ before the value and a dark list with the amber highlight row.",
+      "The pill dropdown from Character Configuration. Its arrow points right while it is closed and down while it is open.",
     group: "controls",
     ffxiv: "Dropdown lists in configuration windows",
     shadcn: "select",
@@ -136,7 +136,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "radio-group",
     title: "Radio Group",
     description:
-      "The small dark pearls of configuration grids that glow gold when chosen, like the hotbar layout columns.",
+      "The small round options from the configuration windows. The chosen one glows gold.",
     group: "controls",
     ffxiv: "Option dots in configuration windows",
     shadcn: "radio-group",
@@ -150,7 +150,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "context-menu",
     title: "Context Menu",
     description:
-      "The dark translucent menu that opens on a player, item or party member, with the amber wash on the highlighted row.",
+      "The dark menu that opens when you right-click a player, an item or a party member.",
     group: "controls",
     ffxiv: "Right-click menu on players, items and party members",
     shadcn: "context-menu",
@@ -166,7 +166,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "dropdown-menu",
     title: "Dropdown Menu",
     description:
-      "The main menu's popup list: a plain label over a rule, bracketed shortcuts after each entry, and greyed-out entries you haven't unlocked.",
+      "The list a main menu button opens. Entries can show a shortcut, be locked, or work as checkboxes and radio items.",
     group: "controls",
     ffxiv: "Main menu lists (Character, Duty, Travel…)",
     shadcn: "dropdown-menu",
@@ -181,7 +181,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "dialog",
     title: "Dialog",
     description:
-      "A bronze-framed window centered over the screen, with the condensed title over an etched rule, body text and pill buttons; the lobby variant is the translucent navy panel with glowing blue text from the character select screen.",
+      "A window that opens over the screen, with a title, text and buttons. The lobby variant is the blue panel from character select.",
     group: "controls",
     ffxiv:
       "Modal windows (Character Settings Backup, System Configuration prompts)",
@@ -197,7 +197,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "alert-dialog",
     title: "Alert Dialog",
     description:
-      "The small confirm window with no title bar: the question in plain white text, the bone-ended cross in the corner and a row of equal pill buttons such as Yes, Hold and No.",
+      "A small confirm window that asks one question over a row of equal buttons, such as Yes, Hold and No.",
     group: "controls",
     ffxiv: "Confirmation prompts (Ready Check, Yes/No notices)",
     shadcn: "alert-dialog",
@@ -211,7 +211,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "sheet",
     title: "Sheet",
     description:
-      "FFXIV has no slide-in drawer. Sheet keeps shadcn's docked, edge-anchored panel so it drops into shadcn code, and draws that panel as an ordinary bronze-framed game window: here Portraits, with its gear-set row, Edit button and preview.",
+      "A panel that opens from an edge of the screen. FFXIV has no sliding panel, so this one is drawn as a game window.",
     group: "controls",
     ffxiv: "Windows docked to a screen edge (Portraits, Gear Set List)",
     shadcn: "sheet",
@@ -226,7 +226,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "popover",
     title: "Popover",
     description:
-      "The small gold-rimmed popup a filter button opens, like the Crafting Log's Filter Conditions: no title bar, a plain grey label at the top, the controls under it and pill buttons at the bottom.",
+      "The small popup a filter button opens, with a label, a few controls and buttons at the bottom.",
     group: "controls",
     ffxiv: "Filter and settings popups (Crafting Log Filter Conditions)",
     shadcn: "popover",
@@ -240,7 +240,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "hover-card",
     title: "Hover Card",
     description:
-      "The item details that appear while you rest on an item: the action tooltip's dark rounded panel holding the icon, name, category, a rule, the description and the sell price.",
+      "The details panel that opens while you rest on an item, with its icon, name, description and sell price.",
     group: "controls",
     ffxiv: "Item and action details on hover",
     shadcn: "hover-card",
@@ -255,7 +255,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "tooltip",
     title: "Tooltip",
     description:
-      "Two in-game tooltips: the floating white label over a soft shadow that names a button, and the dark rounded action panel with an icon, a title, a rule and the effect text.",
+      "The label that names a button when you point at it. The action variant is a dark panel with an icon, a title and effect text.",
     group: "controls",
     ffxiv: "Button labels and action tooltips (Gear Set List, Limit Break)",
     shadcn: "tooltip",
@@ -270,7 +270,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "card",
     title: "Card",
     description:
-      "The recessed grey panel lists sit in, like the action entries of Actions & Traits: a softly rounded inset with an icon, a cream name and a level and cost line.",
+      "The recessed panel that holds one entry of a list, with an icon, a name and a line of details, as in Actions & Traits.",
     group: "controls",
     ffxiv: "Inset list panels (Actions & Traits entries, info boxes)",
     shadcn: "card",
@@ -285,7 +285,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "separator",
     title: "Separator",
     description:
-      "The etched two-tone rule, a dark line over a lighter one, that runs under every window title and between the panes of a window.",
+      "The two-tone line under every window title and between the panes of a window. It can be horizontal or vertical.",
     group: "controls",
     ffxiv: "Title bar rule and pane dividers",
     shadcn: "separator",
@@ -300,7 +300,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "scroll-area",
     title: "Scroll Area",
     description:
-      "Native scrolling with the in-game scrollbar: a thin, rounded grey thumb with no track, shown whenever the list overflows.",
+      "A scrolling box with the game's thin grey scrollbar. The scrollbar shows when the content overflows.",
     group: "controls",
     ffxiv: "Scrollbars in lists and dropdowns (HUD Layout, Actions & Traits)",
     shadcn: "scroll-area",
@@ -315,7 +315,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "toast",
     title: "Toast",
     description:
-      "The screen notice across the upper middle of the view: cream text with a warm glow in a dark pill with soft, rounded ends, such as the unspoiled node announcement.",
+      "The notice that appears across the upper middle of the screen, in cream text on a dark pill.",
     group: "controls",
     ffxiv: "Screen notices and system banners",
     shadcn: "sonner / toast",
@@ -329,7 +329,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "input",
     title: "Input",
     description:
-      "The flat grey text field of configuration windows that rings in gold while you type, plus the chat log's black input line.",
+      "The flat grey text field from the configuration windows. It takes a gold ring while you type. The chat variant is the black input line.",
     group: "controls",
     ffxiv: "Text fields (Term Filter Editor, search boxes, chat input)",
     shadcn: "input",
@@ -344,7 +344,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "number-field",
     title: "Number Field",
     description:
-      "The market board's level stepper: a small recessed grey box with the number set right, followed by square dark + and − buttons.",
+      "A small number box with plus and minus buttons, used for the level filter on the market board.",
     group: "controls",
     ffxiv: "Numeric steppers (market board level, Party Finder item level)",
     shadcn: "input (number field)",
@@ -359,7 +359,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "textarea",
     title: "Textarea",
     description:
-      "The Party Finder's comment box: a flat grey multi-line field with soft corners, its line count tucked into the corner and the characters left set below.",
+      "The Party Finder's comment box, a flat grey field for several lines of text.",
     group: "controls",
     ffxiv: "Comment boxes (Party Finder, Adventurer Plate, search comments)",
     shadcn: "textarea",
@@ -373,7 +373,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "slider",
     title: "Slider",
     description:
-      "The configuration slider: a black channel with a lime fill set inside it, a brushed-silver ball for a thumb and the value after the track; disabled sliders dim to olive and grey.",
+      "The slider from the configuration windows, with a silver thumb on a lime fill and the value after the track.",
     group: "controls",
     ffxiv: "Sliders (System Configuration, Group Pose camera settings)",
     shadcn: "slider",
@@ -388,7 +388,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "toggle-group",
     title: "Toggle Group",
     description:
-      "The segmented DISPLAY MODE switch from the crafting and gathering logs, joined grey segments in a bronze rim with the chosen one washed gold, plus the Party Finder's gold-framed category tiles.",
+      "Buttons joined into one switch, such as DISPLAY MODE in the crafting log. The outline variant makes gold-framed icon tiles.",
     group: "controls",
     ffxiv: "Segmented view toggles (DISPLAY MODE, Party Finder categories)",
     shadcn: "toggle-group",
@@ -403,7 +403,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "kbd",
     title: "Kbd",
     description:
-      "The pale grey key field from the Keybind window: a softly bevelled bar with the bound key set in dark type at its left.",
+      "The pale grey field that shows a bound key in the Keybind window.",
     group: "controls",
     ffxiv: "Key fields in the Keybind window",
     shadcn: "kbd",
@@ -416,8 +416,7 @@ export const registryEntries: RegistryEntry[] = [
   {
     name: "spinner",
     title: "Spinner",
-    description:
-      'The "Preparing data..." ring: a thick band whose bright head sweeps clockwise with a tail fading out behind it.',
+    description: "The turning ring the game shows while it prepares data.",
     group: "controls",
     ffxiv: "Loading ring (Character Settings Backup, lobby)",
     shadcn: "spinner",
@@ -431,7 +430,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "switch",
     title: "Switch",
     description:
-      "The gamepad/mouse mode rocker from the top of Character Configuration's icon rail: a paddle in a gold-rimmed housing that pivots like a light switch, the end that is on lit cyan and flush, the other raised as a silver key. Press the raised end to rock it over; Space and a wrapping label also toggle it.",
+      "The gamepad and mouse switch from Character Configuration. It rocks like a light switch, and the side that is on lights up cyan.",
     group: "controls",
     ffxiv: "Gamepad/mouse mode toggle (Character Configuration icon rail)",
     shadcn: "switch",
@@ -446,7 +445,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "progress",
     title: "Progress",
     description:
-      "The gathering Integrity bar: a dark pill with a white fill, its label above and the count after it; give it a tone for the bronze-framed Gauge fill instead.",
+      "A progress bar with a label above and a count after it, like the gathering Integrity bar. A tone gives it a Gauge fill.",
     group: "controls",
     ffxiv: "Integrity bar (gathering), crafting progress",
     shadcn: "progress",
@@ -460,7 +459,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "sidebar",
     title: "Sidebar",
     description:
-      "The category column inside a window: Actions & Traits' small-caps serif list behind an etched divider, the active entry in the amber selection wash, red-and-gold command icons in a three-across grid, or Character Configuration's rail of lacquer icon buttons.",
+      "The column of categories inside a window. It can be a list of names, a grid of command icons or a rail of icon buttons.",
     group: "controls",
     ffxiv: "Window category lists (Actions & Traits, Character Configuration)",
     shadcn: "sidebar",
@@ -477,7 +476,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "table",
     title: "Table",
     description:
-      "The game's list grids: dim column headings over an etched rule, outlined cream rows that take the warm selection wash on hover, and the Party Finder's alternating stripes when striped.",
+      "The game's list grid, with dim column headings and rows that light up on hover. Rows can be striped.",
     group: "controls",
     ffxiv:
       "List grids (Social party members, Party Finder listings, market board history)",
@@ -496,7 +495,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "pagination",
     title: "Pagination",
     description:
-      'The flat olive triangle arrows lists page with, outlined in dark bronze on dark windows, beside an orange glowing range or tally like the Party Finder\'s "1-10" or the Glamour Dresser\'s "6/200".',
+      "The arrows that turn the pages of a list, beside the range or count on screen. It can also show page numbers.",
     group: "controls",
     ffxiv: "Page arrows (Glamour Dresser, Party Finder)",
     shadcn: "pagination",
@@ -511,7 +510,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "accordion",
     title: "Accordion",
     description:
-      "The Duty Finder's expansion category bars: a slim bar in the list-header shade, kept dark under its white chevron, the expansion name and its level range, opening onto the duty list below.",
+      "The bars that open and close each expansion's duty list in the Duty Finder. Open one at a time or several together.",
     group: "controls",
     ffxiv: "Duty Finder expansion categories",
     shadcn: "accordion",
@@ -527,7 +526,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "menubar",
     title: "Menubar",
     description:
-      'A row of pill menus modeled on the controller Main Menu: category pills that each drop a command list, in the window\'s button face by default or as the glowing blue pills on a translucent band with variant="gamepad".',
+      "A row of pill buttons that each open a command list, like the controller's main menu. The gamepad variant glows blue.",
     group: "controls",
     ffxiv: "Main Menu category bar (controller layout)",
     shadcn: "menubar",
@@ -543,7 +542,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "badge",
     title: "Badge",
     description:
-      "The game's small markers: the white LT/ST/ET plaque by the HUD clock, the dark home World pill on portraits, the sunken count box at the end of Duty Finder rows and the gold [Loot] tags of Party Finder listings.",
+      "The game's small markers. Variants include the LT clock plate, the home World pill, the Duty Finder count and the [Loot] tag.",
     group: "controls",
     ffxiv: "Clock type plaque, World pill, count box, listing tags",
     shadcn: "badge",
@@ -560,7 +559,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "avatar",
     title: "Avatar",
     description:
-      "A character picture in a thin dark frame: the tall portrait card Doman Mahjong and adventurer plates show, or a square or round thumbnail, with a corner marker such as the new adventurer sprout.",
+      "A character picture in a thin dark frame, as a tall portrait, a square or a circle. A badge can mark its corner.",
     group: "controls",
     ffxiv: "Portraits (Doman Mahjong player cards, adventurer plates)",
     shadcn: "avatar",
@@ -574,7 +573,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "hotbar",
     title: "Hotbar",
     description:
-      "A row of twelve action slots with keybind labels and MP costs, the hotbar number between thin grey cycle chevrons in a warm brown bloom at the left and a padlock at the right, in any of the six HUD layouts from 12x1 to 1x12; and the gamepad cross hotbar, two halves of diamond clusters under L2 and R2 with the lock on the divider and the set number below.",
+      "Twelve action slots with keybinds, MP costs and recast timers, in six layouts from 12x1 to 1x12. Includes the gamepad cross hotbar.",
     group: "hud",
     ffxiv: "Hotbar",
     shadcn: null,
@@ -594,7 +593,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "party-list",
     title: "Party List",
     description:
-      "The PARTY list beside the HUD: a bronze-framed job icon in its role color, a boxed party number, level and glowing cyan name, and thin white HP and MP bars edged in blue with their values beneath.",
+      "The party list beside the HUD, with each member's job, level, name, HP, MP and status effects.",
     group: "hud",
     ffxiv: "Party List",
     shadcn: null,
@@ -611,7 +610,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "target-bar",
     title: "Target Bar",
     description:
-      "Target info: the enemy's level or remaining HP percentage, boxed battle marker and name in glowing pink over a thin red-edged HP bar, with cyan chevrons leading to the target's own target and a shorter bar for the focus target.",
+      "The bar for your target, with its level or HP, name and marker. It can also show the target's own target and a focus target.",
     group: "hud",
     ffxiv: "Target Info / Focus Target",
     shadcn: null,
@@ -627,7 +626,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "cast-bar",
     title: "Cast Bar",
     description:
-      "The enemy cast bar: a thin white fill in a dark brown track with a glowing red-orange edge, the action name in white over its right end and a ring that pulses while the cast can be interrupted, plus the INTERRUPTED! flytext and a bronze-framed player cast bar with the seconds left.",
+      "The bar that fills while an enemy or the player casts. The enemy bar can show that a cast can be, or was, interrupted.",
     group: "hud",
     ffxiv: "Cast Bar / enemy cast bar",
     shadcn: null,
@@ -641,7 +640,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "parameter-bars",
     title: "Parameter Bars",
     description:
-      "The player's HP and MP gauges side by side in thin gold-trimmed frames, green and pink, with their labels and values set large beneath and the long gold-on-teal EXP bar under both ending in the rested moon. Gatherers swap MP for blue GP and crafters for purple CP.",
+      "The player's HP and MP bars with their values. MP can be GP for gatherers or CP for crafters, and the EXP bar sits below.",
     group: "hud",
     ffxiv: "Parameter Bar (HP/MP/GP/CP and EXP)",
     shadcn: null,
@@ -658,7 +657,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "status-effects",
     title: "Status Effects",
     description:
-      "Buff and debuff icons on shield-shaped tiles, buffs peaked at the top and debuffs pointed at the bottom on red, each with its time left beneath, a stack count and a pale blue bar above the ones Esuna can remove.",
+      "Buff and debuff icons with their time left and stacks. A blue bar marks the ones Esuna can remove.",
     group: "hud",
     ffxiv: "Status effects (buffs and debuffs)",
     shadcn: null,
@@ -673,7 +672,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "limit-break",
     title: "Limit Break",
     description:
-      "The Limit Gauge: LIMIT BREAK in white wide capitals with an orange glow over one bar (solo or a light party) or three (a full party), bronze-gold parallelograms whose inset tracks fill blue while charging and pale yellow when full.",
+      "The Limit Gauge, with one to three bars that fill blue while they charge and turn pale yellow when full.",
     group: "hud",
     ffxiv: "Limit Gauge",
     shadcn: null,
@@ -688,7 +687,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "enemy-list",
     title: "Enemy List",
     description:
-      "The Enemy List: each engaged enemy on one compact row, with a gem colored by your enmity rank (a square while you hold top enmity), its boxed letter and name, a white HP bar and, while it casts, a grey cast bar with the action's name on a dark plate that covers the end of a long name. Your current target sits on a tan plate.",
+      "The list of enemies you are fighting. Each row shows your enmity rank, the enemy's HP and what it is casting.",
     group: "hud",
     ffxiv: "Enemy List (enmity list)",
     shadcn: null,
@@ -703,7 +702,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "main-menu",
     title: "Main Menu",
     description:
-      "The row of round red-enamel buttons in gold bezels at the bottom right of the HUD, each with a raised gold emblem, that opens the Character, Duty, Logs, Travel, Party, Social and System menus.",
+      "The row of round red and gold buttons at the bottom right of the HUD. Each one opens a menu.",
     group: "hud",
     ffxiv: "Main Menu",
     shadcn: null,
@@ -720,7 +719,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "chat-log",
     title: "Chat Log",
     description:
-      "The log window: lines of chat in each channel's color over a faint dark backdrop with a thin scrollbar on the left, the input field with its round chat mode button, and the metal General / Battle / Event tab strip with a glowing dot on the open tab.",
+      "The chat window, with a color for each channel, an input line with a chat mode menu, and tabs for each log.",
     group: "hud",
     ffxiv: "Log Window (chat log)",
     shadcn: null,
@@ -738,7 +737,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "minimap",
     title: "Minimap",
     description:
-      "The round parchment map in a brass bezel with gold studs, a red N and silver S, E and W, quest pins and the player's arrow, flanked by the weather orb, square zoom buttons and a round settings button, with the X / Y position underneath.",
+      "The round map in a brass frame, with quest pins, weather, zoom buttons and your position. The full area map is included.",
     group: "hud",
     ffxiv: "Minimap",
     shadcn: null,
@@ -755,7 +754,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "server-info",
     title: "Server Info",
     description:
-      "The readout above the minimap: the home world after its dome icon, unread mail, the connection fan, and the clocks, a white ET, LT or ST plate followed by the time. Text and icons are white with an amber glow.",
+      "The line above the minimap, with the home World, mail, connection status and a local, server or Eorzea clock.",
     group: "hud",
     ffxiv: "Server Info bar (world, mail, clock)",
     shadcn: null,
@@ -773,7 +772,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "currency",
     title: "Currency",
     description:
-      "The Currency window's body, with square category icons (the open one in a gold frame), rounded grey ❖ group bars, ruled subgroups with a reset countdown and grey Total labels over cream amounts, plus the HUD's gil count beside its gold coin.",
+      "The Currency window, with category tabs, group bars, totals and a reset countdown. The HUD's gil count is a separate part.",
     group: "hud",
     ffxiv: "Currency window and gil display",
     shadcn: null,
@@ -788,7 +787,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "duty-list",
     title: "Duty List",
     description:
-      "The quest tracker under the minimap: right-aligned quest names, white or gold, with their quest markers, and pale blue objectives with a blue glow and a ▶ marker that dim and take a check once done.",
+      "The quest tracker under the minimap, with quest names, markers and objectives. A finished objective dims and takes a check.",
     group: "hud",
     ffxiv: "Duty List (quest tracker)",
     shadcn: null,
@@ -806,7 +805,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "exp-bar",
     title: "EXP Bar",
     description:
-      "The long, thin EXP line under the HP and MP bars, gold for the EXP earned and teal for the rest with a gold tip at each end, the job, level and EXP count in white with a warm glow beneath it, and a crescent moon at the end while resting. At the level cap it stays teal and reads EXP -/-.",
+      "The thin EXP line under the HP and MP bars, with the job, level and EXP count. It can show the rested moon and the level cap.",
     group: "hud",
     ffxiv: "EXP bar (Parameter Bar)",
     shadcn: null,
@@ -824,7 +823,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "banners",
     title: "Banners",
     description:
-      "The large text that flashes up mid-screen: a zone or duty title card in gold metallic small caps over a gold rule, or a quest milestone such as QUEST ACCEPTED in wide striped cyan-and-pink capitals with a blue glow, a globe-and-arrow emblem and a dashed rule.",
+      "The large text that appears mid-screen for a zone, a duty or a quest. It comes as a gold title card or a QUEST ACCEPTED banner.",
     group: "hud",
     ffxiv:
       "Location and quest banners (QUEST ACCEPTED, QUEST COMPLETE, duty title cards)",
@@ -841,7 +840,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "flytext",
     title: "Flytext",
     description:
-      "The combat text that floats over targets: white old-style serif numbers with an orange, red or green glow and a slanted ! for criticals, MP and EXP in wide capitals, Dodge and Miss in grey small caps, and icon-led lines for items and statuses, the buff and debuff icons cut as shields.",
+      "The numbers and words that float over a target in combat. Each kind has its own look, from damage and healing to EXP and misses.",
     group: "hud",
     ffxiv: "Flying text (damage, healing, EXP, status)",
     shadcn: null,
@@ -857,7 +856,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "nameplates",
     title: "Nameplates",
     description:
-      "The names that float over characters: an enemy's icon, small wide Lv and name in pale yellow, turning pink with a dark red edge, a boxed target letter and a thin pink HP bar once engaged; players in pale blue, with the green sprout for new adventurers.",
+      "The names that float over characters, with an icon, a level and a name. An enemy's turns pink and gains an HP bar once engaged.",
     group: "hud",
     ffxiv: "Nameplates",
     shadcn: null,
@@ -874,7 +873,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "item-tooltip",
     title: "Item Tooltip",
     description:
-      "The dark rounded card the game opens over an item: icon with dye bars, name, warm-grey stat labels over large values, the dark ITEM LEVEL band (a tan strip on the light themes), green class and level lines, Bonuses, Materia sockets and the sell lines; plus the two-pane Item Comparison window with its glowing white chevron and Ctrl Key hint.",
+      "The card the game opens over an item, with its stats, item level, materia and price. Item Comparison shows two side by side.",
     group: "hud",
     ffxiv: "Item tooltip / Item Comparison",
     shadcn: null,
@@ -890,7 +889,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "inventory",
     title: "Inventory",
     description:
-      "The Inventory and Armoury Chest windows: small hexagonal bag tabs or a column of gold gear categories with orange counts, over a grid of rounded slots whose chosen slot glows pale gold. The arrow keys move a whole row up or down, Shift extends a selection, and an empty panel says what it holds.",
+      "The Inventory and Armoury Chest windows, with bag tabs, gear categories and a grid of slots you can select by mouse or keyboard.",
     group: "hud",
     ffxiv: "Inventory / Armoury Chest",
     shadcn: null,
@@ -906,7 +905,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "character-window",
     title: "Character Window",
     description:
-      "The Character window: the character's name in gold small caps, four angled tabs with Attributes open, current-over-maximum parameters and the stat list on the left, and on the right the gear set bar, LEVEL with the class name in large gold serif, condition-barred gear slots around the model, ending in the soul crystal slot, and the cyan item level; plus the Gear Set List rows with the gold equipped marker. In the demo, Classes/Jobs lists every class and job by role, Blue Mage under Limited Jobs, under a DoW/DoM and DotL/DotH bar, with the gear pane staying beside it, + saves the worn gear as a new set, and Enter or a double-click equips the chosen set.",
+      "The Character window, with attribute tabs, gear slots and item level. It also includes the Gear Set List.",
     group: "hud",
     ffxiv: "Character window / Gear Set List / Portraits",
     shadcn: null,
@@ -923,7 +922,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "duty-finder",
     title: "Duty Finder",
     description:
-      "The Duty Finder: a dark profile band with LEVEL, teal item level and the job in gold serif, a gold-lit Regular/High-end Duty bar, category icons, the checkbox duty list under grey ❖ group bands, and the parchment detail card under its emblem in a silver crescent ring, with its rewards. In the demo the card belongs to Duty Roulette, a sixth tick or Join with nothing ticked says why until a change makes it untrue, and the categories no reference shows say so.",
+      "The Duty Finder window, with a duty list you can tick, category filters and a detail card for the current duty.",
     group: "hud",
     ffxiv: "Duty Finder",
     shadcn: null,
@@ -938,7 +937,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "market-board",
     title: "Market Board",
     description:
-      "The market board windows: Item Search with its gold-glowing SEARCH box and metal category tiles in rounded cards, Search Results with grey column captions over an etched rule, bold gil prices, the yellow quantity arrow and an orange hit count, and History with its centred Recent Transactions table.",
+      "The market board windows. Item Search has category tiles, Search Results lists prices, and History lists recent sales.",
     group: "hud",
     ffxiv: "Market board (Item Search, Search Results, History)",
     shadcn: null,
@@ -957,7 +956,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "talk-window",
     title: "Talk Window",
     description:
-      "NPC conversation: the gold-rimmed option list with no title bar, a white prompt and cream options. The spoken dialogue box (dark translucent panel with the speaker's name on a tab over its top edge) is built from memory of the game and stays out of the demo until a reference exists.",
+      "The option list an NPC opens, with a prompt and choices. A spoken dialogue box with a speaker name is included.",
     group: "hud",
     ffxiv: "Talk window / option list (Select an option.)",
     shadcn: null,
@@ -971,7 +970,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "crafting",
     title: "Crafting Log",
     description:
-      "The Crafting Log: crafter tabs, the efficiency notes, Recipe Search and History, the recipe list under a grey craft band, and the chosen recipe with its crystals and NQ/HQ material picks, every item drawn on the same dark plate; plus the Recipe Tree, the Raw Materials List and the Filter Conditions popup, with the tree and list on the game's dark see-through surface. The demo recreates the reference: the log with its recipe menu open (right-click the recipe to reopen it), the Recipe Tree below and the Raw Materials List at the right. The search, its history and the All filter find or hide the recipe, Synthesize puts the log away as the game does, clicking a window brings it to the front, and the menu reopens the windows you close. On a narrower stage the scene is shown whole at a reduced scale while it stays readable. The tree's rows below the fold (Abalathian Mistletoe and the Titanium Rivets branch) are what the Raw Materials List totals leave over; the stat labels hidden under the menu are left empty, and the Filter Conditions popup is built from its own reference but kept out of the demo.",
+      "The Crafting Log window, with recipe search, a recipe list and material picks. The Recipe Tree, Raw Materials List and Filter Conditions popup are separate parts.",
     group: "hud",
     ffxiv:
       "Crafting Log / Recipe Tree / Raw Materials List / Filter Conditions",
@@ -987,7 +986,7 @@ export const registryEntries: RegistryEntry[] = [
     name: "title-screen",
     title: "Title Screen",
     description:
-      "The character select (lobby) screen: a blue starfield with the cyan-glowing title, World and New Character lobby buttons beside the settings gears, the World and data center in wide capitals over a glowing rule, characters in tall glowing type with the current one framed, the slot count, and the white glove cursor. The demo opens the subcommand menu as the reference does, with the cursor on Import Character Settings; World lists the data center's Worlds.",
+      "The character select screen, with World and New Character buttons, a character list and the glove cursor.",
     group: "hud",
     ffxiv: "Character select (lobby)",
     shadcn: null,

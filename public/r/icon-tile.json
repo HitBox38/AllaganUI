@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icon-tile",
   "title": "Icon Tile",
-  "description": "A glossy gradient square that stands in for game icon art, keyed by element or role. Use it with any SVG icon, or pass real icons to Action Slot and Avatar.",
+  "description": "A glossy square that stands in for the game's icon art. Give it any SVG icon and the color of an element or a role.",
   "dependencies": [
     "cn"
   ],

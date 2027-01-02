@@ -8,6 +8,8 @@ import {
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
+
 /*
  * default: the segmented switch from the crafting and gathering logs (DISPLAY
  * MODE) and the Party Finder's view toggle, joined segments in a bronze rim with
@@ -88,16 +90,6 @@ const toggleGroupItemVariants = cva(
     defaultVariants: { variant: "default", size: "default" },
   }
 )
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 type ToggleGroupContextValue = VariantProps<typeof toggleGroupItemVariants>
 

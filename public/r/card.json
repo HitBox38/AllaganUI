@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "card",
   "title": "Card",
-  "description": "The recessed grey panel lists sit in, like the action entries of Actions & Traits: a softly rounded inset with an icon, a cream name and a level and cost line.",
+  "description": "The recessed panel that holds one entry of a list, with an icon, a name and a line of details, as in Actions & Traits.",
   "dependencies": [
     "cn"
   ],

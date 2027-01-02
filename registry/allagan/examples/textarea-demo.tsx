@@ -1,13 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { Check, Plus, RefreshCcw, Shield, Sprout, Sword } from "lucide-react"
+import { Check, Plus, RefreshCcw, Shield, Sword } from "lucide-react"
 import { cn } from "cn"
 
 import { StageNote, useStageNote } from "@/registry/allagan/examples/stage-note"
 import { Button } from "@/registry/allagan/ui/button"
 import { Checkbox } from "@/registry/allagan/ui/checkbox"
 import { IconTile } from "@/registry/allagan/ui/icon-tile"
+import { NameplateIcon } from "@/registry/allagan/ui/nameplates"
 import { Input } from "@/registry/allagan/ui/input"
 import {
   NumberField,
@@ -91,7 +92,9 @@ const CHOSEN_STOPS = [
 ].join(" ")
 const CHOSEN_FACE =
   "bg-[linear-gradient(to_bottom,var(--chosen-top),var(--chosen-high)_18%,var(--chosen-body)_30%,var(--chosen-body)_82%,color-mix(in_oklab,var(--chosen-body),var(--xiv-gold)_60%)_94%)]"
-const CHOSEN_RIM = "color-mix(in oklab, var(--xiv-gold), black 28%)"
+/* A soft gold in every theme: the pale themes' gold is a dark brown, lifted here so the rim stays gold. */
+const CHOSEN_RIM =
+  "oklch(from var(--xiv-gold) calc(l * 0.72 + clamp(0, (0.6 - l) * 1000, 1) * max(0, 0.62 - l * 0.72)) c h)"
 /*
  * Gold lettering on the chosen party type: where the theme's gold is a light
  * one, lifted to L 0.85 (Dark #e7ca8b; the reference peaks at #dec286). The
@@ -719,7 +722,7 @@ function RecruitmentCriteria({
                   index > 0 && "rounded-l-none",
                   index < KINDS.length - 1 && "rounded-r-none",
                   item === KIND &&
-                    `${CHOSEN_STOPS} ${CHOSEN_FACE} ${CHOSEN_GOLD} shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-gold)_40%,black),inset_0_2px_0_rgb(255_255_255/12%)] hover:brightness-110 aria-pressed:brightness-100`
+                    `${CHOSEN_STOPS} ${CHOSEN_FACE} ${CHOSEN_GOLD} shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-gold)_40%,rgb(0_0_0/50%)),inset_0_2px_0_rgb(255_255_255/12%)] hover:brightness-110 aria-pressed:brightness-100`
                 )}
               >
                 {item}
@@ -784,11 +787,7 @@ function RecruitmentCriteria({
           </RadioGroup>
           <SectionLabel className="mt-[3px]">Play Style</SectionLabel>
           <Toggle className="mt-px h-5 pl-5">
-            {/* The game's lime sprout, deepened on the pale themes through the theme's positive green. */}
-            <Sprout
-              aria-hidden="true"
-              className="size-3.5 text-[color-mix(in_oklab,var(--xiv-positive),#6fc23c_25%)]"
-            />
+            <NameplateIcon icon="sprout" aria-label="" className="size-3.5" />
             Beginners/first-timers welcome
           </Toggle>
           <SectionLabel className="mt-1.5">
@@ -1075,7 +1074,7 @@ function RecruitmentCriteria({
                  */
                 className={cn(
                   "h-[1.9375rem] min-h-0 w-[1.875rem] min-w-0 rounded-[4px] bg-[linear-gradient(to_bottom,var(--xiv-button-top),var(--xiv-button-bottom))] p-0 text-[0.9375rem] font-bold text-xiv-button-text-dim shadow-[inset_0_0_0_1px_rgb(255_255_255/8%),0_0_0_1px_var(--xiv-button-edge)] hover:brightness-110 [&>[data-slot=toggle-group-item-mark]]:hidden",
-                  "data-pressed:text-[color-mix(in_oklab,var(--xiv-button-text),var(--xiv-gold)_15%)] data-pressed:shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--xiv-gold),black_14%),inset_0_0_0_2.5px_color-mix(in_oklab,var(--xiv-gold),black_38%),inset_0_-3.5px_0_rgb(0_0_0/40%),inset_0_3.5px_0_rgb(255_255_255/12%),0_0_0_1px_var(--xiv-button-edge)]",
+                  "data-pressed:text-[#f4ead2] data-pressed:shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--xiv-gold),black_14%),inset_0_0_0_2.5px_color-mix(in_oklab,var(--xiv-gold),black_38%),inset_0_-3.5px_0_rgb(0_0_0/40%),inset_0_3.5px_0_rgb(255_255_255/12%),0_0_0_1px_var(--xiv-button-edge)] data-pressed:[text-shadow:0_1px_1px_rgb(0_0_0/80%)]",
                   CHOSEN_STOPS,
                   /*
                    * Cream letters allow a lighter body than gold does (L 0.50; the
