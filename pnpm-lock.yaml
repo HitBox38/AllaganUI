@@ -238,8 +238,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/pathway-gothic-one':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@playwright/test':
         specifier: 1.66.1
         version: 1.66.1
@@ -467,8 +467,8 @@ packages:
   '@fontsource/michroma@5.3.1':
     resolution: {integrity: sha512-02TsooD/EBlsHUoYR2XUrr3oyAivHKzzOtf9oF1p6qAtjY6PbwlMzNZ1FysB6GO8Ze7DKu7UK4zrm+DUuLt3KQ==}
 
-  '@fontsource/pathway-gothic-one@5.3.1':
-    resolution: {integrity: sha512-j8GAJxU5vIkAv9/nkKkIJ3oFipgB4KkBUNT1MsNGJa/Ibcwnk1whYNFF4EuHmiGg4GsXL9NE7mMVtQdWS0We1A==}
+  '@fontsource/pathway-gothic-one@6.0.0':
+    resolution: {integrity: sha512-k2VVOX5Yy5AygkN5yGvWUgAv8i6GbW1hS4eQjpCSinSM2DbuvLyLSjB7oeZle+JhSaBCzOaNrkmDEKcm1UfYrQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2895,7 +2895,7 @@ snapshots:
 
   '@fontsource/michroma@5.3.1': {}
 
-  '@fontsource/pathway-gothic-one@5.3.1': {}
+  '@fontsource/pathway-gothic-one@6.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true
