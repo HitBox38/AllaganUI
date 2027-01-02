@@ -4,8 +4,20 @@ import * as React from "react"
 
 type CopyResult = "copied" | "failed" | null
 
-/* Copies `text` and reports how it went for a moment. A changed text starts clean. */
-function useCopy(text: string, onCopied?: () => void) {
+/*
+ * Copies `text` and reports how it went for a moment. A changed text starts clean. When the browser
+ * refuses, the text in `source` is selected, ready to copy by hand.
+ */
+function useCopy(
+  text: string,
+  {
+    onCopied,
+    source,
+  }: {
+    onCopied?: () => void
+    source?: React.RefObject<HTMLElement | null>
+  } = {}
+) {
   const [state, setState] = React.useState<{
     text: string
     result: CopyResult
@@ -19,6 +31,8 @@ function useCopy(text: string, onCopied?: () => void) {
       await navigator.clipboard.writeText(text)
     } catch {
       result = "failed"
+      if (source?.current)
+        window.getSelection()?.selectAllChildren(source.current)
     }
     setState({ text, result })
     if (result === "copied") onCopied?.()

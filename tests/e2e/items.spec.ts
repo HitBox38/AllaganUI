@@ -66,3 +66,57 @@ test("copies the install command", async ({ page, context }) => {
     "npx shadcn@latest add @allagan/theme-allagan @allagan/checkbox"
   )
 })
+
+test("selects the text when the browser refuses to copy it", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("refused"))
+  })
+  await visit(page, "/components/checkbox")
+  const selected = () => page.evaluate(() => getSelection()?.toString())
+
+  const installation = page.getByRole("region", { name: "Installation" })
+  await installation.getByRole("button", { name: "Copy" }).click()
+  await expect(installation.getByRole("status")).toHaveText(/^Copy failed\./)
+  expect(await selected()).toBe(
+    "npx shadcn@latest add @allagan/theme-allagan @allagan/checkbox"
+  )
+
+  const playground = page.locator("[data-playground]")
+  await hydrated(playground)
+  await playground.getByRole("button", { name: "Copy" }).click()
+  await expect(playground.getByRole("status")).toHaveText(/^Copy failed\./)
+  expect(await selected()).toBe(
+    await playground.getByRole("region", { name: "Code" }).innerText()
+  )
+})
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test("the component list and the playground are big enough to tap", async ({
+    page,
+  }) => {
+    const height = async (target: Locator) =>
+      (await target.boundingBox())!.height
+    await visit(page, "/components/checkbox")
+    const playground = page.locator("[data-playground]")
+    await hydrated(playground)
+    for (const target of [
+      playground.getByRole("combobox").first(),
+      playground.getByRole("button", { name: "Reset" }),
+      playground.getByRole("button", { name: "Copy" }),
+    ])
+      expect(await height(target)).toBeGreaterThanOrEqual(36)
+
+    await page.getByRole("button", { name: "Component list" }).click()
+    const list = page.getByRole("dialog", { name: "Components" })
+    await expect(list).toBeVisible()
+    for (const target of [
+      list.getByRole("searchbox", { name: "Filter components" }),
+      list.getByRole("link", { name: "Gauge" }),
+    ])
+      expect(await height(target)).toBeGreaterThanOrEqual(44)
+  })
+})

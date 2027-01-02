@@ -7,10 +7,11 @@ import {
   Mulish,
   Pathway_Gothic_One,
 } from "next/font/google"
+import { ThemeProvider } from "next-themes"
 import { cn } from "cn"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
+import { themeScript } from "@/app/_components/theme-script"
 
 const mulish = Mulish({ subsets: ["latin"], variable: "--font-mulish" })
 const pathwayGothic = Pathway_Gothic_One({
@@ -35,12 +36,16 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: "https://allagan-ui.vercel.app",
   title: {
     default: "AllaganUI",
     template: "%s · AllaganUI",
   },
   description:
     "A shadcn registry that recreates the Final Fantasy XIV interface on UI SDK.",
+  /* Each page's own title and description fill these in; opengraph-image.png is the picture. */
+  openGraph: { type: "website", siteName: "AllaganUI" },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -59,8 +64,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         geistMono.variable
       )}
     >
-      <body>
-        <ThemeProvider defaultTheme="dark" enableSystem={false}>
+      {/* The script sets data-xiv-theme before React compares the two. */}
+      <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
           {children}
         </ThemeProvider>
       </body>

@@ -10,7 +10,6 @@ export type SceneLoadStatus = "loading" | "ready" | "fallback" | "restoring"
 export type SceneLoadState = {
   status: SceneLoadStatus
   progress: number
-  stage: string
 }
 
 export type AetheryteSceneProps = {
@@ -59,7 +58,7 @@ export function AetheryteScene({
 
     function report(next: SceneLoadState) {
       if (closed) return
-      const key = `${next.status}:${Math.round(next.progress * 100)}:${next.stage}`
+      const key = `${next.status}:${Math.round(next.progress * 100)}`
       if (key === lastReportKey) return
       lastReportKey = key
       onLoadStateRef.current?.(next)
@@ -105,7 +104,6 @@ export function AetheryteScene({
       report({
         status: "restoring",
         progress: 0.25,
-        stage: "Restoring 3D scene…",
       })
     }
     function onContextRestored() {
@@ -141,7 +139,7 @@ export function AetheryteScene({
     }
     function fail(error: unknown) {
       if (closed || context?.isContextLost()) return
-      report({ status: "fallback", progress: 1, stage: "Ready" })
+      report({ status: "fallback", progress: 1 })
       cleanup()
       console.error("Aetheryte scene unavailable", error)
     }
@@ -164,7 +162,7 @@ export function AetheryteScene({
                 context.getExtension("EXT_color_buffer_half_float")
               )
             ) {
-              report({ status: "fallback", progress: 1, stage: "Ready" })
+              report({ status: "fallback", progress: 1 })
               cleanup()
               return
             }
@@ -188,7 +186,6 @@ export function AetheryteScene({
               report({
                 status: "loading",
                 progress: step.value.progress,
-                stage: step.value.stage,
               })
               wake()
               return
@@ -204,7 +201,6 @@ export function AetheryteScene({
             report({
               status: "loading",
               progress: 0.94,
-              stage: "Compiling shaders…",
             })
             next.compile().then(
               () => {
@@ -241,7 +237,7 @@ export function AetheryteScene({
           reveal = requestAnimationFrame(() => {
             canvas.style.opacity = "1"
             reveal = 0
-            report({ status: "ready", progress: 1, stage: "Attuned" })
+            report({ status: "ready", progress: 1 })
           })
         }
         if (active || !motion.matches) {
@@ -287,7 +283,6 @@ export function AetheryteScene({
       report({
         status: "loading",
         progress: 0.06,
-        stage: "Initializing WebGL2…",
       })
       wake()
     } catch (error) {

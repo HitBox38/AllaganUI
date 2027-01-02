@@ -16,15 +16,6 @@ const knownIssues: Partial<Record<Route, (Finding & { reason: string })[]>> = {
         "The window demo's System button shows XIV, which its name leaves out, so voice control can't press it by what it shows.",
     },
   ],
-  "/components/dialog": [
-    {
-      rule: "scrollable-region-focusable",
-      target: "pre",
-      count: 1,
-      reason:
-        "The playground's code block scrolls sideways but can't be focused, so the keyboard can't read long lines.",
-    },
-  ],
 }
 
 export { knownIssues, type Finding, type Route }

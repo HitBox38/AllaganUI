@@ -1,23 +1,11 @@
-import { MobileNav, SiteNav, type NavItem } from "@/app/_components/site-nav"
-import { registryEntries } from "@/app/_registry/entries"
+import { catalog } from "@/app/_components/catalog"
+import { MobileNav, SiteNav } from "@/app/_components/site-nav"
 import {
   Window,
   WindowContent,
   WindowHeader,
   WindowTitle,
 } from "@/registry/allagan/ui/window"
-
-/* Only what the list shows and searches goes to the client. */
-const NAV_ITEMS: NavItem[] = registryEntries.map(
-  ({ name, title, group, ffxiv, shadcn, description }) => ({
-    name,
-    title,
-    group,
-    ffxiv,
-    shadcn,
-    description,
-  })
-)
 
 /* A component's page beside the list of all of them. The list keeps its place and filter between pages. */
 function DocsShell({ children }: { children: React.ReactNode }) {
@@ -29,7 +17,7 @@ function DocsShell({ children }: { children: React.ReactNode }) {
             <WindowTitle>Components</WindowTitle>
           </WindowHeader>
           <WindowContent className="flex min-h-0 flex-col gap-2 px-1.5 pb-1.5">
-            <SiteNav items={NAV_ITEMS} />
+            <SiteNav items={catalog} />
           </WindowContent>
         </Window>
       </aside>
@@ -38,7 +26,7 @@ function DocsShell({ children }: { children: React.ReactNode }) {
         tabIndex={-1}
         className="flex min-w-0 flex-1 flex-col gap-8 outline-none"
       >
-        <MobileNav items={NAV_ITEMS} />
+        <MobileNav items={catalog} />
         {children}
       </main>
     </div>

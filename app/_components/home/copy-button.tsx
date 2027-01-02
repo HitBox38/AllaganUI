@@ -11,13 +11,16 @@ function CopyButton({
   text,
   label,
   onCopied,
+  source,
   ...props
 }: Omit<React.ComponentProps<typeof Button>, "onClick" | "children"> & {
   text: string
   label: string
   onCopied?: () => void
+  /* The element that shows the text. It is selected when copying fails. */
+  source?: React.RefObject<HTMLElement | null>
 }) {
-  const [result, copy] = useCopy(text, onCopied)
+  const [result, copy] = useCopy(text, { onCopied, source })
   return (
     <>
       <Button onClick={() => void copy()} {...props}>
@@ -29,14 +32,18 @@ function CopyButton({
         {result === "copied"
           ? "Copied"
           : result === "failed"
-            ? "Select and copy"
+            ? source
+              ? "Copy by hand"
+              : "Select and copy"
             : label}
       </Button>
       <span role="status" className="sr-only">
         {result === "copied"
           ? "Copied to clipboard"
           : result === "failed"
-            ? "Copying failed. Select the text and copy it by hand."
+            ? source
+              ? "Copy failed. The text is selected, so you can copy it by hand."
+              : "Copying failed. Select the text and copy it by hand."
             : ""}
       </span>
     </>

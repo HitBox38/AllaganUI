@@ -3,6 +3,8 @@
 import * as React from "react"
 import { useTheme } from "next-themes"
 
+import { STORAGE_KEY } from "@/app/_components/theme-script"
+
 const THEMES = [
   { value: "dark", label: "Dark", mode: "dark" },
   { value: "light", label: "Light", mode: "light" },
@@ -15,8 +17,6 @@ const THEMES = [
 ] as const
 
 type XivTheme = (typeof THEMES)[number]["value"]
-
-const STORAGE_KEY = "allagan-xiv-theme"
 
 function applyXivTheme(value: XivTheme) {
   if (value === "dark" || value === "light")
@@ -41,6 +41,7 @@ function chooseXivTheme(next: XivTheme, setTheme: (mode: string) => void) {
   const theme = THEMES.find((t) => t.value === next)
   if (!theme) return
   localStorage.setItem(STORAGE_KEY, next)
+  applyXivTheme(next)
   setTheme(theme.mode)
   listeners.forEach((listener) => listener())
 }
@@ -54,13 +55,9 @@ function useXivTheme() {
     () => "dark" as XivTheme
   )
 
-  React.useEffect(() => {
-    applyXivTheme(value)
-  }, [value])
-
   const choose = (next: XivTheme) => chooseXivTheme(next, setTheme)
 
   return [value, choose] as const
 }
 
-export { THEMES, chooseXivTheme, useXivTheme, type XivTheme }
+export { THEMES, useXivTheme, type XivTheme }

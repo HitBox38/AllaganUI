@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { cn } from "cn"
 
+import { catalog } from "@/app/_components/catalog"
 import { Gallery } from "@/app/_components/gallery/gallery"
 import { PageTransition } from "@/app/_components/page-transition"
 import { siteHeading, siteLink } from "@/app/_components/site-link"
@@ -10,7 +11,7 @@ import { buttonVariants } from "@/registry/allagan/ui/button"
 
 export const metadata: Metadata = {
   title: "Components",
-  description: `All ${registryEntries.length} AllaganUI components, live and searchable: the window frame, shadcn controls and the Final Fantasy XIV HUD.`,
+  description: `All ${registryEntries.length} AllaganUI components, with search. They cover the window frame, shadcn controls and the Final Fantasy XIV HUD.`,
 }
 
 export default function Components() {
@@ -27,23 +28,12 @@ export default function Components() {
             All {registryEntries.length} components
           </h1>
           <p className="max-w-[40rem] text-[1.125rem] leading-7 text-pretty">
-            Each one is live below, in the theme you picked. Open it for a
-            playground and its install command, or tick a few and copy a single
-            command for all of them.
+            Each one is shown in the theme you picked. Open one for its
+            playground and install command, or tick several to get one command
+            for all of them.
           </p>
         </div>
-        <Gallery
-          items={registryEntries.map(
-            ({ name, title, group, ffxiv, shadcn, description }) => ({
-              name,
-              title,
-              group,
-              ffxiv,
-              shadcn,
-              description,
-            })
-          )}
-        />
+        <Gallery items={catalog} />
         <section
           aria-labelledby="start-title"
           className="mx-(--site-edge) mt-24 grid items-center gap-x-10 gap-y-6 rounded-lg bg-(--site-raise) p-6 sm:p-10 lg:mt-32 lg:grid-cols-[minmax(0,1fr)_auto]"

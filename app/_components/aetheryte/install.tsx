@@ -3,18 +3,15 @@ import { cn } from "cn"
 
 import { InstallFinder } from "@/app/_components/aetheryte/install-finder"
 import { CodeCard } from "@/app/_components/home/code-card"
-import { DiamondRule, Eyebrow } from "@/app/_components/home/ornament"
-import { registryEntries } from "@/app/_registry/entries"
+import { DiamondRule } from "@/app/_components/home/ornament"
+import { catalog } from "@/app/_components/catalog"
+import { INIT_COMMAND, REGISTRY } from "@/app/_components/registry-setup"
 import { siteHeading } from "@/app/_components/site-link"
-
-const REGISTRY = `"registries": {
-  "@allagan": "https://allagan-ui.vercel.app/r/{name}.json"
-}`
 
 const STEPS = [
   {
-    title: "Start from shadcn’s UI SDK base",
-    code: "npx shadcn@latest init --base ui-sdk",
+    title: "Start from shadcn's UI SDK base",
+    code: INIT_COMMAND,
     label: "Copy the init command",
   },
   {
@@ -52,7 +49,6 @@ function Install() {
       <DiamondRule className="mb-12 lg:mb-16" />
       <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
-          <Eyebrow className="mb-3">Installation</Eyebrow>
           <h2
             id="install-title"
             className={cn(
@@ -85,18 +81,7 @@ function Install() {
             </li>
           </ol>
         </div>
-        <InstallFinder
-          items={registryEntries.map(
-            ({ name, title, description, group, shadcn, ffxiv }) => ({
-              name,
-              title,
-              description,
-              group,
-              shadcn,
-              ffxiv,
-            })
-          )}
-        />
+        <InstallFinder items={catalog} />
       </div>
     </section>
   )

@@ -3,8 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
-/* A stand-in for the game world: the HUD and windows float over a dusk scene. */
-/* The scene is dark in every theme, so a demo note set on it uses --stage-note (7.3:1 on the stage), not a theme colour. */
+/* The ground a demo is shown on. It is dark in every theme, so a demo note set on it uses --stage-note, not a theme colour. */
 /*
  * The stage pans at narrow widths, and a browser only scrolls a focused
  * control when it is entirely hidden. So keyboard focus (`:focus-visible`,
@@ -88,8 +87,8 @@ function Stage({
       }}
       className={cn(
         "relative isolate flex items-center-safe justify-center-safe overflow-auto rounded-xl p-3 outline-none [--stage-note:#c4c4c4] sm:p-8 [&_*]:scroll-m-2",
-        "bg-[radial-gradient(ellipse_at_20%_10%,rgb(120_150_110/55%),transparent_55%),radial-gradient(ellipse_at_85%_30%,rgb(70_95_140/60%),transparent_60%),radial-gradient(ellipse_at_50%_110%,rgb(60_45_30/90%),transparent_70%),linear-gradient(to_bottom,#26313a,#141a1f)]",
-        "shadow-[inset_0_0_0_1px_rgb(255_255_255/6%),inset_0_0_80px_rgb(0_0_0/55%)]",
+        "bg-[#1c252c]",
+        "shadow-[inset_0_0_0_1px_rgb(255_255_255/6%)]",
         /*
          * The docs site is left to right. The fade cue is only on a labelled stage that pans, so the bare
          * previews used for captures stay unmasked; scroll padding keeps a focused control clear of the fade.

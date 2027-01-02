@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { CopyButton } from "@/app/_components/home/copy-button"
 import { siteHeading } from "@/app/_components/site-link"
 import { Stage } from "@/app/_components/stage"
 import { Button } from "@/registry/allagan/ui/button"
@@ -299,7 +300,7 @@ function Field({ labelId, noteId, control, value, onChange }: FieldProps) {
           aria-labelledby={labelId}
           aria-describedby={noteId}
           size="sm"
-          className="w-full"
+          className="w-full max-lg:data-[size=sm]:h-9"
         >
           <SelectValue />
         </SelectTrigger>
@@ -332,6 +333,7 @@ function Field({ labelId, noteId, control, value, onChange }: FieldProps) {
       aria-describedby={noteId}
       value={value as string}
       onValueChange={(next) => onChange(String(next))}
+      className="max-lg:h-9 max-lg:text-base"
     />
   )
 }
@@ -351,7 +353,7 @@ function ControlRow({
 }) {
   if (control.type === "boolean")
     return (
-      <label className="flex min-h-6 items-center gap-2.5 text-[0.8125rem] xiv-outline">
+      <label className="flex min-h-6 items-center gap-2.5 text-[0.8125rem] xiv-outline max-lg:min-h-9">
         <Checkbox
           checked={value as boolean}
           onCheckedChange={(checked) => onChange(checked === true)}
@@ -417,7 +419,7 @@ function StateRow({
         {state.note}
       </span>
       {state.type === "boolean" ? (
-        <label className="flex min-h-6 items-center gap-2.5">
+        <label className="flex min-h-6 items-center gap-2.5 max-lg:min-h-9">
           <Checkbox
             aria-labelledby={id}
             aria-describedby={`${id}-note`}
@@ -458,7 +460,7 @@ function Playground<const S extends States, const T extends Controls>({
     [states, controls]
   )
   const [values, setValues] = React.useState(initial)
-  const [copied, setCopied] = React.useState(false)
+  const codeRef = React.useRef<HTMLElement>(null)
   const id = React.useId()
   const section = React.useRef<HTMLElement>(null)
   const pinned = usePinnedStage(section)
@@ -552,7 +554,7 @@ function Playground<const S extends States, const T extends Controls>({
             <Button
               size="sm"
               variant="secondary"
-              className="mt-1 self-end"
+              className="mt-1 self-end max-lg:h-9 max-lg:px-5"
               onClick={() => setValues(initial)}
             >
               Reset
@@ -566,20 +568,22 @@ function Playground<const S extends States, const T extends Controls>({
             <span className="xiv-wide text-[0.625rem] text-xiv-text-dim">
               Code
             </span>
-            <Button
+            <CopyButton
+              text={jsx}
+              label="Copy"
+              source={codeRef}
               size="xs"
               variant="outline"
-              onClick={async () => {
-                await navigator.clipboard.writeText(jsx)
-                setCopied(true)
-                setTimeout(() => setCopied(false), 1500)
-              }}
-            >
-              <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-            </Button>
+              className="max-lg:h-9 max-lg:px-4"
+            />
           </div>
-          <pre className="overflow-x-auto px-4 py-3 font-mono text-[0.8125rem] whitespace-pre text-xiv-text-strong">
-            <code>{jsx}</code>
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label="Code"
+            className="overflow-x-auto px-4 py-3 font-mono text-[0.8125rem] whitespace-pre text-xiv-text-strong outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid"
+          >
+            <code ref={codeRef}>{jsx}</code>
           </pre>
         </div>
       ) : null}

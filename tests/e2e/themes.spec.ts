@@ -52,23 +52,57 @@ test("a picked theme reaches an open popup", async ({ page }) => {
   expect(await background(popup)).toBe(await background(inPage))
 })
 
-test("the D key switches between Dark and Light, and the picker follows", async ({
+const theme = (label: Theme["label"]) =>
+  THEMES.find((item) => item.label === label)!
+
+test("a saved theme is there before the page's scripts run", async ({
   page,
 }) => {
-  const theme = (label: Theme["label"]) =>
-    THEMES.find((item) => item.label === label)!
-  await visit(page, "/")
-  const content = page.locator("#content")
-  await content.press("d")
-  await expectTheme(page, theme("Light"))
-  await content.press("d")
-  await expectTheme(page, theme("Dark"))
+  await page.addInitScript(() => {
+    localStorage.setItem("allagan-xiv-theme", "clear-pink")
+    localStorage.setItem("theme", "light")
+  })
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await held
+    await route.continue()
+  })
+  await page.goto("/", { waitUntil: "commit" })
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-xiv-theme",
+    "clear-pink"
+  )
+  await expect(page.locator("html")).toContainClass("light")
+  /* The server wrote Dark in the picker, so it stays out of sight until React knows better. */
+  const picker = page.getByRole("combobox", { name: "Theme" })
+  await expect(picker).toBeVisible()
+  await expect(picker.getByText("Dark")).toBeHidden()
 
-  /* From one of the other six it goes to whichever of the two is unlike it, and stays there. */
-  await chooseTheme(page, "Clear Pink")
-  await content.press("d")
-  await expectTheme(page, theme("Dark"))
+  release()
+  await hydrated(page.locator("#content"))
+  await expectTheme(page, theme("Clear Pink"))
+  await expect(picker.getByText("Clear Pink")).toBeVisible()
+})
+
+test("a preview opened on its own keeps the saved theme", async ({ page }) => {
+  await visit(page, "/components/card")
+  await chooseTheme(page, "Clear Green")
+  await page.goto("/preview/card")
+  await hydrated(page.locator("[data-slot=stage] > *").first())
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-xiv-theme",
+    "clear-green"
+  )
+})
+
+test("typing a letter outside a field leaves the theme alone", async ({
+  page,
+}) => {
+  await visit(page, "/")
+  await chooseTheme(page, "Classic FF")
+  await page.locator("#content").press("d")
   await page.reload()
-  await hydrated(content)
-  await expectTheme(page, theme("Dark"))
+  await hydrated(page.locator("#content"))
+  await expectTheme(page, theme("Classic FF"))
 })

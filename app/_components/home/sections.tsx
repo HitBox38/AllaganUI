@@ -8,28 +8,25 @@ import {
 } from "@/app/_components/home/component-browser"
 import { CodeCard } from "@/app/_components/home/code-card"
 import { LightTheme } from "@/app/_components/home/light-theme"
-import { DiamondRule, Eyebrow } from "@/app/_components/home/ornament"
+import { DiamondRule } from "@/app/_components/home/ornament"
 import { siteHeading } from "@/app/_components/site-link"
 import {
   SameCodePanels,
   SameCodeSource,
 } from "@/app/_components/home/same-code"
 import { ThemeWindow } from "@/app/_components/home/theme-window"
+import { INIT_COMMAND, REGISTRY } from "@/app/_components/registry-setup"
 import { installCommand } from "@/app/_components/install-command"
 import { registryEntries } from "@/app/_registry/entries"
 import { buttonVariants } from "@/registry/allagan/ui/button"
 
 function Section({
   id,
-  number,
-  eyebrow,
   title,
   lead,
   children,
 }: {
   id: string
-  number: string
-  eyebrow: string
   title: React.ReactNode
   lead?: React.ReactNode
   children: React.ReactNode
@@ -41,9 +38,6 @@ function Section({
       className="-scroll-mt-20 px-(--site-edge) pt-24 lg:-scroll-mt-28 lg:pt-32"
     >
       <DiamondRule className="mb-12 lg:mb-16" />
-      <Eyebrow number={number} className="mb-3">
-        {eyebrow}
-      </Eyebrow>
       <div className="mb-10 grid items-end gap-x-10 gap-y-5 lg:mb-12 xl:grid-cols-2">
         <h2
           id={`${id}-title`}
@@ -80,7 +74,7 @@ const BROWSER: BrowserGroup[] = [
         name: "hotbar",
         title: "Hotbar",
         source: "Hotbars, cross hotbar",
-        text: "Twelve slots with keybinds, costs and recast sweeps, in all six layouts from 12 by 1 to 1 by 12, and the gamepad’s cross hotbar.",
+        text: "Twelve slots with keybinds, costs and recast sweeps, in all six layouts from 12 by 1 to 1 by 12, and the gamepad's cross hotbar.",
         size: [733, 375],
       },
       {
@@ -113,21 +107,21 @@ const BROWSER: BrowserGroup[] = [
         name: "textarea",
         title: "Textarea",
         source: "Recruitment Criteria",
-        text: "A whole form: tabs, radios, checkboxes, number fields and a comment box that counts its characters.",
+        text: "The comment box in this window. It counts its characters. The rest of the form uses other components.",
         size: [856, 629],
       },
       {
         name: "table",
         title: "Table",
         source: "Social",
-        text: "Rows that light up under the pointer, long names cut to fit and the Social window’s actions below.",
+        text: "Rows that light up under the pointer, long names cut to fit and the Social window's actions below.",
         size: [720, 584],
       },
       {
         name: "switch",
         title: "Switch",
         source: "Character Configuration",
-        text: "Switches beside the selects and checkboxes they share a settings window with.",
+        text: "The two-way switches in this window. The selects and checkboxes beside them are other components.",
         size: [696, 548],
       },
       {
@@ -141,7 +135,7 @@ const BROWSER: BrowserGroup[] = [
         name: "radio-group",
         title: "Radio Group",
         source: "Hotbar layouts",
-        text: "Small pearls that light gold when chosen, laid out as a grid of hotbars and shapes.",
+        text: "The round buttons in this window, where only one of a set can be on. The window and the drawings beside them are other parts.",
         size: [640, 343],
       },
     ],
@@ -153,15 +147,13 @@ function Components() {
   return (
     <Section
       id="components"
-      number="01"
-      eyebrow="Components"
       title="Game windows and everyday controls"
       lead={
         <>
           {own} of the {registryEntries.length} have no shadcn equivalent, like
           the hotbar and the party list. The other{" "}
-          {registryEntries.length - own} are shadcn components, restyled after
-          their counterparts in the game.
+          {registryEntries.length - own} match a shadcn component or stand in
+          for one.
         </>
       }
     >
@@ -180,10 +172,8 @@ function SameCode() {
   return (
     <Section
       id="code"
-      number="02"
-      eyebrow="Drop-in API"
       title="Your shadcn code stays the same"
-      lead="Each part keeps the name shadcn gave it, so your JSX doesn’t change. Both panels run this code and share one state: move something in either."
+      lead="Each part keeps the name shadcn gave it, so your JSX doesn't change. Both panels run this code and share one state. Change a control in one panel and the other follows."
     >
       <div className="grid gap-x-10 gap-y-8 xl:grid-cols-2">
         <SameCodePanels stacked />
@@ -197,14 +187,12 @@ function Themes() {
   return (
     <Section
       id="themes"
-      number="03"
-      eyebrow="Eight themes"
       title={
         <>
           All eight <span className="whitespace-nowrap">in-game</span> themes
         </>
       }
-      lead="One window, cut into the eight themes players choose from. Every component follows all of them. Pick a part and this page does too."
+      lead="Every component works in all eight themes. Choose one to change this page."
     >
       <LightTheme />
       <ThemeWindow />
@@ -214,23 +202,21 @@ function Themes() {
 
 const STEPS = [
   {
-    title: "Start from shadcn’s UI SDK base",
-    text: "AllaganUI is built on Vercel’s UI SDK, so choose that base when you set up shadcn.",
-    code: "npx shadcn@latest init --base ui-sdk",
+    title: "Start from shadcn's UI SDK base",
+    text: "AllaganUI is built on Vercel's UI SDK, so choose that base when you set up shadcn.",
+    code: INIT_COMMAND,
     label: "Copy the init command",
   },
   {
     title: "Add the AllaganUI registry",
     text: "This goes in components.json. It tells the shadcn CLI where names that start with @allagan come from.",
-    code: `"registries": {
-  "@allagan": "https://allagan-ui.vercel.app/r/{name}.json"
-}`,
+    code: REGISTRY,
     file: "components.json",
     label: "Copy the registry entry",
   },
   {
     title: "Add the components you need",
-    text: "The fonts and any parts a component is built on come with it. Keep the theme in the command, so its colors replace shadcn’s. The files land in your project, so you can edit them.",
+    text: "The fonts and any parts a component is built on come with it. Keep the theme in the command, so its colors replace shadcn's. The files land in your project, so you can edit them.",
     code: installCommand(["hotbar", "party-list"]),
     label: "Copy the add command",
   },
@@ -238,12 +224,7 @@ const STEPS = [
 
 function Install() {
   return (
-    <Section
-      id="install"
-      number="04"
-      eyebrow="Installation"
-      title="Installed in three steps"
-    >
+    <Section id="install" title="Installed in three steps">
       <ol className="flex flex-col gap-5">
         {STEPS.map((step, index) => (
           <li

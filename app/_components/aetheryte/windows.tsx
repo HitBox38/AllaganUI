@@ -67,7 +67,7 @@ function WindowViewer() {
             <TabsTrigger
               key={item.name}
               value={item.name}
-              className="h-11 cursor-pointer justify-start px-3! font-xiv-serif text-[1.0625rem] text-white! xiv-hud-outline hover:bg-white/10 focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f1d99a] focus-visible:outline-solid data-[selected]:bg-[#e6cc98]/15 data-[selected]:text-[#f1d99a]! sm:text-[1.1875rem]"
+              className="h-11 cursor-pointer justify-start px-3! font-xiv-serif text-base text-white! xiv-hud-outline hover:bg-white/10 focus-visible:shadow-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f1d99a] focus-visible:outline-solid data-[selected]:bg-[#e6cc98]/15 data-[selected]:text-[#f1d99a]! sm:text-[1.1875rem]"
             >
               {item.label}
             </TabsTrigger>

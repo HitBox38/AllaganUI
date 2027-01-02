@@ -8,6 +8,12 @@ Docs and live demos: https://allagan-ui.vercel.app
 
 ## Install
 
+Your project needs shadcn's `ui-sdk` base:
+
+```bash
+npx shadcn@latest init --base ui-sdk
+```
+
 Add the registry to your project's `components.json`:
 
 ```json
@@ -26,8 +32,6 @@ Then add the theme and any component. Components pull in the fonts and foundatio
 npx shadcn@latest add @allagan/theme-allagan
 npx shadcn@latest add @allagan/window @allagan/button @allagan/hotbar
 ```
-
-Your project needs shadcn's `ui-sdk` base (`npx shadcn@latest init --base ui-sdk`).
 
 ## Themes
 
@@ -69,14 +73,14 @@ Each item's page at `/components/<name>` shows its demo, which recreates a refer
 
 ```bash
 pnpm dev              # docs site
-pnpm registry:build   # registry.json, app/_registry/entries.ts, then shadcn build into public/r
+pnpm registry:build   # registry.json, entries.ts and demos.tsx in app/_registry, then shadcn build into public/r
 pnpm typecheck
 pnpm lint
 pnpm test             # unit and component tests
 pnpm build
 ```
 
-Sources live in `registry/allagan/`: `ui/` (one file per item), `items/` (metadata), `examples/` (demos) and `theme/allagan.css`. `registry.json` and `app/_registry/entries.ts` are generated. `research/ui-reference/` holds the reference screenshots and `INDEX.md`, which describes each one; they are reference material and never ship. See `AGENTS.md` for the authoring rules.
+Sources live in `registry/allagan/`: `ui/` (one file per item), `items/` (metadata), `examples/` (demos) and `theme/allagan.css`. `registry.json`, `app/_registry/entries.ts` and `app/_registry/demos.tsx` are generated. `research/ui-reference/` holds the reference screenshots and `INDEX.md`, which describes each one; they are reference material and never ship. See `AGENTS.md` for the authoring rules.
 
 ## Contributing
 

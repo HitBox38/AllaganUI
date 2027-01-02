@@ -11,8 +11,8 @@ import { PageTransition } from "@/app/_components/page-transition"
 import { registryEntries } from "@/app/_registry/entries"
 
 export const metadata: Metadata = {
-  title: { absolute: "AllaganUI: the Final Fantasy XIV interface for shadcn" },
-  description: `${registryEntries.length} React components that recreate Final Fantasy XIV’s interface, in all eight in-game themes. Install them with the shadcn CLI.`,
+  title: { absolute: "AllaganUI, the Final Fantasy XIV interface for shadcn" },
+  description: `${registryEntries.length} React components that recreate Final Fantasy XIV's interface, in all eight in-game themes. Install them with the shadcn CLI.`,
 }
 
 export default function Home() {

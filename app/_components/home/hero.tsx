@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { cn } from "cn"
 
-import { CodeCard } from "@/app/_components/home/code-card"
 import {
   Diamond,
   DiamondRule,
@@ -15,7 +14,7 @@ import { buttonVariants } from "@/registry/allagan/ui/button"
 const FACTS = [
   `${registryEntries.length} components`,
   "8 in-game themes",
-  "Built on Vercel’s UI SDK",
+  "Built on Vercel's UI SDK",
 ]
 
 function Hero() {
@@ -45,9 +44,9 @@ function Hero() {
       <div className="mt-7 grid gap-y-12 lg:mt-9 lg:grid-cols-[calc(var(--site-edge)+17rem)_minmax(0,1fr)] lg:gap-x-12 xl:grid-cols-[calc(var(--site-edge)+24rem)_minmax(0,1fr)]">
         <div className="px-(--site-edge) lg:pt-2 lg:pr-0">
           <p className="max-w-[30rem] text-[1.125rem] leading-7 text-pretty">
-            Everything from a checkbox to the whole Duty Finder, drawn in CSS
-            and SVG as React components. Install them with the shadcn CLI and
-            the code is yours.
+            React components for the game&apos;s windows, controls and HUD,
+            drawn in CSS and SVG. The shadcn CLI copies the code into your
+            project.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
             <Link
@@ -62,15 +61,6 @@ function Hero() {
             >
               Install
             </a>
-          </div>
-          <div className="mt-9 max-w-[30rem]">
-            <p className="mb-2.5 text-[0.9375rem] leading-6 text-(--site-soft)">
-              New project? Start with shadcn’s UI SDK base.
-            </p>
-            <CodeCard
-              code="npx shadcn@latest init --base ui-sdk"
-              copyLabel="Copy the init command"
-            />
           </div>
         </div>
         <figure className="min-w-0">

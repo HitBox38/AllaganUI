@@ -183,11 +183,11 @@ export function* environment(
   scene.add(near)
   firmament(scene, dusk)
   mountains(scene, dusk)
-  yield { progress: 0.66, stage: "Sculpting twilight horizon…" }
+  yield { progress: 0.66 }
   const soil = surface("soil")
   const fitIsland = crystalIsland(scene, dusk, soil.clone())
   const fitForest = forest(scene, near, dusk)
-  yield { progress: 0.76, stage: "Raising the Aetheryte…" }
+  yield { progress: 0.76 }
   const fitGround = meadow(near, dusk, soil)
   const mirror = lake(scene, near, camera, dusk)
   return {

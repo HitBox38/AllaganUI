@@ -27,7 +27,7 @@ const GROUPS = [
 ] as const
 
 const NAV_LINK =
-  "block rounded-[2px] px-2.5 xiv-heading text-[0.9375rem] leading-6 outline-none hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid aria-[current=page]:xiv-selected aria-[current=page]:text-xiv-selected-text forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:decoration-2 forced-colors:aria-[current=page]:underline-offset-3"
+  "flex items-center rounded-[2px] px-2.5 max-lg:min-h-11 xiv-heading text-[0.9375rem] leading-6 outline-none hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid aria-[current=page]:xiv-selected aria-[current=page]:text-xiv-selected-text forced-colors:aria-[current=page]:underline forced-colors:aria-[current=page]:decoration-2 forced-colors:aria-[current=page]:underline-offset-3"
 
 function useCurrentItem() {
   const pathname = usePathname()
@@ -128,7 +128,7 @@ function NavList({
               setQuery("")
             }
           }}
-          className="h-6 text-[0.8125rem]"
+          className="h-6 text-[0.8125rem] max-lg:h-11 max-lg:text-base"
         />
       </div>
       <div
@@ -164,7 +164,7 @@ function NavList({
           )}
           {visible.length === 0 ? (
             <p className="px-2.5 text-[0.8125rem] text-xiv-text-dim">
-              No component matches “{query.trim()}”.
+              No component matches &quot;{query.trim()}&quot;.
             </p>
           ) : null}
         </nav>

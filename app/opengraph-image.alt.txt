@@ -1,0 +1,1 @@
+The AllaganUI home page: The Final Fantasy XIV interface for shadcn, above an Actions & Traits window.

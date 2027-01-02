@@ -3,7 +3,7 @@ import { cn } from "cn"
 import { nightPanel } from "@/app/_components/aetheryte/page-link"
 import { TourThemeWindow } from "@/app/_components/aetheryte/tour-theme-window"
 import { LightTheme } from "@/app/_components/home/light-theme"
-import { DiamondRule, Eyebrow } from "@/app/_components/home/ornament"
+import { DiamondRule } from "@/app/_components/home/ornament"
 import { siteHeading } from "@/app/_components/site-link"
 
 function Themes() {
@@ -15,7 +15,6 @@ function Themes() {
     >
       <LightTheme />
       <DiamondRule className="mb-12 lg:mb-16" />
-      <Eyebrow className="mb-3">Eight themes</Eyebrow>
       <div className="flex flex-col gap-x-12 gap-y-4 lg:flex-row lg:items-end lg:justify-between">
         <h2
           id="themes-title"
@@ -27,8 +26,7 @@ function Themes() {
           All eight <span className="whitespace-nowrap">in-game</span> themes
         </h2>
         <p className="max-w-[30rem] text-[1.125rem] leading-7 lg:pb-1.5">
-          One window, cut into the eight themes players choose from. Pick a part
-          and the whole site changes to it.
+          Choose one to change the windows here and the rest of the site.
         </p>
       </div>
       <div

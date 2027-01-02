@@ -9,6 +9,7 @@ import { cn } from "cn"
 import { setPicks, togglePick, usePicks } from "@/app/_components/gallery/picks"
 import { Preview } from "@/app/_components/gallery/preview"
 import { CopyButton } from "@/app/_components/home/copy-button"
+import { isTyping } from "@/app/_components/is-typing"
 import { installCommand } from "@/app/_components/install-command"
 import { PictureTransition } from "@/app/_components/page-transition"
 import { search, type Searchable } from "@/app/_components/search"
@@ -35,7 +36,7 @@ const GROUPS: { key: Group; label: string; text: string }[] = [
   {
     key: "controls",
     label: "Controls",
-    text: "shadcn components under their own names, drawn as the game draws them.",
+    text: "Everyday controls with shadcn's part names, drawn as the game draws them.",
   },
   {
     key: "hud",
@@ -149,6 +150,13 @@ function Tray({ picks }: { picks: string[] }) {
           aria-label="Install command"
           className="xiv-window sticky bottom-4 z-30 mt-12 grid items-center gap-x-6 gap-y-3 px-5 py-4 text-xiv-text motion-safe:animate-[xiv-window-open_160ms_ease-out] md:grid-cols-[minmax(0,1fr)_auto]"
         >
+          {/* The status above already says it to screen readers. */}
+          <p
+            aria-hidden="true"
+            className="text-[0.9375rem] leading-6 font-medium md:col-span-2"
+          >
+            {picks.length} selected
+          </p>
           <pre
             tabIndex={0}
             aria-label="Command"
@@ -201,7 +209,7 @@ const Results = React.memo(function Results({
           "line-clamp-2 text-[1.625rem] leading-9 [overflow-wrap:anywhere]"
         )}
       >
-        {items.length ? "Results for" : "Nothing matches"} “{query}”
+        {items.length ? "Results for" : "Nothing matches"} &quot;{query}&quot;
       </h2>
       {items.length ? (
         <ul className={grid}>{items.map(card)}</ul>
@@ -286,12 +294,7 @@ function Gallery({ items }: { items: GalleryItem[] }) {
     const focus = (event: KeyboardEvent) => {
       if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey)
         return
-      const target = event.target
-      if (
-        target instanceof HTMLElement &&
-        target.closest("input, textarea, select, [contenteditable]")
-      )
-        return
+      if (isTyping(event.target)) return
       event.preventDefault()
       field.current?.focus()
       field.current?.select()
