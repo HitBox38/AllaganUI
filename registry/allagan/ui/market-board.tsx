@@ -11,6 +11,7 @@ import {
 import { cn } from "cn"
 
 /* The gil sign after every price is item-tooltip's, so prices read the same in every window. */
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { GilIcon } from "@/registry/allagan/ui/item-tooltip"
 import {
   Window,
@@ -18,25 +19,6 @@ import {
   WindowHeader,
   WindowTitle,
 } from "@/registry/allagan/ui/window"
-
-/* UI SDK parts take className as a string or as a function of their state: keep both. */
-function partClass<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/*
- * Whether a value draws anything. null, undefined, true, false, "" and arrays holding only those draw
- * nothing; the number 0 does. Every occupied-or-empty decision in this file is made through this, once per
- * value, after any render callback has run.
- */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 /*
  * A market board window: Item Search, Search Results or History. `actions` sits at the right of the
@@ -89,7 +71,7 @@ const COIN_PROFILE =
 /*
  * Your gil beside the title: the amount, then the gil coin. The coin is the one the Duty Finder draws for
  * its gil reward: a gold face with a dark rim, a raised inner ring and a profile struck in relief, lit from
- * the top left. In neon-market-board-listings-uiguide-02 the coin is 30px across beside 11px digits.
+ * the top left. In the game the coin is 30px across beside 11px digits.
  */
 function MarketBoardGil({
   className,
@@ -399,7 +381,7 @@ function MarketBoardIconButton({
 }: React.ComponentProps<typeof ButtonPrimitive>) {
   return (
     <ButtonPrimitive
-      className={partClass(
+      className={withBase(
         "grid size-5 shrink-0 place-items-center rounded-full border border-(--xiv-button-edge) bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top),white_22%),color-mix(in_oklab,var(--xiv-button-bottom),white_8%)_60%,color-mix(in_oklab,var(--xiv-button-bottom),black_6%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/22%),0_1px_1px_rgb(0_0_0/60%)] outline-none hover:brightness-125 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] data-disabled:border-[color-mix(in_oklab,var(--xiv-button-edge)_40%,var(--xiv-window-bottom))] data-disabled:bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--xiv-button-top)_40%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-button-bottom)_40%,var(--xiv-window-bottom)))] data-disabled:hover:brightness-100 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] [&_svg]:size-3 [&_svg]:drop-shadow-[0_1px_1px_rgb(0_0_0/80%)] data-disabled:[&>svg]:opacity-40 forced-colors:data-disabled:[&>svg]:opacity-100",
         className
       )}
@@ -495,7 +477,7 @@ function MarketBoardSearchInput({
 }: React.ComponentProps<typeof InputPrimitive>) {
   return (
     <InputPrimitive
-      className={partClass(
+      className={withBase(
         "h-5 w-full rounded-[0.2rem] bg-(--input) px-1.5 text-[0.875rem] text-xiv-input-text caret-(--xiv-input-text) shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_rgb(0_0_0/50%)] outline-none placeholder:text-xiv-placeholder focus:shadow-[inset_0_1px_2px_rgb(0_0_0/55%),0_0_0_1px_var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 forced-colors:focus:outline-2 forced-colors:focus:outline-offset-1 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:disabled:outline-1 forced-colors:disabled:outline-[GrayText] forced-colors:disabled:outline-solid forced-colors:disabled:placeholder:text-[GrayText]",
         className
       )}
@@ -511,7 +493,7 @@ function MarketBoardCategories({
 }: React.ComponentProps<typeof ToggleGroupPrimitive>) {
   return (
     <ToggleGroupPrimitive
-      className={partClass("flex flex-col gap-1.5", className)}
+      className={withBase("flex flex-col gap-1.5", className)}
       {...props}
     />
   )
@@ -567,7 +549,7 @@ function MarketBoardCategory({
   return (
     <TogglePrimitive
       data-tone={tone}
-      className={partClass(
+      className={withBase(
         "relative grid size-[1.375rem] place-items-center rounded-[0.2rem] text-[#3a2a10] shadow-[0_0_0_1px_rgb(0_0_0/70%),inset_0_1px_0_rgb(255_255_255/60%)] outline-none hover:brightness-110 focus-visible:shadow-[0_0_5px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--ring) focus-visible:outline-solid data-pressed:after:pointer-events-none data-pressed:after:absolute data-pressed:after:-inset-[3px] data-pressed:after:rounded-[0.3rem] data-pressed:after:shadow-[0_0_0_2px_#c89a4a,0_0_0_3px_#3a2606,0_0_5px_1px_rgb(255_210_120/50%)] forced-colors:border forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-[Highlight] forced-colors:data-pressed:border-2 forced-colors:data-pressed:border-[Highlight] data-disabled:pointer-events-none data-disabled:before:pointer-events-none data-disabled:before:absolute data-disabled:before:inset-0 data-disabled:before:rounded-[inherit] data-disabled:before:bg-[color-mix(in_oklab,var(--xiv-window-bottom)_55%,transparent)] data-disabled:before:[backdrop-filter:saturate(0)] data-disabled:data-pressed:after:opacity-45 data-disabled:data-pressed:after:saturate-0 forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:before:hidden forced-colors:data-disabled:data-pressed:border-[GrayText] [&_svg]:size-3.5",
         className
       )}
@@ -611,7 +593,7 @@ function MarketBoardItemList({
 }: ListboxPrimitive.ListboxProps<string>) {
   return (
     <ListboxPrimitive.Listbox
-      className={partClass(
+      className={withBase(
         "flex xiv-scrollbar flex-col gap-0.5 overflow-y-auto px-1 py-1 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight]",
         className
       )}
@@ -639,7 +621,7 @@ function MarketBoardItem({
   return (
     <ListboxPrimitive.ListboxItem
       data-rare={rare ? "" : undefined}
-      className={partClass(
+      className={withBase(
         "group/item xiv-menu-item flex h-9 cursor-default items-center gap-3 px-1 text-[1rem] select-none not-data-disabled:text-xiv-message data-disabled:pointer-events-none not-data-disabled:data-[rare]:data-[selected]:[&:not([data-highlighted],:hover)]:text-(--xiv-selected-text) not-data-disabled:data-[rare]:[&:not([data-selected],[data-highlighted],:hover)]:text-xiv-uncommon",
         className
       )}

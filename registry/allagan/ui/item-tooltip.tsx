@@ -4,22 +4,8 @@ import * as React from "react"
 import * as TooltipPrimitive from "@ui-sdk/react/tooltip"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { Window, WindowHeader, WindowTitle } from "@/registry/allagan/ui/window"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/* Whether a node renders anything: false, null, "" and empty arrays don't; 0 does. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 /* Body text in tooltips is near white in the dark themes and the theme's ink in the light ones. */
 const brightText = "text-xiv-message"
@@ -215,8 +201,8 @@ function ItemTooltipCategory({
 }
 
 /*
- * The swirl that marks a high-quality item, as "(Total: 1 / ✿0)" draws it in
- * neon-item-tooltip-compare-uiguide-01: a heavy arc from the top right round the left side to the foot,
+ * The swirl that marks a high-quality item, as the game draws it in
+ * "(Total: 1 / ✿0)": a heavy arc from the top right round the left side to the foot,
  * and an inner arm that leaves the left side at mid height, runs right and hooks down. It is 12 by 14 px
  * there beside 12px digits, 1.17 times their cap height: its top on the cap line, its foot a pixel
  * below the baseline.
@@ -259,8 +245,8 @@ function HighQualityIcon({
 }
 
 /*
- * The gil sign that follows every price, measured from "416" in neon-item-tooltip-compare-uiguide-01
- * (11px digits) and "555" in neon-market-board-listings-uiguide-02 (13px digits): as tall as the digits'
+ * The gil sign that follows every price, measured in the game beside 11px
+ * and 13px digits: as tall as the digits'
  * cap height, its top bar about a quarter of that below their top and its stem as far below the
  * baseline; a tall bowl closed on the right, a bar across the stem at its middle, and about 0.6 of the
  * cap height wide. Sized in em from the text's cap height (0.705em in Mulish).

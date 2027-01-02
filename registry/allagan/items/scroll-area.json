@@ -1,7 +1,7 @@
 {
   "name": "scroll-area",
   "title": "Scroll Area",
-  "description": "Native scrolling with the in-game scrollbar: a thin, rounded grey thumb with no track, shown whenever the list overflows.",
+  "description": "A scrolling box with the game's thin grey scrollbar. The scrollbar shows when the content overflows.",
   "group": "controls",
   "order": 58,
   "ffxiv": "Scrollbars in lists and dropdowns (HUD Layout, Actions & Traits)",

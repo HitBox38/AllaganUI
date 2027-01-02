@@ -1,7 +1,7 @@
 {
   "name": "input",
   "title": "Input",
-  "description": "The flat grey text field of configuration windows that rings in gold while you type, plus the chat log's black input line.",
+  "description": "The flat grey text field from the configuration windows. It takes a gold ring while you type. The chat variant is the black input line.",
   "group": "controls",
   "order": 70,
   "ffxiv": "Text fields (Term Filter Editor, search boxes, chat input)",

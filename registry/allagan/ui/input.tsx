@@ -3,7 +3,8 @@
 import * as React from "react"
 import { Input as InputPrimitive } from "@ui-sdk/react/input"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 const inputVariants = cva(
   "w-full min-w-0 px-1.5 font-xiv-body text-[0.75rem] transition-[box-shadow,filter] duration-100 outline-none selection:[text-shadow:none] file:mr-2 file:h-full file:border-0 file:bg-transparent file:text-xs file:text-xiv-text placeholder:text-xiv-placeholder disabled:cursor-not-allowed disabled:opacity-50 not-focus-visible:aria-invalid:shadow-[inset_0_0_0_1px_var(--xiv-error),0_0_4px_var(--xiv-error)] aria-invalid:focus-visible:outline-1 aria-invalid:focus-visible:outline-offset-[3px] aria-invalid:focus-visible:outline-(--xiv-error) aria-invalid:focus-visible:outline-solid motion-reduce:transition-none forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100 forced-colors:disabled:outline-[GrayText] forced-colors:disabled:placeholder:text-[GrayText] forced-colors:aria-invalid:outline-dashed forced-colors:aria-invalid:focus-visible:outline-2 forced-colors:aria-invalid:focus-visible:outline-offset-2 forced-colors:aria-invalid:focus-visible:outline-[Highlight]",
@@ -36,16 +37,6 @@ const inputVariants = cva(
     defaultVariants: { variant: "default" },
   }
 )
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 function Input({
   className,

@@ -1,7 +1,7 @@
 {
   "name": "party-list",
   "title": "Party List",
-  "description": "The PARTY list beside the HUD: a bronze-framed job icon in its role color, a boxed party number, level and glowing cyan name, and thin white HP and MP bars edged in blue with their values beneath.",
+  "description": "The party list beside the HUD, with each member's job, level, name, HP, MP and status effects.",
   "group": "hud",
   "order": 201,
   "ffxiv": "Party List",

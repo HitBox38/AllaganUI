@@ -76,11 +76,12 @@ describe("theme blocks", () => {
 
 /* ── What the registry uses ── */
 
-/* The text of every string and template of a file, piece by piece. */
+/* The text of every string and template of a file, piece by piece, without the paths it imports. */
 const stringsOf = (path: string) =>
   nodesOf(path).filter(
     (node): node is ts.StringLiteralLikeNode | ts.TemplateLiteralLikeNode =>
-      ts.isStringLiteralLikeNode(node) ||
+      (ts.isStringLiteralLikeNode(node) &&
+        !ts.isImportDeclaration(node.parent)) ||
       ts.isTemplateHead(node) ||
       ts.isTemplateMiddleOrTemplateTail(node)
   )

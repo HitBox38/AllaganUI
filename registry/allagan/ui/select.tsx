@@ -2,17 +2,8 @@
 
 import * as React from "react"
 import * as SelectPrimitive from "@ui-sdk/react/select"
-import { cn } from "cn"
 
-/* UI SDK parts accept className as a function of their state: keep both forms. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 const Select = SelectPrimitive.Select
 
@@ -40,7 +31,7 @@ function SelectValue({
   )
 }
 
-/* The pill trigger, with the small white ▼ FFXIV puts before the value. Disabled, it sinks into
+/* The pill trigger, with the small arrow FFXIV puts before the value: it points right, and down while the list is open. Disabled, it sinks into
    the inset well, as the game draws a locked select (#1c1c1c to #222 in Dark), with dim text.
    Read-only, it sits in the same well with a light rim, its value at full strength and a dim arrow. */
 function SelectTrigger({
@@ -83,7 +74,7 @@ function SelectContent({
   className,
   side = "bottom",
   /* The game opens the list just under the pill: the trigger edge and the list rim meet in a
-     2px dark line (neon-select-open-dropdown-uiguide-03). */
+     2px dark line. */
   sideOffset = 1,
   align = "start",
   alignOffset = 6,

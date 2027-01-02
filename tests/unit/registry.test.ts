@@ -12,6 +12,7 @@ import {
   registrySources,
   uiFile,
   uiItems,
+  UTILS,
 } from "./support"
 
 type PublishedItem = {
@@ -118,7 +119,14 @@ const fonts = [
   ),
 ].map((match) => match[1])
 
-const sourceNames = [...new Set(["theme-allagan", ...fonts, ...uiItems])].sort()
+const sourceNames = [
+  ...new Set(["theme-allagan", ...fonts, "xiv-utils", ...uiItems]),
+].sort()
+
+/* Each item's one source file. */
+const sourceFile = (name: string) =>
+  name === "xiv-utils" ? UTILS : uiFile(name)
+const filedItems = ["xiv-utils", ...uiItems]
 
 test("registry.json lists exactly the items in the source", () => {
   expect(
@@ -138,12 +146,12 @@ test("public/r holds exactly the items in the source", () => {
   ).toEqual(sourceNames)
 })
 
-test.each(uiItems)("public/r/%s.json holds the current source", (name) => {
+test.each(filedItems)("public/r/%s.json holds the current source", (name) => {
   const published: PublishedItem = readJson(`public/r/${name}.json`)
   expect(
     published.files?.map(({ path, content }) => ({ path, content })),
     `public/r/${name}.json is out of date: ${REBUILD}`
-  ).toEqual([{ path: uiFile(name), content: read(uiFile(name)) }])
+  ).toEqual([{ path: sourceFile(name), content: read(sourceFile(name)) }])
 })
 
 /* ── Imports ── */
@@ -167,8 +175,9 @@ const FROM_THE_APP = new Set(["react", "react-dom", "next"])
 
 function expectedDependencies(name: string) {
   const packages = new Set<string>()
-  const items = new Set(["@allagan/theme-allagan"])
-  for (const specifier of importsOf(uiFile(name))) {
+  /* The helpers have no classes of their own, so they don't need the theme. */
+  const items = new Set(name === "xiv-utils" ? [] : ["@allagan/theme-allagan"])
+  for (const specifier of importsOf(sourceFile(name))) {
     const parts = specifier.split("/")
     if (specifier.startsWith("@/")) items.add(`@allagan/${parts.at(-1)}`)
     else packages.add(parts.slice(0, specifier[0] === "@" ? 2 : 1).join("/"))
@@ -187,7 +196,7 @@ function expectedDependencies(name: string) {
   }
 }
 
-test.each(uiItems)("%s declares exactly what it imports", (name) => {
+test.each(filedItems)("%s declares exactly what it imports", (name) => {
   const expected = expectedDependencies(name)
   const declared = {
     "registry.json": registryItems.find((item) => item.name === name),
@@ -199,15 +208,15 @@ test.each(uiItems)("%s declares exactly what it imports", (name) => {
         dependencies: [...(item?.dependencies ?? [])].sort(),
         registryDependencies: [...(item?.registryDependencies ?? [])].sort(),
       },
-      `${file} doesn't match the imports of ${uiFile(name)}: ${REBUILD}. If it still differs, fix scanImports in scripts/build-registry.mjs`
+      `${file} doesn't match the imports of ${sourceFile(name)}: ${REBUILD}. If it still differs, fix scanImports in scripts/build-registry.mjs`
     ).toEqual(expected)
 })
 
 test.each(registrySources)("%s imports only what ships", (path) => {
-  /* A ui file reaches an app without the examples. */
-  const shipped = path.includes("/ui/")
-    ? /^@\/registry\/allagan\/ui\/[\w-]+$/
-    : /^@\/registry\/allagan\/(ui|examples)\/[\w-]+$/
+  /* What ships reaches an app without the examples. */
+  const shipped = path.includes("/examples/")
+    ? /^@\/registry\/allagan\/(ui|examples|lib)\/[\w-]+$/
+    : /^@\/registry\/allagan\/(ui|lib)\/[\w-]+$/
   const bad = importsOf(path).filter(
     (specifier) =>
       (/^(\.|@\/)/.test(specifier) && !shipped.test(specifier)) ||
@@ -215,7 +224,7 @@ test.each(registrySources)("%s imports only what ships", (path) => {
   )
   expect(
     bad,
-    "Import only packages and @/registry/allagan/ui/*, and draw pictures in CSS or SVG"
+    "Import only packages and @/registry/allagan/ui/* or lib/*, and draw pictures in CSS or SVG"
   ).toEqual([])
 })
 

@@ -4,25 +4,8 @@ import * as React from "react"
 import { MeterLabel } from "@ui-sdk/react/meter"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { Gauge } from "@/registry/allagan/ui/gauge"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/*
- * Whether a slot has something to draw, decided once per slot: null,
- * undefined, booleans, "" and arrays of those are empty; the number 0 is not.
- */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 /* A finite number, or the fallback. */
 function finite(value: unknown, fallback: number) {

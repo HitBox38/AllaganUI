@@ -1,7 +1,7 @@
 {
   "name": "limit-break",
   "title": "Limit Break",
-  "description": "The Limit Gauge: LIMIT BREAK in white wide capitals with an orange glow over one bar (solo or a light party) or three (a full party), bronze-gold parallelograms whose inset tracks fill blue while charging and pale yellow when full.",
+  "description": "The Limit Gauge, with one to three bars that fill blue while they charge and turn pale yellow when full.",
   "group": "hud",
   "order": 206,
   "ffxiv": "Limit Gauge",

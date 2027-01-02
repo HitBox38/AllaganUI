@@ -1,7 +1,7 @@
 {
   "name": "chat-log",
   "title": "Chat Log",
-  "description": "The log window: lines of chat in each channel's color over a faint dark backdrop with a thin scrollbar on the left, the input field with its round chat mode button, and the metal General / Battle / Event tab strip with a glowing dot on the open tab.",
+  "description": "The chat window, with a color for each channel, an input line with a chat mode menu, and tabs for each log.",
   "group": "hud",
   "order": 221,
   "ffxiv": "Log Window (chat log)",

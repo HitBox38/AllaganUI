@@ -1,7 +1,7 @@
 {
   "name": "duty-list",
   "title": "Duty List",
-  "description": "The quest tracker under the minimap: right-aligned quest names, white or gold, with their quest markers, and pale blue objectives with a blue glow and a ▶ marker that dim and take a check once done.",
+  "description": "The quest tracker under the minimap, with quest names, markers and objectives. A finished objective dims and takes a check.",
   "group": "hud",
   "order": 225,
   "ffxiv": "Duty List (quest tracker)",

@@ -1,10 +1,12 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
+
 /*
  * Glow and fill for each kind of flying text. Combat text ignores the UI theme.
  * name is what a screen reader hears first, worded as the game's guide
- * captions each kind (neon-flytext-combat-uiguide-02). Status text (Dodge,
+ * captions each kind. Status text (Dodge,
  * Miss, Invulnerable) already says what happened, so it has none.
  */
 const FLYTEXT_KINDS = {
@@ -85,11 +87,6 @@ type FlytextProps = React.ComponentProps<"span"> & {
    * to the kind's name ("Damage dealt"); pass "" to leave it out.
    */
   kindLabel?: string
-}
-
-/* Empty is null, undefined, a boolean, "" or a list of those; 0 is content. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
 }
 
 /* One piece of combat text: a hit, a heal, a miss, EXP or an item found. */

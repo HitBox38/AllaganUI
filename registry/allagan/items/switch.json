@@ -1,7 +1,7 @@
 {
   "name": "switch",
   "title": "Switch",
-  "description": "The gamepad/mouse mode rocker from the top of Character Configuration's icon rail: a paddle in a gold-rimmed housing that pivots like a light switch, the end that is on lit cyan and flush, the other raised as a silver key. Press the raised end to rock it over; Space and a wrapping label also toggle it.",
+  "description": "The gamepad and mouse switch from Character Configuration. It rocks like a light switch, and the side that is on lights up cyan.",
   "group": "controls",
   "order": 77,
   "ffxiv": "Gamepad/mouse mode toggle (Character Configuration icon rail)",

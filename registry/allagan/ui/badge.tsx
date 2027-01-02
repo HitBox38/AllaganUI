@@ -42,9 +42,9 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        /* The white plaque that reads LT, ST or ET beside the HUD clock. */
+        /* The white plaque that reads LT, ST or ET beside the HUD clock. In em, so it scales with the clock. */
         default:
-          "h-5 min-w-[2.5625rem] rounded-[0.3125rem] bg-[linear-gradient(to_bottom,#ffffff_60%,#f3ecda)] pr-0.5 pl-1 text-[1.125rem] font-bold tracking-[0.12em] text-[#775c1c] shadow-[0_0_0_1.5px_#a3864a,0_0_3px_1.5px_rgb(150_118_52/75%)] [text-shadow:0_0_1px_rgb(255_240_200/90%)]",
+          "h-[1.35em] min-w-[2.75em] rounded-[0.35em] bg-[linear-gradient(to_bottom,#ffffff_60%,#f3ecda)] px-[0.2em] pt-[0.1em] font-xiv-wide text-[0.9375rem] tracking-tight text-[#775c1c] shadow-[0_0_0_1.5px_#a3864a,0_0_3px_1.5px_rgb(150_118_52/75%)] [text-shadow:0_0_1px_rgb(255_240_200/90%)]",
         /*
          * The dark pill that holds a home World icon and name on portraits: a
          * hard-edged, near-opaque #070707 capsule in the reference.

@@ -3,6 +3,7 @@
 // afterwards to write public/r.
 //
 // - registry/allagan/theme/allagan.css becomes the theme-allagan item.
+// - registry/allagan/lib/xiv-utils.ts holds the helpers the items share.
 // - registry/allagan/items/<name>.json holds each item's title, description
 //   and references; dependencies are read from the item's imports.
 // - registry/allagan/examples/<name>-demo.tsx, when present, is the item's demo.
@@ -146,7 +147,7 @@ function themeItem() {
     type: "registry:theme",
     title: "Allagan Theme",
     description:
-      "The Final Fantasy XIV interface theme: Light on :root and Dark under .dark, as shadcn's light and dark, the six other in-game themes behind data-xiv-theme on <html> or <body>, gameplay colors, fonts and the window, panel, rule and text utilities every AllaganUI component uses.",
+      "The colors, fonts and utilities every AllaganUI component uses. Light and Dark follow shadcn's light and dark, and data-xiv-theme on <html> or <body> sets one of the six other in-game themes.",
     registryDependencies: FONTS.map((font) => `${NAMESPACE}/${font.name}`),
     cssVars,
     css,
@@ -175,6 +176,20 @@ function fontItems() {
       dependency: font.dependency,
     },
   }))
+}
+
+// The helpers the items import. It installs with them, so the site doesn't list it.
+function utilsItem() {
+  const path = "registry/allagan/lib/xiv-utils.ts"
+  return {
+    name: "xiv-utils",
+    type: "registry:lib",
+    title: "Allagan Utils",
+    description:
+      "Two helpers the AllaganUI components share. One adds classes to a className, the other checks whether children draw anything.",
+    ...scanImports([path]),
+    files: [{ path, type: "registry:lib" }],
+  }
 }
 
 const IMPORT =
@@ -353,7 +368,7 @@ const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "allagan",
   homepage: HOMEPAGE,
-  items: [themeItem(), ...fontItems(), ...components],
+  items: [themeItem(), ...fontItems(), utilsItem(), ...components],
 }
 /* Both outputs are written as `pnpm format` would format them, so a format check stays clean. */
 const formatOptions = JSON.parse(read(".oxfmtrc.json"))

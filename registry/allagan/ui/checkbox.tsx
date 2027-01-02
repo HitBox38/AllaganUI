@@ -7,16 +7,7 @@ import {
 } from "@ui-sdk/react/checkbox"
 import { cn } from "cn"
 
-/* Content counts when it draws something, decided once: 0 does; null, undefined, booleans, "" and
-   arrays or fragments holding only those don't. Empty content, or a render callback that returns
-   it, falls back to the default indicator, so a checked box never loses its mark. */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) =>
-    React.isValidElement(child) && child.type === React.Fragment
-      ? hasContent((child.props as { children?: React.ReactNode }).children)
-      : child !== ""
-  )
-}
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
 
 function withFallback<State>(
   children: React.ReactNode | ((state: State) => React.ReactNode),
@@ -36,7 +27,7 @@ function Checkbox({
   children,
   ...props
 }: React.ComponentProps<typeof CheckboxPrimitive>) {
-  /* The well, as in neon-crafting-log-patch71-01: a rim whose top and bottom edges are lit
+  /* The well, as in the game: a rim whose top and bottom edges are lit
      brighter than its sides, a shadow inside along the top and left only, and a floor that lightens
      toward the bottom. The hit area reaches 10px to the sides but only 3px above and below, so a
      box in a dense column never takes clicks meant for its neighbour; its label covers the rest.

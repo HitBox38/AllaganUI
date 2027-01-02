@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kbd",
   "title": "Kbd",
-  "description": "The pale grey key field from the Keybind window: a softly bevelled bar with the bound key set in dark type at its left.",
+  "description": "The pale grey field that shows a bound key in the Keybind window.",
   "dependencies": [
     "cn"
   ],

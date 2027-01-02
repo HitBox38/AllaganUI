@@ -5,15 +5,7 @@ import * as TabsPrimitive from "@ui-sdk/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-/* UI SDK parts accept className as a function of their state: keep both forms. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 /** The tab outline: a long hexagon with angled ends. */
 const tabShape =

@@ -1,5 +1,4 @@
 import type * as React from "react"
-import { SproutIcon } from "lucide-react"
 
 import {
   Avatar,
@@ -7,6 +6,7 @@ import {
   AvatarFallback,
 } from "@/registry/allagan/ui/avatar"
 import { Badge } from "@/registry/allagan/ui/badge"
+import { NameplateIcon } from "@/registry/allagan/ui/nameplates"
 
 /*
  * Stand-ins for the four portraits: the backdrop and frame each player chose,
@@ -238,7 +238,7 @@ export default function AvatarDemo() {
        * keyline (#5b3824), with a soft gold glow outside it.
        */}
       <div
-        className="relative flex h-[2.8125rem] w-[31.5rem] items-center justify-center bg-[#3a0000] bg-(image:--banner-fret) bg-[position:0_0] bg-repeat-x text-[0.875rem] text-[#f0ebe0] shadow-[inset_0_0_0_1.5px_#dec072,inset_0_0_0_2.5px_#5b3824,inset_0_0_0_3.5px_rgb(30_0_0/80%),0_0_0_1px_rgb(0_0_0/60%),0_0_4px_1px_rgb(222_192_114/35%)] xiv-outline"
+        className="relative flex h-[2.8125rem] w-[31.5rem] items-center justify-center bg-[#3a0000] bg-(image:--banner-fret) bg-[position:0_0] bg-repeat-x text-[0.875rem] text-[#f0ebe0] shadow-[inset_0_0_0_1.5px_#dec072,inset_0_0_0_2.5px_#5b3824,inset_0_0_0_3.5px_rgb(30_0_0/80%),0_0_0_1px_rgb(0_0_0/60%),0_0_4px_1px_rgb(222_192_114/35%)] xiv-hud-outline"
         style={{ "--banner-fret": BANNER_FRET } as React.CSSProperties}
       >
         <Filigree className="top-0.5 left-0.5" />
@@ -264,7 +264,7 @@ export default function AvatarDemo() {
             className="relative flex w-[10.375rem] flex-col before:absolute before:-inset-x-px before:-top-16 before:bottom-0 before:-z-10 before:bg-[image:var(--band-fret),var(--band-fret-end),linear-gradient(to_right,#3e0001,#4a0000_22%,#540000_50%,#4a0000_78%,#3a0000)] before:bg-[size:1.75rem_1.5rem,1.75rem_1.5rem,100%_100%] before:bg-[position:left_top,right_top,0_0] before:[background-repeat:repeat-y,repeat-y,no-repeat]"
           >
             <div className="flex h-[5.125rem] flex-col items-center justify-between rounded-t-[0.25rem] bg-[image:var(--damask),linear-gradient(to_bottom,#132e0f,#102b0c_8%,#102b0c_66%,#0f220c_76%,#0e1d0a)] bg-[size:5.25rem_5.25rem,100%_100%] bg-[position:-1.5rem_-0.75rem,0_0] px-1 pt-2.5 pb-1 shadow-[inset_0_0_0_1px_rgb(255_255_255/4%)]">
-              <span className="font-xiv-title text-[0.9375rem] leading-none text-[#ededed] xiv-outline">
+              <span className="font-xiv-title text-[0.9375rem] leading-none text-[#ededed] xiv-hud-outline">
                 {player.name}
               </span>
               <Badge
@@ -310,10 +310,7 @@ export default function AvatarDemo() {
               </AvatarFallback>
               {player.sprout ? (
                 <AvatarBadge className="right-[12%] bottom-[6%] [--avatar-badge-size:28cqw]">
-                  <SproutIcon
-                    aria-label="New adventurer"
-                    className="text-[#7fd44a]"
-                  />
+                  <NameplateIcon icon="sprout" aria-label="New adventurer" />
                 </AvatarBadge>
               ) : null}
             </Avatar>

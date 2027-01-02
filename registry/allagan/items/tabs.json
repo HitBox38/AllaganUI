@@ -1,7 +1,7 @@
 {
   "name": "tabs",
   "title": "Tabs",
-  "description": "The angled hexagon tabs from Character Configuration, with the corner mark that turns gold on the open tab.",
+  "description": "The angled tabs at the top of a window. The open tab is darker and has a gold mark in its corner.",
   "group": "controls",
   "order": 30,
   "ffxiv": "Window tabs (Character Configuration, Armoire)",

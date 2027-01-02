@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "xiv-utils",
+  "title": "Allagan Utils",
+  "description": "Two helpers the AllaganUI components share. One adds classes to a className, the other checks whether children draw anything.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/allagan/lib/xiv-utils.ts",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\ntype ClassName = string | ((state: never) => string | undefined) | undefined\n\n/* UI SDK parts take className as a string or as a function of their state: this adds the part's own classes to either form. */\nfunction withBase<T extends ClassName>(base: string, className: T): T {\n  if (typeof className === \"function\") {\n    const resolve = className as (state: unknown) => string | undefined\n    return ((state: unknown) => cn(base, resolve(state))) as unknown as T\n  }\n  return cn(base, className as string | undefined) as T\n}\n\n/*\n * Whether a node draws anything, so a part knows when to leave its box out or use its own content.\n * null, undefined, booleans, blank text, and lists or fragments of those draw nothing. 0, a\n * non-breaking space and any other element do. Call a render function first and pass its result.\n */\nfunction hasContent(node: React.ReactNode): boolean {\n  return React.Children.toArray(node).some((child) => {\n    if (typeof child === \"string\") return /[^ \\t\\r\\n\\f]/.test(child)\n    if (React.isValidElement<React.PropsWithChildren>(child))\n      return child.type !== React.Fragment || hasContent(child.props.children)\n    return true\n  })\n}\n\nexport { hasContent, withBase }\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

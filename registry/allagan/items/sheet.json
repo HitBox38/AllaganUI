@@ -1,7 +1,7 @@
 {
   "name": "sheet",
   "title": "Sheet",
-  "description": "FFXIV has no slide-in drawer. Sheet keeps shadcn's docked, edge-anchored panel so it drops into shadcn code, and draws that panel as an ordinary bronze-framed game window: here Portraits, with its gear-set row, Edit button and preview.",
+  "description": "A panel that opens from an edge of the screen. FFXIV has no sliding panel, so this one is drawn as a game window.",
   "group": "controls",
   "order": 52,
   "ffxiv": "Windows docked to a screen edge (Portraits, Gear Set List)",

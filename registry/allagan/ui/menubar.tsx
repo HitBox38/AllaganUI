@@ -5,6 +5,7 @@ import { Menubar as MenubarPrimitive } from "@ui-sdk/react/menubar"
 import { mergeProps } from "@ui-sdk/react/primitive"
 import { cn } from "cn"
 
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -21,16 +22,6 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/registry/allagan/ui/dropdown-menu"
-
-/* SDK parts take className as a string or as a function of their state. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
 
 /*
  * FFXIV has no desktop menu bar. The closest thing is the controller Main

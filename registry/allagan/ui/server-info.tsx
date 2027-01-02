@@ -1,6 +1,8 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { Badge } from "@/registry/allagan/ui/badge"
+
 /* The world, mail, connection and clock readout above the minimap. */
 function ServerInfo({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -166,12 +168,12 @@ function ServerInfoClock({
       className={cn("inline-flex items-center gap-[0.4em]", className)}
       {...props}
     >
-      <abbr
-        title={CLOCK_NAMES[kind] ?? kind}
-        className="inline-grid h-[1.075em] min-w-[2.3em] place-items-center rounded-[0.25em] bg-[linear-gradient(to_bottom,#ffffff,#f1ede2)] px-[0.2em] font-xiv-wide text-[0.8em] leading-none tracking-tight text-[#3a2a08] no-underline shadow-[0_0_0_0.07em_rgb(110_80_20/80%),0_0_0.22em_rgb(190_150_70/70%)] [text-shadow:none]"
+      <Badge
+        render={<abbr title={CLOCK_NAMES[kind] ?? kind} />}
+        className="text-[0.8em] no-underline"
       >
         {kind}
-      </abbr>
+      </Badge>
       <span>{children}</span>
     </span>
   )

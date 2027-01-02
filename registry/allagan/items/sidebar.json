@@ -1,7 +1,7 @@
 {
   "name": "sidebar",
   "title": "Sidebar",
-  "description": "The category column inside a window: Actions & Traits' small-caps serif list behind an etched divider, the active entry in the amber selection wash, red-and-gold command icons in a three-across grid, or Character Configuration's rail of lacquer icon buttons.",
+  "description": "The column of categories inside a window. It can be a list of names, a grid of command icons or a rail of icon buttons.",
   "group": "controls",
   "order": 90,
   "ffxiv": "Window category lists (Actions & Traits, Character Configuration)",

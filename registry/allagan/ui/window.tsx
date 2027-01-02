@@ -2,6 +2,8 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
+
 function Window({ className, ...props }: React.ComponentProps<"section">) {
   return (
     <section
@@ -189,17 +191,6 @@ function WindowCloseIcon({ className, ...props }: React.ComponentProps<"svg">) {
         />
       </g>
     </svg>
-  )
-}
-
-/* Content counts when it draws something, decided once: 0 does; null, undefined, booleans, "" and
-   arrays or fragments holding only those don't. Empty content, or a render callback that returns
-   it, falls back to the cross, so the button never draws blank. */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) =>
-    React.isValidElement(child) && child.type === React.Fragment
-      ? hasContent((child.props as { children?: React.ReactNode }).children)
-      : child !== ""
   )
 }
 

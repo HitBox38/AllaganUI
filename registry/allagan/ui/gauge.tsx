@@ -11,15 +11,7 @@ import {
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-/* UI SDK parts accept className as a function of their state: keep both forms. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 /* Forced colours drop the painted fill and bevel: the track keeps a CanvasText outline (an outline,
    so even the 2px line keeps its height) and the fill turns solid CanvasText. */

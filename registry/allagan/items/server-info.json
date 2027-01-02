@@ -1,7 +1,7 @@
 {
   "name": "server-info",
   "title": "Server Info",
-  "description": "The readout above the minimap: the home world after its dome icon, unread mail, the connection fan, and the clocks, a white ET, LT or ST plate followed by the time. Text and icons are white with an amber glow.",
+  "description": "The line above the minimap, with the home World, mail, connection status and a local, server or Eorzea clock.",
   "group": "hud",
   "order": 223,
   "ffxiv": "Server Info bar (world, mail, clock)",

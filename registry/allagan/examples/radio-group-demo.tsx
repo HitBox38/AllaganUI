@@ -136,13 +136,15 @@ export default function RadioGroupDemo() {
                   which keeps them 6:1 or better on the tray in every theme. The tall 1x12 bar starts
                   4.5px below the tray's top edge (the reference: 5px of a 63px tray, 4px at our
                   scale), and the rows below keep their place. */}
-              <div className="grid w-fit grid-cols-[repeat(6,2.625rem)] items-end justify-items-center rounded-[0.5rem] bg-[color-mix(in_oklab,var(--xiv-window-bottom),black_6%)] px-1 pt-1 pb-0.5 shadow-[inset_0_2px_2px_rgb(0_0_0/28%),inset_1px_0_0_rgb(0_0_0/30%),0_1px_0_rgb(255_255_255/6%)]">
+              <div className="grid w-fit grid-cols-[repeat(6,2.625rem)] items-stretch justify-items-center rounded-[0.5rem] bg-[color-mix(in_oklab,var(--xiv-window-bottom),black_6%)] px-1 pt-1 pb-0.5 shadow-[inset_0_2px_2px_rgb(0_0_0/28%),inset_1px_0_0_rgb(0_0_0/30%),0_1px_0_rgb(255_255_255/6%)]">
                 {LAYOUTS.map(({ value, ...glyph }) => (
                   <div
                     key={value}
                     className="-mb-px flex flex-col items-center"
                   >
-                    <LayoutGlyph {...glyph} />
+                    <span className="flex flex-1 items-center">
+                      <LayoutGlyph {...glyph} />
+                    </span>
                     <span className="text-[0.875rem] leading-none text-xiv-menu-text xiv-outline">
                       {value}
                     </span>

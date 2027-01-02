@@ -1,7 +1,7 @@
 {
   "name": "inventory",
   "title": "Inventory",
-  "description": "The Inventory and Armoury Chest windows: small hexagonal bag tabs or a column of gold gear categories with orange counts, over a grid of rounded slots whose chosen slot glows pale gold. The arrow keys move a whole row up or down, Shift extends a selection, and an empty panel says what it holds.",
+  "description": "The Inventory and Armoury Chest windows, with bag tabs, gear categories and a grid of slots you can select by mouse or keyboard.",
   "group": "hud",
   "order": 241,
   "ffxiv": "Inventory / Armoury Chest",

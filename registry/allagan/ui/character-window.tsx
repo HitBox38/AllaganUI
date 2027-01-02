@@ -5,22 +5,8 @@ import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import * as ListboxPrimitive from "@ui-sdk/react/listbox"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { Window, WindowClose, WindowHeader } from "@/registry/allagan/ui/window"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/* Whether a node shows anything: no for null, booleans, "" and lists of those; yes for 0. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 /*
  * The recessed panels (the parameters box, the class header): the floor taken toward the outline
@@ -128,11 +114,17 @@ function CharacterParameter({
       role="group"
       aria-label={label}
       className={cn(
-        "flex flex-col items-end font-xiv-title text-[1.625rem] leading-[0.85] tracking-[0.06em] tabular-nums",
+        "relative flex flex-col items-end font-xiv-title text-[1.625rem] leading-[0.85] tracking-[0.06em] tabular-nums",
         className
       )}
       {...props}
     >
+      <span
+        aria-hidden="true"
+        className="absolute bottom-1/2 left-0 pb-1 font-xiv-wide text-[0.75rem] leading-none tracking-normal text-xiv-text-dim xiv-outline"
+      >
+        {label}
+      </span>
       <span className="pb-0.5 text-xiv-text-dim xiv-outline">{value}</span>
       {/* 4px at this scale: the reference line is 3 native pixels under 14.5px figures (ours are 19px), its top row lit (#fecfd9 over #e78499), edged in dark. */}
       <span

@@ -217,12 +217,12 @@ test("Next finishes a line that is typing, and only its next press goes on", asy
   await renderXiv(<Talk onWindow={onWindow} onNext={onNext} />)
   await userEvent.tab()
   await expect.element(next).toHaveFocus()
-  const triangle = () =>
+  const gem = () =>
     getComputedStyle(next.element().querySelector("svg")!).opacity
-  expect(triangle()).toBe("0")
+  expect(gem()).toBe("0")
   await userEvent.keyboard("{Enter}")
   await expect.poll(drawn).toBe(LONG)
-  expect(triangle()).toBe("1")
+  expect(gem()).toBe("1")
   expect(onNext).not.toHaveBeenCalled()
   expect(onWindow).not.toHaveBeenCalled()
   await userEvent.keyboard("{Enter}")
@@ -282,20 +282,36 @@ test("a line that is typing is shown whole as soon as motion is reduced", async 
   await expect.poll(drawn).toBe(LONG)
 })
 
-test("Next draws its triangle unless you give it a glyph that shows something", async () => {
+test("Next draws its gem unless you give it a glyph that shows something", async () => {
   const { rerender } = await renderXiv(<TalkWindowNext>{""}</TalkWindowNext>)
-  const triangle = () => next.element().querySelector("svg")
+  const gem = () => next.element().querySelector("svg")
   await expect.element(next).toBeVisible()
-  expect(triangle()).not.toBeNull()
+  expect(gem()).not.toBeNull()
   await rerender(<TalkWindowNext>{() => null}</TalkWindowNext>)
-  expect(triangle()).not.toBeNull()
+  expect(gem()).not.toBeNull()
   await rerender(
     <TalkWindowNext disabled>
       {(state) => (state.disabled ? "wait" : "go")}
     </TalkWindowNext>
   )
   await expect.element(next).toHaveTextContent("wait")
-  expect(triangle()).toBeNull()
+  expect(gem()).toBeNull()
+})
+
+test("variant changes the box an NPC speaks from to the dark one the game's own messages use", async () => {
+  const { rerender } = await renderXiv(
+    <TalkWindow aria-label="Dialogue">
+      <TalkWindowText>Well met.</TalkWindowText>
+    </TalkWindow>
+  )
+  const line = page.getByText("Well met.")
+  await expect.element(line).toHaveStyle({ color: "rgb(47, 42, 37)" })
+  await rerender(
+    <TalkWindow aria-label="Dialogue" variant="system">
+      <TalkWindowText>Well met.</TalkWindowText>
+    </TalkWindow>
+  )
+  await expect.element(line).toHaveStyle({ color: "rgb(244, 244, 244)" })
 })
 
 type ListProps = {

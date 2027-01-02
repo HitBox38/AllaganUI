@@ -6,6 +6,7 @@ import { mergeProps } from "@ui-sdk/react/primitive"
 import * as TabsPrimitive from "@ui-sdk/react/tabs"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { HighQualityIcon } from "@/registry/allagan/ui/item-tooltip"
 import {
   Window,
@@ -13,16 +14,6 @@ import {
   WindowHeader,
   WindowTitle,
 } from "@/registry/allagan/ui/window"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 /*
  * The Inventory, Armoury Chest or Saddlebag window: title, close button, then the bag tabs or category
@@ -243,11 +234,6 @@ function toColumns(columns: number) {
 
 const enabled = (option: HTMLElement) =>
   option.getAttribute("aria-disabled") !== "true"
-
-/* Whether a node shows anything: no for null, booleans, "" and lists of those; yes for 0. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 const sameValues = (a: readonly unknown[], b: readonly unknown[]) =>
   a.length === b.length && a.every((value, index) => Object.is(value, b[index]))
@@ -669,7 +655,7 @@ function InventorySlot({
            * the grid holds keyboard focus.
            */
           "focus-visible:outline-2 focus-visible:outline-offset-[0.375rem] focus-visible:outline-(--ring) focus-visible:outline-solid group-focus-visible/inventory-grid:data-highlighted:outline-2 group-focus-visible/inventory-grid:data-highlighted:outline-offset-[0.375rem] group-focus-visible/inventory-grid:data-highlighted:outline-(--ring) group-focus-visible/inventory-grid:data-highlighted:outline-solid",
-          "data-[selected]:after:absolute data-[selected]:after:-inset-[3px] data-[selected]:after:rounded-[0.55rem] data-[selected]:after:shadow-[0_0_0_2px_#efe6b8,0_0_7px_2px_rgb(255_236_160/65%),inset_0_0_4px_rgb(255_236_160/55%)]",
+          "data-[selected]:after:absolute data-[selected]:after:-inset-[3px] data-[selected]:after:rounded-[0.55rem] data-[selected]:after:shadow-[0_0_0_2px_#efe6b8,0_0_0_3px_rgb(122_88_24/85%),0_0_7px_3px_rgb(255_236_160/65%),inset_0_0_4px_rgb(255_236_160/55%)]",
           /* Forced colours drop the glow and the recess: the chosen slot gets a solid frame, the cursor a Highlight outline, and every slot its edge. */
           "forced-colors:border forced-colors:border-[CanvasText] forced-colors:focus-visible:outline-[Highlight] forced-colors:group-focus-visible/inventory-grid:data-highlighted:outline-[Highlight] forced-colors:data-[selected]:after:border-2 forced-colors:data-[selected]:after:border-solid forced-colors:data-[selected]:after:border-[Highlight]",
           /* An item you can't use here, such as one that can't be traded, greys out. */
@@ -687,7 +673,7 @@ function InventorySlot({
             <span className="absolute inset-0 -z-10 overflow-hidden rounded-[inherit] border border-black/85 bg-[#1b1b1b] shadow-[0_1px_2px_rgb(0_0_0/70%)] [&>img]:size-full [&>img]:object-cover">
               {content}
               {hq ? (
-                // The light on a high-quality item in grok-inventory-items-02: a pale yellow glow at the
+                // The light on a high-quality item: a pale yellow glow at the
                 // left, a white one at the top, a spark below them, and gold fading out by mid-height.
                 <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,#ffffa8_5%,transparent_17%),radial-gradient(26%_16%_at_47%_1%,#fff_35%,transparent),radial-gradient(circle_at_24%_46%,rgb(255_255_240/90%)_2%,transparent_13%),radial-gradient(circle_at_4%_36%,rgb(235_165_145/55%),transparent_26%),linear-gradient(to_bottom,rgb(240_228_165/85%),rgb(222_182_105/62%)_24%,transparent_48%)]" />
               ) : null}

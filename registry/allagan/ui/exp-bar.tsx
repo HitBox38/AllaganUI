@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
 import { Gauge } from "@/registry/allagan/ui/gauge"
 
 type ExpBarContextValue = {
@@ -37,11 +38,6 @@ type ExpBarProps = Omit<
  */
 const expBarClassName =
   "relative flex-col-reverse gap-0.5 pr-[1.875rem] font-xiv-body"
-
-/* Empty is null, undefined, a boolean, "" or a list of those; 0 is content. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 /*
  * EXP is counted in whole points. Normalised once, for the drawing, the meter
@@ -200,7 +196,7 @@ function ExpBarValue({
 
 /*
  * The crescent moon at the end of the bar: the character is resting and earning
- * bonus EXP. On neon-parameter-bars-manual-01 it is 17px tall and its top sits
+ * bonus EXP. In the game it is 17px tall and its top sits
  * 1px under the bar's centre row.
  */
 function ExpBarRested({

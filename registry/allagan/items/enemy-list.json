@@ -1,7 +1,7 @@
 {
   "name": "enemy-list",
   "title": "Enemy List",
-  "description": "The Enemy List: each engaged enemy on one compact row, with a gem colored by your enmity rank (a square while you hold top enmity), its boxed letter and name, a white HP bar and, while it casts, a grey cast bar with the action's name on a dark plate that covers the end of a long name. Your current target sits on a tan plate.",
+  "description": "The list of enemies you are fighting. Each row shows your enmity rank, the enemy's HP and what it is casting.",
   "group": "hud",
   "order": 208,
   "ffxiv": "Enemy List (enmity list)",

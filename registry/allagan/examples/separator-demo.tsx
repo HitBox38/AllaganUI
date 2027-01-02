@@ -106,8 +106,7 @@ export default function SeparatorDemo() {
           <ArrowBigLeftIcon aria-hidden="true" className={arrow} />
           Previous Location: Limsa Lominsa Aetheryte Plaza
         </p>
-        {/* The group bar fades from left to right (#807b74 to #625b53 in the reference); its text is the bar colour taken almost to black, so it reads in every theme. */}
-        <h3 className="mt-1 mr-3 ml-[0.3125rem] rounded-full bg-[linear-gradient(to_right,color-mix(in_oklab,var(--bar),white_8%),var(--bar)_45%,color-mix(in_oklab,var(--bar),black_12%))] px-1 text-[0.8125rem] leading-[1.125rem] font-semibold text-[color-mix(in_oklab,var(--bar),black_80%)] shadow-[inset_0_1px_0_rgb(255_255_255/7%),inset_0_-1px_0_rgb(0_0_0/7%),0_1px_0_rgb(0_0_0/45%)] [--bar:color-mix(in_oklab,var(--xiv-text-dim)_57%,var(--xiv-window-bottom))]">
+        <h3 className="mt-1 mr-3 ml-[0.3125rem] rounded-full px-1 text-[0.8125rem] leading-[1.125rem] font-semibold xiv-subbar">
           ❖Limsa Lominsa Lower Decks
         </h3>
         <ul className="mt-[0.1875rem] flex flex-col">

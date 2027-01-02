@@ -38,6 +38,10 @@ import {
 } from "@/registry/allagan/ui/card"
 import { IconTile, type IconTone } from "@/registry/allagan/ui/icon-tile"
 import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/allagan/ui/toggle-group"
+import {
   Window,
   WindowClose,
   WindowHeader,
@@ -178,7 +182,7 @@ type Command = {
 }
 
 /*
- * The shared Actions & Traits glyphs (window-demo and sidebar-demo draw the
+ * The shared Actions & Traits glyphs (sidebar-demo draws the
  * same): a running chocobo (Companion), a sheet with a quill (Squadron) and a
  * dimmed winged creature (Pet, which a Thaumaturge doesn't have).
  */
@@ -470,18 +474,37 @@ export default function CardDemo() {
                 <span className="text-[0.875rem] text-xiv-text xiv-outline">
                   Display job gauge description.
                 </span>
-                <span className="ml-auto xiv-wide text-[0.875rem] xiv-glow-orange">
+                <span
+                  id="actions-display-mode"
+                  className="ml-auto xiv-wide text-[0.875rem] xiv-glow-orange"
+                >
                   Display Mode
                 </span>
-                {/* Two joined buttons in a gold rim; List, the active one, takes a gold wash. */}
-                <span className="flex gap-px rounded-[0.3125rem] bg-black/60 p-px shadow-[0_0_0_1px_var(--xiv-frame-hi),0_0_0_2px_color-mix(in_oklab,var(--xiv-frame-hi),black_55%)]">
-                  <span className="grid h-5 w-[1.625rem] place-items-center rounded-l-[0.1875rem] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-button-top),#c9a54e_45%),color-mix(in_oklab,var(--xiv-button-bottom),#9a8040_45%))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/22%)] forced-colors:outline-1 forced-colors:-outline-offset-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid">
-                    <ListIcon aria-label="List view" className="size-3.5" />
-                  </span>
-                  <span className="grid h-5 w-[1.625rem] place-items-center rounded-r-[0.1875rem] bg-[linear-gradient(to_bottom,var(--xiv-button-top),var(--xiv-button-bottom))] text-(--xiv-button-text) shadow-[inset_0_1px_0_rgb(255_255_255/14%)]">
-                    <ListTreeIcon aria-label="Tree view" className="size-3.5" />
-                  </span>
-                </span>
+                <ToggleGroup
+                  value={["list"]}
+                  onValueChange={(next: string[]) => {
+                    if (next[0] === "tree") {
+                      post("The tree view isn't part of this example.")
+                    }
+                  }}
+                  deselectable={false}
+                  aria-labelledby="actions-display-mode"
+                >
+                  <ToggleGroupItem
+                    value="list"
+                    size="sm"
+                    aria-label="List view"
+                  >
+                    <ListIcon />
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="tree"
+                    size="sm"
+                    aria-label="Tree view"
+                  >
+                    <ListTreeIcon />
+                  </ToggleGroupItem>
+                </ToggleGroup>
               </footer>
             </div>
           </Tabs>

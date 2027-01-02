@@ -10,17 +10,8 @@ import {
 } from "@ui-sdk/react/progress"
 import { cn } from "cn"
 
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 import { GAUGE_TONES, type GaugeTone } from "@/registry/allagan/ui/gauge"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 type ProgressContextValue = { tone?: GaugeTone }
 

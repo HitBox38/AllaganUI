@@ -1,7 +1,7 @@
 {
   "name": "toggle-group",
   "title": "Toggle Group",
-  "description": "The segmented DISPLAY MODE switch from the crafting and gathering logs, joined grey segments in a bronze rim with the chosen one washed gold, plus the Party Finder's gold-framed category tiles.",
+  "description": "Buttons joined into one switch, such as DISPLAY MODE in the crafting log. The outline variant makes gold-framed icon tiles.",
   "group": "controls",
   "order": 74,
   "ffxiv": "Segmented view toggles (DISPLAY MODE, Party Finder categories)",

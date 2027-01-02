@@ -129,7 +129,7 @@ function CharacterSettingsGlyph() {
 }
 
 /*
- * The subcommand menu is open over the character, as in the reference. Its commands, New Character and
+ * The subcommand menu opens over the character, as in the reference. Its commands, New Character and
  * the two settings buttons each lead to a screen this example doesn't include: they close the menu and
  * say so in a note under the scene (nothing shows there at rest). More Subcommands keeps the arrow both
  * references draw; its further menu isn't shown in any reference, so it gets the note too.
@@ -138,26 +138,14 @@ function CharacterSettingsGlyph() {
  */
 export default function TitleScreenDemo() {
   const [world, setWorld] = React.useState(HOME)
-  const [menuOpen, setMenuOpen] = React.useState(true)
+  const [menuOpen, setMenuOpen] = React.useState(false)
   const [pointerHint, setPointerHint] = React.useState(true)
   const [note, post, revision] = useStageNote()
-  const menuFootprint = React.useRef<HTMLSpanElement>(null)
   const characters = world === HOME ? 1 : 0
   const leave = (message: string) => {
     setMenuOpen(false)
     post(message)
   }
-
-  /* On a stage too narrow for the scene, it pans once so the open menu and the name under it are in view. */
-  React.useEffect(() => {
-    const frame = requestAnimationFrame(() =>
-      menuFootprint.current?.scrollIntoView({
-        block: "nearest",
-        inline: "nearest",
-      })
-    )
-    return () => cancelAnimationFrame(frame)
-  }, [])
 
   return (
     <div
@@ -217,12 +205,6 @@ export default function TitleScreenDemo() {
           />
           <CharacterSelectBody>
             <CharacterSelectList aria-label="Characters" className="relative">
-              {/* Where the open subcommand menu sits beside the name, for panning it into view. */}
-              <span
-                ref={menuFootprint}
-                aria-hidden="true"
-                className="pointer-events-none invisible absolute top-0 left-0 h-[16.5rem] w-[19.75rem] scroll-mx-2"
-              />
               {characters > 0 ? (
                 <DropdownMenu
                   open={menuOpen}

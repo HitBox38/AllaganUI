@@ -9,7 +9,7 @@ import { DropdownMenuTrigger } from "@/registry/allagan/ui/dropdown-menu"
 
 /*
  * The row of round menu buttons at the bottom right of the HUD. The gap is
- * 0.07 of a medallion, as on neon-main-menu-uiguide-01 (56px bezels on a 60px
+ * 0.07 of a medallion, as in the game (56px bezels on a 60px
  * pitch, 4px apart): 3px beside the 38px default.
  */
 function MainMenu({

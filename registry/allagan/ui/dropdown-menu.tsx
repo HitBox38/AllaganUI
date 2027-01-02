@@ -4,15 +4,7 @@ import * as React from "react"
 import * as MenuPrimitive from "@ui-sdk/react/menu"
 import { cn } from "cn"
 
-/* UI SDK parts accept className as a function of their state: keep both forms. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 /* The popup. When it holds focus itself (the pointer left it after the keys moved), it shows a
    ring in the menu's own ink, 4.5:1 or better on the menu in every theme. */

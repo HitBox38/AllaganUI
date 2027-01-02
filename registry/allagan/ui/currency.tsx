@@ -4,16 +4,13 @@ import * as React from "react"
 import * as TabsPrimitive from "@ui-sdk/react/tabs"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
+
 const currencyClassName = "flex min-h-0 flex-col gap-2 font-xiv-body"
 
-/* Empty is null, undefined, a boolean, "" or a list of those; 0 is content. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
-
 /*
- * The grey of Allagan Tomestones, Total, This Week and Discontinued. On
- * neon-currency-window-uiguide-01 their ink is a neutral #a0a0a0–#a1a1a1:
+ * The grey of Allagan Tomestones, Total, This Week and Discontinued. In
+ * the game their ink is a neutral #a0a0a0–#a1a1a1:
  * as light as --xiv-text-dim (#a39c8c in Dark) but without its warmth. This
  * starts from text-dim's lightness and takes its hue from --xiv-label:
  * neutral in the dark themes, brown in Light, plum in Clear Pink. (Mix 50/50 in
@@ -128,7 +125,7 @@ function CurrencyPanel({
   )
 }
 
-/* The rounded grey bar that names the open category: ❖ Battle. */
+/* The group bar that names the open category: ❖ Battle. */
 function CurrencyHeading({
   className,
   children,
@@ -138,7 +135,7 @@ function CurrencyHeading({
     <h3
       data-slot="currency-heading"
       className={cn(
-        "flex h-[1.875rem] shrink-0 items-center gap-2 rounded-full bg-[linear-gradient(to_right,color-mix(in_oklab,var(--xiv-text)_44%,var(--xiv-window-bottom)),color-mix(in_oklab,var(--xiv-text)_42%,var(--xiv-window-bottom))_45%,color-mix(in_oklab,var(--xiv-text)_30%,var(--xiv-window-bottom)))] px-3 text-[1.4375rem] font-medium text-[color-mix(in_oklab,var(--xiv-frame-shadow),black_35%)] shadow-[inset_0_1px_0_rgb(255_255_255/18%),inset_0_-1px_0_rgb(0_0_0/25%),0_1px_1px_rgb(0_0_0/35%)]",
+        "flex h-[1.875rem] shrink-0 items-center gap-2 rounded-full px-3 text-[1.4375rem] font-medium xiv-subbar",
         className
       )}
       {...props}

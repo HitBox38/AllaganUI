@@ -36,12 +36,18 @@ export const itemMeta = new Map<string, ItemMeta>(
     .map((name) => [name, readJson(itemFile(name))])
 )
 
+/* The helpers the items share. */
+export const UTILS = "registry/allagan/lib/xiv-utils.ts"
+
 /* What ships plus the demos: every TypeScript file under registry/allagan. */
-export const registrySources = ["ui", "examples"].flatMap((folder) =>
-  baseNames(`registry/allagan/${folder}`, ".tsx").map(
-    (name) => `registry/allagan/${folder}/${name}.tsx`
-  )
-)
+export const registrySources = [
+  UTILS,
+  ...["ui", "examples"].flatMap((folder) =>
+    baseNames(`registry/allagan/${folder}`, ".tsx").map(
+      (name) => `registry/allagan/${folder}/${name}.tsx`
+    )
+  ),
+]
 
 /* TypeScript's own parser. It runs in a process of its own, which ends with this one. */
 const typescript = new API()

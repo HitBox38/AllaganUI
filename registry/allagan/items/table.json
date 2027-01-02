@@ -1,7 +1,7 @@
 {
   "name": "table",
   "title": "Table",
-  "description": "The game's list grids: dim column headings over an etched rule, outlined cream rows that take the warm selection wash on hover, and the Party Finder's alternating stripes when striped.",
+  "description": "The game's list grid, with dim column headings and rows that light up on hover. Rows can be striped.",
   "group": "controls",
   "order": 91,
   "ffxiv": "List grids (Social party members, Party Finder listings, market board history)",

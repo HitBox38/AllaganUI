@@ -1,7 +1,7 @@
 {
   "name": "radio-group",
   "title": "Radio Group",
-  "description": "The small dark pearls of configuration grids that glow gold when chosen, like the hotbar layout columns.",
+  "description": "The small round options from the configuration windows. The chosen one glows gold.",
   "group": "controls",
   "order": 32,
   "ffxiv": "Option dots in configuration windows",

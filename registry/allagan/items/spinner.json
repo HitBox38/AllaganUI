@@ -1,7 +1,7 @@
 {
   "name": "spinner",
   "title": "Spinner",
-  "description": "The \"Preparing data...\" ring: a thick band whose bright head sweeps clockwise with a tail fading out behind it.",
+  "description": "The turning ring the game shows while it prepares data.",
   "group": "controls",
   "order": 76,
   "ffxiv": "Loading ring (Character Settings Backup, lobby)",

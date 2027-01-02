@@ -288,7 +288,7 @@ function ActionSlot({
         </span>
       ) : null}
       {showCost ? (
-        // In neon-hotbar-manual-01 the cost stands 0.24 of the slot tall, 0.19 of it wide per digit,
+        // In the game the cost stands 0.24 of the slot tall, 0.19 of it wide per digit,
         // overhangs the bottom edge by 0.13 of it, and is edged in blue-violet (#5b4a80).
         <span
           id={costId}
@@ -325,7 +325,7 @@ function ActionSlot({
 }
 
 /* The elapsed slice of the recast clock, from 12 o'clock clockwise: a pie washed pale and
-   outlined in white, inset in the slot. In neon-hotbar-recast-uiguide-02 its radius is 0.93 of
+   outlined in white, inset in the slot. In the game its radius is 0.93 of
    the slot's half-width, and both edges end at the arc. */
 const WEDGE_RADIUS = 46
 

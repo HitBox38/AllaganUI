@@ -1,7 +1,7 @@
 {
   "name": "dropdown-menu",
   "title": "Dropdown Menu",
-  "description": "The main menu's popup list: a plain label over a rule, bracketed shortcuts after each entry, and greyed-out entries you haven't unlocked.",
+  "description": "The list a main menu button opens. Entries can show a shortcut, be locked, or work as checkboxes and radio items.",
   "group": "controls",
   "order": 41,
   "ffxiv": "Main menu lists (Character, Duty, Travel…)",

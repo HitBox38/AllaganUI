@@ -334,7 +334,6 @@ export default function InputDemo() {
                   <Input
                     ref={termField}
                     id="filtered-term"
-                    autoFocus
                     value={term}
                     onValueChange={changeTerm}
                     onKeyDown={keepSelection}

@@ -4,18 +4,8 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
 import { Window, WindowClose } from "@/registry/allagan/ui/window"
-
-/*
- * Whether rendered children show anything. null, undefined, true, false, a
- * blank string and arrays of those don't; 0 and any element do. Call a render
- * callback first and pass its result, so every part decides the same way.
- */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) =>
-    typeof child === "string" ? child.trim() !== "" : true
-  )
-}
 
 /* Numeric props are made finite and clamped once; drawing and semantics read the result. */
 const finite = (value: unknown, fallback: number) =>
@@ -487,7 +477,7 @@ function MinimapLabel({
  * A ring of dots drawn in SVG: CSS `border-dotted` on a circle fuses into a
  * solid line in Chromium. The dot count follows the element's laid-out size,
  * so the dots keep their size and pitch at any diameter: about 2px on a 4.5px
- * pitch, as on neon-minimap-map-patch70-01.
+ * pitch, as in the game.
  *
  * straddle centres the dots on the element's edge instead of inside it, so
  * the outer half of every gap shows what lies outside. square draws 2px
@@ -1077,8 +1067,8 @@ function AreaMapMarker({
 
 /*
  * A quest area: a dotted orange ring around an amber wash that deepens toward
- * the rim. Size is a share of the map's width. Sampled on
- * neon-minimap-map-patch70-01: 2px dots #ff8600 on a 4.5px pitch, centred on
+ * the rim. Size is a share of the map's width. In the
+ * game: 2px dots #ff8600 on a 4.5px pitch, centred on
  * the wash's edge, so the outer half of each gap is bare parchment (#d5c688)
  * and the inner half the wash (#c89a50); the wash darkens the parchment about
  * 30% at the centre and 53% at the rim.
@@ -1213,8 +1203,8 @@ function AreaMapTools({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /*
- * Embossed antique brass, mapped from neon-minimap-map-patch70-01 (16px faces
- * at 1:1). Light falls on two corners: the top left (#b28a4d, fading over 8px
+ * Embossed antique brass, as on the game's 16px buttons. Light falls on two
+ * corners: the top left (#b28a4d, fading over 8px
  * across and 13px down) and the bottom right (#a98349, over 8px and 10px),
  * with the darker brass between and in the other two corners (#6f5a37). A 1px lit rim runs along the top and left, a dark one along the
  * bottom and right, inside a #36321f outline with a soft dark halo. The
@@ -1346,7 +1336,7 @@ function AreaMapZoom({
 
 /*
  * The region and area names at the top left, over a dark band. The band runs
- * from the window's left edge, behind the tools, and on neon-minimap-map-patch70-01
+ * from the window's left edge, behind the tools, and in the game
  * darkens the parchment about half to x≈215, then fades out by x≈300; its
  * bottom edge fades over 9px.
  */
@@ -1433,8 +1423,8 @@ function AreaMapSubzone({
 }
 
 /*
- * The gold wing after an area name (flying unlocked). Mapped from
- * neon-minimap-map-patch70-01, 14 by 13px: a plume, cream along its top
+ * The gold wing after an area name (flying unlocked). In the
+ * game it is 14 by 13px: a plume, cream along its top
  * (#f2dbb7) and orange below (#e2a74a), from the tip at the top right down to
  * the left; under it a long feather dropping at the left end, a short one
  * angling down to the right and one pointing right, in darker orange with a

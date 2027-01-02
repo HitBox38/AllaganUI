@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { hasContent } from "@/registry/allagan/lib/xiv-utils"
 import { Gauge } from "@/registry/allagan/ui/gauge"
 import { IconTile } from "@/registry/allagan/ui/icon-tile"
 
@@ -22,14 +23,6 @@ const PartyMemberContext = React.createContext<PartyMemberContextValue>({
   self: false,
   leader: false,
 })
-
-/*
- * Whether a slot has something to draw, decided once per slot: null,
- * undefined, booleans, "" and arrays of those are empty; the number 0 is not.
- */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 /* A resource figure as the game draws it: a whole number, never negative. */
 function wholeAmount(value: unknown) {
@@ -283,10 +276,9 @@ function PartyListName({
 }
 
 /*
- * The small zero is a closed, square-cornered box, not an oval. On the
- * light-party guide and the full-party crop it is 9.5×7px with 2px sides,
- * 1.5px top and bottom and a hole wider than it is tall, set 1px from its
- * neighbour. Michroma's zero at that size reads as the letter o, so the zero
+ * The small zero is a wide box with rounded corners, not an oval. In the
+ * game it is 9.5×7px with 2px sides, 1.5px top and bottom and a hole wider
+ * than it is tall, set 1px from its neighbour. Michroma's zero at that size reads as the letter o, so the zero
  * is drawn; other digits keep the font. Height is the font's digit height
  * (0.79em), bottom on the baseline.
  */
@@ -303,7 +295,7 @@ function SmallZero({ first }: { first: boolean }) {
       <path
         fillRule="evenodd"
         fill="currentColor"
-        d="M0 0h19v14H0ZM4.5 3v8h10V3Z"
+        d="M4.5 0h10A4.5 4.5 0 0 1 19 4.5v5a4.5 4.5 0 0 1-4.5 4.5h-10A4.5 4.5 0 0 1 0 9.5v-5A4.5 4.5 0 0 1 4.5 0ZM5.5 3A1.5 1.5 0 0 0 4 4.5v5A1.5 1.5 0 0 0 5.5 11h8A1.5 1.5 0 0 0 15 9.5v-5A1.5 1.5 0 0 0 13.5 3Z"
       />
     </svg>
   )

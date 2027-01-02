@@ -1,7 +1,7 @@
 {
   "name": "dialog",
   "title": "Dialog",
-  "description": "A bronze-framed window centered over the screen, with the condensed title over an etched rule, body text and pill buttons; the lobby variant is the translucent navy panel with glowing blue text from the character select screen.",
+  "description": "A window that opens over the screen, with a title, text and buttons. The lobby variant is the blue panel from character select.",
   "group": "controls",
   "order": 50,
   "ffxiv": "Modal windows (Character Settings Backup, System Configuration prompts)",

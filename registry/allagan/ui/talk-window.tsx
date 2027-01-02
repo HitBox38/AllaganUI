@@ -3,25 +3,10 @@
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import * as ListboxPrimitive from "@ui-sdk/react/listbox"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-/* UI SDK parts take className as a string or as a function of their state: keep both. */
-function partClass<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-) {
-  return typeof className === "function"
-    ? (state: State) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/*
- * Whether a value draws anything. null, undefined, true, false, "" and arrays holding only those draw
- * nothing; the number 0 does. Decided once per value, after any render callback has run.
- */
-function hasContent(node: React.ReactNode): boolean {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 
 /*
  * Lets a click on the box, or the arrow, finish the line that is still typing. The typing line keeps its
@@ -33,16 +18,34 @@ const TalkWindowContext = React.createContext<{
   register: (complete: () => void) => () => void
 } | null>(null)
 
+const talkWindowVariants = cva(
+  "group/talk-window relative isolate flex min-h-36 w-[46rem] max-w-full flex-col rounded-[4.5rem] border px-12 pt-7 pb-6",
+  {
+    variants: {
+      variant: {
+        /* --ring is a brown here in every theme: the dark themes' own gold is lost on the parchment. */
+        default:
+          "border-[#fffaf0] bg-[linear-gradient(to_bottom,#ece3d6,#e8decf_60%,#e2d6c4)] text-[#2f2a25] shadow-[0_0_0_1px_rgb(40_30_20/75%),inset_0_0_1.75rem_rgb(176_150_120/55%),0_4px_12px_rgb(0_0_0/50%)] [--ring:#7a3f00]",
+        system:
+          "border-transparent bg-[rgb(20_26_28/90%)] text-[#f4f4f4] shadow-[0_0_6px_3px_rgb(20_26_28/90%)] [--ring:#ffcf31] [text-shadow:0_0_2px_#000,0_1px_1px_#000]",
+      },
+    },
+    defaultVariants: { variant: "default" },
+  }
+)
+
 /*
- * The spoken dialogue box: a wide, dark translucent panel near the bottom of the screen,
- * the speaker's name on a tab over its top-left edge and a bouncing arrow when there's more.
+ * The spoken dialogue box: a wide parchment panel with rounded ends near the bottom of the screen, the
+ * speaker's name over its top left edge and a gold gem when there's more. `variant="system"` is the dark
+ * box the game uses for its own messages. Both look the same in every theme.
  * A click anywhere on it finishes a line that is still typing out; only a click on a finished line reaches onClick.
  */
 function TalkWindow({
   className,
+  variant,
   onClick,
   ...props
-}: React.ComponentProps<"section">) {
+}: React.ComponentProps<"section"> & VariantProps<typeof talkWindowVariants>) {
   const finisher = React.useRef<(() => void) | null>(null)
   const context = React.useMemo(
     () => ({
@@ -62,10 +65,7 @@ function TalkWindow({
       <section
         data-slot="talk-window"
         aria-live="polite"
-        className={cn(
-          "group/talk-window relative isolate flex min-h-36 w-[46rem] max-w-full flex-col rounded-[0.6rem] border border-[#d9d2c0]/70 bg-[linear-gradient(to_bottom,rgb(18_16_14/82%),rgb(8_8_8/88%))] px-8 pt-6 pb-5 shadow-[0_0_0_1px_rgb(0_0_0/80%),inset_0_0_0_1px_rgb(0_0_0/60%),inset_0_0_0_3px_rgb(255_255_255/6%),0_6px_20px_rgb(0_0_0/60%)]",
-          className
-        )}
+        className={cn(talkWindowVariants({ variant }), className)}
         onClick={(event) => {
           if (context.isTyping()) {
             context.complete()
@@ -79,7 +79,7 @@ function TalkWindow({
   )
 }
 
-/* The name tab that sits across the box's top edge. With no name (null, false, "") there is no tab. */
+/* The speaker's name, light on a soft dark fade across the box's top edge. With no name (null, false, "") it draws nothing. */
 function TalkWindowSpeaker({
   className,
   ...props
@@ -89,7 +89,7 @@ function TalkWindowSpeaker({
     <h2
       data-slot="talk-window-speaker"
       className={cn(
-        "absolute -top-3.5 left-6 rounded-[0.35rem] border border-[#d9d2c0]/60 bg-[linear-gradient(to_bottom,#3a3631,#1c1a18)] px-4 text-[1.0625rem] leading-7 font-normal text-[#f4efe2] shadow-[0_0_0_1px_rgb(0_0_0/80%),0_2px_4px_rgb(0_0_0/55%)] [text-shadow:0_0_2px_#000,0_1px_1px_#000]",
+        "absolute -top-3.5 left-9 px-3 text-[1.0625rem] leading-7 font-normal text-[#f4efe2] [text-shadow:0_0_2px_#000,0_1px_1px_#000] before:absolute before:-inset-x-3 before:inset-y-0.5 before:-z-10 before:rounded-full before:bg-[rgb(20_16_12/85%)] before:blur-[5px] forced-colors:before:hidden",
         className
       )}
       {...props}
@@ -227,10 +227,7 @@ function TalkWindowText({
     <p
       data-slot="talk-window-text"
       data-typing={typing ? "" : undefined}
-      className={cn(
-        "grid text-[1.125rem] leading-[1.75rem] text-[#f4f4f4] [text-shadow:0_0_2px_#000,0_1px_1px_#000]",
-        className
-      )}
+      className={cn("grid text-[1.125rem] leading-[1.75rem]", className)}
       {...props}
     >
       <span className={cn("col-start-1 row-start-1", typing && "opacity-0")}>
@@ -246,8 +243,8 @@ function TalkWindowText({
 }
 
 /*
- * The small filled triangle that bobs at the bottom right while more lines are waiting. Pass children to
- * draw your own glyph instead (empty children, such as null, false or "", keep the triangle); it keeps its
+ * The small gold gem that bobs at the bottom right while more lines are waiting. Pass children to
+ * draw your own glyph instead (empty children, such as null, false or "", keep the gem); it keeps its
  * "Next" name unless you give it another. A press while the line types only finishes the line.
  */
 function TalkWindowNext({
@@ -261,9 +258,9 @@ function TalkWindowNext({
     <ButtonPrimitive
       aria-label="Next"
       data-talk-window-next=""
-      className={partClass(
-        /* While the line types out the triangle is hidden and still. */
-        "absolute right-5 bottom-3 grid size-5 place-items-center rounded-full outline-none group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:animate-none focus-visible:shadow-[0_0_6px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid motion-safe:animate-[xiv-bob_0.6s_ease-in-out_infinite] forced-colors:focus-visible:outline-[Highlight] data-disabled:pointer-events-none data-disabled:animate-none data-disabled:text-xiv-disabled-text forced-colors:data-disabled:text-[GrayText] motion-safe:group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:[&>*]:opacity-0 data-disabled:[&>*]:opacity-35 data-disabled:[&>*]:saturate-0 forced-colors:data-disabled:[&>*]:opacity-100 forced-colors:data-disabled:[&>svg_path]:fill-[GrayText] forced-colors:data-disabled:[&>svg_path]:stroke-[GrayText]",
+      className={withBase(
+        /* While the line types out the gem is hidden and still. */
+        "absolute right-12 bottom-4 grid size-5 place-items-center rounded-full outline-none group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:animate-none focus-visible:shadow-[0_0_6px_var(--ring)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ring) focus-visible:outline-solid motion-safe:animate-[xiv-bob_0.6s_ease-in-out_infinite] forced-colors:focus-visible:outline-[Highlight] data-disabled:pointer-events-none data-disabled:animate-none data-disabled:text-[color-mix(in_oklab,currentColor_45%,transparent)] forced-colors:data-disabled:text-[GrayText] motion-safe:group-has-[[data-slot=talk-window-text][data-typing]]/talk-window:[&>*]:opacity-0 data-disabled:[&>*]:opacity-35 data-disabled:[&>*]:saturate-0 forced-colors:data-disabled:[&>*]:opacity-100 forced-colors:data-disabled:[&>svg_path]:fill-[GrayText] forced-colors:data-disabled:[&>svg_path]:stroke-[GrayText]",
         className
       )}
       onClick={(event, details) => {
@@ -282,17 +279,19 @@ function TalkWindowNext({
           own
         ) : (
           <svg
-            viewBox="0 0 12 10"
+            viewBox="0 0 10 16"
             aria-hidden="true"
-            className="h-2.5 w-3 drop-shadow-[0_0_2px_rgb(255_230_160/80%)]"
+            className="h-4 w-2.5 drop-shadow-[0_1px_1px_rgb(60_40_10/60%)]"
           >
             <path
-              d="M1 1.5h10L6 8.5z"
-              fill="#f6eed6"
-              stroke="#3a2c14"
+              d="M5 .8 9.2 5 5 15.2.8 5Z"
+              fill="#b8862c"
+              stroke="#5a3d12"
               strokeWidth=".8"
               strokeLinejoin="round"
             />
+            <path d="M5 1.4 1.4 5 5 14.2Z" fill="#e3b85a" />
+            <path d="M5 1.4 1.4 5 5 6.6 8.6 5Z" fill="#fff8e6" />
           </svg>
         )
       }}
@@ -302,7 +301,7 @@ function TalkWindowNext({
 
 /*
  * The option list an NPC or retainer offers: a gold-rimmed panel with no title bar. In
- * neon-talk-window-retainer-choice-patch71-01 the prompt starts 22px inside the rim at the top and left,
+ * the game the prompt starts 22px inside the rim at the top and left,
  * the options 31px in, and the frame is 392px tall for the thirteen retainer options.
  */
 function TalkChoices({ className, ...props }: React.ComponentProps<"section">) {
@@ -348,7 +347,7 @@ function TalkChoicesList({
   return (
     <ListboxPrimitive.Listbox
       activation={activation}
-      className={partClass(
+      className={withBase(
         "flex flex-col pl-[0.3125rem] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight]",
         className
       )}
@@ -364,7 +363,7 @@ function TalkChoicesItem({
 }: React.ComponentProps<typeof ListboxPrimitive.ListboxItem>) {
   return (
     <ListboxPrimitive.ListboxItem
-      className={partClass(
+      className={withBase(
         "xiv-menu-item cursor-default px-1 text-[0.9375rem] leading-[1.375rem] tracking-[0.02em] text-pretty select-none",
         className
       )}

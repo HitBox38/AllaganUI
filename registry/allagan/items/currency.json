@@ -1,7 +1,7 @@
 {
   "name": "currency",
   "title": "Currency",
-  "description": "The Currency window's body, with square category icons (the open one in a gold frame), rounded grey ❖ group bars, ruled subgroups with a reset countdown and grey Total labels over cream amounts, plus the HUD's gil count beside its gold coin.",
+  "description": "The Currency window, with category tabs, group bars, totals and a reset countdown. The HUD's gil count is a separate part.",
   "group": "hud",
   "order": 224,
   "ffxiv": "Currency window and gil display",

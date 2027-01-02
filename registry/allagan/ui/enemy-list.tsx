@@ -4,17 +4,8 @@ import * as React from "react"
 import { MeterLabel } from "@ui-sdk/react/meter"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { Gauge } from "@/registry/allagan/ui/gauge"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 /*
  * Where the player stands on each enemy's enmity table, shown by the gem at
@@ -33,15 +24,6 @@ type EnmityRank = keyof typeof ENMITY_RANKS
 /* A rank outside 1 to 4 reads as 4, the bottom of the table. */
 function toRank(rank: unknown): EnmityRank {
   return rank === 1 || rank === 2 || rank === 3 ? rank : 4
-}
-
-/*
- * Whether a label has anything to draw, decided once for its box and its
- * text: null, undefined, booleans, "" and arrays of those are empty; 0 is
- * not.
- */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
 }
 
 const EnemyRankContext = React.createContext<EnmityRank>(4)

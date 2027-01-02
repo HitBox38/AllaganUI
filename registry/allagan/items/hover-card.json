@@ -1,7 +1,7 @@
 {
   "name": "hover-card",
   "title": "Hover Card",
-  "description": "The item details that appear while you rest on an item: the action tooltip's dark rounded panel holding the icon, name, category, a rule, the description and the sell price.",
+  "description": "The details panel that opens while you rest on an item, with its icon, name, description and sell price.",
   "group": "controls",
   "order": 54,
   "ffxiv": "Item and action details on hover",

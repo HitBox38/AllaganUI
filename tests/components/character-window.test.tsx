@@ -49,6 +49,7 @@ test("a parameter is a named group with its current value over its maximum", asy
   const top = (text: string) =>
     group.getByText(text, { exact: true }).element().getBoundingClientRect().top
   expect(top("0")).toBeLessThan(top("10000"))
+  await expect.element(group.getByText("MP", { exact: true })).toBeVisible()
 })
 
 test("a parameter's line has its resource's colour, HP's unless told", async () => {
@@ -64,13 +65,13 @@ test("a parameter's line has its resource's colour, HP's unless told", async () 
       ))}
     </>
   )
-  /* The line has no role: it is the only part screen readers skip. */
+  /* The line has no role: it is the only part screen readers skip that has no text. */
   const line = (name: string) =>
     getComputedStyle(
       screen
         .getByRole("group", { name })
         .element()
-        .querySelector("[aria-hidden=true]")!
+        .querySelector("[aria-hidden=true]:empty")!
     ).backgroundImage
   for (const tone of tones)
     expect(line(tone)).toContain(

@@ -1,7 +1,7 @@
 {
   "name": "title-screen",
   "title": "Title Screen",
-  "description": "The character select (lobby) screen: a blue starfield with the cyan-glowing title, World and New Character lobby buttons beside the settings gears, the World and data center in wide capitals over a glowing rule, characters in tall glowing type with the current one framed, the slot count, and the white glove cursor. The demo opens the subcommand menu as the reference does, with the cursor on Import Character Settings; World lists the data center's Worlds.",
+  "description": "The character select screen, with World and New Character buttons, a character list and the glove cursor.",
   "group": "hud",
   "order": 247,
   "ffxiv": "Character select (lobby)",

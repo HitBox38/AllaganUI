@@ -4,21 +4,11 @@ import * as React from "react"
 import * as SheetPrimitive from "@ui-sdk/react/dialog"
 import { cn } from "cn"
 
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 import {
   WindowCloseIcon,
   windowCloseClassName,
 } from "@/registry/allagan/ui/window"
-
-/* UI SDK parts take className as a string or as a function of their state: keep both forms. */
-function withBase<
-  T extends string | ((state: never) => string | undefined) | undefined,
->(base: string, className: T): T {
-  if (typeof className === "function") {
-    const resolve = className as (state: unknown) => string | undefined
-    return ((state: unknown) => cn(base, resolve(state))) as unknown as T
-  }
-  return cn(base, className as string | undefined) as T
-}
 
 function Sheet(props: React.ComponentProps<typeof SheetPrimitive.Dialog>) {
   return <SheetPrimitive.Dialog {...props} />

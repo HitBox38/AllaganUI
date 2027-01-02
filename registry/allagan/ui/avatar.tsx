@@ -9,19 +9,7 @@ import {
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 
-/*
- * UI SDK parts take className as a string or as a function of their state
- * (the image's loadingStatus here). Resolve the function inside the part,
- * with this part's own classes merged in.
- */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
+import { withBase } from "@/registry/allagan/lib/xiv-utils"
 
 const avatarVariants = cva(
   "group/avatar relative isolate flex shrink-0 bg-black shadow-[0_0_0_1px_rgb(0_0_0/75%),0_1px_3px_rgb(0_0_0/55%)] select-none after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--xiv-frame-hi)_70%,transparent),inset_0_1px_0_1px_rgb(255_255_255/10%)] forced-colors:data-offline:text-[GrayText] forced-colors:data-offline:after:border-2 forced-colors:data-offline:after:border-dashed forced-colors:data-offline:after:border-[GrayText] data-offline:[&>:not([data-slot=avatar-badge])]:brightness-[0.6] data-offline:[&>:not([data-slot=avatar-badge])]:grayscale forced-colors:data-offline:[&>:not([data-slot=avatar-badge])]:filter-none",

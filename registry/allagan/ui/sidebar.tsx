@@ -14,6 +14,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { PanelLeftIcon } from "lucide-react"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import { Button } from "@/registry/allagan/ui/button"
 import { Input } from "@/registry/allagan/ui/input"
 import {
@@ -57,20 +58,6 @@ function useIsMobile() {
 }
 
 /*
- * UI SDK parts, and the registry parts built on them (Button, Input), take
- * className as a string or as a function of the part's state. Resolve the
- * function inside the part, with this part's own classes merged in.
- */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
-
-/*
  * A part that renders a native <button>, by default or through `render`
  * (`render={<button />}`, or a function that returns one), defaults it to
  * type="button", so it never submits a form it sits in. An explicit type is
@@ -86,14 +73,6 @@ function withButtonType(element: React.ReactElement): React.ReactElement {
 }
 
 /* Typing in a field or editor keeps Ctrl/Cmd+B for itself (bold, and so on). */
-/*
- * Whether resolved children draw anything: null, undefined, true, false, ""
- * and lists of those are empty, and a part falls back to its own content (the
- * trigger's icon) or leaves its tooltip out; 0 is content.
- */
-const hasContent = (node: React.ReactNode) =>
-  React.Children.toArray(node).some((child) => child !== "")
-
 function isEditable(target: EventTarget | null) {
   if (!(target instanceof Element)) return false
   if (

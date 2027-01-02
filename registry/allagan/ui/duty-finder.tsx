@@ -6,22 +6,13 @@ import * as ListboxPrimitive from "@ui-sdk/react/listbox"
 import * as TabsPrimitive from "@ui-sdk/react/tabs"
 import { cn } from "cn"
 
+import { hasContent, withBase } from "@/registry/allagan/lib/xiv-utils"
 import {
   Window,
   WindowClose,
   WindowHeader,
   WindowTitle,
 } from "@/registry/allagan/ui/window"
-
-/* UI SDK takes className as a string or as a function of the part's state; keep both. */
-function withBase<State>(
-  base: string,
-  className: string | ((state: State) => string | undefined) | undefined
-): string | ((state: State) => string) {
-  return typeof className === "function"
-    ? (state) => cn(base, className(state))
-    : cn(base, className)
-}
 
 /* The Duty Finder window. `onClose` wires the close button; without it the window has none. A fixed-size window: on a narrow screen it keeps its width and the page scrolls. */
 function DutyFinder({
@@ -151,9 +142,8 @@ function DutyFinderTabs({
 
 /*
  * Regular Duty / High-end Duty: one gold-rimmed bar split in two glossy halves in the theme's tab
- * colours, the chosen one lit gold. The lit half is the reference's (#bebba2 bevel over #837c64 to
- * #71694d, then #5e5536 below the split) taken just dark enough under the letters for #f2f2f2 to read
- * 4.5:1; the reference itself is about 3.6:1. Hover lifts an unchosen half with a pale rim rather than
+ * colours, the chosen one lit: a pale bevel over --xiv-tab-lit, darker below the split. The lit colour is
+ * the game's taken just dark enough under the letters for #f2f2f2 to read 4.5:1. Hover lifts an unchosen half with a pale rim rather than
  * a bright filter, which would wash out its white letters.
  */
 function DutyFinderTabsList({
@@ -186,7 +176,7 @@ function DutyFinderTab({
            * where the theme's ring colour is close to the lit half (Light, Clear White, Clear Pink).
            */
           "hover:not-data-[selected]:shadow-[inset_0_0_0_1px_rgb(255_236_190/40%)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ring) focus-visible:outline-solid focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-[2px] focus-visible:after:shadow-[inset_0_0_0_1px_rgb(0_0_0/85%)]",
-          "data-[selected]:bg-[linear-gradient(to_bottom,#bebba2_0_1px,#8f8a70_1px,#726b55_2px,#625b43_9px,#514930_9px,#5a5235_14px,#857e60_16px,#9f9b7c)] data-[selected]:text-[#f2f2f2] data-[selected]:shadow-[inset_1px_0_0_rgb(255_255_255/22%),inset_-2px_0_0_rgb(255_255_255/25%)] data-[selected]:[text-shadow:0_1px_1px_rgb(0_0_0/90%)] data-[selected]:[&_svg]:text-[#ffd34a] data-[selected]:[&_svg]:opacity-100",
+          "data-[selected]:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-tab-lit),white_50%)_0_1px,color-mix(in_oklab,var(--xiv-tab-lit),white_20%)_1px,var(--xiv-tab-lit)_2px,color-mix(in_oklab,var(--xiv-tab-lit),black_14%)_9px,color-mix(in_oklab,var(--xiv-tab-lit),black_30%)_9px,color-mix(in_oklab,var(--xiv-tab-lit),black_22%)_14px,color-mix(in_oklab,var(--xiv-tab-lit),white_12%)_16px,color-mix(in_oklab,var(--xiv-tab-lit),white_32%))] data-[selected]:text-[#f2f2f2] data-[selected]:shadow-[inset_1px_0_0_rgb(255_255_255/22%),inset_-2px_0_0_rgb(255_255_255/25%)] data-[selected]:[text-shadow:0_1px_1px_rgb(0_0_0/90%)] data-[selected]:[&_svg]:text-[#ffd34a] data-[selected]:[&_svg]:opacity-100",
           /*
            * Forced colours drop the gradients: the chosen half is underlined in Highlight (a fill would sit
            * under the text's Canvas backplate and hide the label), focus is a Highlight outline.
@@ -325,10 +315,7 @@ function DutyFinderGroup({
 }
 
 /*
- * The group band: the theme's Duty Finder sub-bar, taupe fading darker to the right in Dark and Light
- * (#847f7a to #615a52 in the reference), header-tinted in the other themes, with the ❖ mark. The text
- * follows the bar's own lightness: near black on a light bar (Dark, Light, Clear White, Clear Pink),
- * white on a deep one, so it reads 4.5:1 or better in every theme.
+ * The group band: the theme's group bar with the ❖ mark before its name.
  */
 function DutyFinderGroupLabel({
   className,
@@ -338,7 +325,7 @@ function DutyFinderGroupLabel({
   return (
     <ListboxPrimitive.ListboxGroupLabel
       className={withBase(
-        "mb-1 flex h-[1.125rem] items-center gap-1.5 rounded-[0.35rem] bg-[linear-gradient(to_right,var(--xiv-subbar-from),var(--xiv-subbar-to))] px-1.5 text-[0.84375rem] leading-none text-[oklch(from_var(--xiv-subbar-from)_clamp(0.13,(0.58_-_l)*1000,1)_0_0)] shadow-[0_1px_1px_rgb(0_0_0/50%),inset_0_1px_0_rgb(255_255_255/12%)] [text-shadow:0_1px_0_oklch(from_var(--xiv-subbar-from)_clamp(0,(l_-_0.58)*1000,1)_0_0/calc(0.55_-_clamp(0,(l_-_0.58)*1000,0.43)))]",
+        "mb-1 flex h-[1.125rem] items-center gap-1.5 xiv-subbar rounded-[0.35rem] px-1.5 text-[0.84375rem] leading-none",
         className
       )}
       {...props}
@@ -483,11 +470,6 @@ function LockIcon({ className, ...props }: React.ComponentProps<"svg">) {
  */
 const COUNT_CELL =
   "rounded-[0.1875rem] border border-(--xiv-inset-edge) border-t-(--xiv-rule-dark) border-b-[color-mix(in_oklab,var(--xiv-inset),white_4%)] bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--xiv-inset),black_3%),color-mix(in_oklab,var(--xiv-inset),var(--xiv-inset-edge)_80%))] shadow-[inset_0_1px_0_rgb(0_0_0/18%)] text-right text-xiv-message tabular-nums forced-colors:border-[CanvasText]"
-
-/* Whether a node renders anything: false, null, "" and empty arrays don't; 0 does. */
-function hasContent(node: React.ReactNode) {
-  return React.Children.toArray(node).some((child) => child !== "")
-}
 
 type DutyFinderDutyProps = React.ComponentProps<
   typeof ListboxPrimitive.ListboxItem
